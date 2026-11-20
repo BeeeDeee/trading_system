@@ -23,5 +23,5 @@ DSR (N = 6): S0 0.93, V 0.92, G 0.94, I 0.92.
 
 ## Co z toho plyne a co je neověřené
 - Jediný filtr, který prošel 3 kritérii, je V (objem > 3×): spread +0.29 % s CI nad nulou, povolené nad p95 náhodných vstupů, kladný ve všech třetinách. Selhal na nákladech ×2 a na podílu blokovaných (7,3 %). Je to **jediný náznak**, ne kandidát na forward (pre-registrace ho nepřipouští).
-- **Kritérium 4 (náklady ×2) selhalo u všech filtrů.** Nekontroloval jsem, zda je za tím reálný efekt nákladů v letech 1999–2001 (45 bps na stranu při ×1,5 u openu), nebo chyba v `net_at`/`trade_costs`. Před dalším použitím ověřit proti `robustness.r7` (náklady ×3 v simulátoru).
-- Robustnost (r1–r7) je v `full.json`, v reportu nerozebraná. README řádek a rozbor třetin chybí.
+- **Kritérium 4 (náklady ×2) selhalo u všech filtrů – ověřeno 2026-11-20, není to chyba.** `net_at` (analytický přepočet na ×2) a nezávislá simulace s náklady ×3 (`robustness.r7`) dávají lineární řadu: průměr povolených obchodů u V +0,198 % (×1) → −0,077 % (×2) → −0,350 % (×3), tj. −0,275 a −0,273 p. b. na každý násobek; stejně u E, G, I a C. Průměrná cena kola je tedy ~0,27 % na obchod (v letech 1999–2001 85 bps, 2002–2007 32 bps, od 2008 16 bps při vstupu i výstupu na open). Hrubý edge ~0,45 % na obchod dvojnásobné náklady nepřežije. Verdikt (a) platí beze změny.
+- Robustnost (r1–r7) je v `full.json`, v reportu nerozebraná; rozbor třetin chybí. README řádek doplněn 2026-11-20.
