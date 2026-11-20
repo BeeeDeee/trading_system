@@ -39,6 +39,8 @@ rozhoduje zvolený podíl akcií, nízké náklady a disciplína.
 Podrobně: [výzkum 1](docs/FINAL_REPORT.md) · [výzkum 2](docs/research2/REPORT.md) ·
 [výzkum 3](docs/research3/REPORT.md) · [výzkum 4](docs/research4/REPORT.md) · [výzkum 5](docs/research5/REPORT.md) · [výzkum 6](docs/research6/REPORT.md) · [výzkum 7](docs/research7/REPORT.md) · [výzkum 8](docs/research8/REPORT.md) · [výzkum 9](docs/research9/REPORT.md) · [výzkum 10](docs/research10/REPORT.md) · [výzkum 11](docs/research11/REPORT.md) · [výzkum 13](docs/research13/REPORT.md) · [výzkum 14](docs/research14/REPORT.md) · [výzkum 15](docs/research15/REPORT.md) · [výzkum 16](docs/research16/REPORT.md) · [výzkum 17](docs/research17/REPORT.md) · [výzkum 19](docs/research19/REPORT.md) · [výzkum 21](docs/research21/REPORT.md) · [výzkum 22](docs/research22/REPORT.md) · [výzkum 23](docs/research23/REPORT.md).
 
+**Nástroj:** denní [pullback scanner](docs/scanner/README.md) (stav paper knih výzkumu 20 + watchlist bez ověřeného edge, záložka Scanner na portálu).
+
 ## Co jsme se naučili
 
 1. **Vývojové výsledky přeceňují.** Low-vol ansámbl prošel všemi branami (DSR 0,999, CI vůči
