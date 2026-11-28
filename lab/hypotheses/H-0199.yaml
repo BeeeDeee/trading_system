@@ -167,7 +167,10 @@ notes: 'BRIEF FIT. The brief asks for 1-5 day cross-sectional US single stocks. 
   dev; CIK changes and reused CIKs can drop or mix filings, as in sec_8k_items (leans to survivors); some 13Ds are
   filed by founders, parents or lenders rather than activists, which dilutes the event set but does not bias its
   sign.'
-status: BLOCKED_DATA
+status: PARKED
+terminal:
+  stage: BLOCKED_DATA
+  reason_code: null
 history:
 - ts: '2026-11-23T10:01:54.090452+00:00'
   version: 1
@@ -190,3 +193,10 @@ history:
   agent: system
   invocation_id: null
   reason: missing dataset sec_13d_initial
+- ts: '2026-11-27T06:50:18.848011+00:00'
+  version: 1
+  from: BLOCKED_DATA
+  to: PARKED
+  agent: human
+  invocation_id: null
+  reason: 13D role/acceptance time not obtainable with a fetcher (#1600); reopen if edgar-fetch is extended

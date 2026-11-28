@@ -1784,6 +1784,15 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - open questions: Not separated: the reporting-cycle term from the volatility term (one ridge with both), and the long leg as a tilt on an always-invested core (K-0153). A fix would need a much larger gross edge per entry or far lower turnover; the pre-release concession may need a maker's execution, not a taker's weekly book.
 - related: H-0064, H-0115, H-0117, H-0097, H-0123, H-0107
 
+## H-0199 – Activist 13D disclosure drift - LIQ-500, long a stock the session after an original Schedule 13D first names it as subject, liquid-basket hedge, hold 5 days
+
+- family: `activist-13d-disclosure` · mechanism: flow_structural · instruments: liquid US stocks (LIQ-500) bought after an original Schedule 13D names them, liquid-basket hedge, one-week hold
+- outcome: parked at the data stage, never implemented, no gate run: 13D subject role and acceptance time are not obtainable with the EDGAR fetcher
+- lesson: No evidence on the mechanism: the card never reached a gate, so nothing here says whether disclosure drift exists in large caps. The lesson is about feasibility. A new stock-attached event dataset that hinges on the filing role and the acceptance time is only as feasible as the fetcher's access to filing headers, and that was not checked before the card was written. The card's own forecasts and its main stated risk (too few liquid-stock events to keep the sparse book invested) remain untested.
+- avoid: Do not substitute a volume, price-jump or 13F proxy for the missing 13D flag to get the card running; that is the proxy mistake of H-0008 and H-0015. Do not refile the same idea with the same dataset until the fetcher can deliver role and time. Before proposing a new dataset, check that the fields it hinges on exist in sources the fetcher already reads.
+- open questions: If the fetcher is extended the card can run as written. Unresolved: whether large caps have enough original 13D events on distinct dates, and whether the post-filing part is already priced on the filing session.
+- related: H-0012, H-0034, H-0008, H-0015, H-0193, H-0194
+
 ## H-0200 – Insider buying relative to firm size - LIQ-500, weekly, long the top fifth of 91-day purchase value / market cap among new purchase filers, beta-scaled EW hedge, hold 4 weeks
 
 - family: `insider-purchase-information` · mechanism: behavioral · instruments: LIQ-500 stocks, long top fifth of insider purchase relative to firm size, four-week hold
@@ -1873,3 +1882,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not retry the producer-commodity residual with another window, z threshold or producer subset: grid neighbours are the same evidence. Do not file a cross-market gap with no creation/redemption link as a wrapper premium; nothing forces convergence.
 - open questions: Side split (lagged-long versus ran-ahead-short) and split by commodity pair were not reported. A different information source (producer earnings or guidance dates, hedge-book disclosures) or a slower horizon with a matched control is different enough; a plain gap rule is not.
 - related: H-0080, H-0037, H-0119, H-0173, H-0132, H-0056
+
+## H-0210 – Merton convexity in credit-news diffusion, learned - LIQ-500 ex banks, beta-balanced 5-day legs in credit-specific Baa-Aaa shock weeks, LightGBM vs ridge with products; mechanism = gbm-only picks
+
+- family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: LIQ-500 stocks ex banks, gbm-only picks in credit-shock weeks, five-session hold
+- outcome: rejected at G1 on the mechanism test: gbm-only picks matched same-stock placebos and gross was far under cost; book not run
+- lesson: The claim that the credit-news passes (H-0126, H-0158, H-0162) rest on a convex leverage-by-volatility-by-shock shape got no support: the tree's extra picks were no better than placebos and gross was a small fraction of cost. The effect was largest in the earliest block, negative in the latest (K-0060), and longer horizons turned more negative instead of building. Events were many but fell on only about two hundred weeks, so the independent sample is the weeks. The point estimate sat at the placebo mean, so this is a null, not only low power. G0 passed; no framework problem.
+- avoid: Do not refile a gbm on leverage, volatility, coverage or other balance-sheet ratios crossed with the Baa-Aaa shock, with another threshold, tree count, feature or leg rule: same weeks, new trials.
+- open questions: The ridge side was never run as a book or split by widening and tightening weeks, so whether the linear products pay, and on which leg, is unmeasured (K-0207). A new card here needs a new information source or the linear form as its primary claim.
+- related: H-0126, H-0158, H-0162, H-0159, H-0128, H-0170
+
+## H-0211 – US rate news into EM equity fund flows - after a large 2-year Treasury yield move on a CPI, payrolls or FOMC day, EM vs developed country ETFs on the predicted side for 5 sessions, dollar-neutral
+
+- family: `dollar-funding-cycle` · mechanism: cross_asset_information · instruments: EM versus developed-market country equity ETFs, dollar-neutral, after large two-year yield moves on release days, one-week hold
+- outcome: rejected at G1 mechanism test: wrong-signed average inside the placebo cloud, gross negative against cost, one of three blocks right-signed; strategy not run
+- lesson: No sign of a delayed fund-flow response of emerging markets to US rate news in daily country ETFs. The average was about zero to slightly negative at every horizon, with no build toward longer holds, and the earlier two thirds of dev were wrong-signed with only the latest positive, so this is not the usual early-heavy decay. The placebo bar lay a little above cost, but with a wrong-signed mean power is not the explanation. Marked ETFs share each date, so the independent evidence is the few hundred event dates, not the many marked events.
+- avoid: Do not retune z_threshold or hold_days, and do not flip the sign and refile as a rescue. Do not refile with another EM or DM ETF list or another scheduled US rate trigger: the event dates are the same as H-0207, so it is the same trial pool. Do not read the positive latest third as a sign that the idea works lately; it is one block of a null.
+- open questions: Not reported: the yield-up versus yield-down split and a same-size yield move on non-release days. EM ETFs carry more world beta than DM ETFs (K-0074). The release session was skipped by design, so a response inside it is untested.
+- related: H-0207, H-0156, H-0179, H-0047, H-0070
+
+## H-0212 – Fed purchase-settlement spillover into equities - 60/40 SPY/IEF, overweight SPY the session after a NY Fed Treasury purchase, underweight on quiet programme sessions
+
+- family: `fed-purchase-portfolio-balance` · mechanism: cross_asset_information · instruments: SPY vs IEF in a 60/40 book around NY Fed Treasury purchase settlement sessions
+- outcome: rejected at G1 mechanism test: positive average inside the placebo cloud, gross far under cost
+- lesson: The cash-reinvestment story left no visible footprint on the settlement session. The average was tiny, the placebo bar sat below cost (a null with power, not a cannot-tell), and the earliest third was wrong-signed. The effect was larger at two and five sessions than at one, the slow-drift shape the card itself named as 'wrong card': it fits QE years being bull years, not a settlement flow. With H-0164 on the same operation dates, neither the bond leg nor the equity leg shows anything at daily level: one piece of evidence seen twice (K-0038).
+- avoid: Do not refile the Fed operation calendar with another instrument, lag, bucket, size weighting or side, or lengthen the hold because the five-session average looks larger: same event dates, same trial pool. Do not read a positive average in a bull-market programme as timing.
+- open questions: Untested and not loadable: futures or on-the-run yields on operation days, and a dose response by purchase size. A per-programme split was not reported. A QE-regime card would be a different claim (slow macro state) and would need its own always-invested control.
+- related: H-0164, H-0038, H-0127, H-0048
+
+## H-0213 – Closed-end fund catch-up as a tilt on the 60/40 core - move a 10 % slot of a SPY/IEF book into a CEF for 5 sessions after its 5-session return falls 2 sigma below what its asset-class ETF implies
+
+- family: `etf-premium-arbitrage` · mechanism: liquidity_provision · instruments: closed-end fund slots tilted out of a 60/40 SPY/IEF core, 2002-2020
+- outcome: rejected at G1 strategy: event study passed, book beat 60/40 on the point estimate only, bootstrap bound below zero
+- lesson: The event is real and the tilt form does not rescue it: the fifth book on one event. Gross per event was many times the model cost, yet small capped slots funded from the core move a 60/40 book very little, and tracking error was large next to the active gain. Cost drag took a large part of it, and the judge's ETF-tier cost probably understates thin closed-end funds, so the net is flattered. The book earned well under what the event average implies; cap skipping, raw peers and costs are not separated. The Scout's own arithmetic called this death.
+- avoid: Do not refile this event with another hold, z_entry, slot size, cap, fund class, anchor map or hedge: five books (H-0077, H-0078, H-0079, H-0175, H-0213) on one event, and the book designs are used up. Do not read the event pass as a tradable edge (K-0027, K-0064), or file it under a new family name.
+- open questions: Not tested: an ordinary-day control for the event; fund discounts from net asset values (not loadable); a measured bid-ask cost per fund instead of the ETF tier. The fund list leans to survivors (K-0102).
+- related: H-0077, H-0078, H-0079, H-0175, H-0037, H-0033
+
+## H-0214 – Scheduled rate news into funding structure, learned - LIQ-500 beta-balanced legs after CPI, payrolls and FOMC 2y yield moves, LightGBM on debt, net cash x shock, 5 days
+
+- family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: LIQ-500 stocks, beta-balanced long/short legs after scheduled CPI, payrolls and FOMC releases
+- outcome: rejected at G1 mechanism test: slightly negative average, placebo percentile far under the bar
+- lesson: Funding structure does not sort stock reactions after scheduled rate news in this window: no average, no horizon build, and same-stock placebos earned more than the marked entries. The earliest third was clearly wrong-signed, the later two near zero. This is the third card on the same release dates (H-0207 currencies, H-0211 EM versus developed ETFs), all null or near null: one piece of evidence seen three times (K-0038, K-0257). The card's pre-registered ridge and shock-size controls were not run, so its asymmetry and kink claims are untested.
+- avoid: Do not refile with another stock ratio, release subset, hawkish-only or dovish-only side, top fraction or hold: same dates, same trial pool. Do not add a fourth instrument class on this trigger without a different information source.
+- open questions: Not reported by the judge: ridge with products (K-0135), sub-threshold dates, leg split, hawkish versus dovish split. H-0162 passed its mechanism test on weekly curve-shock weeks; a scheduled trigger may have removed the stress weeks that carried it (K-0084). A lean, not shown.
+- related: H-0207, H-0211, H-0162, H-0116, H-0126, H-0158, H-0159, H-0210
