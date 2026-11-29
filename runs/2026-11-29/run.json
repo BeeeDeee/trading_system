@@ -1,0 +1,170 @@
+{
+ "asof": "2026-11-28",
+ "catchup_days": [],
+ "checks": {
+  "close_crosscheck": {
+   "BTC": {
+    "diff_pct": -0.0014,
+    "ok": true,
+    "other": 59374.2,
+    "other_source": "okx",
+    "primary": 59373.34
+   },
+   "U": {
+    "error": "okx: no closed candle for U 2026-11-28"
+   }
+  },
+  "errors": [],
+  "quarantine": {},
+  "redenomination_suspects": [],
+  "sources": {
+   "BNB": "binance",
+   "BTC": "binance",
+   "DOGE": "binance",
+   "ETH": "binance",
+   "HYPE": "binance",
+   "NEAR": "binance",
+   "SOL": "binance",
+   "U": "binance",
+   "XRP": "binance",
+   "ZEC": "binance"
+  },
+  "warnings": [
+   "křížová kontrola U: druhý zdroj nedostupný (okx: no closed candle for U 2026-11-28)"
+  ]
+ },
+ "date": "2026-11-29",
+ "delisted": [],
+ "files": {
+  "check.json": "6a59f5b455784ac699b5c6bd3291c2b2d10974467358c93252e080f0e790a916",
+  "config.json": "9c180bcc5d5cba09f5d61b71be078700eddd7fed6ac4ef00754b42fec8a5d8fd",
+  "decisions.json": "3273ac7439ef1767a9195e48612ebeb06c2d8a32e2fc7793602018408dc879dc",
+  "features.json": "9f176d632b7dea0d7f98277d0a46e6002de00805aa8af4f0c729b417f471b10c",
+  "features.md": "fe582de61b6854bdc8b848ea0ae3697bef4352fe4e3fe90497ee57e6987ccc98",
+  "fills.json": "bb9d3b47af628f2b903a2f8b09fcae6cfcebc7f7a0ca1425db95deaa5cea7f5a",
+  "inputs.json": "6ab2908a0fa74ae8fe91913ae368293d2a2ab77130c523cf0ebe76c4aba891cf",
+  "ledger.json": "52833d81d55e3a84c5f61349159edc51dbc098938570387e85ddb68058e417b3",
+  "llm/claude_volne_positions.json": "3d26181217eb170431b03c70eb871e467de1711dabc3878d022593e412c434d4",
+  "llm/features.md": "66ad60fbab9a61d21f5c4e185455276496364828e4b3bce4889727f330aa2add",
+  "llm/meta.json": "3b2b4dd4cb0a22ed2d17fed09ba6eada23098054e06d252b5c28e5e84a8b2d79",
+  "llm/prompt.md": "6bcc3342884b3b3e466cf961c7d51bcc95a1819ef7433a73b294e144b1101691",
+  "llm/scores.json": "4ae22d4f51e8d4ab600d215a20364fd17d93be31c74719737cdf8e1d6cf8a126",
+  "llm/scores.schema.json": "5131a90e6a001866d8a2d47632ca0b75a0de0da5610c50b19c228fd2f4a85f7e",
+  "llm/transcript.jsonl": "7c641de5e9a03ff4fc984bc5d799119f0b039bb4c12394405dff2566eaf45c78",
+  "llm/universe.json": "95380d4db5bf2c43f721cab3dea1205d7da4f641435997a07e9fb630443b580a",
+  "raw/0001_binance_exchangeinfo.json.gz": "798a161257dca2fc53a793e4222267db462188532eab5301183e79953b11ac6a",
+  "raw/0002_binance_1d_BNB.json": "884de8b39aeab621a324fc0574be885fb890537fa8d40c0ecd228b1f244e07a4",
+  "raw/0003_binance_1d_BTC.json": "1e3a9894fd370835763f192fa5f0221c4a2941ee138ca7bf595f1cbdd96a1dba",
+  "raw/0004_binance_1d_DOGE.json": "a148505cbfe94c3bf5eb8f3f8ad041305bda3a73a0a306bc80f50bfb0c7d955d",
+  "raw/0005_binance_1d_ETH.json": "2bd605c15735368e641e6d0538f4287cb1c9aa2ad1cdadb5f8d3a1d266b3ef09",
+  "raw/0006_binance_1d_HYPE.json": "6ed77f75aff8817bb542d7f6d50d584daa4c719744a23d9dc69bf7819f27586d",
+  "raw/0007_binance_1d_NEAR.json": "21bb32c99ca44c04eed5e056bf519c8980061577da6629b4833d13f07ca51d80",
+  "raw/0008_binance_1d_SOL.json": "b3bbc82723c4db0e33f1d044c59c033e1b5b7abffff410b56a5528e4e8175d5c",
+  "raw/0009_binance_1d_U.json": "5619597e2087d1a0ca8b2c70f19d9a7982002584ced18163c3576a5766744b68",
+  "raw/0010_binance_1d_XRP.json": "eb7e836d91ebdcc2f22e6a5c1871c77a17f6353f1ac8f5436fb953cd1e1ee6ad",
+  "raw/0011_binance_1d_ZEC.json": "fc6df0387cea94ea0f15bbd7b3356705c9abc014fb87a6d3fe6e19005d166a4e",
+  "raw/0012_okx_check_BTC.json": "2f48b6e0837d00e330674ded179d8167dc695ec94f9a407c7d5cf4e97494afca",
+  "raw/0013_okx_check_U.json": "230e2c076484f09587d279fd86ac17dce541f4acec83ffd9d40e60daf729f491",
+  "raw/0014_binance_snapshot.json": "74d03eadfa2c1a6c6cf0294abea3de2950c181e7248416c3e4d9791c9afe2243",
+  "raw/0015_binance_time.json": "c64f283cc541e26dfe80f98fbdf531824010ba5f21761347a0b720a18992c8b5",
+  "raw/0016_coingecko_price_BTC.json": "daf68baf0933e37cc66e854ec2f455ce53cc982587262ec9faa4028d76f58378",
+  "raw/0017_coingecko_price_ZEC.json": "00333893422898e8f84e1a1e72d87fb7479b249397b2590e542a97a9c7938af9",
+  "raw_manifest.json": "a3a1133f219e49bdd5b93900f69f3c3287d21338d2cd3c62695df7126f22de9a",
+  "scores.json": "68572ef5d0f702c49e026ef8c75ff3dac97a7ac70b0605af9a3c80b5041882a8",
+  "snapshot.json": "46d6fb926d2088c3ce099feb45c2da7285f6d86ad730f6491f7a39bfc62aff97",
+  "universe.json": "27f1122416b7cb6d5488a25d8e1cc983bb3deb38809592d47997675b745d2bbb",
+  "validate.json": "9fc35b9596b3991619aaf8372aff18c16ca25a93239f53ae00746e77ad2b85ce"
+ },
+ "llm": {
+  "exit_code": 0,
+  "model_init": "claude-opus-5-5",
+  "model_pinned_ok": true,
+  "models_used": [
+   "claude-haiku-4-5-20251001",
+   "claude-opus-5-5"
+  ],
+  "num_turns": 30,
+  "repaired": false,
+  "session_id": "64c058a5-e9f4-43ff-95a5-33b68c4bde95",
+  "timed_out": false,
+  "wall_s": 178.0,
+  "web_fetch_requests": 5,
+  "web_search_requests": 16
+ },
+ "llm_model_pinned": "claude-opus-5-5",
+ "mode": "decision",
+ "prev_hash": "85a59859014d137268ac5cbd5caa058f6cf93c34bbd56aca33b0d205800d63c5",
+ "snapshot_crosscheck": {
+  "BTC": {
+   "diff_pct": 0.1308,
+   "ok": true,
+   "other": 59294.0,
+   "other_source": "coingecko",
+   "primary": 59371.575
+  },
+  "ZEC": {
+   "diff_pct": 0.4207,
+   "ok": true,
+   "other": 723.8,
+   "other_source": "coingecko",
+   "primary": 726.845
+  }
+ },
+ "status": "warning",
+ "summary": {
+  "best": [
+   {
+    "id": "jen_zpravy",
+    "name": "Jen zprávy",
+    "ret_pct": 4.55
+   },
+   {
+    "id": "pravdepodobnost",
+    "name": "Pravděpodobnost",
+    "ret_pct": -4.06
+   },
+   {
+    "id": "btc_filtr",
+    "name": "Filtr BTC",
+    "ret_pct": -19.84
+   }
+  ],
+  "btc_ret_pct": -29.23,
+  "n_portfolios": 23,
+  "n_trades_base": 7,
+  "n_variants": 18,
+  "worst": [
+   {
+    "id": "nahodny",
+    "name": "Náhodný",
+    "ret_pct": -48.17
+   },
+   {
+    "id": "bez_brany",
+    "name": "Bez brány",
+    "ret_pct": -49.84
+   }
+  ]
+ },
+ "this_hash": "9590a3ef583789cb2f87747f2ae82576d3a7befcdfd2ac823ea3ed6ed2e24417",
+ "timing": {
+  "finished_at": "2026-11-29T05:03:10.156Z",
+  "locked_at": "2026-11-29T05:03:09.144Z",
+  "snapshot_at": "2026-11-29T05:03:09.653Z",
+  "started_at": "2026-11-29T05:00:04.655Z"
+ },
+ "type": "run",
+ "universe_date": "2026-11-23",
+ "version": {
+  "code_commit": "dcea86411a6ac980a62e2911756d021d62d5b853",
+  "config_sha256": "9c180bcc5d5cba09f5d61b71be078700eddd7fed6ac4ef00754b42fec8a5d8fd",
+  "engine_sha256": "8001eb5cdf2741098ec00cd5384849d77e7cacf8132c97af84743acfb34d1629",
+  "manifest_sha256": "569c24cf708bb50311c7f171315a9a3db44447bad666748671eba9e20bff8514",
+  "pin_ok": true,
+  "prompt_sha256": "d160e2d791957515fe01902599625e4e729f4b6dd512268e56fc495687fb7551",
+  "tag": "v1.0.5"
+ },
+ "warnings": [
+  "křížová kontrola U: druhý zdroj nedostupný (okx: no closed candle for U 2026-11-28)"
+ ]
+}
