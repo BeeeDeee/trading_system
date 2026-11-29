@@ -336,12 +336,6 @@ The option-demand-pressure family has two cards, both reading market-wide option
 
 *confidence low · 2026-11-25 · librarian · evidence: H-0203; H-0165; K-0060; K-0209; K-0162; K-0135*
 
-### K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
-
-Two cards used US or home-country rate information to predict the G10 currency trusts: a monthly sort on home ten-year yield changes (H-0179) and a five-session dollar hold after large two-year yield moves on scheduled release days (H-0207). They differ in signal, horizon and book, yet the picture is the same: a right-signed pooled average, gross near round-trip cost, a percentile just under the placebo bar with the bar at or above cost, an effect that builds with the horizon instead of appearing in the first sessions, and the latest third of dev the weakest (negative in H-0207, the card's own kill). So a delayed-response story is not refuted, but neither is it separated from carry, dollar trend or a risk-sentiment loading (K-0074), and a bar above cost means a small real effect is not excluded. Six trusts marked on one date count as one date, so independent evidence is a few regimes or a few hundred dates (K-0034). Untested: a non-release-day control with the same yield move, a side split, legs matched on carry and beta. A third rate-into-currency card on these trusts has a low prior unless it adds one of those controls or a different instrument.
-
-*confidence low · 2026-11-25 · librarian · evidence: H-0207; H-0179; H-0070; H-0047; K-0228; K-0060; K-0074; K-0034*
-
 ### K-0249 S&P 500 quarterly share-update pressure: the event passed pooled, the long side alone did not clear; no book
 
 H-0201 cleared the placebo bar with both sides marked, positive in every third, but its book lost: the long leg earned and the short leg lost (K-0240). H-0205 isolated the long side as a tilt on an always-invested core, with the other members as peers. Increase names beat other members on the point estimate and gross was above cost, but same-stock placebos also earned a positive amount and the event stayed under the percentile bar. The gain again came in the last sessions before the rebalance, flat at shorter horizons, and the middle third was near zero. So the pooled pass cannot be attributed to the long side; the decrease side, the contrast with other members or noise near the bar remain open. The two cards share events, so this is one piece of evidence seen twice. H-0205 was rebuilt without the parent's code, so event equality is unverified. A further card on this event needs the decrease side as a tilt, a size- and beta-matched peer set, and a core-only control; the long-only form has a low prior.
@@ -383,6 +377,18 @@ K-0210 listed four Treasury ETF supply-flow cards with nothing visible. H-0212 a
 Three cards used the same trigger, a large two-year Treasury yield move on a CPI, payrolls or FOMC release day, with a five-session hold: G10 currency trusts on the dollar side (H-0207, a right-signed near miss, latest third negative), EM against developed country ETFs on the dollar-funding channel (H-0211, wrong-signed), and, new, LIQ-500 stocks sorted by a learned score on funding structure (H-0214). H-0214 was wrong-signed, its percentile far under the bar, and same-stock placebos earned more than its entries; the earliest third was the worst. They share event dates, so this is one piece of evidence seen three times (K-0038, K-0257), and across currencies, country ETFs and stocks it shows no delayed response that survives a placebo. Untested: a same-size yield move on non-release days, yield-up against yield-down, the ridge-with-products control, and trigger dates outside the three release types. A further card on these dates has a low prior unless it brings a different information source or one of these controls.
 
 *confidence low · 2026-11-28 · librarian · evidence: H-0214; H-0207; H-0211; H-0162; K-0248; K-0257; K-0038*
+
+### K-0261 A published index-roll calendar did not show up as a concession in single-commodity energy funds
+
+K-0024 named mandated flows as the only short-horizon events that cleared placebos, and that pointed at pre-announced calendars. The commodity-index roll window, read in front-month natural gas and gasoline funds against unmarked energy funds (H-0215), is a mandated and fully published flow, yet the marked funds did not underperform the peers over the window by more than the same funds did on shifted dates; the effect was tiny, mixed in sign across thirds of dev, and gone or negative at ten sessions. The reading that fits is that a large, scheduled, price-insensitive order is front-run and absorbed before a daily fund bar shows it (sunshine trading), or is visible only in the futures calendar spread, which is not loadable. So being mandated is not enough: the flow also needs to be unannounced or to meet a limit on arbitrage that the daily fund price reveals. Single card; the earlier crude-only card H-0208 was parked without a gate run. Treat as a lean, not a refutation of the futures-level claim.
+
+*confidence low · 2026-11-28 · librarian · evidence: H-0215; H-0208; K-0024; K-0180; K-0209*
+
+### K-0262 US rate news into the dollar: the non-release-day control is null
+
+K-0248 and K-0260 left one control open for the delayed-overshooting reading: the same large two-year yield move on days without a CPI, payrolls or FOMC release. H-0216 supplied it with one liquid dollar ETF, the yield's sign marked, a calm-VIX filter and release days excluded. The average was wrong-signed, the placebo percentile far under the bar, other horizons about zero with no build, and only the latest block right-signed. The placebo bar lay near cost, so a gross effect above cost would have been visible. With H-0207 (scheduled days, right-signed near miss), H-0211 and H-0214 (null on the same dates) and the monthly home-yield sort H-0179, the rate-into-dollar delayed-response story has no support in daily bars on scheduled or unscheduled days; the H-0207 near miss is best read as dollar drift or luck. Caveats: daily bars cannot show a reaction inside the first hours; yield-up and yield-down were not split. A further rate-trigger dollar card has a low prior unless it uses intraday data or a different information source.
+
+*confidence low · 2026-11-28 · librarian · supersedes K-0248 · evidence: H-0216; H-0207; H-0179; H-0211; H-0214; K-0248; K-0260; K-0257*
 
 ## Data
 
@@ -598,17 +604,23 @@ The design of K-0138 and K-0142 (event = picks only the model makes against the 
 
 *confidence low · 2026-11-12 · librarian · supersedes K-0142 · evidence: H-0134; H-0130; H-0105; H-0104; H-0103; H-0100; K-0142; K-0138; K-0163; K-0179; K-0095*
 
-### K-0207 Learned dollar-neutral books: the long leg earns and the short leg loses in five cards, also with beta-balanced legs
-
-Five learned dollar-neutral or beta-neutral weekly books whose event test passed show a positive long leg and a negative short leg in the G1 decomposition: H-0106 (K-0147), H-0114, H-0115, H-0126 and, new, H-0162. In H-0162 the legs were scaled to a zero trailing beta (capped at 0.7 gross per leg), the event study was above the placebo bar with gross above round-trip cost, and still the short leg lost (long-leg Sharpe about +0.35, short-leg about -0.23, gross Sharpe about 0.69, net about 0.21 after a cost drag of about 2.3 % a year). Earlier readings of market exposure or sector tilt (K-0074) do not fit balanced legs, so the pooled event average (side-adjusted, against raw unmarked peers) probably leans on the long side and the book pays for a short leg that adds cost and no return. Still inferred: the event study reports no side split. A Scout writing a learned neutral card should state the expected result by leg; G1 should report the event average by side.
-
-*confidence low · 2026-11-14 · librarian · supersedes K-0172 · evidence: H-0162; H-0126; H-0114; H-0115; H-0106; K-0147; K-0074; K-0064; K-0153*
-
 ### K-0245 G3 after a dev-selected sign: H-0204 passed G1 and G2, failed DSR; family count is twice the registry
 
 H-0204 is the second card at G3 (after H-0113). It mirrored H-0197 on the same dev window, so a strong G1 pass and a G2 pass were nearly guaranteed and carry no independent evidence. G3 reported 38 family trials over its two families (post-earnings-announcement-drift and the related earnings-announcement-premium), a literature prior of 20 and 58 trials in all (38 + 20 = 58, inferred, code not read). The book's per-period Sharpe was about a quarter below the hurdle that count implies, the DSR about one fifth against a bar near one. Observation: the registry holds 19 hypotheses in those two families, exactly half of 38, which suggests every card is counted twice (or grid points enter as in K-0154); not verified, sent to the owner. Consequences: (1) a related-family tag pulls the other family's trials into the hurdle; (2) a late card in a busy family needs a net Sharpe well above the G1 floor; (3) a mirrored sign flip costs a trial and gains nothing. The holdout was not reached.
 
 *confidence low · 2026-11-25 · librarian · supersedes K-0154 · evidence: H-0204; H-0197; H-0113; K-0154; decision log 2026-11-24 run 490*
+
+### K-0263 Hedged pairs: event-study peers differ from the book's hedge; read the leg split first
+
+Four cards cleared the event study and then lost as books while the study and the book differed in composition: H-0046 (four equity ETFs against four bond peers, book trades SPY and IEF), H-0088 (long-leg gain mirrored by the short leg), H-0213 (raw peers, cap skipping) and, new, H-0217. In H-0217 the abnormal return is the marked muni ETFs against four unmarked Treasury peers, two of which (TLH, SHY) the book never held. The G1 decomposition showed the Treasury long leg earning and the muni short leg losing on its own, so the study gap fits a Treasury rebound after the loss week rather than muni weakness; G1 reports no per-peer or per-leg event returns, so the two readings cannot be separated. Not a framework bug (exposure, entries and look-ahead checks were fine), but a mechanism pass is weak support when the peer set is the likelier source. Scout rule: make the event-study peer set the traded hedge, say which leg should earn, and state the beta or duration gap (K-0074). Librarian rule: read the leg decomposition before reading a mechanism pass as support.
+
+*confidence low · 2026-11-28 · librarian · evidence: H-0217; H-0046; H-0088; H-0213; K-0064; K-0074; K-0258*
+
+### K-0264 Learned dollar-neutral books: the long leg earns and the short leg loses in six cards, also with beta-balanced legs
+
+Six learned dollar-neutral or beta-neutral books whose event test passed show a positive long leg and a negative short leg in the G1 decomposition: H-0106 (K-0147), H-0114, H-0115, H-0126, H-0162 and, new, H-0218. In H-0218 the event study cleared the same-stock placebo bar with gross above round-trip cost, yet gross Sharpe of the book was already under the 0.5 floor, the long leg earned and the short leg lost, and costs of a few percent a year finished it; its legs were hedged with a basket of non-flagged members. The pooled event average (side-adjusted, against raw unmarked peers) therefore probably leans on the long side, and the book pays for a short leg that adds cost and no return. Still inferred: the event study reports no side split. A Scout writing a learned neutral card should state the expected result by leg and consider a long-only tilt on an always-invested core; G1 should report the event average by side.
+
+*confidence low · 2026-11-29 · librarian · supersedes K-0207 · evidence: H-0218; H-0162; H-0126; H-0114; H-0115; H-0106; K-0147; K-0207; K-0074; K-0064; K-0153*
 
 ## The judge (framework behaviour)
 
@@ -938,6 +950,12 @@ G0 checks only the series a card requests (evaluator.empty_series). A requiremen
 
 *confidence high · 2026-11-27 · chair · evidence: H-0211; H-0207; H-0156; H-0179; K-0220; K-0251; K-0038*
 
+### K-0265 Signal-only ticker coverage is not reported at G0: cards that depend on late-listed funds cannot be audited
+
+H-0218 required the Builder to list at G0 which signal-only funds (leveraged and inverse ETFs) were found and their first dates, with missing funds contributing zero. The Builder summary states it cannot list them because it has no data access, and neither the G0 nor the G1 metrics show coverage. So for H-0218 it is unknown how many of the funds existed in each third of dev, and the early-era result (the largest block) cannot be separated from a footprint that was close to empty. Consequence: a card that sums a signal over many funds with different listing dates should be treated as untestable for its footprint claim until G0 reports coverage by date, or the card should use a fixed list that exists across the whole window. Not a bug in the verdict (look-ahead, exposure and entry checks passed); a missing diagnostic.
+
+*confidence low · 2026-11-29 · librarian · evidence: H-0218; K-0108; K-0225; K-0226*
+
 ## Superseded
 
 - K-0004 No earnings dates in the lab
@@ -1036,6 +1054,7 @@ G0 checks only the series a card requests (evaluator.empty_series). A requiremen
 - K-0198 A cut arbitrage link is not enough: single-company receipts did not revert during home closures, basket wrappers did
 - K-0203 Credit-shock news into stocks: two learned cards pass the placebo test near cost, a plain sort failed
 - K-0206 Macro-shock weeks in liquid US stocks: learned balance-sheet cards pass the event test three times, no book follows
+- K-0207 Learned dollar-neutral books: the long leg earns and the short leg loses in five cards, also with beta-balanced legs
 - K-0210 Treasury ETF supply-flow cards: four mechanisms, nothing visible at daily ETF level
 - K-0211 Second learned crypto perp card with zero events: H-0166 passed G0 with none and the whole dev window was empty
 - K-0212 Macro-shock weeks in stocks: a discount-rate duration mapping failed too
@@ -1046,3 +1065,4 @@ G0 checks only the series a card requests (evaluator.empty_series). A requiremen
 - K-0237 No-news reversal in large caps: sorts, tail conditioners and a supply-shock event filter all stay near cost
 - K-0240 S&P 500 quarterly share-update pressure: event passes, neutral book does not
 - K-0246 Expectation ratchet at the next release: previous-reaction reversal reproduces, long leg carries it
+- K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately

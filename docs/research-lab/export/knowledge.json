@@ -3118,5 +3118,65 @@
   "actor": "librarian",
   "message_id": 1737,
   "ts": "2026-11-28T02:07:14.578826+00:00"
+ },
+ {
+  "id": "K-0261",
+  "kind": "market",
+  "title": "A published index-roll calendar did not show up as a concession in single-commodity energy funds",
+  "statement": "K-0024 named mandated flows as the only short-horizon events that cleared placebos, and that pointed at pre-announced calendars. The commodity-index roll window, read in front-month natural gas and gasoline funds against unmarked energy funds (H-0215), is a mandated and fully published flow, yet the marked funds did not underperform the peers over the window by more than the same funds did on shifted dates; the effect was tiny, mixed in sign across thirds of dev, and gone or negative at ten sessions. The reading that fits is that a large, scheduled, price-insensitive order is front-run and absorbed before a daily fund bar shows it (sunshine trading), or is visible only in the futures calendar spread, which is not loadable. So being mandated is not enough: the flow also needs to be unannounced or to meet a limit on arbitrage that the daily fund price reveals. Single card; the earlier crude-only card H-0208 was parked without a gate run. Treat as a lean, not a refutation of the futures-level claim.",
+  "evidence": "[\"H-0215\",\"H-0208\",\"K-0024\",\"K-0180\",\"K-0209\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1742,
+  "ts": "2026-11-28T03:36:28.713578+00:00"
+ },
+ {
+  "id": "K-0262",
+  "kind": "market",
+  "title": "US rate news into the dollar: the non-release-day control is null",
+  "statement": "K-0248 and K-0260 left one control open for the delayed-overshooting reading: the same large two-year yield move on days without a CPI, payrolls or FOMC release. H-0216 supplied it with one liquid dollar ETF, the yield's sign marked, a calm-VIX filter and release days excluded. The average was wrong-signed, the placebo percentile far under the bar, other horizons about zero with no build, and only the latest block right-signed. The placebo bar lay near cost, so a gross effect above cost would have been visible. With H-0207 (scheduled days, right-signed near miss), H-0211 and H-0214 (null on the same dates) and the monthly home-yield sort H-0179, the rate-into-dollar delayed-response story has no support in daily bars on scheduled or unscheduled days; the H-0207 near miss is best read as dollar drift or luck. Caveats: daily bars cannot show a reaction inside the first hours; yield-up and yield-down were not split. A further rate-trigger dollar card has a low prior unless it uses intraday data or a different information source.",
+  "evidence": "[\"H-0216\",\"H-0207\",\"H-0179\",\"H-0211\",\"H-0214\",\"K-0248\",\"K-0260\",\"K-0257\"]",
+  "confidence": "low",
+  "supersedes": "K-0248",
+  "actor": "librarian",
+  "message_id": 1749,
+  "ts": "2026-11-28T05:06:39.923836+00:00"
+ },
+ {
+  "id": "K-0263",
+  "kind": "method",
+  "title": "Hedged pairs: event-study peers differ from the book's hedge; read the leg split first",
+  "statement": "Four cards cleared the event study and then lost as books while the study and the book differed in composition: H-0046 (four equity ETFs against four bond peers, book trades SPY and IEF), H-0088 (long-leg gain mirrored by the short leg), H-0213 (raw peers, cap skipping) and, new, H-0217. In H-0217 the abnormal return is the marked muni ETFs against four unmarked Treasury peers, two of which (TLH, SHY) the book never held. The G1 decomposition showed the Treasury long leg earning and the muni short leg losing on its own, so the study gap fits a Treasury rebound after the loss week rather than muni weakness; G1 reports no per-peer or per-leg event returns, so the two readings cannot be separated. Not a framework bug (exposure, entries and look-ahead checks were fine), but a mechanism pass is weak support when the peer set is the likelier source. Scout rule: make the event-study peer set the traded hedge, say which leg should earn, and state the beta or duration gap (K-0074). Librarian rule: read the leg decomposition before reading a mechanism pass as support.",
+  "evidence": "[\"H-0217\",\"H-0046\",\"H-0088\",\"H-0213\",\"K-0064\",\"K-0074\",\"K-0258\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1755,
+  "ts": "2026-11-28T06:37:15.713043+00:00"
+ },
+ {
+  "id": "K-0264",
+  "kind": "method",
+  "title": "Learned dollar-neutral books: the long leg earns and the short leg loses in six cards, also with beta-balanced legs",
+  "statement": "Six learned dollar-neutral or beta-neutral books whose event test passed show a positive long leg and a negative short leg in the G1 decomposition: H-0106 (K-0147), H-0114, H-0115, H-0126, H-0162 and, new, H-0218. In H-0218 the event study cleared the same-stock placebo bar with gross above round-trip cost, yet gross Sharpe of the book was already under the 0.5 floor, the long leg earned and the short leg lost, and costs of a few percent a year finished it; its legs were hedged with a basket of non-flagged members. The pooled event average (side-adjusted, against raw unmarked peers) therefore probably leans on the long side, and the book pays for a short leg that adds cost and no return. Still inferred: the event study reports no side split. A Scout writing a learned neutral card should state the expected result by leg and consider a long-only tilt on an always-invested core; G1 should report the event average by side.",
+  "evidence": "[\"H-0218\",\"H-0162\",\"H-0126\",\"H-0114\",\"H-0115\",\"H-0106\",\"K-0147\",\"K-0207\",\"K-0074\",\"K-0064\",\"K-0153\"]",
+  "confidence": "low",
+  "supersedes": "K-0207",
+  "actor": "librarian",
+  "message_id": 1765,
+  "ts": "2026-11-29T02:07:19.898784+00:00"
+ },
+ {
+  "id": "K-0265",
+  "kind": "process",
+  "title": "Signal-only ticker coverage is not reported at G0: cards that depend on late-listed funds cannot be audited",
+  "statement": "H-0218 required the Builder to list at G0 which signal-only funds (leveraged and inverse ETFs) were found and their first dates, with missing funds contributing zero. The Builder summary states it cannot list them because it has no data access, and neither the G0 nor the G1 metrics show coverage. So for H-0218 it is unknown how many of the funds existed in each third of dev, and the early-era result (the largest block) cannot be separated from a footprint that was close to empty. Consequence: a card that sums a signal over many funds with different listing dates should be treated as untestable for its footprint claim until G0 reports coverage by date, or the card should use a fixed list that exists across the whole window. Not a bug in the verdict (look-ahead, exposure and entry checks passed); a missing diagnostic.",
+  "evidence": "[\"H-0218\",\"K-0108\",\"K-0225\",\"K-0226\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1766,
+  "ts": "2026-11-29T02:07:19.909833+00:00"
  }
 ]

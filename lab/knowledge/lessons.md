@@ -1927,3 +1927,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another stock ratio, release subset, hawkish-only or dovish-only side, top fraction or hold: same dates, same trial pool. Do not add a fourth instrument class on this trigger without a different information source.
 - open questions: Not reported by the judge: ridge with products (K-0135), sub-threshold dates, leg split, hawkish versus dovish split. H-0162 passed its mechanism test on weekly curve-shock weeks; a scheduled trigger may have removed the stress weeks that carried it (K-0084). A lean, not shown.
 - related: H-0207, H-0211, H-0162, H-0116, H-0126, H-0158, H-0159, H-0210
+
+## H-0215 – Commodity-index roll pressure, peer-tested - short UNG and UGA over sessions 4-8 of each month while index rollers sell their contract, hedged, 5 sessions
+
+- family: `commodity-index-roll-pressure` · mechanism: flow_structural · instruments: short UNG and UGA, hedged with UNL/DBE and USO, over the monthly index roll window; daily ETFs 2008-2020
+- outcome: rejected at G1: the gap of the marked funds to the peers was about zero and below the same-fund shifted-date placebos; gross far under cost; strategy not run
+- lesson: No roll concession was visible in UNG and UGA. The five-session gap was tiny, below what the same funds earned against the same peers on shifted dates (a short in UNG carries contango drag on any date), and gross was far under cost. The early third was positive, the middle third wrong-signed, the latest near zero. By ten sessions the gap was negative, so the shape is noise plus drag, not a concession that closes. This fits the sunshine-trading reading of pre-announced index rolls. The placebo bar lay above cost, so a small real effect is not excluded, but nothing tradable is suggested.
+- avoid: Do not flip the sign (long UNG and UGA) or move start_bd and hold to the best window: a mirror or window picked from this dev result is a new trial of the family. Do not re-mark USO, USL, DBO, DBE or UNL, or refile the same roll calendar as a crude-only card.
+- open questions: The futures calendar spread, where a concession would sit, is not loadable. A flow that is not pre-announced would be a separate mechanism. Split by fund and hedge pair was not reported.
+- related: H-0208, H-0017, H-0038
+
+## H-0216 – Delayed dollar response to unscheduled US rate news - UUP on the yield's side for 5 sessions after a large 2-year yield move on a calm-VIX, non-release day
+
+- family: `fx-delayed-overshooting` · mechanism: cross_asset_information · instruments: UUP, long or short on the side of a two-year yield move, five sessions, non-release calm-VIX days
+- outcome: rejected at G1 mechanism test: wrong-signed average, placebo percentile far under the bar, one of three blocks right-signed
+- lesson: This was the control K-0248 and K-0260 asked for, and it came back null. On non-release days the dollar did not keep moving with the yield: the five-session average was wrong-signed and inside the placebo cloud, and other horizons were about zero with no build. The placebo bar was near round-trip cost, so a gross effect above cost would have shown; not a power problem. The H-0207 near miss is therefore not a release-specific delayed reaction, most likely dollar drift or luck. Only the latest block was right-signed, the mirror of H-0207's latest block: noise. No implementation problem; events and controls were plentiful.
+- avoid: Do not refile rate-into-dollar with another dollar vehicle, yield tenor, retuned threshold, hold or VIX bound, or a flipped sign: same yield-move dates as H-0207, H-0211, H-0214. Do not read the right-signed latest block as a sign of life.
+- open questions: Untested: yield-up versus yield-down split, trigger dates outside US rates, and an intraday read of the dollar around the news. A new card needs a different information source or horizon, not another yield trigger.
+- related: H-0207, H-0179, H-0211, H-0214, H-0070, H-0047
+
+## H-0217 – Treasury losses pass into the muni market with a lag - after a Treasury-ETF loss week, short muni ETFs vs duration-matched Treasury ETFs for 5 sessions, market-neutral
+
+- family: `bond-fund-flow-pressure` · mechanism: flow_structural · instruments: short MUB, TFI, SHM (muni ETFs), long IEI and IEF (Treasury ETFs) for a week after a Treasury loss week
+- outcome: rejected at G1 on the strategy checks (below T-bills, bootstrap bound below zero); the mechanism test passed
+- lesson: The event study cleared its bar: after a fresh Treasury loss week the muni ETFs trailed the Treasury peers by more than the same ETFs did on shifted dates, gross about twice the muni round trip, right-signed in every third. The book did not follow: invested about a quarter of the time, gross Sharpe already far below the floor, costs made it negative, and the legs disagreed: the Treasury long earned while the muni short lost on its own. So the gap fits Treasuries rebounding more than lower-beta munis (K-0074, K-0084), not munis falling on redemptions. Study peers also held TLH and SHY, never traded.
+- avoid: Do not refile this event with another threshold, window, hold, hedge weight or muni subset: same events, new trials. Do not flip the sign or add TLH and SHY to the hedge as a rescue, and do not read the event pass as a tradable edge (K-0027, K-0064).
+- open questions: Does the muni shortfall survive removing the Treasury rebound (muni-only own-return control, per-peer event returns)? It kept building toward a month, so it may be slow drift.
+- related: H-0080, H-0077, H-0072, H-0046, H-0088
+
+## H-0218 – Leveraged-ETF close-rebalancing concession in single stocks, learned - LIQ-500, after sector days with a large mandated LETF rebalance, LightGBM sides the pushed stocks, hedged 5-day slots
+
+- family: `leveraged-etf-rebalancing-pressure` · mechanism: flow_structural · instruments: LIQ-500 stocks on sector flow days, sided by a LightGBM score, hedged with other members; leveraged funds signal only
+- outcome: rejected at G1: event study passed the placebo bar, but the book lost to T-bills, gross Sharpe under the floor, short leg lost
+- lesson: The event study passed, the book did not, and the shape is not the card's claim. The first session was near zero and the effect kept growing to ten sessions, the card's own slow-drift kill shape, not a one-close concession reversed by the next open. Nearly all of the average sat in the earliest third (crisis years, when the leveraged-fund complexes were smallest); the middle third was about zero. In the book the long leg earned and the short leg lost, as in K-0207, and costs ended it. This fits stress rebound on down-sector days (K-0084, K-0148) better than rebalancing pressure. No ridge control or side split was reported, so the model's interaction is unproven.
+- avoid: Do not refile sector or market flow-day reversal with another flow proxy (fund dollar volume, mandated-rebalance formula, ETF ownership), flow_pct, tree count or hold: same flow days, new trials (K-0148). Do not read the event pass as a tradable edge (K-0064) or as proof of a rebalancing footprint.
+- open questions: Untested: a down-flow versus up-flow split, the sector-move-only control without the leveraged-fund scaling, and the ridge control. The G0 ticker listing did not show which leveraged funds existed or when, so footprint coverage over time is unverified, and P was z-scored per date, so it works as a cross-sector rank, not a size.
+- related: H-0106, H-0107, H-0112, H-0094, H-0217
+
+## H-0219 – Bond-fund fragility after equity-volatility shocks - after a VIX jump (drop) short (long) credit ETFs against duration-matched Treasury ETFs for 5 sessions, market-neutral
+
+- family: `bond-fund-flow-pressure` · mechanism: flow_structural · instruments: credit bond ETFs against Treasury ETFs after VIX jumps or drops, five sessions, market-neutral
+- outcome: rejected at G1 mechanism test: right-signed average, but under the placebo bar, gross far below cost, one of three blocks right-signed
+- lesson: The fund-fragility sign is neither shown nor refuted. The average was slightly right-signed but inside the same-ETF placebo cloud, and gross was far below cost. The two earlier blocks, which hold the 2008 crisis years, were wrong-signed, the stress-rebound pattern of K-0084, and only the latest block was positive and large, the reverse of the usual decay (K-0060). The effect grew steadily to a month, the shape of slow drift, not a redemption wave absorbed within a week. Marked ETFs share dates, so the evidence is the number of event dates, a few hundred at most. The placebo bar was above cost, so a small effect is unresolved; the card's own disclosure about H-0080 pointed the same way.
+- avoid: Do not refile with another k_sigma, VIX window, hold or ETF subset, and do not flip the sign: the card marked the mirror as dev-selected, and a flip costs a trial and gains nothing. Do not file stress-triggered credit-versus-Treasury cards as new evidence; they are stress rebound (K-0084) with a sign choice.
+- open questions: Not reported: risk-off against risk-on split, leg split, and duration-matched peers (K-0263). A different card needs direct bond-fund flow or redemption data, or a trigger from the credit market itself, not an equity-volatility trigger, and a hold of weeks if the slow build is the idea.
+- related: H-0217, H-0080, H-0041, H-0070, H-0168, H-0165
