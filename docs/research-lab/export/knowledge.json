@@ -3178,5 +3178,41 @@
   "actor": "librarian",
   "message_id": 1766,
   "ts": "2026-11-29T02:07:19.909833+00:00"
+ },
+ {
+  "id": "K-0266",
+  "kind": "market",
+  "title": "Credit, curve and rate news weeks in stocks: the linear form fails too",
+  "statement": "K-0252 left the linear exposure-times-shock form as the one open route on the learned credit and curve passes (H-0126, H-0158, H-0162). H-0222 ran it as a long-only ridge tilt: shock-week entrants earned below zero, far under same-stock placebos, negative in every third of dev and more negative at longer horizons, the shape of continuation. Counts matched the forecast, so power was not the limit. Plain sorts (H-0128, H-0159), the nonlinear form (H-0210) and the linear form have all failed to reproduce the passes, which were input-specific, tied to beta-balanced books, or luck from the family's trial count on overlapping stress weeks (K-0084). The long-only form does not support the K-0264 inference that the long leg carries them, but it was measured against raw peers (K-0074). Not shown: split by widening against tightening, by channel, coefficient signs, core-only control (K-0153). A new card needs a new information source.",
+  "evidence": "[\"H-0222\",\"H-0210\",\"H-0126\",\"H-0158\",\"H-0162\",\"H-0159\",\"H-0128\",\"K-0204\",\"K-0252\",\"K-0264\",\"K-0084\",\"K-0074\",\"K-0153\"]",
+  "confidence": "low",
+  "supersedes": "K-0252",
+  "actor": "librarian",
+  "message_id": 1784,
+  "ts": "2026-11-29T08:11:48.046536+00:00"
+ },
+ {
+  "id": "K-0267",
+  "kind": "data",
+  "title": "Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule",
+  "statement": "H-0223 was parked at BLOCKED_DATA because the ICI weekly long-term mutual fund flows cannot be built for 2007-2020 from a source the framework reaches. The ICI site returns forbidden to the framework client; the Internet Archive holds only per-year rolling files with no consolidated history, no captures for several years including 2007-2009 and 2018 and the end of 2020, no release dates, and values that mix first releases and later revisions. A revised series fails the point-in-time rule even where present. With H-0172 (exchange calendars) this is the second card parked because a free source did not reach the dev start. Scout rule: before asking for a new flow, positioning or calendar dataset, name the publisher, the file format, the first date reachable and whether first-release values are stored; if any is unknown, expect a park. Investor-flow measures for bond funds therefore remain unmeasured in this lab. A human with a browser is the only route, or a paid vendor.",
+  "evidence": "[\"H-0223\",\"H-0172\",\"H-0217\",\"H-0219\",\"K-0263\"]",
+  "confidence": "medium",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1793,
+  "ts": "2026-11-29T10:37:22.832023+00:00"
+ },
+ {
+  "id": "K-0268",
+  "kind": "process",
+  "title": "Family merges are whole-family only: name the mechanism before filing",
+  "statement": "The Chair merges whole families and never splits them. On 2026-11-29 tips-breakeven-reversion was merged into bond-fund-flow-pressure, so H-0224 now counts with H-0217, H-0219 and H-0223 (four trials of one mechanism). H-0185, a year-long breakeven state sort that is a different mechanism, moved into the same family and now carries its trial count. That only makes the multiple-testing penalty stricter, but it blurs the family. Rule for the Librarian and the Scout: name the mechanism before filing a card, file slow Treasury-ETF state-timing cards of the H-0185 type with the K-0250 cards, and request a merge only when the mechanism is really the same. A new family name for an old mechanism hides earlier trials, and a merge cannot be undone.",
+  "evidence": "[\"H-0224\",\"H-0217\",\"H-0219\",\"H-0223\",\"H-0185\",\"K-0250\",\"chair reply 2026-11-29\"]",
+  "confidence": "high",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1799,
+  "ts": "2026-11-30T02:06:25.746573+00:00"
  }
 ]

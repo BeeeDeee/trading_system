@@ -126,5 +126,13 @@
   "reason": "H-0218 trades the same effect as H-0106, H-0107 and H-0112: multi-day reversal of stocks pushed by a sector-ETF flow day, sided by a LightGBM score, hedged with other members; only the flow proxy (mandated leveraged-fund rebalance) differs, and K-0148 and the H-0112 lesson already say not to refile flow-day reversal with another flow proxy. The family leveraged-etf-rebalancing-pressure holds only H-0218, so the whole-family merge moves exactly one card (unlike K-0251/K-0220). H-0219 and H-0217 are unaffected and stay in bond-fund-flow-pressure (bond-fund holders, K-0257).",
   "message_id": 1770,
   "ts": "2026-11-29T02:35:30.403978+00:00"
+ },
+ {
+  "from_family": "tips-breakeven-reversion",
+  "into_family": "bond-fund-flow-pressure",
+  "actor": "chair",
+  "reason": "H-0224 claims a week-long flow/liquidity concession in a less liquid bond ETF (TIP) against duration-matched Treasury ETFs, market-neutral: the same counterparty (bond-fund holders whose flows push the less liquid wrapper) and the same reason for the effect as H-0217 (muni vs Treasury ETFs), H-0219 (credit vs Treasury ETFs) and H-0223 (muni flows). Same instrument structure, hold and test shape. Merging is only possible per family, so H-0185 (year-long breakeven state sort, a different mechanism) comes along; that only makes the multiple-testing count stricter, the safe direction.",
+  "message_id": 1796,
+  "ts": "2026-11-29T11:05:57.897051+00:00"
  }
 ]

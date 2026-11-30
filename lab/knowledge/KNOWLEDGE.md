@@ -348,12 +348,6 @@ Three cards timed Treasury ETFs over a year-long hold: by curve slope (H-0183), 
 
 *confidence low · 2026-11-26 · librarian · evidence: H-0183; H-0184; H-0185; K-0228; K-0210; K-0026; K-0034; K-0060*
 
-### K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too
-
-K-0212 asked for a reported linear control on the learned credit and curve shock passes (H-0126, H-0158, H-0162). H-0210 supplied it for credit news: only the stocks a gbm ranks extreme and a ridge with the pairwise shock products does not. Those picks matched same-stock placebos, gross was far under round-trip cost, the earliest block was positive and the latest negative, and longer horizons were more negative, not building. The placebo bar lay above cost but the point estimate was at the placebo mean, so it is a null. Reading: the earlier passes are not visibly a convex leverage-by-volatility response; with the plain sorts (K-0204) also failing, they were linear in the products, input-specific, or luck from the family's trial count on overlapping stress weeks (K-0084). Not shown: whether the ridge side pays, widening against tightening weeks, leg split. Extends K-0182 to a seventh disagreement card. A new card here needs a new information source or the linear form as its primary claim.
-
-*confidence low · 2026-11-27 · librarian · supersedes K-0212 · evidence: H-0210; H-0126; H-0158; H-0162; H-0159; H-0170; K-0212; K-0204; K-0182; K-0084*
-
 ### K-0256 Expectation ratchet at the next release: an owner check outside the judge shows the reversal on both legs
 
 The previous earnings reaction predicts the opposite direction around the next release in liquid US stocks (H-0197, rebuilt with real dates in H-0204; one piece of evidence seen twice, the second sign chosen after the first result). New: an owner check on the real data outside the judge, with equal-weight members as the market, found no bug. Both legs carry the reversal (the top-reaction leg lagged the market, the bottom-reaction leg beat it), each with beta near one, so it is not a beta artefact, and the sign held in three sub-periods. This corrects the earlier reading that the long leg alone carried it: that came from the book (K-0207); the event study shows both. Pooled t-statistics overstate the evidence because events cluster in earnings seasons. The idea is post hoc on this sample; a flipped H-0197 is not a rescue, and any reversal card needs its own mechanism and counts H-0197 as a trial in post-earnings-announcement-drift. It did not clear the deflated Sharpe hurdle.
@@ -389,6 +383,12 @@ K-0024 named mandated flows as the only short-horizon events that cleared placeb
 K-0248 and K-0260 left one control open for the delayed-overshooting reading: the same large two-year yield move on days without a CPI, payrolls or FOMC release. H-0216 supplied it with one liquid dollar ETF, the yield's sign marked, a calm-VIX filter and release days excluded. The average was wrong-signed, the placebo percentile far under the bar, other horizons about zero with no build, and only the latest block right-signed. The placebo bar lay near cost, so a gross effect above cost would have been visible. With H-0207 (scheduled days, right-signed near miss), H-0211 and H-0214 (null on the same dates) and the monthly home-yield sort H-0179, the rate-into-dollar delayed-response story has no support in daily bars on scheduled or unscheduled days; the H-0207 near miss is best read as dollar drift or luck. Caveats: daily bars cannot show a reaction inside the first hours; yield-up and yield-down were not split. A further rate-trigger dollar card has a low prior unless it uses intraday data or a different information source.
 
 *confidence low · 2026-11-28 · librarian · supersedes K-0248 · evidence: H-0216; H-0207; H-0179; H-0211; H-0214; K-0248; K-0260; K-0257*
+
+### K-0266 Credit, curve and rate news weeks in stocks: the linear form fails too
+
+K-0252 left the linear exposure-times-shock form as the one open route on the learned credit and curve passes (H-0126, H-0158, H-0162). H-0222 ran it as a long-only ridge tilt: shock-week entrants earned below zero, far under same-stock placebos, negative in every third of dev and more negative at longer horizons, the shape of continuation. Counts matched the forecast, so power was not the limit. Plain sorts (H-0128, H-0159), the nonlinear form (H-0210) and the linear form have all failed to reproduce the passes, which were input-specific, tied to beta-balanced books, or luck from the family's trial count on overlapping stress weeks (K-0084). The long-only form does not support the K-0264 inference that the long leg carries them, but it was measured against raw peers (K-0074). Not shown: split by widening against tightening, by channel, coefficient signs, core-only control (K-0153). A new card needs a new information source.
+
+*confidence low · 2026-11-29 · librarian · supersedes K-0252 · evidence: H-0222; H-0210; H-0126; H-0158; H-0162; H-0159; H-0128; K-0204; K-0252; K-0264; K-0084; K-0074; K-0153*
 
 ## Data
 
@@ -469,6 +469,12 @@ H-0113 built its S&P 500 core from sf1_arq_sharesbas x close_u. In 2010 that giv
 H-0199 asked for a stock-attached flag of original Schedule 13D filings on the subject company, with the first session at or after EDGAR acceptance time. The owner parked the card on 2026-11-27 (ticket 1600): role (subject versus filer) and acceptance time are not obtainable with the fetcher that built sec_8k_items. The card never reached a gate, so there is no result about disclosure drift; it was parked, not refuted. It reopens if edgar-fetch is extended. A new-dataset card should state which source fields give each element of the flag (role, timestamp, form type, CIK mapping) and whether the existing fetcher reads them, because the Archivist cannot build a flag from submissions lists alone. Proxies from volume, price or 13F are not a substitute (H-0008, H-0015).
 
 *confidence medium · 2026-11-27 · librarian · evidence: H-0199; ticket 1600; H-0008; H-0015*
+
+### K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
+
+H-0223 was parked at BLOCKED_DATA because the ICI weekly long-term mutual fund flows cannot be built for 2007-2020 from a source the framework reaches. The ICI site returns forbidden to the framework client; the Internet Archive holds only per-year rolling files with no consolidated history, no captures for several years including 2007-2009 and 2018 and the end of 2020, no release dates, and values that mix first releases and later revisions. A revised series fails the point-in-time rule even where present. With H-0172 (exchange calendars) this is the second card parked because a free source did not reach the dev start. Scout rule: before asking for a new flow, positioning or calendar dataset, name the publisher, the file format, the first date reachable and whether first-release values are stored; if any is unknown, expect a park. Investor-flow measures for bond funds therefore remain unmeasured in this lab. A human with a browser is the only route, or a paid vendor.
+
+*confidence medium · 2026-11-29 · librarian · evidence: H-0223; H-0172; H-0217; H-0219; K-0263*
 
 ## Methodology
 
@@ -956,6 +962,12 @@ H-0218 required the Builder to list at G0 which signal-only funds (leveraged and
 
 *confidence low · 2026-11-29 · librarian · evidence: H-0218; K-0108; K-0225; K-0226*
 
+### K-0268 Family merges are whole-family only: name the mechanism before filing
+
+The Chair merges whole families and never splits them. On 2026-11-29 tips-breakeven-reversion was merged into bond-fund-flow-pressure, so H-0224 now counts with H-0217, H-0219 and H-0223 (four trials of one mechanism). H-0185, a year-long breakeven state sort that is a different mechanism, moved into the same family and now carries its trial count. That only makes the multiple-testing penalty stricter, but it blurs the family. Rule for the Librarian and the Scout: name the mechanism before filing a card, file slow Treasury-ETF state-timing cards of the H-0185 type with the K-0250 cards, and request a merge only when the mechanism is really the same. A new family name for an old mechanism hides earlier trials, and a merge cannot be undone.
+
+*confidence high · 2026-11-30 · librarian · evidence: H-0224; H-0217; H-0219; H-0223; H-0185; K-0250; chair reply 2026-11-29*
+
 ## Superseded
 
 - K-0004 No earnings dates in the lab
@@ -1066,3 +1078,4 @@ H-0218 required the Builder to list at G0 which signal-only funds (leveraged and
 - K-0240 S&P 500 quarterly share-update pressure: event passes, neutral book does not
 - K-0246 Expectation ratchet at the next release: previous-reaction reversal reproduces, long leg carries it
 - K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
+- K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too

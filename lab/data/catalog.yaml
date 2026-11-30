@@ -1735,3 +1735,67 @@ datasets:
     - SUSDE_ETHUSDT.P
     location: LAB_HOME/data/coinmetrics_adractcnt_1d
     cost_model: null
+
+  - id: treasury_auction_results_1d
+    loader: generic
+    asset_class: macro
+    instruments: 'Primary-dealer takedown share of US Treasury nominal fixed-coupon
+      Note and Bond auctions: dealer_share = primary_dealer_accepted / competitive accepted
+      (fallback: / (primary dealer + direct + indirect accepted)); keys y05, y07, y10,
+      y20, y30 (original term mapped to the nearest of 5/7/10/20/30 years within less
+      than one year; new issues and reopenings; bills, 2y/3y/4y, TIPS, FRNs excluded),
+      as <yTT>.dealer_share. One value per auction session, absent on sessions without
+      an auction of that term, never filled. Signal only, not tradable.'
+    frequency: 1d
+    range:
+    - '2008-04-24'
+    - '2026-10-08'
+    clock: us_close
+    source: U.S. Treasury Fiscal Data API, dataset Treasury Securities Auctions Data,
+      https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query
+      (free, public, no key, US government open data)
+    quality: 'lab ingest 2026-11-29: 959 rows, 5 series, see LAB_HOME/data/treasury_auction_results_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - 'Current snapshot of the Fiscal Data table, not vintage: Treasury may have corrected
+      a record after publication and the correction is not visible with its date. Awarded
+      amounts are final results, normally unchanged after the auction.'
+    - 'Auction results are public at about 13:00 ET on the auction day, so the value
+      is stamped on the auction session and treated as known at that day''s close (clock
+      us_close); an auction held on a day the NYSE is closed is stamped on the next
+      XNYS session (XNYS calendar coded in the fetcher: regular holiday rules, Juneteenth
+      from 2022, special closures 2001-09-11..14, 2004-06-11, 2007-01-02, 2012-10-29/30,
+      2018-12-05, 2025-01-09; an error shifts a stamp by one session).'
+    - 'Investor-class fields (primary dealer, direct, indirect bidders) may be missing
+      in early records: such auctions give no value and the history simply starts when
+      they begin; no filling.'
+    - 'Framework fetch 2026-11-29: first values 2008-04-24 (y05), 2008-05-07 (y10),
+      2008-05-08 (y30), 2009-02-26 (y07), 2020-05-20 (y20, the 20y bond returned in
+      2020); so nothing before 2008-04 although 2007-07 was requested, and y20 has no
+      dev history before 2020-05. Counts (221, 222, 215, 223, 78) are consistent with
+      monthly 5y/7y/20y/30y and quarterly-plus-reopenings 10y auctions, no filled rows;
+      the framework flagged 2 big jumps in y20 (kept as published). The Archivist did
+      not look at values.'
+    - dealer_share uses competitive accepted as denominator (excludes non-competitive
+      tenders and Fed SOMA add-ons), so it is not the share of the whole offering. Bidder
+      classification of the source (primary dealer, direct, indirect) is by the bidder's
+      own declaration and can change in definition over time.
+    - 'If two auctions of the same key fall on one XNYS session (rare, e.g. after a
+      holiday shift) the value cannot be stored twice: both are dropped, not averaged.'
+    - Original terms are mapped to the nearest of 5/7/10/20/30 years within less than
+      12 months (e.g. 9y10m reopening -> 10y); other terms (2y, 3y, 4y, 15y1m) are dropped.
+      The set of maturities offered changed over the history (20y returned in 2020,
+      7y started 1993, 30y suspended 2002-2006), so keys are absent where no such auction
+      existed. Auction sizes and the primary-dealer role of the market grew over time,
+      so the level of the share is not stationary.
+    forward_source: same Fiscal Data API endpoint, refetched daily (new auctions appear
+      after each result release); TreasuryDirect auction query is an alternative
+    calendar: XNYS
+    fields:
+    - y05.dealer_share
+    - y07.dealer_share
+    - y10.dealer_share
+    - y20.dealer_share
+    - y30.dealer_share
+    location: LAB_HOME/data/treasury_auction_results_1d
+    cost_model: null

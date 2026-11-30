@@ -1972,3 +1972,30 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another k_sigma, VIX window, hold or ETF subset, and do not flip the sign: the card marked the mirror as dev-selected, and a flip costs a trial and gains nothing. Do not file stress-triggered credit-versus-Treasury cards as new evidence; they are stress rebound (K-0084) with a sign choice.
 - open questions: Not reported: risk-off against risk-on split, leg split, and duration-matched peers (K-0263). A different card needs direct bond-fund flow or redemption data, or a trigger from the credit market itself, not an equity-volatility trigger, and a hold of weeks if the slow build is the idea.
 - related: H-0217, H-0080, H-0041, H-0070, H-0168, H-0165
+
+## H-0222 – Linear balance-sheet pass-through of credit, curve and rate news - LIQ-500 long-only, ridge on exposure x shock, shock-week top fifth over EW core, 5 days
+
+- family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: liquid US stocks, long-only tilt on an equal-weight core, in credit, curve and short-rate shock weeks
+- outcome: rejected at G1 mechanism test: shock-week entrants earned below zero, far under same-stock placebos, negative in every third of dev; book not run
+- lesson: The linear pass-through K-0252 asked for is absent: the ridge's picks in credit, curve and rate shock weeks kept underperforming, as continuation, not delayed catch-up. Event and shock-week counts matched the forecast, so this is a clean null, not a power problem. The earlier learned passes (H-0126, H-0158, H-0162) are not a linear exposure-times-shock mapping. The ridge was fit on all weeks with raw products, so a few stress episodes probably set its coefficients (inferred; signs not reported).
+- avoid: Another model on the same exposure-times-shock products, or a long-only leverage or volatility sort in these weeks. Do not file the flipped sign of these picks: it would be chosen on dev results.
+- open questions: Not reported: split by widening against tightening weeks and by channel, coefficient signs, beta of the picks (K-0074), core-only control (K-0153). A new card needs a new information source.
+- related: H-0126, H-0158, H-0162, H-0210, H-0159, H-0128, H-0116, H-0170, H-0178
+
+## H-0223 – Muni fund flow pressure - after an ICI weekly municipal-fund flow surprise not explained by past Treasury and muni returns, long (short) muni ETFs vs Treasury ETFs for 5 sessions
+
+- family: `bond-fund-flow-pressure` · mechanism: flow_structural · instruments: muni ETFs MUB, TFI and SHM against Treasury ETFs IEI, IEF, SHY and VGIT, market-neutral, weekly, signal from ICI weekly municipal mutual-fund flows
+- outcome: parked at the data stage (BLOCKED_DATA, no_pit_history): the ICI weekly fund-flow dataset could not be built with a usable history. No gate ran, so no verdict on the idea.
+- lesson: No verdict on the mechanism. The card asked for a new information source, the observed flow of muni mutual funds, which is what the previous bond-fund-flow cards lacked (K-0263). The source cannot be had: the ICI site refuses the framework client, and archive copies hold only rolling yearly files with holes of several years including 2007-2009 and 2018, no release dates, and a mix of first estimates and later revisions. A flow series like this fails the point-in-time rule even if the values were found, because revisions would leak into the signal.
+- avoid: Do not rebuild the series from archive snapshots or stamp release dates by rule on revised values: that puts look-ahead into the event. Do not refile this card as it stands or swap in another flow publisher without checking that a free source gives first-release values back to the dev start. Do not read the parked status as support or as a failure of muni flows.
+- open questions: Still untested: whether weekly muni fund flows lead muni ETFs against Treasuries. It needs a human to download the ICI yearly files in a browser, with first-release status resolved, or a paid vendor. The related trials are H-0217 (mechanism passed, book failed, Treasury rebound reading) and H-0219 (stress trigger, under the placebo bar).
+- related: H-0217, H-0219, H-0224, H-0172
+
+## H-0224 – TIPS liquidity concession net of oil and rates - fade a 5-day TIP move vs IEF/IEI/SHY that WTI and the nominal move do not explain, market-neutral, 5 days
+
+- family: `tips-breakeven-reversion` · mechanism: liquidity_provision · instruments: TIP against an equal-weight basket of IEF, IEI and SHY, market-neutral, faded for a week after a TIP move that WTI oil and the nominal move did not explain, 2007-2020
+- outcome: rejected at G1 on the strategy checks (net below T-bills, bootstrap bound below zero); the mechanism test passed the placebo bar with gross only just above cost
+- lesson: The event study passed: after an unexplained TIP move, TIP reverted against the basket more than on shifted dates, placebo mean near zero, bar under cost, right-signed in every third though weaker lately (K-0060). Peers were the traded hedge (K-0263), so composition does not explain the book. The effect was negative at one session, peaked near a week and was gone by a month: a real but small concession. Gross per event was barely above the round trip, so gross book Sharpe was about zero and costs finished it, the thin book the card itself forecast. The card also assumed a round trip about half of what G1 modelled.
+- avoid: Do not refile with another z_threshold, hold_days, window or oil series: same events, one more trial. Do not read the mechanism pass as support for a book (K-0064); write the annual gain after cost first, with the round trip of the weakest leg's catalog tier.
+- open questions: Untested: the negative first session (entry lag may cost the fastest part), a cheap-side versus rich-side split, a month split for TIP's inflation accrual, and an implementation with fewer trades. TIPS fund flow data is not loadable.
+- related: H-0185, H-0217, H-0219, H-0223
