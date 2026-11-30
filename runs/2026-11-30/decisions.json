@@ -1,0 +1,297 @@
+{
+ "date": "2026-11-30",
+ "llm_ok": true,
+ "locked_at": "2026-11-30T05:02:36.311Z",
+ "locked_ms": 1796014956311,
+ "portfolios": {
+  "b_btc": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_btc_eth": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_cash": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_ew20": {
+   "exits": {},
+   "info": {
+    "rebalance": true
+   },
+   "kind": "benchmark",
+   "targets": {
+    "BNB": 0.0909090909,
+    "BTC": 0.0909090909,
+    "DOGE": 0.0909090909,
+    "ETH": 0.0909090909,
+    "HYPE": 0.0909090909,
+    "NEAR": 0.0909090909,
+    "SOL": 0.0909090909,
+    "TRX": 0.0909090909,
+    "U": 0.0909090909,
+    "XRP": 0.0909090909,
+    "ZEC": 0.0909090909
+   }
+  },
+  "b_mcap10": {
+   "exits": {},
+   "info": {
+    "rebalance": true
+   },
+   "kind": "benchmark",
+   "targets": {
+    "BNB": 0.0439454335,
+    "BTC": 0.7288803256,
+    "DOGE": 0.0054373139,
+    "ETH": 0.1232846061,
+    "HYPE": 0.0095955908,
+    "NEAR": 0.0023557272,
+    "SOL": 0.0255978075,
+    "TRX": 0.0170055525,
+    "XRP": 0.0360186044,
+    "ZEC": 0.0078790384
+   }
+  },
+  "bez_brany": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "BNB",
+     "TRX",
+     "BTC",
+     "XRP",
+     "SOL",
+     "DOGE",
+     "U",
+     "ZEC",
+     "ETH"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1090909091,
+    "BTC": 0.0727272727,
+    "DOGE": 0.0909090909,
+    "ETH": 0.0363636364,
+    "HYPE": 0.2,
+    "SOL": 0.0909090909,
+    "TRX": 0.1272727273,
+    "U": 0.1272727273,
+    "XRP": 0.0909090909,
+    "ZEC": 0.0545454545
+   }
+  },
+  "btc_filtr": {
+   "exits": {},
+   "info": {
+    "overlay": "BTC pod SMA50 → hotovost",
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "claude_volne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BNB",
+     "BTC",
+     "HYPE"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.07,
+    "BTC": 0.15,
+    "HYPE": 0.08
+   }
+  },
+  "inv_vol": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "jen_mr": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BNB",
+     "ETH",
+     "BTC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.25,
+    "BTC": 0.25,
+    "ETH": 0.25
+   }
+  },
+  "jen_trend": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "HYPE": 0.25
+   }
+  },
+  "jen_zpravy": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "kontrarian": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "NEAR",
+     "ETH",
+     "ZEC",
+     "BTC",
+     "SOL",
+     "XRP",
+     "DOGE",
+     "BNB",
+     "U",
+     "TRX"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1,
+    "BTC": 0.1,
+    "DOGE": 0.1,
+    "ETH": 0.1,
+    "NEAR": 0.1,
+    "SOL": 0.1,
+    "TRX": 0.1,
+    "U": 0.1,
+    "XRP": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "mech_momentum": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "nahodny": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BTC",
+     "DOGE",
+     "ETH",
+     "HYPE",
+     "NEAR",
+     "SOL",
+     "TRX",
+     "U",
+     "XRP",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BTC": 0.1,
+    "DOGE": 0.1,
+    "ETH": 0.1,
+    "HYPE": 0.1,
+    "NEAR": 0.1,
+    "SOL": 0.1,
+    "TRX": 0.1,
+    "U": 0.1,
+    "XRP": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "pravdepodobnost": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "rovne": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "skore_vol": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "stop": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "top3": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "tydenni": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "vol_target": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "zaklad": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  }
+ },
+ "scores_sha256": "a63c6f8614d19d6524acfc996d454fdab3bfb8d78274ef873732726c9e421073"
+}

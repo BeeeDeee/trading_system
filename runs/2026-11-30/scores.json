@@ -1,0 +1,299 @@
+{
+ "claude_volne": {
+  "comment": "Opatrná expozice ~30 %, zbytek v hotovosti: extrémní strach a přeprodanost nahrávají odrazu, ale trend je sestupný a před FOMC hrozí jestřábí překvapení.",
+  "positions": [
+   {
+    "coin": "BNB",
+    "invalidation": "Uzávěr pod 30d minimem nebo nové bezpečnostní problémy Binance.",
+    "reason": "Defenzivní altcoin s betou 1 a mírnou relativní silou.",
+    "weight_pct": 7.0
+   },
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzávěr pod 55 000 USD (pod minimem z 21. 11.).",
+    "reason": "Jádrová pozice v přeprodaném trhu s extrémním strachem.",
+    "weight_pct": 15.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Pokles zpět pod 60 USD nebo rel7 vůči BTC záporný.",
+    "reason": "Nejsilnější relativní momentum a vstřebaný unlock.",
+    "weight_pct": 8.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Drží se mírně lépe než BTC, RSI 30 a blízko 30d minima; následky říjnového hacku Binance už jsou v ceně.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://aljazeera.com/economy/2026/10/30/binance-says-2-54bn-in-crypto-funds-frozen-amid-potential-security-issue"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod všemi SMA po osmi týdnech poklesu, ale RSI 29 a extrémní strach dávají šanci na krátký odraz; zvýšení sazeb je už z velké části v ceně.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-30-crypto-briefing",
+    "https://thecryptodesk.substack.com/p/the-sunday-crypto-desk-29-november",
+    "https://www.coindesk.com/markets/2026/11/21/bitcoin-bounces-9-from-two-year-low-to-retake-usd60-000-as-traders-eye-monday-s-stock-open"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Krátkodobý odraz od víceletých minim (rel7 +5,9), ale objem klesá a pád memecoinů kolem WLFI/TRUMP tlačí na sentiment.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/dogecoin-price-crash-below-6-cents-lowest-since-june-2023/",
+    "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-30-crypto-briefing"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Slabší než BTC na 7 i 30 dní, 29 % pod SMA100 a bez nového katalyzátoru; vysoká beta ve slabém trhu škodí.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-30-crypto-briefing"
+   ],
+   "trend": -2
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": true,
+   "event_type": "unlock",
+   "expected_move_7d_pct": 2.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Nejsilnější relativní momentum (rel7 +6,5, u SMA20) a cena po unlocku 29. 11. vzrostla, takže převis nabídky trh vstřebal; 6. 12. přijde jen malá distribuce týmu.",
+   "p_outperform_btc_7d": 0.55,
+   "p_up_7d": 0.53,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/64667",
+    "https://bingx.com/en/flash-news/post/hyperliquid-to-unlock-m-hype-tokens-worth-m-on-nov-first-release-since-tge",
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/hyperliquid-price-labs-unstake-60-000-hype-for-december-team-distribution/70566494"
+   ],
+   "trend": 1
+  },
+  "NEAR": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Nejvyšší beta (1,59) v sestupném trhu, 26 % pod SMA50; snížení emisí je už v ceně.",
+   "p_outperform_btc_7d": 0.44,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cointelegraph.com/news/near-sinks-7-proposal-cut-annual-token-issuance-passes"
+   ],
+   "trend": -2
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Krátkodobě relativně silný (rel7 +3), ale velmi přeplněné longy (L/S 3,8) a převaha asků v knize ukazují riziko výprodeje.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-30-crypto-briefing"
+   ],
+   "trend": -1
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.3,
+   "mr": 0,
+   "news": 0,
+   "note": "Defenzivní coin s nízkou betou (0,13) a silným rel30, ale je u 30d minima; při odrazu trhu zaostane, při dalším propadu ochrání.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.chaincatcher.com/en/article/2305934"
+   ],
+   "trend": 0
+  },
+  "U": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Stablecoin drží peg 1,000 i přes krátký depeg USD1; jde o ekvivalent hotovosti bez výnosového potenciálu.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinpaprika.com/news/fresh-off-1b-united-stables-turns-chainlink/"
+   ],
+   "trend": 0
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "unlock",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Za týden lepší než BTC (+3,2 p. b.), ale 30d trend slabý; rutinní escrow 1. 12. a přeplněné longy (L/S 2,9, kniha −0,22) brání výraznějšímu odrazu.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://github.com/elixirevo/agentic-blog/releases/tag/post-2026-11-30-crypto-briefing"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "jine",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Odraz +10 % za 3 dny před koncem governance hlasování, ale trend je nejslabší z vesmíru (rel30 −18) a výsledek hlasování je binární riziko.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/zcash-vote-dev-fund-zcg-50000-zec/",
+    "https://cryptoticker.io/en/zcash-rises-against-market-ahead-of-vote/"
+   ],
+   "trend": -2
+  }
+ },
+ "date": "2026-11-30",
+ "events_7d": [
+  {
+   "date": "2026-11-30",
+   "title": "Konec hlasování komunity Zcash o fondu ZCG (možné stažení 50 000 ZEC)",
+   "type": "jine"
+  },
+  {
+   "date": "2026-11-30",
+   "title": "MSCI vyřazuje Strategy (MSTR) ze svých indexů",
+   "type": "jine"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Ripple: měsíční uvolnění 1 mld. XRP z escrow (rutinní, většina se zpět uzamyká)",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "US report o zaměstnanosti za listopad",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-06",
+   "title": "Hyperliquid Labs distribuuje 60 000 HYPE týmu",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "FOMC (těsně za oknem), trh čeká zvýšení sazeb s pravděpodobností ~95 %",
+   "type": "makro"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, extrémní strach, přeprodáno",
+  "summary": "BTC zakončil listopad ztrátou ~23 % (nejhorší měsíc od 6/2022) při rekordních odlivech z ETF (−5,78 mld. USD) a Fear & Greed 11; RSI kolem 29 nabízí prostor pro odraz, ale trh téměř jistě čeká zvýšení sazeb Fedu 9. 12."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejsilnější relativní momentum a cena unlock vstřebala."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Stabilní, mírně lepší než BTC a přeprodaný."
+  },
+  {
+   "coin": "TRX",
+   "reason": "Nízká beta chrání, pokud propad trhu pokračuje."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Benchmark, přeprodaný, s nejlepší likviditou."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Týdenní relativní síla, ale přeplněné longy."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Relativní síla na 7 dní, ale riziko výprodeje přeplněných longů."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Odraz ode dna, ale slabý objem."
+  },
+  {
+   "coin": "U",
+   "reason": "Stablecoin, BTC předčí jen při jeho dalším poklesu."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Binární hlasování a velmi slabý trend."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Trvale slabší než BTC a s vysokou betou."
+  }
+ ]
+}
