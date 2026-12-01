@@ -66,12 +66,6 @@ On real 8-K earnings dates the mechanism tests that cleared the placebo bar cond
 
 *confidence low · 2026-10-20 · librarian · supersedes K-0081 · evidence: H-0028; H-0031; H-0033; H-0064; H-0068; H-0023; H-0024; H-0026; H-0027; H-0032; H-0066; H-0067; K-0064*
 
-### K-0084 Stress rebounds: positive on average, near generic drift, weakest lately, also in currencies with both sides marked
-
-A rebound after forced selling shows as a positive pooled average in four settings: daily crypto dip-buying (H-0006), fifteen-minute crypto cascades (H-0035), stocks against Treasuries (H-0041) and, new, relative reversal among G10 currency trusts after equity down-shock days (H-0070). In each it is near, not clearly beyond, the time-shifted placebo, and the latest third of dev is weakest or negative. H-0070 marked both sides inside one asset class and standardized the trigger by trailing volatility, so generic drift was netted out; gross still covered little of cost and the placebo bar lay below cost, so it is not a power problem. Its horizon profile was flat early and larger only at ten sessions, the shape of slow drift, and the long leg was the higher-beta currency (K-0074), so a beta confound is the leading reading. New stress-rebound cards are largely the same evidence again.
-
-*confidence low · 2026-10-20 · librarian · supersedes K-0056 · evidence: H-0070; H-0041; H-0035; H-0006; H-0049; K-0049; K-0060; K-0074; prior_studies 6-7*
-
 ### K-0088 Short VIXY timing: the unconditional roll-down is the effect
 
 Two cards short the VIX-futures ETP VIXY on a timing rule: over scheduled macro-release steps (H-0052) and in steep contango of the implied-volatility curve measured directly from index options (H-0073). Both had positive averages with gross many times cost, and in both time-shifted placebos of the same instrument earned most of the average, so the rule added little beyond holding the short. Both effects grew roughly evenly with the horizon, the shape of carry, not of an event. K-0070 left implied volatility measured directly as an untested control; the slope is now that control for the carry reading and it does not rescue the idea. In H-0073 the effect was clearly weaker in the later thirds of dev (K-0060), so the roll-down itself may have shrunk. Untested: tail days and drawdown of a timed versus an untimed short, borrow cost, and the actual futures curve. A further short-VIXY timing card has a low prior unless it argues a tail-risk gain, not an average one.
@@ -390,6 +384,24 @@ K-0252 left the linear exposure-times-shock form as the one open route on the le
 
 *confidence low · 2026-11-29 · librarian · supersedes K-0252 · evidence: H-0222; H-0210; H-0126; H-0158; H-0162; H-0159; H-0128; K-0204; K-0252; K-0264; K-0084; K-0074; K-0153*
 
+### K-0270 Clock conditioners of crypto perp reversal: the weekend state adds nothing
+
+Two conditioners built on the clock rather than on the coin have been tried on liquid Binance perps over days: the session a coin-specific move came from (H-0120) and whether it happened while TradFi and fiat rails were closed over the weekend (H-0226). Neither gave reversal that beat its control. In H-0226 the Monday entrants of a learned long and short book moved slightly against the predicted direction, did worse at longer horizons, and were negative in the boom block and positive in the bear block. With the funding, stress and volume conditioners (K-0119) and the plain linear own-return sort (K-0229), no tested conditioner of reversal among these perps is visible at daily to weekly scale. Any such reversal is probably faster than a multi-day taker can reach (K-0049) or belongs to one boom-and-bust cycle (K-0006). Caveat: weekday control, linear control and side split were not measured because G1 stops at the mechanism test.
+
+*confidence low · 2026-11-30 · librarian · evidence: H-0226; H-0120; H-0081; H-0186; K-0119; K-0229; K-0049; K-0006; K-0163*
+
+### K-0272 Stress rebounds: absent also in gold bought on a stock-crash day, weakest lately
+
+A rebound after forced selling shows as a positive pooled average in daily crypto dip-buying (H-0006), fifteen-minute crypto cascades (H-0035), stocks against Treasuries (H-0041), relative reversal among G10 currency trusts (H-0070) and, new, gold and silver bought after a sharp US stock selloff on which the metal also fell (H-0228). In each it is near, not clearly beyond, the time-shifted placebo, and the latest third of dev is weakest or negative. H-0228 changed the design on purpose: the bought asset was not the one under fundamental stress and had little beta to stocks, so a beta confound (K-0074) is a poor excuse. Its average was still mostly gold's own drift, the earliest third carried it (probably the 2008 episode), the next session was slightly negative and the gain appeared only at ten sessions: continued selling then slow drift, not a quick concession. The placebo bar lay far above cost, so this test is blind to small effects, but none is suggested. Stress-day cards share a handful of crisis episodes, so independent evidence is far smaller than the event count. New stress-rebound cards are largely the same evidence again, whichever asset is bought.
+
+*confidence low · 2026-11-30 · librarian · supersedes K-0084 · evidence: H-0228; H-0070; H-0041; H-0035; H-0006; H-0168; K-0084; K-0060; K-0074; K-0209*
+
+### K-0273 Contrarian sentiment timing of stocks against bonds: two gauges, same right-signed near miss
+
+Two cards used a gauge of speculative bearish demand, net of the market's own move and volatility, to tilt stocks over Treasuries for a week: the Cboe put/call ratio (H-0165) and leveraged-twin fund volume (H-0229). Both were right-signed, placebo mean near zero, gross above cost, at or just under the placebo bar. In both the earliest third carried the average, the latest was weak (K-0060), and the gain kept building toward two weeks: slow drift, not a hedge unwind. In H-0229 the tilt book did not beat the 60/40 core even before costs. The gauges overlap in dates, and the early crisis years may be stress rebound (K-0084). Neither card ran a state-free or one-sided control. A third gauge for the same tilt has a low prior.
+
+*confidence low · 2026-12-01 · librarian · evidence: H-0229; H-0165; K-0244; K-0209; K-0060; K-0084*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -470,11 +482,11 @@ H-0199 asked for a stock-attached flag of original Schedule 13D filings on the s
 
 *confidence medium · 2026-11-27 · librarian · evidence: H-0199; ticket 1600; H-0008; H-0015*
 
-### K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
+### K-0271 Commercial publisher sites refuse the framework client: ICI and iShares both parked, even with the source fully named
 
-H-0223 was parked at BLOCKED_DATA because the ICI weekly long-term mutual fund flows cannot be built for 2007-2020 from a source the framework reaches. The ICI site returns forbidden to the framework client; the Internet Archive holds only per-year rolling files with no consolidated history, no captures for several years including 2007-2009 and 2018 and the end of 2020, no release dates, and values that mix first releases and later revisions. A revised series fails the point-in-time rule even where present. With H-0172 (exchange calendars) this is the second card parked because a free source did not reach the dev start. Scout rule: before asking for a new flow, positioning or calendar dataset, name the publisher, the file format, the first date reachable and whether first-release values are stored; if any is unknown, expect a park. Investor-flow measures for bond funds therefore remain unmeasured in this lab. A human with a browser is the only route, or a paid vendor.
+K-0267 told Scouts to name publisher, format, first reachable date and first-release status before asking for a new flow dataset. H-0227 did all of that for the iShares fund-data download (publisher, worksheet, as-of clock, a park rule if the sheet lacked shares outstanding), and was still parked on 2026-11-30: the product page and the download both returned forbidden to the framework client, the Archivist did not work around it, and no other free point-in-time source of daily shares outstanding was found. So naming the source is necessary but not sufficient: the sources reached so far are government or exchange-style APIs (FRED, Treasury, CFTC, EDGAR, Binance, Upbit), while the commercial or trade-association sites tried for flows (ICI, iShares) refuse the client. Three of the last parked cards (H-0223, H-0227, and H-0172 for calendars) died on reachability, not on a result. Scout rule: before filing a card whose only new data is a flow series from an issuer or trade-association site, expect a park; prefer a source type the lab has already fetched, and ask the owner or Archivist for a reachability check first. ETF share creations remain unmeasured.
 
-*confidence medium · 2026-11-29 · librarian · evidence: H-0223; H-0172; H-0217; H-0219; K-0263*
+*confidence medium · 2026-11-30 · librarian · supersedes K-0267 · evidence: H-0227; H-0223; H-0172; K-0124; decision log 2026-11-30*
 
 ## Methodology
 
@@ -834,6 +846,12 @@ On 2026-11-27 the owner added 30 trials (research 16 ORB grid, BTC/ETH 15m) and 
 
 *confidence high · 2026-11-27 · human · evidence: owner_queue answer to #1165; lab prior-trials output (143 after +30, 159 after +16)*
 
+### K-0269 H-0225 event counts at G0 and G1 are several times what the auction dataset can supply
+
+The catalog lists about 880 auction rows over 2008-2026 for the 5, 7, 10 and 30 year tenors, so dev (to 2020-12-31) holds at most a few hundred auction sessions with a valid z-score. H-0225 reports 3169 events at G0 and 3165 marked events on 1695 event dates at G1, about one per trading session; the Scout forecast was about 250 event dates. Lab try on a dense synthetic series gave 2700 events, the same order, while H-0127 on real auction dates had 404 (K-0175). Unverified causes: every held session marked as an event, values carried onto non-auction sessions, or another event definition than the card. Consequence: placebo and block statistics probably overstate the independent evidence; the wrong sign is unlikely to flip, but the power claim is not reliable. H-0221 uses the same dates: check its G0 count.
+
+*confidence low · 2026-11-30 · librarian · evidence: H-0225; H-0221; H-0127; K-0175; catalog treasury_auction_results_1d; gate runs 527 and 528*
+
 ## How the lab works
 
 ### K-0010 Fail loudly on missing inputs
@@ -1006,6 +1024,7 @@ The Chair merges whole families and never splits them. On 2026-11-29 tips-breake
 - K-0079 Return-sort effects in liquid US stocks stay below cost, except a pre-release reversal that faded
 - K-0080 Information-diffusion claims in liquid assets come out flat or wrong-signed, also with a dated news event
 - K-0081 On real earnings dates the events that cleared the placebo test sort on the stock's own price move
+- K-0084 Stress rebounds: positive on average, near generic drift, weakest lately, also in currencies with both sides marked
 - K-0085 Perp funding and the perp-versus-spot volume split both fail to separate forced from informational big moves
 - K-0086 G1 needs at least three unmarked peers per date, so early event dates can be dropped at G1 but counted at G0
 - K-0093 S&P 500 membership-change reversal: two designs end just under the placebo bar, with slow build and a faded latest third
@@ -1079,3 +1098,4 @@ The Chair merges whole families and never splits them. On 2026-11-29 tips-breake
 - K-0246 Expectation ratchet at the next release: previous-reaction reversal reproduces, long leg carries it
 - K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
 - K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too
+- K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule

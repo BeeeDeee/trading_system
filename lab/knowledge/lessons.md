@@ -1999,3 +1999,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another z_threshold, hold_days, window or oil series: same events, one more trial. Do not read the mechanism pass as support for a book (K-0064); write the annual gain after cost first, with the round trip of the weakest leg's catalog tier.
 - open questions: Untested: the negative first session (entry lag may cost the fastest part), a cheap-side versus rich-side split, a month split for TIP's inflation accrual, and an implementation with fewer trades. TIPS fund flow data is not loadable.
 - related: H-0185, H-0217, H-0219, H-0223
+
+## H-0225 – Auction dealer overload spills into credit - short (long) IG credit ETFs vs Treasury ETFs for 5 sessions after a high (low) dealer takedown
+
+- family: `dealer-balance-sheet-capacity` · mechanism: liquidity_provision · instruments: investment-grade credit ETFs (LQD, VCIT) against unmarked Treasury ETFs (IEF, IEI, TLH), after Treasury coupon auctions with high or low primary-dealer takedown, 2008 to 2020
+- outcome: rejected at G1 on the mechanism test: the side-adjusted credit-minus-Treasury average was wrong-signed, under the placebos and below cost; strategy never ran
+- lesson: Credit ETFs did not cheapen against Treasury ETFs after a high dealer takedown, nor richen after a low one. The side-adjusted average was wrong-signed, negative at every horizon from the first session and larger the longer it ran (slow drift, which the card itself named a failure), and negative in the earliest and latest thirds, including the period the claim called binding. The placebo bar lay under cost, so on the events as counted this is a null, not a power problem. Caveat: the reported event count is far above what the auction dataset can hold, so real independent evidence was probably much smaller (see the framework note).
+- avoid: Do not refile with another k, hold, tenor subset, credit ETF or peer set, and do not flip the sign: a mirror chosen from this result is a new trial. A Treasury-leg card on the same dealer-share dates (H-0221) shares the events: one piece of evidence seen twice (K-0038, K-0257).
+- open questions: Not separated: high versus low side, tenor, residual duration of the VCIT leg (K-0074). Dealer positions or bond-level liquidity would measure capacity directly but are probably not loadable. A rerun first needs an event count that matches the auction calendar.
+- related: H-0221, H-0038, H-0127, H-0184, H-0043, H-0080, H-0219
+
+## H-0226 – Weekend thin-liquidity overshoot in crypto perps, learned - top-20 perps dollar-neutral Monday books, LightGBM on residual move x TradFi-closed weekend x volume, funding, 3 days
+
+- family: `short-term-reversal` · mechanism: liquidity_provision · instruments: top-20 Binance perps, dollar-neutral Monday-to-Thursday books, LightGBM score, 2019-2022 dev
+- outcome: rejected at G1 mechanism test: Monday entrants earned slightly less than peers, far below the placebo bar, cost check and block check failed
+- lesson: The weekend thin-liquidity reversal did not show. Monday entrants earned slightly less than unmarked peers over three days and did worse at five and ten days: continuation or slow drift, the shape the card itself listed as a kill. The first third was empty (model warm-up, as the card forecast, K-0163), the 2021 block was negative and only 2022 positive, so the sign follows the cycle (K-0229). The placebo bar lay above round-trip cost, so a cost-sized effect would have been visible: the idea is absent in this window, the test was not too weak.
+- avoid: Do not re-file the weekend or TradFi-closed liquidity story with another learner, leg count, horizon or day of week: neighbours are dev-selected trials in a family that already holds many. Do not argue a nonlinear weekend-by-weekday interaction without a card that can show it, because G1 sees only the Monday entrants.
+- open questions: Unmeasured because G1 stops at the mechanism test: weekday control, gbm against ridge, long leg against short leg (K-0264). Untested: correction within the first hours of Monday, maker-side (K-0049), or a history beyond one cycle.
+- related: H-0120, H-0081, H-0124, H-0186, H-0049, H-0039
+
+## H-0227 – ETF primary-market flows as non-fundamental demand - 30 cross-asset iShares ETFs, weekly long/short, short residual creations, long redemptions, 5 days
+
+- family: `etf-flow-nonfundamental-demand` · mechanism: flow_structural · instruments: thirty iShares ETFs across US and foreign equity, Treasuries, credit, munis, mortgage bonds and metals, weekly long/short on residual share creations and redemptions (never traded)
+- outcome: parked at BLOCKED_DATA, no gate run: the issuer site refused the framework client and no other free point-in-time source of shares outstanding was found
+- lesson: This says nothing about the mechanism: observed ETF creations and redemptions as non-fundamental demand remain untested, because the data could not be fetched. The refusal rule worked as designed. The card's own arithmetic put the book near the Sharpe floor even in the central case, so the prior for a pass was modest. It is the second flow card parked after H-0223 for a source the framework cannot reach.
+- avoid: Do not re-file this card, or a variant on another issuer, until a reachable source of daily issuer shares outstanding is confirmed. Do not substitute flows inferred from price, volume or premium to NAV: that route died in H-0217, H-0219 and the sector-ETF cards (K-0148). Do not rebuild from unvetted third-party scrapes.
+- open questions: If a source ever appears: the card needs the own-return-only control, the split by leg and by asset class stated as something the judge can measure, since the Librarian cannot compute them. Which free publishers reach the framework at all, and whether any gives daily fund shares, is for the owner or Archivist to establish, not for another card.
+- related: H-0223, H-0217, H-0219, H-0107, H-0106
+
+## H-0228 – Liquidation-sold gold rebound - after a sharp US stock selloff on which gold also fell, move part of a 60/40 SPY/IEF book's bond sleeve into GLD/SLV for 5 sessions
+
+- family: `short-term-reversal` · mechanism: liquidity_provision · instruments: GLD and SLV bought out of the bond sleeve of a 60/40 SPY/IEF book for a week after a sharp US stock selloff on which the metal also fell; SHY, TIP, AGG, SPY and IEF as unmarked peers
+- outcome: rejected at G1: gain above cost but well inside the placebo cloud of the same metals on shifted dates
+- lesson: Gold sold alongside stocks did not rebound reliably. The positive average was mostly gold's own drift, which the placebos earned too. It came almost entirely from the earliest third of dev, which very likely holds the 2008 forced-selling episode, was about zero in the middle and negative in the latest. The next-day move was slightly negative and the gain showed only at ten sessions: continued selling, then slow drift, not a quick concession. The placebo bar lay far above cost, so only a very large effect could have been seen: the test could not detect a small real one, but nothing suggests one.
+- avoid: Do not retune k_sigma or hold_days, or move to the ten-session horizon that looks larger. Do not re-file as silver alone, another safe haven (yen, franc, Treasuries) or another stress gate (VIX, credit spread) on the same stress days: same few episodes, new trials. The long leg was not the stressed asset, but this is still the stress-rebound pattern of K-0084 and the decay of K-0060.
+- open questions: Whether gold behaves differently in the few true funding-stress episodes can only be asked with a direct funding-stress measure, and the events are too few to power a daily test. A time-series design that keeps gold in an always-invested core and reports each stress episode separately would at least show whether 2008 alone carried it.
+- related: H-0041, H-0070, H-0168, H-0035, H-0006, H-0081
+
+## H-0229 – Leveraged-ETF retail lean as contrarian timing - 60/40 SPY/IEF tilted to equities for 5 sessions after excess bear-twin trading (net of market move and vol), away after excess bull-twin trading
+
+- family: `leveraged-etf-retail-sentiment` · mechanism: behavioral · instruments: SPY, QQQ and IWM against IEF as a stock-bond core tilted for a week; signal from dollar volume of leveraged bull and bear index-fund twins, never traded
+- outcome: rejected at G1: event study at the placebo bar with gross above cost, but the tilt book lost to 60/40 even gross of costs and the bootstrap bound was below zero
+- lesson: Residual bear-side trading in leveraged twins (net of the market's own move and volatility) was followed by an equity-over-bond premium, contrarian as claimed, placebo mean near zero. But the earliest third carried it (probably the crisis years), the latest third was about zero (K-0060), and it kept building toward two weeks: slow drift, not a one-week unwind. A partial tilt turned a small per-event gap into a small active return with large tracking error; switching cost took part of it. Same shape as H-0165.
+- avoid: Do not refile the contrarian equity-over-bond week tilt with another sentiment gauge (other ETF volume, fund flows, positioning) or tune z_entry, tilt, hold or controls: same claim, new trial.
+- open questions: Untested: bear side against bull side (bear excess after drops may be stress rebound, K-0084), the raw twin lean without the market-move residual, an equity-only comparison without the bond leg. Does twin volume add anything over the market's own drawdown?
+- related: H-0165, H-0218, H-0041, H-0168, H-0169

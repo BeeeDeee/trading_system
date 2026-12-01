@@ -134,5 +134,21 @@
   "reason": "H-0224 claims a week-long flow/liquidity concession in a less liquid bond ETF (TIP) against duration-matched Treasury ETFs, market-neutral: the same counterparty (bond-fund holders whose flows push the less liquid wrapper) and the same reason for the effect as H-0217 (muni vs Treasury ETFs), H-0219 (credit vs Treasury ETFs) and H-0223 (muni flows). Same instrument structure, hold and test shape. Merging is only possible per family, so H-0185 (year-long breakeven state sort, a different mechanism) comes along; that only makes the multiple-testing count stricter, the safe direction.",
   "message_id": 1796,
   "ts": "2026-11-29T11:05:57.897051+00:00"
+ },
+ {
+  "from_family": "etf-flow-nonfundamental-demand",
+  "into_family": "bond-fund-flow-pressure",
+  "actor": "chair",
+  "reason": "Same mechanism: fund-level investor flow (creations/redemptions, fund inflows/outflows) pushes the price of the underlying market non-fundamentally and it reverts within about a week; the same counterparty (fund investors and the authorised participants who absorb them) and the same reason for the effect. H-0227 changes only the flow measurement (observed share creations and redemptions) and widens the universe from bonds to equity and metals, as H-0223 changed it to ICI weekly muni fund flows. The card lists bond-fund-flow-pressure as related, and a new family name would hide the 6 earlier trials from the multiple-testing count once data exist. The source family holds a single parked card with 0 trials, so the merge moves no other card. The sector-ETF flow cards H-0106/H-0107 (stocks, short-term-reversal) are not part of this merge.",
+  "message_id": 1826,
+  "ts": "2026-11-30T08:36:43.819440+00:00"
+ },
+ {
+  "from_family": "leveraged-etf-retail-sentiment",
+  "into_family": "option-demand-pressure",
+  "actor": "chair",
+  "reason": "Same claim and same book: a contrarian equity-over-bond premium for about a week after residual excess bearish speculative demand (net of the market's own move and volatility), traded as a SPY/IEF 60/40 tilt. H-0229 (leveraged bear-twin volume) and H-0165 (Cboe put/call ratio) differ only in the gauge. H-0229's card says it repeats the H-0165 claim, and both died at G1 with the same early-heavy, slow-drift near-miss shape. Trials of both count together. leveraged-etf-rebalancing-pressure (H-0218) is not merged: it is a different mechanism, the mandated close-of-day rebalance trade of leveraged funds, not sentiment.",
+  "message_id": 1835,
+  "ts": "2026-12-01T02:36:17.253093+00:00"
  }
 ]

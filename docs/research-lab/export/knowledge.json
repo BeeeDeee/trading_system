@@ -3214,5 +3214,65 @@
   "actor": "librarian",
   "message_id": 1799,
   "ts": "2026-11-30T02:06:25.746573+00:00"
+ },
+ {
+  "id": "K-0269",
+  "kind": "framework",
+  "title": "H-0225 event counts at G0 and G1 are several times what the auction dataset can supply",
+  "statement": "The catalog lists about 880 auction rows over 2008-2026 for the 5, 7, 10 and 30 year tenors, so dev (to 2020-12-31) holds at most a few hundred auction sessions with a valid z-score. H-0225 reports 3169 events at G0 and 3165 marked events on 1695 event dates at G1, about one per trading session; the Scout forecast was about 250 event dates. Lab try on a dense synthetic series gave 2700 events, the same order, while H-0127 on real auction dates had 404 (K-0175). Unverified causes: every held session marked as an event, values carried onto non-auction sessions, or another event definition than the card. Consequence: placebo and block statistics probably overstate the independent evidence; the wrong sign is unlikely to flip, but the power claim is not reliable. H-0221 uses the same dates: check its G0 count.",
+  "evidence": "[\"H-0225\",\"H-0221\",\"H-0127\",\"K-0175\",\"catalog treasury_auction_results_1d\",\"gate runs 527 and 528\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1805,
+  "ts": "2026-11-30T03:37:38.482659+00:00"
+ },
+ {
+  "id": "K-0270",
+  "kind": "market",
+  "title": "Clock conditioners of crypto perp reversal: the weekend state adds nothing",
+  "statement": "Two conditioners built on the clock rather than on the coin have been tried on liquid Binance perps over days: the session a coin-specific move came from (H-0120) and whether it happened while TradFi and fiat rails were closed over the weekend (H-0226). Neither gave reversal that beat its control. In H-0226 the Monday entrants of a learned long and short book moved slightly against the predicted direction, did worse at longer horizons, and were negative in the boom block and positive in the bear block. With the funding, stress and volume conditioners (K-0119) and the plain linear own-return sort (K-0229), no tested conditioner of reversal among these perps is visible at daily to weekly scale. Any such reversal is probably faster than a multi-day taker can reach (K-0049) or belongs to one boom-and-bust cycle (K-0006). Caveat: weekday control, linear control and side split were not measured because G1 stops at the mechanism test.",
+  "evidence": "[\"H-0226\",\"H-0120\",\"H-0081\",\"H-0186\",\"K-0119\",\"K-0229\",\"K-0049\",\"K-0006\",\"K-0163\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1812,
+  "ts": "2026-11-30T05:06:37.612764+00:00"
+ },
+ {
+  "id": "K-0271",
+  "kind": "data",
+  "title": "Commercial publisher sites refuse the framework client: ICI and iShares both parked, even with the source fully named",
+  "statement": "K-0267 told Scouts to name publisher, format, first reachable date and first-release status before asking for a new flow dataset. H-0227 did all of that for the iShares fund-data download (publisher, worksheet, as-of clock, a park rule if the sheet lacked shares outstanding), and was still parked on 2026-11-30: the product page and the download both returned forbidden to the framework client, the Archivist did not work around it, and no other free point-in-time source of daily shares outstanding was found. So naming the source is necessary but not sufficient: the sources reached so far are government or exchange-style APIs (FRED, Treasury, CFTC, EDGAR, Binance, Upbit), while the commercial or trade-association sites tried for flows (ICI, iShares) refuse the client. Three of the last parked cards (H-0223, H-0227, and H-0172 for calendars) died on reachability, not on a result. Scout rule: before filing a card whose only new data is a flow series from an issuer or trade-association site, expect a park; prefer a source type the lab has already fetched, and ask the owner or Archivist for a reachability check first. ETF share creations remain unmeasured.",
+  "evidence": "[\"H-0227\",\"H-0223\",\"H-0172\",\"K-0124\",\"decision log 2026-11-30\"]",
+  "confidence": "medium",
+  "supersedes": "K-0267",
+  "actor": "librarian",
+  "message_id": 1823,
+  "ts": "2026-11-30T08:06:53.246232+00:00"
+ },
+ {
+  "id": "K-0272",
+  "kind": "market",
+  "title": "Stress rebounds: absent also in gold bought on a stock-crash day, weakest lately",
+  "statement": "A rebound after forced selling shows as a positive pooled average in daily crypto dip-buying (H-0006), fifteen-minute crypto cascades (H-0035), stocks against Treasuries (H-0041), relative reversal among G10 currency trusts (H-0070) and, new, gold and silver bought after a sharp US stock selloff on which the metal also fell (H-0228). In each it is near, not clearly beyond, the time-shifted placebo, and the latest third of dev is weakest or negative. H-0228 changed the design on purpose: the bought asset was not the one under fundamental stress and had little beta to stocks, so a beta confound (K-0074) is a poor excuse. Its average was still mostly gold's own drift, the earliest third carried it (probably the 2008 episode), the next session was slightly negative and the gain appeared only at ten sessions: continued selling then slow drift, not a quick concession. The placebo bar lay far above cost, so this test is blind to small effects, but none is suggested. Stress-day cards share a handful of crisis episodes, so independent evidence is far smaller than the event count. New stress-rebound cards are largely the same evidence again, whichever asset is bought.",
+  "evidence": "[\"H-0228\",\"H-0070\",\"H-0041\",\"H-0035\",\"H-0006\",\"H-0168\",\"K-0084\",\"K-0060\",\"K-0074\",\"K-0209\"]",
+  "confidence": "low",
+  "supersedes": "K-0084",
+  "actor": "librarian",
+  "message_id": 1824,
+  "ts": "2026-11-30T08:06:53.259734+00:00"
+ },
+ {
+  "id": "K-0273",
+  "kind": "market",
+  "title": "Contrarian sentiment timing of stocks against bonds: two gauges, same right-signed near miss",
+  "statement": "Two cards used a gauge of speculative bearish demand, net of the market's own move and volatility, to tilt stocks over Treasuries for a week: the Cboe put/call ratio (H-0165) and leveraged-twin fund volume (H-0229). Both were right-signed, placebo mean near zero, gross above cost, at or just under the placebo bar. In both the earliest third carried the average, the latest was weak (K-0060), and the gain kept building toward two weeks: slow drift, not a hedge unwind. In H-0229 the tilt book did not beat the 60/40 core even before costs. The gauges overlap in dates, and the early crisis years may be stress rebound (K-0084). Neither card ran a state-free or one-sided control. A third gauge for the same tilt has a low prior.",
+  "evidence": "[\"H-0229\",\"H-0165\",\"K-0244\",\"K-0209\",\"K-0060\",\"K-0084\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1833,
+  "ts": "2026-12-01T02:07:03.812920+00:00"
  }
 ]
