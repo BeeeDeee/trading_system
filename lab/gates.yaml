@@ -19,6 +19,19 @@ benchmarks:
   market_neutral: TBILL
   min_sharpe_vs_tbill: 0.5         # extra bar when the benchmark is cash
 
+# Recency weighting (owner decision 2026-12-02): the freshest data counts most. One constant for the whole lab, set
+# once and never per card, so it is no free parameter. Row weight = 0.5 ** (age in years / half_life_years), age
+# measured from the last row of the scored window, so a dev window is weighted from the end of dev. Weighted:
+# the Sharpe ratios of G1, G2 and G3, the bootstrap of G1 (each resampled row keeps its weight), the null
+# percentiles of G2, and the deflated Sharpe, which uses the Kish effective sample size (sum w)^2 / sum w^2
+# instead of the row count. NOT weighted: the stability blocks and pre/post-publication halves of G2, the event
+# study (3 blocks, same sign), the trade-level bootstrap of the intraday G1, and the holdout of G4 (already the
+# freshest data); G4 compares the holdout with the weighted dev Sharpe. Trials stay recorded with their
+# unweighted per-period Sharpe so the dispersion of the trial history keeps one definition. Remove the
+# key to return to equal weights.
+recency:
+  half_life_years: 5
+
 G0:   # integrity, precondition of IMPLEMENTED; a failure is not a trial
   leakage_cut_days: 12             # qlab.validation.leakage truncation + perturbation
   ml_leakage_cuts: 5               # cards with an `ml` block: the perturbed copy refits every model after the cut, so fewer cuts (the walk-forward itself is framework code)

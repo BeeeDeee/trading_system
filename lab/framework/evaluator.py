@@ -20,7 +20,7 @@ from datetime import date
 
 import numpy as np
 
-from qlab.validation.stats import expected_max_sharpe, pbo_cscv, probabilistic_sharpe
+from qlab.validation.stats import expected_max_sharpe, pbo_cscv
 
 from lab.framework import attached as attached_mod
 from lab.framework import catalog, costs, data, engine, metrics, strategy
@@ -59,6 +59,7 @@ class Context:
     path: object = None
     code_sha: str = ""
     runs: dict = field(default_factory=dict)
+    half_life: float | None = None   # recency half-life in years (gates.yaml `recency`); None = equal weights
 
 
 
@@ -192,7 +193,9 @@ class QlabEvaluator:
         ctx = Context(hid, card, view, strat_cols, bench, bweights, limit,
                       dev_end=int(np.searchsorted(view.dates, holdout, side="left")), data_end=len(view.dates),
                       start_row=int(np.searchsorted(view.dates, np.datetime64(start, "D"), side="left")),
-                      path=lab.paths.strategies / hid / "strategy.py", code_sha=code or "")
+                      path=lab.paths.strategies / hid / "strategy.py", code_sha=code or "",
+                      half_life=_merge(gates_cfg.get("recency", {}), self.overrides.get("recency", {}))
+                      .get("half_life_years") or None)
         self._ctx = {key: ctx}   # one hypothesis at a time: keeps memory flat on the small machine
         return ctx
 
@@ -278,13 +281,24 @@ class QlabEvaluator:
     def excess(self, ctx: Context, r: np.ndarray, win: slice) -> np.ndarray:
         return np.asarray(r)[win] - np.asarray(ctx.view.cash_ret)[win]
 
-    def sr(self, ctx: Context, r: np.ndarray, win: slice, ppy: float) -> float:
-        return metrics.sharpe(self.excess(ctx, r, win), ppy)
+    def weights(self, ctx: Context, win: slice) -> np.ndarray | None:
+        """Recency weights of a window (None = equal): the freshest rows count most (gates.yaml `recency`)."""
+        return metrics.recency_weights(ctx.view.dates[win], ctx.half_life)
 
-    def _scores(self, ctx: Context, run: Run, bench: np.ndarray, win: slice) -> dict:
+    def sr(self, ctx: Context, r: np.ndarray, win: slice, ppy: float, weighted: bool = True) -> float:
+        """Sharpe of excess returns over a window, recency-weighted unless `weighted` is False (the stability
+        blocks, the pre/post-publication halves and the holdout are never weighted)."""
+        return metrics.sharpe(self.excess(ctx, r, win), ppy, self.weights(ctx, win) if weighted else None)
+
+    def _scores(self, ctx: Context, run: Run, bench: np.ndarray, win: slice, weighted: bool = True) -> dict:
         ppy = metrics.periods_per_year(ctx.view.dates[win])
         r, b = run.returns[win], bench[win]
-        return {"sharpe": self.sr(ctx, run.returns, win, ppy), "bench_sharpe": self.sr(ctx, bench, win, ppy),
+        w = self.weights(ctx, win) if weighted else None
+        return {"sharpe": self.sr(ctx, run.returns, win, ppy, weighted),
+                "bench_sharpe": self.sr(ctx, bench, win, ppy, weighted),
+                "sharpe_unweighted": self.sr(ctx, run.returns, win, ppy, False),
+                "bench_sharpe_unweighted": self.sr(ctx, bench, win, ppy, False),
+                "n_eff": round(metrics.effective_n(w, len(r)), 1),
                 "cagr": metrics.cagr(r, ppy), "bench_cagr": metrics.cagr(b, ppy),
                 "max_dd": metrics.max_dd(r), "bench_max_dd": metrics.max_dd(b),
                 "mean_exposure": float(run.sim.gross[win].mean()), "ppy": ppy, "n_obs": len(r),
@@ -341,7 +355,8 @@ class QlabEvaluator:
         s = self._scores(ctx, run, bench, win)
         lower = metrics.bootstrap_sharpe_diff_lower(self.excess(ctx, run.returns, win), self.excess(ctx, bench, win),
                                                     th["sharpe_diff_ci_level"], th["bootstrap_samples"],
-                                                    th["bootstrap_mean_block_days"], ppy=s["ppy"])
+                                                    th["bootstrap_mean_block_days"], ppy=s["ppy"],
+                                                    w=self.weights(ctx, win))
         decisions = int((run.sim.turnover[win] > 1e-9).sum())
         checks = {
             "sharpe_excess": _check(s["sharpe"] - s["bench_sharpe"], ">=", th["min_sharpe_excess"]),
@@ -415,8 +430,8 @@ class QlabEvaluator:
         # sub-periods
         sub = th["subperiods"]
         parts = np.array_split(np.arange(win.start, win.stop), sub["n_blocks"])
-        beats = [self.sr(ctx, run.returns, slice(p[0], p[-1] + 1), ppy) >= self.sr(ctx, bench, slice(p[0], p[-1] + 1), ppy)
-                 for p in parts]
+        beats = [self.sr(ctx, run.returns, slice(p[0], p[-1] + 1), ppy, False)
+                 >= self.sr(ctx, bench, slice(p[0], p[-1] + 1), ppy, False) for p in parts]
         blocks, share = metrics.block_log_return_share(run.returns[win], sub["n_blocks"])
         m["subperiods"] = {"beats_benchmark": beats, "log_return": [round(float(b), 4) for b in blocks]}
         checks["subperiods_beating_benchmark"] = _check(sum(beats), ">=", sub["min_blocks_beating_benchmark"])
@@ -468,8 +483,8 @@ class QlabEvaluator:
             k = win.start + int(np.searchsorted(ctx.view.dates[win], split))
             if (k - win.start) / ppy >= 3 and (win.stop - k) / ppy >= 3:
                 pre_w, post_w = slice(win.start, k), slice(k, win.stop)
-                pre = self.sr(ctx, run.returns, pre_w, ppy) - self.sr(ctx, bench, pre_w, ppy)
-                post = self.sr(ctx, run.returns, post_w, ppy) - self.sr(ctx, bench, post_w, ppy)
+                pre = self.sr(ctx, run.returns, pre_w, ppy, False) - self.sr(ctx, bench, pre_w, ppy, False)
+                post = self.sr(ctx, run.returns, post_w, ppy, False) - self.sr(ctx, bench, post_w, ppy, False)
                 m["publication_decay"] = {"split": str(split), "pre_sharpe_excess": pre, "post_sharpe_excess": post}
                 checks["post_publication_ratio"] = (
                     _check(post / pre, ">=", th["publication_decay"]["min_post_pre_ratio"]) if pre > 0
@@ -505,19 +520,21 @@ class QlabEvaluator:
         run, bench = self.run(ctx, params, end), self.benchmark(ctx, end)
         win = self.window(ctx, run)
         ex = self.excess(ctx, run.returns, win)
-        sb = _per_period(self.excess(ctx, bench, win))
+        w = self.weights(ctx, win)                # recency weights (None = equal)
+        sb = metrics.per_period_sharpe(self.excess(ctx, bench, win), w)
         family = card_families(ctx.card)          # merged and related families included
         family_sharpes = np.array(lab.family_trial_sharpes(family), dtype=float)
         n_family = lab.family_trials(family)
         prior = th["literature_prior_trials"] if ctx.card.get("references") else 0
         n = max(n_family + prior, th["min_trials"])
-        var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / len(ex))
+        n_eff = metrics.effective_n(w, len(ex))
+        var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / n_eff)
         hurdle = sb + expected_max_sharpe(n, var)
-        dsr = probabilistic_sharpe(ex, hurdle)
+        dsr = metrics.weighted_psr(ex, hurdle, w)
         checks = {"dsr": _check(dsr, ">=", th["min_dsr"])}
         m = {"families": family, "n_family_trials": n_family, "literature_prior": prior, "n_trials": n, "sr_variance": var,
-             "sharpe_per_period": _per_period(ex), "bench_sharpe_per_period": sb, "hurdle_per_period": hurdle,
-             "dsr": dsr}
+             "sharpe_per_period": metrics.per_period_sharpe(ex, w), "bench_sharpe_per_period": sb,
+             "hurdle_per_period": hurdle, "dsr": dsr, "n_eff": round(n_eff, 1)}
         configs = [params] + self.neighbors(ctx.card)
         if len(configs) >= 2:
             mat = np.column_stack([self.excess(ctx, self.run(ctx, c, end).returns, win) for c in configs])
@@ -540,7 +557,7 @@ class QlabEvaluator:
         win = self.window(ctx, full, start=ctx.dev_end)
         if win.stop - win.start < 60:
             return Outcome(False, {"error": "holdout shorter than 60 rows"}, "g4_too_short")
-        s = self._scores(ctx, full, bench, win)
+        s = self._scores(ctx, full, bench, win, weighted=False)    # the holdout is already the freshest data
         attempts = lab.family_holdout_attempts(card_families(ctx.card))
         levels = th["sharpe_diff_ci_levels"]
         level = levels[min(attempts, len(levels) - 1)]
@@ -550,7 +567,7 @@ class QlabEvaluator:
         checks = {
             "sharpe_vs_benchmark": _check(s["sharpe"] - s["bench_sharpe"], ">=", th["min_sharpe_vs_benchmark"]),
             "sharpe_vs_dev": _check(s["sharpe"], ">=", th["min_sharpe_vs_dev"] * dev["sharpe"]),
-            "costs_x2_sharpe_vs_benchmark": _check(self.sr(ctx, stressed.returns, win, s["ppy"]) - s["bench_sharpe"],
+            "costs_x2_sharpe_vs_benchmark": _check(self.sr(ctx, stressed.returns, win, s["ppy"], False) - s["bench_sharpe"],
                                                    ">=", th["cost_stress_min_sharpe_vs_benchmark"]),
             "max_dd_vs_dev": _check(s["max_dd"], "<=", th["max_drawdown_vs_dev"] * dev["max_dd"]),
             "sharpe_diff_ci_lower": _check(lower, ">", 0.0),

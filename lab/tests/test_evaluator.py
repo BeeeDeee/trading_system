@@ -3,6 +3,7 @@
 import json
 import shutil
 
+import numpy as np
 import pytest
 
 from lab.framework import canaries as C
@@ -196,3 +197,27 @@ def test_warm_up_rows_are_not_scored_and_the_benchmark_starts_with_the_scored_ro
 def replace_start(ctx, n):
     from dataclasses import replace
     return replace(ctx, start_row=n)
+
+
+def test_recency_weights_and_weighted_sharpe():
+    from lab.framework import metrics
+    dates = np.arange(np.datetime64("2000-01-03"), np.datetime64("2000-01-03") + np.timedelta64(5 * 365, "D"))
+    w = metrics.recency_weights(dates, 5.0)
+    assert abs(w.mean() - 1.0) < 1e-12 and w[-1] > w[0]
+    assert abs(w[-1] / w[np.searchsorted(dates, dates[-1] - np.timedelta64(1826, "D"))] - 2.0) < 0.01
+    assert metrics.recency_weights(dates, None) is None
+    r = np.random.default_rng(1).normal(0.0005, 0.01, len(dates))
+    ones = np.ones(len(r))
+    assert abs(metrics.sharpe(r, 252.0, ones) - metrics.sharpe(r, 252.0)) < 1e-12      # equal weights = plain
+    assert abs(metrics.effective_n(ones, len(r)) - len(r)) < 1e-9
+    assert 0.5 * len(r) < metrics.effective_n(w, len(r)) < len(r)
+    # a strategy that worked early and died late is worth less once the fresh data counts most
+    x = np.r_[np.full(500, 0.002), np.full(500, -0.002)] + np.random.default_rng(2).normal(0, 0.01, 1000)
+    d = np.arange(np.datetime64("2010-01-04"), np.datetime64("2010-01-04") + np.timedelta64(1000, "D"))
+    assert metrics.sharpe(x, 252.0, metrics.recency_weights(d, 1.0)) < metrics.sharpe(x, 252.0)
+    # PSR with equal weights is the library's; weights only lower the confidence (effective n)
+    assert abs(metrics.weighted_psr(r, 0.0, ones) - metrics.weighted_psr(r, 0.0)) < 1e-9
+    # weighted bootstrap with equal weights reproduces the unweighted one
+    a = metrics.bootstrap_sharpe_diff_lower(r, r * 0.5, 0.75, 200, 20, w=ones)
+    b = metrics.bootstrap_sharpe_diff_lower(r, r * 0.5, 0.75, 200, 20)
+    assert abs(a - b) < 1e-9

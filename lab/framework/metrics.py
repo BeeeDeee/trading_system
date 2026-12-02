@@ -2,7 +2,13 @@
 
 import numpy as np
 
+from math import sqrt
+from statistics import NormalDist
+
 from qlab.validation.metrics import max_drawdown
+from qlab.validation.stats import probabilistic_sharpe
+
+_N = NormalDist()
 
 
 def periods_per_year(dates: np.ndarray) -> float:
@@ -11,10 +17,62 @@ def periods_per_year(dates: np.ndarray) -> float:
     return (len(d) - 1) / years if years > 0 else 252.0
 
 
-def sharpe(r: np.ndarray, ppy: float) -> float:
+def recency_weights(times: np.ndarray, half_life_years: float | None) -> np.ndarray | None:
+    """Exponential recency weights of the rows of a window, mean 1: the last row weighs most and a row one
+    half-life older weighs half. None (= every row equal) when no half-life is configured. The weights are
+    anchored at the window's own last row, so a dev window is weighted from the end of dev."""
+    if not half_life_years:
+        return None
+    t = np.asarray(times).astype("datetime64[m]")
+    age_years = (t[-1] - t).astype(np.int64) / (60.0 * 24.0 * 365.25)
+    w = 0.5 ** (age_years / half_life_years)
+    return w / w.mean()
+
+
+def effective_n(w: np.ndarray | None, n: int) -> float:
+    """Kish effective sample size of the weights; n for equal weights."""
+    if w is None:
+        return float(n)
+    return float(w.sum() ** 2 / (w * w).sum())
+
+
+def _wmean_wstd(x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Weighted mean and standard deviation along axis 0 (reliability weights; equals ddof=1 for equal weights)."""
+    v1, v2 = w.sum(), (w * w).sum()
+    mu = (w[:, None] * x).sum(axis=0) / v1 if x.ndim == 2 else float((w * x).sum() / v1)
+    dev = x - mu
+    var = ((w[:, None] * dev * dev).sum(axis=0) if x.ndim == 2 else float((w * dev * dev).sum())) / (v1 - v2 / v1)
+    return mu, np.sqrt(var)
+
+
+def per_period_sharpe(r: np.ndarray, w: np.ndarray | None = None) -> float:
+    """Sharpe ratio per period (not annualized), recency-weighted when `w` is given."""
     r = np.asarray(r, dtype=float)
-    sd = r.std(ddof=1)
-    return float(r.mean() / sd * np.sqrt(ppy)) if sd > 0 else 0.0
+    if w is None:
+        sd = r.std(ddof=1)
+        return float(r.mean() / sd) if sd > 0 else 0.0
+    mu, sd = _wmean_wstd(r, w)
+    return float(mu / sd) if sd > 0 else 0.0
+
+
+def sharpe(r: np.ndarray, ppy: float, w: np.ndarray | None = None) -> float:
+    return per_period_sharpe(r, w) * float(np.sqrt(ppy))
+
+
+def weighted_psr(r: np.ndarray, sr_benchmark: float, w: np.ndarray | None = None) -> float:
+    """Probabilistic Sharpe ratio. With weights, the weighted Sharpe and moments are used and the sample length
+    is the Kish effective size, so a recency-weighted test is not more confident than its information allows."""
+    r = np.asarray(r, dtype=float)
+    if w is None:
+        return probabilistic_sharpe(r, sr_benchmark)
+    n = effective_n(w, len(r))
+    sr = per_period_sharpe(r, w)
+    mu = float((w * r).sum() / w.sum())
+    sd0 = sqrt(float((w * (r - mu) ** 2).sum() / w.sum()))
+    z = (r - mu) / sd0
+    skew, kurt = float((w * z ** 3).sum() / w.sum()), float((w * z ** 4).sum() / w.sum())
+    denom = 1.0 - skew * sr + (kurt - 1.0) / 4.0 * sr * sr
+    return _N.cdf((sr - sr_benchmark) * sqrt(max(n - 1.0, 0.0)) / sqrt(max(denom, 1e-12)))
 
 
 def max_dd(r: np.ndarray) -> float:
@@ -46,9 +104,10 @@ def bootstrap_mean_lower(x: np.ndarray, level: float, n_boot: int, mean_block: f
 
 
 def bootstrap_sharpe_diff_lower(r: np.ndarray, b: np.ndarray, level: float, n_boot: int, mean_block: float,
-                                seed: int = 0, ppy: float = 1.0) -> float:
+                                seed: int = 0, ppy: float = 1.0, w: np.ndarray | None = None) -> float:
     """One-sided lower bound of Sharpe(r) - Sharpe(b), paired rows resampled together, annualized with
-    `ppy` periods per year (1 = per period). Only the sign is a gate; the unit matters for reading it."""
+    `ppy` periods per year (1 = per period). Only the sign is a gate; the unit matters for reading it.
+    With recency weights `w` each resampled row carries its own weight (weighted Sharpe in every draw)."""
     x = np.column_stack([r, b]).astype(float)
     n = len(x)
     rng = np.random.default_rng(seed)
@@ -61,8 +120,11 @@ def bootstrap_sharpe_diff_lower(r: np.ndarray, b: np.ndarray, level: float, n_bo
         first = np.flatnonzero(starts)
         idx = (rng.integers(n, size=len(first))[block] + offsets - first[block]) % n
         s = x[idx]
-        sd = s.std(axis=0, ddof=1)
-        sr = np.where(sd > 0, s.mean(axis=0) / np.where(sd > 0, sd, 1), 0.0)
+        if w is None:
+            mu, sd = s.mean(axis=0), s.std(axis=0, ddof=1)
+        else:
+            mu, sd = _wmean_wstd(s, w[idx])
+        sr = np.where(sd > 0, mu / np.where(sd > 0, sd, 1), 0.0)
         diffs[k] = sr[0] - sr[1]
     return float(np.quantile(diffs, 1.0 - level) * np.sqrt(ppy))
 
