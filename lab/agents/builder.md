@@ -77,7 +77,12 @@ def target_weights(data, params):
   Datasets ingested by the Archivist (catalog
   `loader: generic`) arrive as `data.series["<dataset>.<key>"]` (keys = the requirement's `fields`, else the
   catalog's `fields`), already aligned by their clock: row t holds the last value known after the close of t,
-  NaN before the first. Do not lag them again unless the card says so; handle the leading NaNs. The key
+  NaN before the first. Do not lag them again unless the card says so; handle the leading NaNs.
+  A series of discrete events (auction results, releases, filings) is carried forward as well: it has a value on every
+  session after its first event, never NaN between events, so a card's "absent on other sessions" does not hold in
+  `data.series`. Take the event sessions as the first finite row and every row whose value differs from the row before,
+  and run "the previous 12 events" over those rows only; a window over rows counts sessions, not events (H-0225
+  marked an event on nearly every session). Say in your IMPL_DONE how you found the event sessions. The key
   names are the catalog's `fields` of that dataset (the card's `fields` may be a guess from before the ingest).
 - **Fail loudly on missing inputs**: index `data.series[...]` and `data.col(...)` directly so a missing series
   or instrument raises. Never fall back to "no position" when an input is missing: a strategy that silently

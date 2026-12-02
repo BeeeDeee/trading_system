@@ -142,6 +142,10 @@ compute budget. What you design is the **hypothesis around the model**:
    of the dataset's series, so one key that starts after the dev window fails G0 for a card that never reads it
    (H-0075, H-0125, H-0180).
 
+   A signal-only dataset of discrete events (auctions, releases, filings) reaches the strategy carried forward: the
+   last value is on every later session. Write the card's event rule on the values changing ("an auction session is a
+   row where the value differs from the previous row"), never as "absent on other sessions" (H-0225).
+
    **Stock-attached data** (list the dataset next to `sharadar_sep` and name the `fields`; at most 6 fields per
    card in total, RAM): `sharadar_sf1` fundamentals as reported (`sf1_art_<column>` trailing twelve months,
    `sf1_arq_<column>` quarter, e.g. `sf1_art_roe`, `sf1_art_netinc`, `sf1_arq_revenue`; usable from the day after

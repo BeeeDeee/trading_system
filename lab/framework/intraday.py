@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from qlab.validation.stats import expected_max_sharpe, pbo_cscv, probabilistic_sharpe
+from qlab.validation.stats import expected_max_sharpe, pbo_cscv
 
 from lab.framework import metrics, strategy
 from lab.framework.blackboard import card_families
@@ -376,11 +376,17 @@ class IntradayEvaluator:
         view = self.context(card)
         return integrity(card, lab.paths.strategies / hid / "strategy.py", view, self.primary(card), th)
 
-    def _stats(self, sim: Sim, win: slice, ppy: float) -> dict:
+    @staticmethod
+    def weights(cfg: dict, times: np.ndarray, win: slice) -> np.ndarray | None:
+        """Recency weights of a window (None = equal): the freshest bars count most (gates.yaml `recency`)."""
+        return metrics.recency_weights(times[win], cfg.get("recency", {}).get("half_life_years"))
+
+    def _stats(self, sim: Sim, win: slice, ppy: float, w: np.ndarray | None = None) -> dict:
         r = sim.returns[win]
         tr = trades(Sim(sim.returns[win], sim.pos[win], sim.contrib[win], sim.turnover[win], sim.cost[win]))
         n = len(tr["ret"])
-        return {"sharpe": metrics.sharpe(r, ppy), "max_dd": metrics.max_dd(r), "n_trades": n,
+        return {"sharpe": metrics.sharpe(r, ppy, w), "sharpe_unweighted": metrics.sharpe(r, ppy),
+                "n_eff": round(metrics.effective_n(w, len(r)), 1), "max_dd": metrics.max_dd(r), "n_trades": n,
                 "mean_trade_net": float(tr["ret"].mean()) if n else 0.0,
                 "median_bars_held": float(np.median(tr["bars"])) if n else 0.0,
                 "mean_exposure": float((np.abs(sim.pos[win]).sum(axis=1) > 0).mean()),
@@ -393,7 +399,7 @@ class IntradayEvaluator:
         w = self.targets(lab, hid, view, params)
         sim = self.run(lab, hid, view, params, cfg, w=w)
         win = self.window(w, len(view.times))
-        s = self._stats(sim, win, view.periods_per_year())
+        s = self._stats(sim, win, view.periods_per_year(), self.weights(cfg, view.times, win))
         tr = s.pop("_trades")
         lower = (metrics.bootstrap_mean_lower(tr["ret"], th["trade_ci_level"], th["bootstrap_samples"], 1.5)
                  if len(tr["ret"]) > 20 else float("-inf"))
@@ -413,7 +419,8 @@ class IntradayEvaluator:
         base = self.run(lab, hid, view, params, cfg, w=w)
         win = self.window(w, len(view.times))
         ppy = view.periods_per_year()
-        sr = lambda sim: metrics.sharpe(sim.returns[win], ppy)  # noqa: E731
+        rw = self.weights(cfg, view.times, win)
+        sr = lambda sim: metrics.sharpe(sim.returns[win], ppy, rw)  # noqa: E731
         s0 = sr(base)
         checks, m, trials = {}, {"sharpe": s0}, []
         nb = self.neighbors(card, th["params"]["neighbor_steps"], th["params"]["max_combined_params"])
@@ -479,16 +486,19 @@ class IntradayEvaluator:
         sim = self.run(lab, hid, view, params, cfg, w=w)
         win = self.window(w, len(view.times))
         ex = sim.returns[win]
+        rw = self.weights(cfg, view.times, win)
         family = card_families(card)              # merged and related families included
         family_sharpes = np.array(lab.family_trial_sharpes(family), dtype=float)
         n_family = lab.family_trials(family)
         prior = th["literature_prior_trials"] if card.get("references") else 0
         n = max(n_family + prior, th["min_trials"])
-        var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / len(ex))
+        n_eff = metrics.effective_n(rw, len(ex))
+        var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / n_eff)
         hurdle = expected_max_sharpe(n, var)
-        dsr = probabilistic_sharpe(ex, hurdle)
+        dsr = metrics.weighted_psr(ex, hurdle, rw)
         m = {"families": family, "n_family_trials": n_family, "literature_prior": prior, "n_trials": n, "sr_variance": var,
-             "sharpe_per_period": _per_period(ex), "hurdle_per_period": hurdle, "dsr": dsr}
+             "sharpe_per_period": metrics.per_period_sharpe(ex, rw), "hurdle_per_period": hurdle, "dsr": dsr,
+             "n_eff": round(n_eff, 1)}
         configs = [params] + self.neighbors(card)
         if len(configs) >= 2:
             mat = np.column_stack([self.run(lab, hid, view, c, cfg).returns[win] for c in configs])
@@ -499,8 +509,9 @@ class IntradayEvaluator:
         params = self.primary(card)
         dev_view = self.context(card, "dev")
         dev_w = self.targets(lab, hid, dev_view, params)
-        dev = self._stats(self.run(lab, hid, dev_view, params, cfg, w=dev_w),
-                          self.window(dev_w, len(dev_view.times)), dev_view.periods_per_year())
+        dev_win = self.window(dev_w, len(dev_view.times))
+        dev = self._stats(self.run(lab, hid, dev_view, params, cfg, w=dev_w), dev_win, dev_view.periods_per_year(),
+                          self.weights(cfg, dev_view.times, dev_win))     # the holdout below is not weighted
         dev["_trades"] = None
         del dev_view, dev_w                       # the full panel (5m: ~3 GB) must not sit next to the dev one
         view = self.context(card, "full")
@@ -529,7 +540,8 @@ class IntradayEvaluator:
 
 def lab_cfg(lab) -> dict:
     import yaml
-    return yaml.safe_load(lab.paths.gates.read_text())["intraday"]
+    gates = yaml.safe_load(lab.paths.gates.read_text())
+    return gates["intraday"] | {"recency": gates.get("recency", {})}   # one half-life for the whole lab
 
 
 def _columns(view: IntradayView, keep) -> IntradayView:

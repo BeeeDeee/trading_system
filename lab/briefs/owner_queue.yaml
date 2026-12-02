@@ -274,3 +274,19 @@
     choice of 50 members in the same windows. Expect a thin result: the pooled effect is about 1.5 times round-trip
     cost and the placebo bar is close to the effect, and the family already carries many trials. Family:
     index-inclusion-price-pressure.
+
+# 2026-12-02: H-0225 was rejected at G1 on an invalid event count (K-0269): the auction series is carried forward,
+# so the event rule fired on nearly every session. Same rule, correct event definition; not a new idea.
+- id: R-0225
+  title: Dealer overload at Treasury auctions spills into credit - H-0225 rule re-run with real auction events
+  families: [dealer-balance-sheet-capacity, treasury-auction-supply-concession]
+  text: |
+    Re-file H-0225 unchanged in rule, thresholds, instruments, hold and falsification criteria; read its card and
+    reuse its text word for word, and change only the event definition. The dataset treasury_auction_results_1d is
+    carried forward to every session after its first auction (the loader gives the last value known), so an
+    auction session of a tenor is a row where that tenor's dealer_share differs from the previous row, plus the
+    first finite row. The 12-auction z-score window runs over those auction rows only; S(d) exists only on
+    sessions with at least one auction. The mechanism test marks only such sessions, which gives roughly 150-250
+    event dates in dev (K-0269: the first run marked about 1700). State in the card how the auction sessions are
+    found. This is a re-run of an invalid test, not a new trial family: keep the family and the related family of
+    H-0225. If the corrected event study is again wrong-signed, close the line.

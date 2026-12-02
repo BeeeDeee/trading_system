@@ -41,6 +41,11 @@ def tick(lab: Lab, evaluator: Evaluator | None, max_rounds: int = 50, phase: str
         moved = _react_all(lab, evaluator, log, phase)
         if phase != "ingest":
             moved |= _drive_states(lab, evaluator, log)
+            # a card filed after its dataset was ingested (or whose request raced the ingest) is never released
+            # by the ingest reaction; the catalog is the truth
+            released = unblock(lab, "catalog now resolves the requirements")
+            log += [f"{h}: BLOCKED_DATA -> DATA_READY" for h in released]
+            moved |= bool(released)
         if not moved:
             break
     return log
