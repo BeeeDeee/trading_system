@@ -402,6 +402,18 @@ Two cards used a gauge of speculative bearish demand, net of the market's own mo
 
 *confidence low · 2026-12-01 · librarian · evidence: H-0229; H-0165; K-0244; K-0209; K-0060; K-0084*
 
+### K-0274 Stablecoin supply shocks do not re-order the crypto cross-section; the aggregate filter was a cannot-tell
+
+K-0179 left stablecoin data as the untested channel into the crypto cross-section. H-0230 used issuer-level mint and burn shocks of fiat-backed stablecoins in a learned sort of liquid spot coins on beta and liquidity, with a week-long hold. Picks lagged peers and the same-coin shifted-date placebo, gross was under cost, short horizons were negative with no build, and both blocks with events were wrong-signed. The earlier on/off filter on DefiLlama totals (H-0005) was a cannot-tell: that series is recomputed (K-0002) and the basket was confounded. Reading: no sign that new dollars reach less liquid coins with a lag a next-open taker can use. Caveats: one boom-and-bust window (K-0006); USDT and non-Ethereum issues missing; mint versus burn and ridge control not reported. Untested: a BTC-only time-series switch with an always-invested control. Low prior for another cross-sectional stablecoin card.
+
+*confidence low · 2026-12-01 · librarian · evidence: H-0230; H-0005; H-0130; K-0179; K-0002; K-0006; K-0128; K-0196*
+
+### K-0276 Flow pressure into G10 currency trusts: measured Japanese flows are a near miss
+
+K-0275 left hedge ratios and fund flows as the information source that might change the verdict on equity-gap-to-FX cards. Measured cross-border flow arrived with H-0232: weekly Japanese residents' outward securities purchases, extremes taken against their own history, traded as the yen against five other currency trusts for a week. It was right-signed, near but under the same-trust placebo bar, gross about equal to cost, the latest third wrong-signed, and the shape was slow rather than a reaction in the first session. So the channel is not empty the way the ordinary-week equity-gap card was (H-0231), nor confirmed. Together with the month-end pass that did not extend (H-0044) the reading is that daily trusts show at most a small, slowly building and decaying flow effect. Caveats: the yen is a safe-haven currency whose weekly moves follow global risk, a confound (K-0074) never separated, and the side split and flow vintages were not reported. A further flow-to-FX card on daily trusts has a low prior unless it separates safe-haven moves, uses another measured flow, or argues a longer hold.
+
+*confidence low · 2026-12-02 · librarian · supersedes K-0275 · evidence: H-0232; H-0231; H-0044; K-0275; K-0074; K-0060*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -1099,3 +1111,4 @@ The Chair merges whole families and never splits them. On 2026-11-29 tips-breake
 - K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
 - K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too
 - K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
+- K-0275 Equity performance gaps into G10 currency trusts: the month-end pass does not extend to ordinary weeks

@@ -1799,3 +1799,81 @@ datasets:
     - y30.dealer_share
     location: LAB_HOME/data/treasury_auction_results_1d
     cost_model: null
+
+  - id: mof_japan_its_weekly_1d
+    loader: generic
+    asset_class: macro
+    instruments: 'Japan MoF International Transactions in Securities, weekly (reports
+      of designated major investors), Portfolio Investment Assets (residents'' acquisition
+      minus disposition of foreign securities), JPY 100 million per reference week (Sunday-Saturday).
+      Keys: out_equity = net acquisition of foreign equity and investment fund shares
+      (stocks before 2014), out_ltdebt = net acquisition of foreign long-term debt securities
+      (bonds and notes before 2014). Plus = net purchase of foreign securities. Signal
+      only, not tradable. Each weekly value is stamped on the first XNYS session on
+      or after its computed release date in Japan (not on the reference week).'
+    frequency: 1d
+    range:
+    - '2005-01-14'
+    - '2026-11-27'
+    clock: us_close
+    source: 'Japan Ministry of Finance, International Transactions in Securities (weekly),
+      https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv
+      (single CSV with every week since 2005-01-02, Shift-JIS, bilingual headers; free,
+      public, government statistics; net columns of equity and investment fund shares
+      and of long-term debt securities, Portfolio Investment Assets block). Release
+      schedule page: https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm
+      (release 08:50 JST).'
+    quality: 'lab ingest 2026-12-01: 2284 rows, 2 series, see LAB_HOME/data/mof_japan_its_weekly_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - 'Release dates are COMPUTED, not read from the source: the file has only the reference
+      week. Rule: 4th Japanese government business day (Mon-Fri, not a national holiday,
+      not 29 Dec-3 Jan) of the Mon-Fri week after the reference week; if that week has
+      fewer than 4 business days (Golden Week, Silver Week, new year), the 4th business
+      day of the following week, so two weeks are released together. The holiday calendar
+      is coded in the fetcher (national holidays incl. substitute and citizens'' holidays,
+      special 2019 and 2020 dates) and the rule reproduces all eleven 2026 releases
+      of the MoF schedule page (Sep-Nov 2026, incl. the Oct 1 double release) but was
+      not checked against older years; if MoF published on another day in the past,
+      stamps can be off by days. Release is 08:50 JST (before the US open of the same
+      date, evening before in US time); stamping on the first XNYS session on or after
+      that date with clock us_close is conservative by about one session.'
+    - 'Two weeks released on the same day (holiday weeks) cannot share a date: the earlier
+      week is stamped on the release session, the later week on the next XNYS session
+      (one more session late, conservative). A release date on an XNYS holiday moves
+      to the next session.'
+    - 'Revisions: the file serves the current vintage of each week as of the last update
+      (Nov 2026). MoF weekly data are provisional reports of designated major investors;
+      later revision of weekly figures or restatement to the monthly/BOP-consistent
+      figures was not checked, and no vintages are available, so values may differ from
+      the first release (look-ahead in level possible, believed small). Figures are
+      rounded to JPY 100 million.'
+    - 'Series break in January 2014 (BPM6 re-basing): the file keeps one column pair
+      with the new category names over the whole history, but before 2014 the columns
+      are the old categories (stocks; bonds and notes). From 2014-01 contract-type (open-end)
+      investment trusts are in equity and investment fund shares instead of long-term
+      debt, so out_equity and out_ltdebt shift in level at the break; the file gives
+      no overlap period to splice, so the two keys are spliced by category name as published
+      and the shift is not adjusted. Use changes or ranks within 2014+ windows, and
+      note that a trailing window crossing early 2014 mixes definitions.'
+    - 'Only reports of designated major investors (large banks, securities firms, insurers,
+      asset managers), not all residents; the monthly and BOP figures cover more. Net
+      flows are transactions (not valuation) and not hedged-flow information: yen-hedged
+      purchases do not sell yen.'
+    - 'Coverage as fetched 2026-12-01 (framework report): 1142 weekly values per key,
+      reference weeks 2005-01-02 to 2026-11-15 with no missing week, stamps 2005-01-14
+      to 2026-11-27; 213 gaps above 7 days between stamps (holiday-shifted and combined
+      releases) with a maximum of 22 days. The framework flagged 8 big week-to-week
+      jumps in out_equity and 0 in out_ltdebt, kept as published; the Archivist did
+      not look at values and did not check whether they coincide with the 2014 break.'
+    - Rows with a non-numeric net equity or net long-term debt cell are skipped, not
+      filled; one value per week, none on other sessions.
+    forward_source: same CSV (https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv)
+      refetched weekly after the Thursday 08:50 JST release; e-Stat 00350505 as cross-check;
+      MoF release schedule page for dates
+    calendar: XNYS
+    fields:
+    - out_equity
+    - out_ltdebt
+    location: LAB_HOME/data/mof_japan_its_weekly_1d
+    cost_model: null

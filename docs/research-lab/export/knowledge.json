@@ -3274,5 +3274,41 @@
   "actor": "librarian",
   "message_id": 1833,
   "ts": "2026-12-01T02:07:03.812920+00:00"
+ },
+ {
+  "id": "K-0274",
+  "kind": "market",
+  "title": "Stablecoin supply shocks do not re-order the crypto cross-section; the aggregate filter was a cannot-tell",
+  "statement": "K-0179 left stablecoin data as the untested channel into the crypto cross-section. H-0230 used issuer-level mint and burn shocks of fiat-backed stablecoins in a learned sort of liquid spot coins on beta and liquidity, with a week-long hold. Picks lagged peers and the same-coin shifted-date placebo, gross was under cost, short horizons were negative with no build, and both blocks with events were wrong-signed. The earlier on/off filter on DefiLlama totals (H-0005) was a cannot-tell: that series is recomputed (K-0002) and the basket was confounded. Reading: no sign that new dollars reach less liquid coins with a lag a next-open taker can use. Caveats: one boom-and-bust window (K-0006); USDT and non-Ethereum issues missing; mint versus burn and ridge control not reported. Untested: a BTC-only time-series switch with an always-invested control. Low prior for another cross-sectional stablecoin card.",
+  "evidence": "[\"H-0230\",\"H-0005\",\"H-0130\",\"K-0179\",\"K-0002\",\"K-0006\",\"K-0128\",\"K-0196\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1842,
+  "ts": "2026-12-01T04:36:31.133539+00:00"
+ },
+ {
+  "id": "K-0275",
+  "kind": "market",
+  "title": "Equity performance gaps into G10 currency trusts: the month-end pass does not extend to ordinary weeks",
+  "statement": "Two designs read the Hau-Rey rebalancing channel from equity-market gaps (home market against the US) into six currency trusts. The month-end fix window (H-0044) passed the event study narrowly, with a book that lost. The same gap in ordinary weeks outside the fix window (H-0231) did not: the average was slightly wrong-signed, inside the same-trust placebo cloud, below cost, with no positive third, and the longer horizons leaned further the wrong way, the shape of momentum or drift. The placebo bar lay under cost, so the test had power. Reading, inferred: whatever H-0044 caught was specific to the fix window or luck, and no gradual rebalancing concession is visible in daily trust bars. Caveats: the extremes tend to pick commodity currencies against safe havens, so a risk-on/risk-off confound (K-0074) remains; intraday fix data is not loadable. A further equity-gap-to-FX card on daily trusts has a low prior unless it changes the information source (hedge ratios, fund flows) or the data frequency.",
+  "evidence": "[\"H-0231\",\"H-0044\",\"K-0097\",\"K-0074\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1847,
+  "ts": "2026-12-01T06:06:36.308782+00:00"
+ },
+ {
+  "id": "K-0276",
+  "kind": "market",
+  "title": "Flow pressure into G10 currency trusts: measured Japanese flows are a near miss",
+  "statement": "K-0275 left hedge ratios and fund flows as the information source that might change the verdict on equity-gap-to-FX cards. Measured cross-border flow arrived with H-0232: weekly Japanese residents' outward securities purchases, extremes taken against their own history, traded as the yen against five other currency trusts for a week. It was right-signed, near but under the same-trust placebo bar, gross about equal to cost, the latest third wrong-signed, and the shape was slow rather than a reaction in the first session. So the channel is not empty the way the ordinary-week equity-gap card was (H-0231), nor confirmed. Together with the month-end pass that did not extend (H-0044) the reading is that daily trusts show at most a small, slowly building and decaying flow effect. Caveats: the yen is a safe-haven currency whose weekly moves follow global risk, a confound (K-0074) never separated, and the side split and flow vintages were not reported. A further flow-to-FX card on daily trusts has a low prior unless it separates safe-haven moves, uses another measured flow, or argues a longer hold.",
+  "evidence": "[\"H-0232\",\"H-0231\",\"H-0044\",\"K-0275\",\"K-0074\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": "K-0275",
+  "actor": "librarian",
+  "message_id": 1858,
+  "ts": "2026-12-02T02:06:46.862205+00:00"
  }
 ]
