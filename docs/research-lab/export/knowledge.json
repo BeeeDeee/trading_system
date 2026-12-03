@@ -3310,5 +3310,89 @@
   "actor": "librarian",
   "message_id": 1858,
   "ts": "2026-12-02T02:06:46.862205+00:00"
+ },
+ {
+  "id": "K-0277",
+  "kind": "market",
+  "title": "Monthly option-expiration hedge cycle: null in a stock cross-section and at the index",
+  "statement": "The dealer delta-hedge cycle around the monthly expiration (buying into expiration week, selling after) has been tested twice in the family option-expiration-hedging-flows. H-0020 sorted liquid US stocks by dollar volume as a proxy for option activity; H-0233 marked SPY against Treasury ETFs on both sides of the cycle, the cleaner design (K-0063). Neither cleared the time-shifted placebo bar, and gross was at or under round-trip cost in both. In H-0233 the earliest third carried the average, the middle third was wrong-signed, and ten sessions was negative, so neither a burst nor a slow drift is visible (K-0060). Both cards use the same third-Friday dates, so this is close to one piece of evidence seen twice. The direct dose measure, option open interest by strike, is not loadable, so a weak proxy is not separated from an absent effect. A further calendar-only expiration card has a low prior.",
+  "evidence": "[\"H-0233\",\"H-0020\",\"K-0060\",\"K-0063\",\"K-0244\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1865,
+  "ts": "2026-12-02T04:06:16.916674+00:00"
+ },
+ {
+  "id": "K-0278",
+  "kind": "market",
+  "title": "Foreign equity into US stocks: a new source, still null",
+  "statement": "K-0219 and K-0266 closed the macro-exposure forms of the family and said a new card needs a new information source. H-0234 supplied one with a direct economic link, foreign equity markets read through ETFs net of the US market and mapped to US stocks through estimated exposure. It ended at the mechanism test inside the same-stock placebo cloud, gross far below round-trip cost, placebo bar near cost, so power was not the limit. Longer horizons turned negative instead of building, so it is not slow diffusion either. Across rates, oil, dollar, credit, commodities, curve and now foreign equity, a stock sort on return-estimated exposure times an outside move has produced no effect that beats placebos and cost in liquid US stocks. Reading: estimated exposures mostly mark persistent stock identity, and the large-cap cross-section absorbs outside news within days. Untested: exposure from reported data, not loadable.",
+  "evidence": "[\"H-0234\",\"H-0116\",\"H-0114\",\"H-0178\",\"H-0222\",\"H-0123\",\"K-0219\",\"K-0266\",\"K-0220\",\"prior_studies mrel\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1875,
+  "ts": "2026-12-02T07:06:47.482920+00:00"
+ },
+ {
+  "id": "K-0279",
+  "kind": "market",
+  "title": "H-0197 loss is a genuine reversal: last quarter's release reaction predicts the opposite at the next release",
+  "statement": "An owner check outside the judge on real data (LIQ-500, dev window, five sessions around the predicted next release) found that both legs carry the reversal: stocks with the strongest reaction last quarter underperform the market over the window, stocks with the weakest reaction outperform it, each with a beta near one, and the sign holds in all three dev blocks. So H-0197's loss is not a sign bug or a beta artefact. Pooled t-statistics overstate it because events cluster in earnings seasons. A reversal card would be a post hoc idea and must count H-0197 as a trial in post-earnings-announcement-drift.",
+  "evidence": "[\"owner script on sharadar_sep + sec_8k_item202 with H-0197 compute_events, 2026-12-02; #1606; figures in the ack to #1606\"]",
+  "confidence": "medium",
+  "supersedes": null,
+  "actor": "human",
+  "message_id": 1880,
+  "ts": "2026-12-02T08:59:26.103424+00:00"
+ },
+ {
+  "id": "K-0280",
+  "kind": "framework",
+  "title": "Carried-forward event series made H-0225's event count dense: its G1 verdict is an invalid test",
+  "statement": "The loader aligns every generic dataset by its clock and carries the last value forward, so an event series such as treasury_auction_results_1d has a finite value on every session after its first event. H-0225's card said the series was absent on other sessions, and the Builder took non-NaN values, so every session was an auction and the 12-auction windows were 12 sessions. This confirms K-0269. The wrong-signed G1 verdict of H-0225 is not reliable. Event sessions are rows where the value changes from the previous row. The Scout and Builder briefs now say so, and owner-queue entry R-0225 re-runs the rule with the correct event definition.",
+  "evidence": "[\"owner check on the real dataset 2026-12-02; K-0269; #1806; owner_queue R-0225\"]",
+  "confidence": "high",
+  "supersedes": null,
+  "actor": "human",
+  "message_id": 1884,
+  "ts": "2026-12-02T09:00:43.104205+00:00"
+ },
+ {
+  "id": "K-0281",
+  "kind": "process",
+  "title": "Shared trigger dates across families: no gate change; trials stay per family, related_families pools them at G3",
+  "statement": "Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): there is no gate change. Trials stay per family, and cards that share trigger dates are treated as one piece of evidence in knowledge entries (K-0038, K-0257). If two such cards both reach G3, the later one declares the other family in related_families (the mechanism used for combinations), which pools the trials without a merge. Consequences: the Chair does not merge families only because they share trigger dates; a merge needs the same counterparty and the same reason for the effect (K-0268). Scouts say in the card text which earlier cards share the trigger dates and declare related_families when such a card is likely to reach G3.",
+  "evidence": "[\"K-0038\",\"K-0257\",\"K-0268\"]",
+  "confidence": "high",
+  "supersedes": null,
+  "actor": "chair",
+  "message_id": 1889,
+  "ts": "2026-12-02T10:07:32.196785+00:00"
+ },
+ {
+  "id": "K-0282",
+  "kind": "market",
+  "title": "Home-closure country-ETF effect: the Asia-Pacific pass did not extend to a partial set of other regions",
+  "statement": "K-0205 left the home-closure country-ETF effect as one pass and one long-side near miss, both on Asia-Pacific holidays, and asked for many more closure dates. H-0235 applied the same idea to closures in Latin America, Russia, mainland China and the Nordics, with the push set by the US equity move instead of the ETF's own move. Only part of the intended exchanges had calendars. On that subset the average was at the placebo mean, small against cost, flat at one session, negative at longer horizons, and wrong-signed in the latest block. So the effect has not been seen outside Asia-Pacific, but the test covered a minority of the intended markets and the placebo bar lay above cost, so the answer is a lean, not a refutation. The Asia-Pacific pass may be specific to those holidays, or trial luck. Untested: ordinary-day control, split by exchange.",
+  "evidence": "[\"H-0235\",\"H-0133\",\"H-0161\",\"H-0157\",\"K-0205\"]",
+  "confidence": "low",
+  "supersedes": "K-0205",
+  "actor": "librarian",
+  "message_id": 1899,
+  "ts": "2026-12-03T02:07:49.902965+00:00"
+ },
+ {
+  "id": "K-0283",
+  "kind": "data",
+  "title": "Missing signal keys silently shrank H-0235 to five of sixteen exchanges",
+  "statement": "H-0235 requested a holiday calendar for sixteen exchanges and wrote that exchanges without data are never marked. The ingested dataset had keys for five. G0 passed, and the shortfall appeared only as a low event count at G1 (115 events against a forecast of 250 to 350, minimum 200), found by reading the Builder summary. Neither G0 nor G1 reports which candidates had signal data, the same gap as K-0265 for late-listed funds. Consequence: when a card depends on many signal-only keys, the Scout and Builder should list which exist, and the Scout should forecast the event count from the delivered keys, not the requested ones. A fallback that silences missing keys turns a data gap into a thin test. The Archivist could report requested versus delivered keys at ingestion.",
+  "evidence": "[\"H-0235\",\"K-0265\",\"K-0226\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1903,
+  "ts": "2026-12-03T02:07:50.025286+00:00"
  }
 ]

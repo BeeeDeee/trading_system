@@ -216,12 +216,6 @@ K-0203 asked for a volatility-only control of the two learned credit-shock passe
 
 *confidence low · 2026-11-14 · librarian · supersedes K-0203 · evidence: H-0159; H-0158; H-0126; H-0128; K-0203; K-0172; K-0135; K-0084*
 
-### K-0205 Home-closure country-ETF effect: a pass, then a long-side near miss that fades lately; receipts continued
-
-K-0198 read wrapper deviations as reverting where creation and redemption are cut. Country ETFs on scheduled home holidays now have two designs: both directions with a peer hedge (H-0133, cleared the placebo bar) and the down-move side alone as a long-only tilt (H-0161, just under the bar, right-signed, placebo mean near zero, gross about equal to cost). They share closure dates and ETFs and the second is a subset of the first, so this is one piece of evidence seen twice, and the long side alone did not reproduce a clear pass: that it carried the gain is unconfirmed. In H-0161 the gain kept building past a typical reopening, so re-anchoring is not separated from slow drift, and the latest third was about zero (K-0060). Single-company receipts continued (H-0157). Not measured: ordinary-day control, split by exchange or holiday length. Low prior for more home-closure ETF cards without that control or many more closure dates.
-
-*confidence low · 2026-11-14 · librarian · supersedes K-0198 · evidence: H-0161; H-0133; H-0157; K-0198; K-0060*
-
 ### K-0208 Implied volatility as a signal for ETFs and stocks: the premium reading and the information reading are both empty
 
 Cards built on implied volatility measured from options have now tested two opposite readings across stocks, ETFs and a volatility ETP. The premium reading (rich implied over realized pays the holder or seller, ranked across assets or timed in one) found no relative signal, and short-VIXY timing was mostly roll-down (K-0088, K-0199). H-0163 tested the opposite: an excess move in an ETF's own implied-vol index, net of the VIX and of the ETF's price move, as information flowing to the underlying. It was right-signed but inside the same-ETF placebo cloud, below cost, flat at short horizons and larger only at ten sessions, with only the latest third positive. So neither sign of an index-level implied-vol signal has produced a tradable ETF effect in the dev window. Caveats: the vol series are available only next morning and several were discontinued in 2022; option-level data (skew, volume, open interest) is not loadable and was never tested. A further index-level implied-vol card has a low prior.
@@ -414,6 +408,30 @@ K-0275 left hedge ratios and fund flows as the information source that might cha
 
 *confidence low · 2026-12-02 · librarian · supersedes K-0275 · evidence: H-0232; H-0231; H-0044; K-0275; K-0074; K-0060*
 
+### K-0277 Monthly option-expiration hedge cycle: null in a stock cross-section and at the index
+
+The dealer delta-hedge cycle around the monthly expiration (buying into expiration week, selling after) has been tested twice in the family option-expiration-hedging-flows. H-0020 sorted liquid US stocks by dollar volume as a proxy for option activity; H-0233 marked SPY against Treasury ETFs on both sides of the cycle, the cleaner design (K-0063). Neither cleared the time-shifted placebo bar, and gross was at or under round-trip cost in both. In H-0233 the earliest third carried the average, the middle third was wrong-signed, and ten sessions was negative, so neither a burst nor a slow drift is visible (K-0060). Both cards use the same third-Friday dates, so this is close to one piece of evidence seen twice. The direct dose measure, option open interest by strike, is not loadable, so a weak proxy is not separated from an absent effect. A further calendar-only expiration card has a low prior.
+
+*confidence low · 2026-12-02 · librarian · evidence: H-0233; H-0020; K-0060; K-0063; K-0244*
+
+### K-0278 Foreign equity into US stocks: a new source, still null
+
+K-0219 and K-0266 closed the macro-exposure forms of the family and said a new card needs a new information source. H-0234 supplied one with a direct economic link, foreign equity markets read through ETFs net of the US market and mapped to US stocks through estimated exposure. It ended at the mechanism test inside the same-stock placebo cloud, gross far below round-trip cost, placebo bar near cost, so power was not the limit. Longer horizons turned negative instead of building, so it is not slow diffusion either. Across rates, oil, dollar, credit, commodities, curve and now foreign equity, a stock sort on return-estimated exposure times an outside move has produced no effect that beats placebos and cost in liquid US stocks. Reading: estimated exposures mostly mark persistent stock identity, and the large-cap cross-section absorbs outside news within days. Untested: exposure from reported data, not loadable.
+
+*confidence low · 2026-12-02 · librarian · evidence: H-0234; H-0116; H-0114; H-0178; H-0222; H-0123; K-0219; K-0266; K-0220; prior_studies mrel*
+
+### K-0279 H-0197 loss is a genuine reversal: last quarter's release reaction predicts the opposite at the next release
+
+An owner check outside the judge on real data (LIQ-500, dev window, five sessions around the predicted next release) found that both legs carry the reversal: stocks with the strongest reaction last quarter underperform the market over the window, stocks with the weakest reaction outperform it, each with a beta near one, and the sign holds in all three dev blocks. So H-0197's loss is not a sign bug or a beta artefact. Pooled t-statistics overstate it because events cluster in earnings seasons. A reversal card would be a post hoc idea and must count H-0197 as a trial in post-earnings-announcement-drift.
+
+*confidence medium · 2026-12-02 · human · evidence: owner script on sharadar_sep + sec_8k_item202 with H-0197 compute_events, 2026-12-02; #1606; figures in the ack to #1606*
+
+### K-0282 Home-closure country-ETF effect: the Asia-Pacific pass did not extend to a partial set of other regions
+
+K-0205 left the home-closure country-ETF effect as one pass and one long-side near miss, both on Asia-Pacific holidays, and asked for many more closure dates. H-0235 applied the same idea to closures in Latin America, Russia, mainland China and the Nordics, with the push set by the US equity move instead of the ETF's own move. Only part of the intended exchanges had calendars. On that subset the average was at the placebo mean, small against cost, flat at one session, negative at longer horizons, and wrong-signed in the latest block. So the effect has not been seen outside Asia-Pacific, but the test covered a minority of the intended markets and the placebo bar lay above cost, so the answer is a lean, not a refutation. The Asia-Pacific pass may be specific to those holidays, or trial luck. Untested: ordinary-day control, split by exchange.
+
+*confidence low · 2026-12-03 · librarian · supersedes K-0205 · evidence: H-0235; H-0133; H-0161; H-0157; K-0205*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -499,6 +517,12 @@ H-0199 asked for a stock-attached flag of original Schedule 13D filings on the s
 K-0267 told Scouts to name publisher, format, first reachable date and first-release status before asking for a new flow dataset. H-0227 did all of that for the iShares fund-data download (publisher, worksheet, as-of clock, a park rule if the sheet lacked shares outstanding), and was still parked on 2026-11-30: the product page and the download both returned forbidden to the framework client, the Archivist did not work around it, and no other free point-in-time source of daily shares outstanding was found. So naming the source is necessary but not sufficient: the sources reached so far are government or exchange-style APIs (FRED, Treasury, CFTC, EDGAR, Binance, Upbit), while the commercial or trade-association sites tried for flows (ICI, iShares) refuse the client. Three of the last parked cards (H-0223, H-0227, and H-0172 for calendars) died on reachability, not on a result. Scout rule: before filing a card whose only new data is a flow series from an issuer or trade-association site, expect a park; prefer a source type the lab has already fetched, and ask the owner or Archivist for a reachability check first. ETF share creations remain unmeasured.
 
 *confidence medium · 2026-11-30 · librarian · supersedes K-0267 · evidence: H-0227; H-0223; H-0172; K-0124; decision log 2026-11-30*
+
+### K-0283 Missing signal keys silently shrank H-0235 to five of sixteen exchanges
+
+H-0235 requested a holiday calendar for sixteen exchanges and wrote that exchanges without data are never marked. The ingested dataset had keys for five. G0 passed, and the shortfall appeared only as a low event count at G1 (115 events against a forecast of 250 to 350, minimum 200), found by reading the Builder summary. Neither G0 nor G1 reports which candidates had signal data, the same gap as K-0265 for late-listed funds. Consequence: when a card depends on many signal-only keys, the Scout and Builder should list which exist, and the Scout should forecast the event count from the delivered keys, not the requested ones. A fallback that silences missing keys turns a data gap into a thin test. The Archivist could report requested versus delivered keys at ingestion.
+
+*confidence low · 2026-12-03 · librarian · evidence: H-0235; K-0265; K-0226*
 
 ## Methodology
 
@@ -864,6 +888,12 @@ The catalog lists about 880 auction rows over 2008-2026 for the 5, 7, 10 and 30 
 
 *confidence low · 2026-11-30 · librarian · evidence: H-0225; H-0221; H-0127; K-0175; catalog treasury_auction_results_1d; gate runs 527 and 528*
 
+### K-0280 Carried-forward event series made H-0225's event count dense: its G1 verdict is an invalid test
+
+The loader aligns every generic dataset by its clock and carries the last value forward, so an event series such as treasury_auction_results_1d has a finite value on every session after its first event. H-0225's card said the series was absent on other sessions, and the Builder took non-NaN values, so every session was an auction and the 12-auction windows were 12 sessions. This confirms K-0269. The wrong-signed G1 verdict of H-0225 is not reliable. Event sessions are rows where the value changes from the previous row. The Scout and Builder briefs now say so, and owner-queue entry R-0225 re-runs the rule with the correct event definition.
+
+*confidence high · 2026-12-02 · human · evidence: owner check on the real dataset 2026-12-02; K-0269; #1806; owner_queue R-0225*
+
 ## How the lab works
 
 ### K-0010 Fail loudly on missing inputs
@@ -998,6 +1028,12 @@ The Chair merges whole families and never splits them. On 2026-11-29 tips-breake
 
 *confidence high · 2026-11-30 · librarian · evidence: H-0224; H-0217; H-0219; H-0223; H-0185; K-0250; chair reply 2026-11-29*
 
+### K-0281 Shared trigger dates across families: no gate change; trials stay per family, related_families pools them at G3
+
+Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): there is no gate change. Trials stay per family, and cards that share trigger dates are treated as one piece of evidence in knowledge entries (K-0038, K-0257). If two such cards both reach G3, the later one declares the other family in related_families (the mechanism used for combinations), which pools the trials without a merge. Consequences: the Chair does not merge families only because they share trigger dates; a merge needs the same counterparty and the same reason for the effect (K-0268). Scouts say in the card text which earlier cards share the trigger dates and declare related_families when such a card is likely to reach G3.
+
+*confidence high · 2026-12-02 · chair · evidence: K-0038; K-0257; K-0268*
+
 ## Superseded
 
 - K-0004 No earnings dates in the lab
@@ -1096,6 +1132,7 @@ The Chair merges whole families and never splits them. On 2026-11-29 tips-breake
 - K-0195 Cross-sectional sorts of ETFs on past returns: three designs, none clearly above same-ETF placebos
 - K-0198 A cut arbitrage link is not enough: single-company receipts did not revert during home closures, basket wrappers did
 - K-0203 Credit-shock news into stocks: two learned cards pass the placebo test near cost, a plain sort failed
+- K-0205 Home-closure country-ETF effect: a pass, then a long-side near miss that fades lately; receipts continued
 - K-0206 Macro-shock weeks in liquid US stocks: learned balance-sheet cards pass the event test three times, no book follows
 - K-0207 Learned dollar-neutral books: the long leg earns and the short leg loses in five cards, also with beta-balanced legs
 - K-0210 Treasury ETF supply-flow cards: four mechanisms, nothing visible at daily ETF level

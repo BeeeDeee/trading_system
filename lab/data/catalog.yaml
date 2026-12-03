@@ -1877,3 +1877,78 @@ datasets:
     - out_ltdebt
     location: LAB_HOME/data/mof_japan_its_weekly_1d
     cost_model: null
+
+  - id: exchange_holidays_row_1d
+    loader: generic
+    asset_class: macro
+    instruments: 'Scheduled full-day holiday calendar of 5 non-Asia-Pacific stock exchanges
+      aligned to XNYS sessions (signal only, not tradable). Keys per XNYS session d
+      and exchange MIC X (BVMF Brazil, XLIM Lima, XSHG Shanghai, XCSE Copenhagen, MISX
+      Moscow): X.closed_next = 1 if X has no regular session on any local calendar date
+      strictly after d up to and including the date of the next XNYS session, else 0;
+      X.anchored = 1 if X had a regular session on any local date strictly after the
+      previous XNYS session''s date up to and including d, else 0. Weekends (Sat/Sun)
+      are never sessions; half-day sessions count as sessions. Same definitions as exchange_holidays_1d.'
+    frequency: 1d
+    range:
+    - '2001-01-02'
+    - '2026-11-30'
+    clock: us_close
+    source: open-source exchange_calendars library (Apache-2.0, github.com/gerrymanoim/exchange_calendars),
+      session lists tests/resources/<name>.csv (bvmf, xlim, xshg, xcse, xmos=Moscow)
+      fetched from raw.githubusercontent.com (free, public, no key); these encode each
+      exchange's published holiday schedule. XNYS sessions are computed in the fetcher
+      by rule (and checked against the library's xnys.csv up to its end, 2023-01-13;
+      the fetch fails on any difference). Derived by the fetcher.
+    quality: 'lab ingest 2026-12-02: 62624 rows, 10 series, see LAB_HOME/data/exchange_holidays_row_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - 'Derived calendar, not exchange notices: sessions come from the library''s holiday
+      lists as of its current master, i.e. compiled after the fact from exchange announcements.
+      Not cross-checked day by day against each exchange''s own notices (the Archivist
+      is data-blind and only checked counts and ranges). A wrong or missing holiday
+      flips closed_next on the day before and anchored on the day itself.'
+    - 'Short-notice and unscheduled closures: the flags assume every closure was known
+      at the US close of the day before. True for fixed annual holidays, but special
+      closures (China holiday bridging fixed by the State Council usually weeks ahead;
+      mourning days, the Moscow Exchange suspension of trading in 2022-02/03 if encoded,
+      election days, extra bridge days) were announced late or not at all, and appear
+      as if scheduled. Whether the library encodes any unscheduled closure is not checked;
+      those not encoded show as sessions.'
+    - 'Chinese make-up working Saturdays (and other weekend sessions) are ignored: weekends
+      are never sessions, as the request specifies.'
+    - XNYS calendar after 2023-01-13 is computed by rule in the fetcher (the library
+      file ends there; special closure 2025-01-09 is coded, Juneteenth from 2022); identical
+      to the library's XNYS file for 2000-12..2023-01-13 (enforced). A later unscheduled
+      XNYS closure the rule does not know would misalign the rows around it.
+    - 'Coverage is cut per exchange at the library''s own session file range (last row:
+      BVMF 2026-07-01, XSHG 2026-11-30, XLIM 2025-12-30, XCSE 2025-02-11, MISX 2024-12-27),
+      so a key has no rows after its source ends (not filled).'
+    - 'Exchanges left out because the library file ends before the 2021-01-01 holdout
+      (no holdout or forward data): XBUE (ends 2020-12-16), XIST (2020-09-30), XWAR
+      (2020-09-23), ASEX/XATH (2020-09-25), XOSL (2019-10-23); XTAE file starts only
+      2019-01-01, XSAU 2021-01-03 and XDFM 2022-01-03 (no 2007-2020 dev history); DSMD
+      (Doha), XCAI (Cairo) and XSTC (Ho Chi Minh) are not in the library. The strategy
+      treats a missing MIC as never closed, so ARGT, TUR, EIS, EPOL, GREK, NORW, KSA,
+      QAT, UAE, EGPT and VNM are never marked.'
+    - Both series are 0/1 flags on a calendar that repeats each year, so they are constant
+      over long stretches; the Lima and Moscow lists are the least checked.
+    forward_source: 'same library: tests/resources/<name>.csv from the exchange_calendars
+      repository (refreshed only when the library is updated), or the library itself
+      (pip) for later dates; exchange holiday notices (B3, BVL, SSE, Nasdaq Copenhagen,
+      Moscow Exchange) for cross-checks. The XNYS rule calendar in the fetcher needs
+      its end constant extended.'
+    calendar: XNYS
+    fields:
+    - BVMF.anchored
+    - BVMF.closed_next
+    - MISX.anchored
+    - MISX.closed_next
+    - XCSE.anchored
+    - XCSE.closed_next
+    - XLIM.anchored
+    - XLIM.closed_next
+    - XSHG.anchored
+    - XSHG.closed_next
+    location: LAB_HOME/data/exchange_holidays_row_1d
+    cost_model: null

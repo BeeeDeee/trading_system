@@ -153,7 +153,10 @@ notes: 'Brief fit. The brief asked for a cross-asset signal with a 1-5 day hold.
   and later zero-day options dilute the monthly cycle, so the latest third is expected to be weakest (K-0060). Option
   open interest by strike, the direct dose measure, is not loadable. ETFs have no forward data, so G4 is the ceiling.
   The idea is published (2013, inside dev), hence the reference and the publication-decay criterion.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_placebo_percentile
 history:
 - ts: '2026-12-02T03:28:35.024155+00:00'
   version: 1
@@ -176,3 +179,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-02T03:38:38.079710+00:00'
+  version: 1
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 541, qlab)
+- ts: '2026-12-02T03:38:38.480337+00:00'
+  version: 1
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 542, qlab)

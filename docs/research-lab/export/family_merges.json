@@ -158,5 +158,13 @@
   "reason": "Reply to question 1859. Same mechanism as the rebalancing-flow-pressure cards H-0044 and H-0231 (that name is now merged into turn-of-month-flows, which is the canonical target): cross-border portfolio flows move G10 currencies, tested on the same six currency trusts with a five-session hold. Counterparty and reason for the effect are the same, and only the flow measure changed, from flows inferred from equity gaps to measured Japanese MoF flows. The source family holds one card (H-0232), so the merge moves nothing unrelated and adds one trial to the target. Merging only makes the penalty stricter, so I am merging rather than risk hiding H-0044 and H-0231 behind a new family name (K-0268). The target family also holds month-end and 60/40 cards that are a different mechanism. This merge is for the flow-to-FX claim only and is not a ruling that those cards test the same thing.",
   "message_id": 1860,
   "ts": "2026-12-02T02:35:56.935400+00:00"
+ },
+ {
+  "from_family": "dealer-balance-sheet-capacity",
+  "into_family": "treasury-auction-supply-concession",
+  "actor": "chair",
+  "reason": "Same counterparty and same reason: primary dealers who must absorb Treasury coupon-auction supply and are compensated for inventory and balance-sheet cost. H-0225 (dealer takedown overload spilling into credit) and H-0221 (dealer-inventory concession, already filed under treasury-auction-supply-concession) use the same dealer_share signal from treasury_auction_results_1d on the same auction dates, and H-0038 is the same supply-absorption concession seen before and after the auction. Only the traded instrument differs (credit ETFs versus Treasury ETFs). This is not a merge on shared trigger dates alone (K-0257): the counterparty and the transmission reason are the same. Only H-0225 (1 trial) moves, so the stricter penalty is small and falls on a family whose H-0225 verdict is already being re-run (K-0280).",
+  "message_id": 1888,
+  "ts": "2026-12-02T10:07:32.189972+00:00"
  }
 ]

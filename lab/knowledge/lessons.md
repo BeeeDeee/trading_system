@@ -1973,6 +1973,15 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - open questions: Not reported: risk-off against risk-on split, leg split, and duration-matched peers (K-0263). A different card needs direct bond-fund flow or redemption data, or a trigger from the credit market itself, not an equity-volatility trigger, and a hold of weeks if the slow build is the idea.
 - related: H-0217, H-0080, H-0041, H-0070, H-0168, H-0165
 
+## H-0221 – Dealer-inventory concession at Treasury auctions - long (short) IEF+TLT 3 sessions after a 5y-30y auction with unusually high (low) primary-dealer takedown
+
+- family: `treasury-auction-supply-concession` · mechanism: liquidity_provision · instruments: IEF and TLT against short-Treasury ETF peers after 5y to 30y Treasury auctions with high or low dealer takedown
+- outcome: parked at the data stage, never run: the period starts before the auction-results dataset does; refile with the later start
+- lesson: No verdict on the idea. The card asked for dealer-share data from 2007, but the dataset begins in 2008, so it never reached G0. More important for the refile: the loader carries event series forward, so the value is finite on every session after the first auction. An event must be a row where the value changes, and the 12-auction baseline must count auctions, not sessions. H-0225 used the same dealer-share dates and was run the wrong way, so its rejection is an invalid test (K-0280), not evidence for or against dealer takedown.
+- avoid: Do not state 'absent on sessions without an auction, never filled' as if the loader did it: write the event as the session where the value changes. Do not use the H-0225 result as a prior against this card, or as support. Do not tune z_cut or hold_days before the first valid run.
+- open questions: Whether a dealer-heavy minus dealer-light contrast in IEF and TLT shows a concession at all once events are real auction sessions. H-0127 (plain auction calendar) was a measured negative, so the contrast is the only new part. Check the G0 event count against the auction calendar before reading any G1 number.
+- related: H-0225, H-0127, H-0038, H-0048
+
 ## H-0222 – Linear balance-sheet pass-through of credit, curve and rate news - LIQ-500 long-only, ridge on exposure x shock, shock-week top fifth over EW core, 5 days
 
 - family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: liquid US stocks, long-only tilt on an equal-weight core, in credit, curve and short-rate shock weeks
@@ -2071,3 +2080,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not retune the tail fraction, lookback or hold to lift the percentile over the bar: that is a second trial of one claim. Do not cite this as confirmation of a flow channel into FX, and do not add the other outward flow keys or inward flows as a variant on the same dates.
 - open questions: Untested: the side split (equity repatriation against purchases), a control for yen safe-haven moves on global risk days (K-0074), a longer hold argued from the slow build, and first-release versus revised flow vintages, since the weekly figures were taken as served today. Hedge ratios or daily flow data would be a different information source.
 - related: H-0231, H-0044, H-0051, H-0057, H-0062, H-0070
+
+## H-0233 – Index-option expiration hedge cycle into stocks vs Treasuries - 60/40 SPY/IEF book overweight SPY in the 5 sessions up to the monthly expiration, underweight in the 5 sessions after
+
+- family: `option-expiration-hedging-flows` · mechanism: flow_structural · instruments: SPY against Treasury ETFs (IEF traded; TLT, SHY, IEI as unmarked peers), calendar tilt of a stock-bond core around the monthly index-option expiration, 2002-2020
+- outcome: rejected at G1: positive pooled average, but well under the placebo percentile bar and just under round-trip cost; no book run
+- lesson: The index-level dealer-hedge cycle did not show in SPY against Treasuries. With both sides of the cycle marked (placebo mean near zero, equity premium cancelled), the average was slightly positive but inside the placebo cloud and below cost. The earliest third carried it, the middle third was wrong-signed, the latest barely positive; short horizons leaned right and ten sessions was negative, so it is not slow drift either. With H-0020 the claim is null in two cross-sections (a stock liquidity proxy, now the index). The placebo bar was above cost, so only an effect larger than the card forecast could have shown.
+- avoid: Do not retry the third-Friday calendar with another window length, tilt size, peer set or instrument pair (grid neighbors are not new evidence), and do not split the two events or the thirds after the fact. Do not refile it as an index-futures or QQQ variant of the same dates.
+- open questions: Only option open interest or dealer gamma by strike (not loadable) would separate heavy from light positioning months. Side split not reported; the Builder approximated holiday months.
+- related: H-0020, H-0045, H-0042
+
+## H-0234 – Foreign-market news not yet in US multinationals, learned - LIQ-500 beta-balanced weekly, LightGBM on foreign-equity exposure x foreign-specific ETF moves vs own response, hold 5 days
+
+- family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: LIQ-500 US stocks, weekly beta-balanced long/short; SPY, EFA, EEM as signal only
+- outcome: rejected at G1 mechanism test: entrants' abnormal return was inside the placebo cloud and gross was a small fraction of cost; strategy not run
+- lesson: Foreign equity markets (EFA, EEM net of SPY) mapped to stocks through return-estimated exposures showed no foreign-news catch-up in large caps over a week. Power was not the limit: events were abundant and the placebo bar was near cost. The average was right-signed only at the shortest horizon and turned negative at ten and twenty sessions, the opposite of the slow diffusion the card cites. The thirds disagreed in sign and the latest was positive, so this is not the usual late decay. Estimated exposures are noisy and partly persistent identity (K-0219).
+- avoid: Do not refile a weekly stock sort on return-estimated exposure to an outside market or factor with only a new ETF or shock changed: foreign equity is the family's latest new source and it is null. Do not move to a monthly hold just to match the paper; the longer horizons here were negative.
+- open questions: Untested: exposure from reported foreign sales (not loadable), timing at stale foreign closes, the gbm-vs-ridge control and the opposed-vs-flat entrant split (not run, G1 stopped first), less covered stocks.
+- related: H-0116, H-0114, H-0178, H-0123, H-0013, H-0222
+
+## H-0235 – US-move overreaction in country ETFs during multi-session home closures outside Asia-Pacific - fade the SPY move in the closed-home ETF vs open-home peers until reopening
+
+- family: `etf-premium-arbitrage` · mechanism: flow_structural · instruments: US-listed country ETFs with home exchange shut, against open-market European and Canadian ETFs, fading the SPY move
+- outcome: rejected at G1: too few events; the placebo percentile and cost check also failed; strategy never ran
+- lesson: Only a minority of the intended closures could be tested. The holiday dataset carried a calendar for five of the sixteen candidate exchanges; the card's fallback treated a missing exchange as never closed, so eleven ETFs were silently never marked and the event count fell far under the forecast and under the gate minimum. On those events the two-session average sat at the placebo mean, was flat at one session and negative at longer horizons, and the latest and largest block was wrong-signed. The placebo bar lay above cost, so a cost-sized effect was invisible, but the point estimate was far below cost. No support for a US-move overreaction in closed-home ETFs outside Asia-Pacific.
+- avoid: Do not refile with another k_sigma, max_hold or the same five exchanges: grid neighbours are the same events. Do not write a fallback that turns a missing calendar into silence; a card that depends on many markets must list which have data. Do not read this as a refutation of the Asia-Pacific pass in H-0133.
+- open questions: Untested: the eleven exchanges without a calendar (Turkey, Israel, Greece, Poland, Gulf, Egypt, Vietnam, Argentina, Norway), the ordinary-day control (same rule with the home market open) and a split by exchange and holiday length. A calendar built from rules with documented history, or a smaller list with data on every date, would be a different test.
+- related: H-0133, H-0161, H-0157, H-0037
+
+## H-0236 – Deep- vs thin-session price discovery - top-30 Binance perps, BTC-hedged weekly cohorts held 28 days, long deep-session minus thin-hour residual gainers, short the mirror
+
+- family: `session-price-discovery` · mechanism: liquidity_provision · instruments: top liquid Binance perps, BTC-hedged weekly cohorts held 28 days, long coins whose recent BTC-residual gain came in their deep session and short those whose gain came in thin hours
+- outcome: rejected at G1 on the mechanism test: positive 28-day average, gross above cost, but inside the same-date placebo cloud; the latest third was wrong-signed; strategy never ran
+- lesson: The deep-minus-thin session score gave a positive average that did not beat shifted dates. The bar lay several times above round-trip cost, so a cost-sized effect could not be seen: a cannot-tell more than a clean null. The shape fit the claim (slightly negative at one day, building out to the longest horizon), but the earliest third carried most of it, the middle third less, and the latest third, the 2022 bear market, was wrong-signed, which was the card's own kill condition. Weekly overlapping 28-day cohorts share returns, so independent evidence was a few dozen months, not the event count. The sign follows the single boom-and-bust cycle (K-0060, K-0229).
+- avoid: Do not refile with another lookback, leg fraction, session cut-off or horizon: neighbours are the same evidence. Do not read the build past the hold as support, since it never reached a tradable size against the placebo cloud. Do not add session features to another crypto sort as a rescue (H-0120).
+- open questions: Not separated: long leg from short leg, the deep and thin components on their own, and a plain BTC-residual return control. A history with more than one cycle would help, but a spot-coin sort risks the coin-identity trap of K-0196. Same information source as H-0120, at a slower horizon; that is now two cards on one hourly decomposition.
+- related: H-0120, H-0081, H-0145, H-0085
+
+## H-0237 – Commodity-currency news not yet in commodity prices - monthly long/short in four DB commodity ETFs on the AUD/CAD/NZD/NOK move over the DM majors net of each ETF's own move, 3-month cohorts
+
+- family: `commodity-currency-lead` · mechanism: cross_asset_information · instruments: four DB commodity ETFs, long or short monthly on commodity-currency moves net of each ETF's own move, three-month cohorts
+- outcome: rejected at G1 mechanism test: wrong-signed 60-session average, far under the placebo cloud, right-signed in one of three blocks
+- lesson: Commodity-currency news did not lead the commodity ETFs. The average was negative at every horizon from five to sixty sessions, the same-ETF placebo mean was positive, and only the latest third was right-signed, the reverse of the usual decay (K-0060). The placebo bar lay far above cost, so this is not a power problem. Note the score subtracts the ETF's own window return, so a wrong sign is also what own-trend continuation in these funds would produce; the test cannot separate the two. The published result concerns commodity price indices and futures, not ETFs with roll drag.
+- avoid: Do not flip the sign and refile: a mirror chosen from a wrong-signed result is a new trial. Do not retune lookback_days, z_entry or the currency basket; neighbours share the same four ETFs and dates. Do not refile as a commodity trend card without saying how the own-move subtraction differs.
+- open questions: Untested: the signal against futures-based or index series (not loadable), a single-commodity pair with an unmistakable link (oil and NOK, copper and CAD), and a version that does not residualise on the ETF's own move, which would need its own trend control.
+- related: H-0056, H-0179, H-0156, H-0051

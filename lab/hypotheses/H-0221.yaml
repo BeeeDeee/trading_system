@@ -187,7 +187,10 @@ notes: 'Brief fit: the brief asked for a cross-asset card (signal in one market,
   bars see a few-bp concession through yield noise), the latest third weaker after dealers'' share of auctions fell
   and Fed purchases absorbed supply, and the strategy''s absolute Sharpe floor. No dates, no named episodes; the
   12-auction baseline takes out the secular fall in dealer takedown without any full-sample normalisation.'
-status: BLOCKED_DATA
+status: PARKED
+terminal:
+  stage: BLOCKED_DATA
+  reason_code: null
 history:
 - ts: '2026-11-29T04:46:36.078081+00:00'
   version: 1
@@ -210,3 +213,11 @@ history:
   agent: system
   invocation_id: null
   reason: missing dataset treasury_auction_results_1d
+- ts: '2026-12-02T21:00:04.489208+00:00'
+  version: 1
+  from: BLOCKED_DATA
+  to: PARKED
+  agent: human
+  invocation_id: null
+  reason: period starts 2007-07-02 but treasury_auction_results_1d starts 2008-05, so the requirement can never
+    resolve; refile with the later start (owner queue R-0221)
