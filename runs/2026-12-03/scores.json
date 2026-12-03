@@ -1,0 +1,309 @@
+{
+ "claude_volne": {
+  "comment": "Nízká expozice (~30 %) kvůli medvědímu trendu a FOMC; držím relativně silné BNB/HYPE, menší BTC a defenzivní TRX, zbytek hotovost.",
+  "positions": [
+   {
+    "coin": "BNB",
+    "invalidation": "Pokles pod 530 USD nebo rel7 vůči BTC záporné.",
+    "reason": "Konzistentní relativní síla vůči BTC a blízko SMA20.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzavření pod 57 000 USD (prolomení červnového minima).",
+    "reason": "Přeprodaný (RSI 27) u cyklického minima, zvýšení sazeb už zaceněné – malá jádrová pozice.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Výrazný odchod tokenů z unlocku na burzy nebo pokles pod 58 USD.",
+    "reason": "Institucionální poptávka a relativní síla za týden; unlock historicky z většiny nevybrán.",
+    "weight_pct": 6.0
+   },
+   {
+    "coin": "TRX",
+    "invalidation": "Pokles pod 0,28 USD nebo negativní zpráva kolem Tronu/Justina Suna.",
+    "reason": "Nízká beta jako defenzivní složka, záporný funding a blízko 30d minima.",
+    "weight_pct": 6.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": -0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Relativně silný vůči BTC (rel7 +3,4, blízko SMA20), hard fork Jenner 8. 12. je rutinní a článek NYT o exekutivovi Binance zatím bez dopadu.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/bnb/latest-updates/",
+    "https://coinpaprika.com/news/binance-knew-year-executive-drug-transfers"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "jine",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Silný sestupný trend a odliv z ETF, ale RSI 27 u cyklického minima a zvýšení sazeb je už plně zaceněné.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814",
+    "https://finscans.com/news/2026/12/02/bitcoin-slips-to-59750-as-fed-and-ecb-prepare-for-rate-hikes",
+    "https://www.coindesk.com/markets/2026/11/20/bitcoin-plunges-below-usd59-000-as-rush-to-cash-puts-new-bear-market-lows-back-in-play"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Krátkodobě silnější než BTC (rel7 +5,6, na SMA20), ale velryby snižují pozice a objem klesá o 34 %.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.digitaltoday.co.kr/en/view/133870/dogecoin-shows-signs-of-rebound-after-november-slide-as-futures-open-interest-jumps"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod všemi SMA, 11 dní odlivu z ETH fondů a vyšší beta k BTC v risk-off prostředí.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.43,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptotimes.io/2026/12/02/bitcoin-and-ethereum-etfs-start-december-with-315m-in-net-outflows",
+    "https://coindoo.com/ethereum-price-climbs-off-1540-low-as-etf-money-leaves/"
+   ],
+   "trend": -2
+  },
+  "HYPE": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "unlock",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Zařazení do indexu Franklin Templeton a trust Fidelity už cena 1. 12. vyskočila a vrátila; unlock 6. 12. (~3,5 % oběhu) je známý a dosud byl většinou nevybrán.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptobriefing.com/franklin-templeton-to-add-hyperliquids-hype-token-to-crypto-etf-in-december/",
+    "https://cryptoticker.io/en/hyperliquid-price-prediction-hype-unlock-december/",
+    "https://www.tokenpost.com/news/investing/67291"
+   ],
+   "trend": 0
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Jediný nad SMA20 s kladným rel7/rel30 a přílivem do ETP, ale beta 1,58 a odpor pod SMA50/100 (riziko dead-cat bounce).",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.fxstreet.com/cryptocurrencies/news/near-protocol-price-forecast-near-rises-but-risks-stalling-under-100-day-ema-202612011622",
+    "https://u.today/near-protocol-near-beats-bitcoin-btc-ethereum-eth-and-xrp-etfs-in-30-day-etp-inflows"
+   ],
+   "trend": 0
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Mírně silnější než BTC za týden, ale beta 1,2 a přeplněné long účty (L/S 3,8) v risk-off trhu; zprávy (BlackRock report, DFlow) bez cenového dopadu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptobriefing.com/blackrock-report-solana-smart-contracts",
+    "https://invezz.com/news/2026/12/02/solana-price-faces-a-december-curse-could-sol-crash-below-50/"
+   ],
+   "trend": -1
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nízká beta (0,15) a rel30 +14,5 ho dělají defenzivním, u 30d minima a se zápornými fundingy; při odrazu BTC ale zaostane.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/tron-price-justin-sun-sets-december-tokenized-stock-and-ai-plans/70567225"
+   ],
+   "trend": 0
+  },
+  "U": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Stablecoin držící paritu; výkon vůči BTC je jen zrcadlo pohybu BTC, nejde o obchodní příležitost.",
+   "p_outperform_btc_7d": 0.54,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/united-stables-adopts-chainlink-infrastructure-as-u-stablecoin-tops-1b-supply/"
+   ],
+   "trend": 0
+  },
+  "XRP": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": -1,
+   "note": "Pozastavení spuštění lendingu na XRPL ubírá krátkodobý katalyzátor, cena pod 1 USD a slabé objemy (−38 %).",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.42,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinpaper.com/39729/why-ripple-is-delaying-one-of-the-biggest-xrp-ledger-upgrades-in-its-history",
+    "https://coinpaper.com/39731/ripple-locks-700-million-xrp-until-2029-after-its-final-escrow-release-of-2026"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -3.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Extrémní volatilita (ATR 12,5 %), short squeeze z 1. 12. se hned vrátil (−6,8 %) a přesun ZEC od Wintermute na nové peněženky naznačuje distribuci.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.42,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.cryptotimes.io/2026/12/01/zcash-zec-price-jumps-12-5-to-838-as-swaps-to-tron-spike-4-7x-and-shorts-get-squeezed/",
+    "https://www.tokenpost.com/news/investing/67153"
+   ],
+   "trend": -2
+  }
+ },
+ "date": "2026-12-03",
+ "events_7d": [
+  {
+   "date": "2026-12-04",
+   "title": "US report o zaměstnanosti za listopad",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-06",
+   "title": "Měsíční unlock HYPE pro core contributors (~3,5 % oběhu, historicky většinou nevybráno)",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-08",
+   "title": "BNB Smart Chain hard fork Jenner",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "FOMC – trh čeká zvýšení o 25 bp, sledovat dot plot (signál dalších zvýšení)",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "US CPI za listopad",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Odložené spuštění lendingu na XRPL (původně 9.–11. 12.)",
+   "type": "jine"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, medvědí trh u cyklických minim",
+  "summary": "BTC (~59 tis. USD) je 2 % nad červnovým medvědím minimem 57,7 tis., listopad přinesl rekordní odliv z ETF a trh téměř jistě čeká zvýšení sazeb Fedu 9. 12. RSI BTC 27 ukazuje přeprodanost, ale trend je jasně dolů a objemy slabé."
+ },
+ "top10": [
+  {
+   "coin": "BNB",
+   "reason": "Nejstabilnější relativní síla vůči BTC, blízko SMA20, beta ~1."
+  },
+  {
+   "coin": "TRX",
+   "reason": "Nízká beta a defenzivní profil v risk-off trhu, u 30d minima."
+  },
+  {
+   "coin": "U",
+   "reason": "Stablecoin – vůči BTC vyhrává, pokud medvědí trend pokračuje."
+  },
+  {
+   "coin": "HYPE",
+   "reason": "Institucionální poptávka (ETF index, Fidelity), unlock historicky slabě vybírán."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Nejlepší krátkodobý trend vůči BTC, ale vysoká beta."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Krátkodobá relativní síla, slabé objemy."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Neutrální vůči BTC, beta 1,2 v klesajícím trhu."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Benchmark, přeprodaný u cyklického minima."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Vyšší beta a trvalý odliv z ETF."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Odložený lending ubírá katalyzátor, slabý objem."
+  }
+ ]
+}
