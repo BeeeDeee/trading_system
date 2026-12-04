@@ -1,0 +1,292 @@
+{
+ "claude_volne": {
+  "comment": "Opatrná expozice ~28 % po kapitulaci: menší sázka na odraz BTC plus relativně silné tituly s kvantovým/volatilitním narativem, zbytek v hotovosti do FOMC.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzavření pod 50 000 USD nebo nové negativní zprávy o kvantové zranitelnosti.",
+    "reason": "Extrémní přeprodanost (RSI 18, F&G 6) po likvidační kaskádě nabízí odraz.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Pokles zpět pod SMA20 a ztráta relativní síly vůči BTC (rel7 pod 0).",
+    "reason": "Nejsilnější relativní trend, burza těží z volatility a likvidací.",
+    "weight_pct": 9.0
+   },
+   {
+    "coin": "NEAR",
+    "invalidation": "Návrat pod SMA20 / vymazání zisku z 3. 12.",
+    "reason": "Kvantově bezpečné podepisování na mainnetu, silný 30d relativní trend.",
+    "weight_pct": 5.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Pokles o více než 15 % od vstupu nebo vyprchání kvantového tématu ve zprávách.",
+    "reason": "Malá pozice na pokračování kvantového narativu, nekorelovaná s BTC.",
+    "weight_pct": 4.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Těsně kopíruje BTC (korelace 0,94), RSI 25 u 30d minima, bez vlastního katalyzátoru.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.5,
+   "mr": 2,
+   "news": -1,
+   "note": "Extrémně přeprodaný (RSI 18, −10 % za den, F&G 6) s prostorem pro odraz, ale kvantová nejistota zůstává do lednového návrhu vývojářů.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.53,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.theblock.co/news/markets/2026-12-03-bitcoin-plunges-15-amid-renewed-cryptography-warnings-as-liquidations-top-2-billion-449627",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-4-2026",
+    "https://news.bitcoin.com/security/nsa-urges-immediate-post-quantum-shift-bitcoin-devs-race-secure-network/"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Relativně držel (rel7 +12,7), ale klesající objem a absolutní downtrend, bez zpráv.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Padal méně než BTC (rel7 +8), ale post-kvantový plán až na rok 2029 je slabší než u konkurence a při odrazu BTC může zaostat.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cointelegraph.com/news/crypto-protocols-accelerate-post-quantum-upgrades-nsa-warning"
+   ],
+   "trend": -1
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 2.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Silná relativní síla (rel7 +17,5, nad SMA20), volatilita a likvidace zvyšují příjmy Hyperliquidu (89 % poplatků perp DEX v listopadu).",
+   "p_outperform_btc_7d": 0.55,
+   "p_up_7d": 0.54,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.coingabbar.com/en/hyperliquid-news-today-bitfinex-spot-oracle-upgrade-hype-traders"
+   ],
+   "trend": 1
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.5,
+   "mr": -1,
+   "news": 0,
+   "note": "Kvantově bezpečné podepisování už na mainnetu a nejlepší 30d relativní trend (rel30 +22,8), po +10,9 % za den je ale zpráva z velké části v ceně.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://financefeeds.com/solana-sui-near-zcash-post-quantum-security-nsa/",
+    "https://www.webull.com/news/15259913496765440"
+   ],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Konkrétní post-kvantový plán (březen 2027) už se promítl do výrazně menšího pádu než u BTC (−2,5 % vs −10 %).",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.51,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://financefeeds.com/solana-sui-near-zcash-post-quantum-security-nsa/"
+   ],
+   "trend": -1
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nízká beta (0,18) chrání při dalším pádu, ale při odrazu BTC zaostane; u 30d minima a záporný funding.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto-economy.com/tron-pushes-quantum-resistant-upgrade-while-bitcoin-faces-market-pressure/"
+   ],
+   "trend": -1
+  },
+  "U": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Stablecoin držící paritu 1,00, překoná BTC jen při dalším poklesu.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/united-stables/latest-updates/"
+   ],
+   "trend": 0
+  },
+  "XRP": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejslabší trend z velkých altcoinů (rel30 −1,6, 1,8 % nad 30d minimem), přeprodanost bez zprávy, která by obrat podpořila.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": -1,
+   "news": 1,
+   "note": "Hlavní příjemce kvantového narativu (PQ podpisy v lednu), ale +22,6 % za den a vol30 142 % znamenají velkou část již v ceně a riziko vybrání zisků.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coingape.com/zec-price-surges-zcash-developers-target-january-quantum-resistant-payments/",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-4-2026"
+   ],
+   "trend": 1
+  }
+ },
+ "date": "2026-12-04",
+ "events_7d": [
+  {
+   "date": "2026-12-04",
+   "title": "USA: nonfarm payrolls",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Unlock JTO (Jito) a NEON",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Rozhodnutí FOMC (trh zvažuje zvýšení sazeb)",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "CPI USA za listopad",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Unlock APT (Aptos)",
+   "type": "unlock"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, kapitulace",
+  "summary": "BTC spadl o ~10–15 % na dvouleté minimum (~51 tis. USD) po varování NSA a big-tech ohledně post-kvantové kryptografie, likvidace přes 2 mld. USD, Fear & Greed 6. Altcoiny s kvantovým narativem (ZEC, NEAR) rostly, BTC je epicentrem obav a jeho post-kvantový návrh přijde až koncem ledna."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejlepší relativní síla a příjmy rostou s volatilitou."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Kvantově bezpečný narativ s již nasazeným řešením, silný 30d trend."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Lídr kvantového narativu, nekorelovaný s BTC, ale přehřátý."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Jasný post-kvantový plán, padal výrazně méně než BTC."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Relativně odolný, přeprodaný, ale PQ plán až 2029."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Relativně držel, bez katalyzátoru."
+  },
+  {
+   "coin": "U",
+   "reason": "Stablecoin, ochrana jen při dalším pádu BTC."
+  },
+  {
+   "coin": "TRX",
+   "reason": "Nízká beta, při odrazu trhu zaostane."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Kopíruje BTC bez vlastní výhody."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Nejslabší trend, blízko 30d minima."
+  }
+ ]
+}
