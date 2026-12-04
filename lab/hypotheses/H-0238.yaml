@@ -162,7 +162,10 @@ notes: 'owner_seed: R-0225. This is the H-0225 rule re-run with real auction eve
   close the line); (b) mean exposure: about 200 events x 5 sessions with overlapping 5y/7y and 10y/30y auction weeks
   gives roughly 20-25 % of sessions in the market, close to the 20 % floor; (c) cost: VCIT, IEI and TLH are less
   liquid than LQD and IEF, and a few bps of weekly relative return may not cover a round trip on five ETFs.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_abnormal_return
 history:
 - ts: '2026-12-03T02:37:30.782702+00:00'
   version: 1
@@ -195,3 +198,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-03T03:38:32.221735+00:00'
+  version: 2
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 551, qlab)
+- ts: '2026-12-03T03:38:32.544513+00:00'
+  version: 2
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 552, qlab)

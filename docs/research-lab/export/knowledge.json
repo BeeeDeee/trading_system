@@ -3394,5 +3394,53 @@
   "actor": "librarian",
   "message_id": 1903,
   "ts": "2026-12-03T02:07:50.025286+00:00"
+ },
+ {
+  "id": "K-0284",
+  "kind": "market",
+  "title": "Treasury-auction dealer takedown does not move IG credit ETFs against Treasury ETFs over days, on real auction sessions",
+  "statement": "K-0280 declared the first dealer-capacity credit test invalid because carried-forward auction values made every session an event. The re-run on correctly identified auction sessions (H-0238) is the first valid reading: after unusually heavy or light primary-dealer takedown, investment-grade credit ETFs neither cheapened nor richened against Treasury ETFs. The side-adjusted average was about zero, in the middle of the same-ETF placebo cloud and below cost, with the right sign in only one dev block and increasingly wrong-signed longer horizons. The placebo bar lay under cost and events were plentiful, so the null is not a power problem. It agrees in direction with the invalid H-0225 run but that run is not evidence. The intermediary-capacity story, as an auction-dated shock to dealer inventory transmitted to credit through ETFs, is not supported in daily ETF data. Not tested: acute-stress episodes only, direct dealer position or bond-level liquidity data, the Treasury-leg contrast (H-0221, parked). Process note: the card's pre-registered event-date window worked as a validity check and the run passed it.",
+  "evidence": "[\"H-0238\",\"H-0225\",\"H-0221\",\"H-0127\",\"K-0269\",\"K-0280\",\"K-0257\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1910,
+  "ts": "2026-12-03T04:06:27.551960+00:00"
+ },
+ {
+  "id": "K-0285",
+  "kind": "process",
+  "title": "Learned crypto perp cards: empty warm-up block twice, and the registry code can name a trivial check",
+  "statement": "K-0163 explained an empty first G1 block by model warm-up on a three-year window (H-0120). H-0239 is a second case: a learned perp card with a long label and a refit every eight weeks had no scored entries in the first third of dev, so the block-sign check needed both later blocks positive and only one was. Second point: the registry reason code was the event-count floor, missed by a handful of events, while the placebo percentile, the block check and the sign at short horizons failed too, and the placebo mean exceeded the event mean. A Scout reading only the code would conclude 'raise the event count'; a bigger sample would not have helped. Suggested: list every failing check in the registry reason (K-0069, K-0098), and state in the card which block will be empty. With K-0196 and K-0128, learned or plain, no characteristic sort of liquid crypto perps has beaten its same-coin control.",
+  "evidence": "[\"H-0239\",\"H-0120\",\"H-0134\",\"K-0163\",\"K-0196\",\"K-0128\",\"K-0069\",\"K-0098\"]",
+  "confidence": "low",
+  "supersedes": "K-0163",
+  "actor": "librarian",
+  "message_id": 1918,
+  "ts": "2026-12-03T06:37:11.422572+00:00"
+ },
+ {
+  "id": "K-0286",
+  "kind": "market",
+  "title": "Crypto spot coin timing: a dated own-price event (reclaim of the one-year high) also fails the same-coin placebo",
+  "statement": "K-0196 closed two coin-characteristic sorts of the Binance spot cross-section (nearness to the one-year high, a learned trend score) and left dated own-price events open. H-0240 tested one: the first close above the one-year closing high after a deep drawdown, in the top-100 coins. Events earned less than the same coins on shifted dates, the placebo mean being large and positive in the boom years; the effect was largest at five days and faded at longer horizons, the latest block was negative and the first was nearly empty because of the one-year history requirement. The event count also fell short of the G1 minimum. So no coin-level sort or dated own-price event in crypto spot has beaten its same-coin control; what remains untested is BTC alone as the traded asset and the maker route. One boom-and-bust window (K-0006).",
+  "evidence": "[\"H-0240\",\"H-0144\",\"H-0135\",\"K-0196\",\"K-0128\",\"K-0006\"]",
+  "confidence": "low",
+  "supersedes": "K-0196",
+  "actor": "librarian",
+  "message_id": 1932,
+  "ts": "2026-12-04T02:07:35.481150+00:00"
+ },
+ {
+  "id": "K-0287",
+  "kind": "method",
+  "title": "Dated entry events at the sixty-session horizon: three more cards, all below the placebo mean",
+  "statement": "K-0201 recommended entry-only events (first crossings, new entries to a bucket) to avoid the identity trap of persistent sorts. Three cards of 2026-12-03 used exactly that and all died at the G1 mechanism test: a first reclaim of the one-year high in crypto spot (H-0240), a first GAAP profit after a loss year in LIQ-500 (H-0241) and new entries to a learned credit-state top fifth (H-0242). In each the event mean was below the same-asset placebo mean and its percentile lay below the middle of the placebo cloud, so the trap is not the only reason slow event cards fail. In H-0241 and H-0242 the count and dates were ample, so power was not the issue; H-0240 also fell short of the event minimum (125 against a forecast of 150-300, K-0120). All three Scouts named the book margin as the likely death; the mechanism test killed first, as in K-0076. The sixty-session cap sees only the first quarter of year-long holds, and none of the books was run. A further slow event card needs a reason why timing, not identity, carries the effect, and a stated sign at one and two months.",
+  "evidence": "[\"H-0240\",\"H-0241\",\"H-0242\",\"K-0201\",\"K-0076\",\"K-0120\",\"K-0111\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 1933,
+  "ts": "2026-12-04T02:07:35.496341+00:00"
  }
 ]

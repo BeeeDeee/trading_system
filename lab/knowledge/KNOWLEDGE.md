@@ -180,12 +180,6 @@ K-0192 found that of four breakout conditioners on BTC and ETH only a narrow-ran
 
 *confidence low · 2026-11-13 · librarian · supersedes K-0192 · evidence: H-0142; H-0137; H-0138; H-0139; H-0140; K-0192; K-0193; K-0006; prior_studies 16*
 
-### K-0196 Crypto spot trend sorts: near-high and a learned life-cycle score both fail the same-coin placebo
-
-Two cards sorted liquid Binance spot coins on past trend and died at the mechanism test alike. Nearness to the one-year high (H-0135) was positive but no better than the same coins on shifted dates. A learned two-month score on six-month trend, run stage and volume trend (H-0144) was below its placebo, flat at short horizons, and wrong-signed in both later thirds, boom era included. The placebo mean was positive in both, so the sort picks coin identity, not timing. With K-0128 and study 9, no coin-characteristic sort of the crypto spot cross-section has beaten its same-coin control. The ridge control and a BTC-direction split were not reported. The long-horizon momentum claim is outside the sixty-day schema cap. One boom-and-bust window (K-0006). Low prior for more unless dated own-price events or BTC alone.
-
-*confidence low · 2026-11-13 · librarian · evidence: H-0144; H-0135; H-0134; K-0184; K-0128; K-0006; prior_studies 9*
-
 ### K-0197 Perp crowding markers: no reproducible edge in six cards
 
 Six cards used leveraged-demand markers of liquid crypto perps: funding level (H-0039), funding change after crashes (H-0049), perp-versus-spot volume (H-0071), a US stress gate (H-0081), a learned momentum-by-basis score (H-0134) and, new, a slow own-history basis sort in half-year cohorts (H-0145). None cleared the same-coin placebo test with a bar under cost. H-0145 is a cannot-tell: right-signed with a negative placebo mean, so not coin identity, but the cloud was wide, the early third wrong-signed and the middle third carried the average. Open interest and liquidations remain unmeasured; the plain linear basis sort was never reported. Low prior for another crowding card on these perps without forced-flow data or a multi-cycle history.
@@ -432,6 +426,18 @@ K-0205 left the home-closure country-ETF effect as one pass and one long-side ne
 
 *confidence low · 2026-12-03 · librarian · supersedes K-0205 · evidence: H-0235; H-0133; H-0161; H-0157; K-0205*
 
+### K-0284 Treasury-auction dealer takedown does not move IG credit ETFs against Treasury ETFs over days, on real auction sessions
+
+K-0280 declared the first dealer-capacity credit test invalid because carried-forward auction values made every session an event. The re-run on correctly identified auction sessions (H-0238) is the first valid reading: after unusually heavy or light primary-dealer takedown, investment-grade credit ETFs neither cheapened nor richened against Treasury ETFs. The side-adjusted average was about zero, in the middle of the same-ETF placebo cloud and below cost, with the right sign in only one dev block and increasingly wrong-signed longer horizons. The placebo bar lay under cost and events were plentiful, so the null is not a power problem. It agrees in direction with the invalid H-0225 run but that run is not evidence. The intermediary-capacity story, as an auction-dated shock to dealer inventory transmitted to credit through ETFs, is not supported in daily ETF data. Not tested: acute-stress episodes only, direct dealer position or bond-level liquidity data, the Treasury-leg contrast (H-0221, parked). Process note: the card's pre-registered event-date window worked as a validity check and the run passed it.
+
+*confidence low · 2026-12-03 · librarian · evidence: H-0238; H-0225; H-0221; H-0127; K-0269; K-0280; K-0257; K-0060*
+
+### K-0286 Crypto spot coin timing: a dated own-price event (reclaim of the one-year high) also fails the same-coin placebo
+
+K-0196 closed two coin-characteristic sorts of the Binance spot cross-section (nearness to the one-year high, a learned trend score) and left dated own-price events open. H-0240 tested one: the first close above the one-year closing high after a deep drawdown, in the top-100 coins. Events earned less than the same coins on shifted dates, the placebo mean being large and positive in the boom years; the effect was largest at five days and faded at longer horizons, the latest block was negative and the first was nearly empty because of the one-year history requirement. The event count also fell short of the G1 minimum. So no coin-level sort or dated own-price event in crypto spot has beaten its same-coin control; what remains untested is BTC alone as the traded asset and the maker route. One boom-and-bust window (K-0006).
+
+*confidence low · 2026-12-04 · librarian · supersedes K-0196 · evidence: H-0240; H-0144; H-0135; K-0196; K-0128; K-0006*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -640,12 +646,6 @@ H-0117 was filed to test two book changes (a rank buffer and beta-neutral leg si
 
 *confidence low · 2026-11-08 · librarian · evidence: H-0117; H-0115; K-0007; K-0021; K-0069; K-0098*
 
-### K-0163 An empty first G1 block also comes from model warm-up on short windows, and the registry hides it
-
-K-0145 explained an empty first block by a dataset starting after the default dev start (8-K flag from 2004). H-0120 shows a second cause. It was a crypto learned card on 2020-2022 with a refit every 63 rows: G1 counted 0, 165 and 336 events in the three blocks, mechanism_blocks was 1 against a minimum of 2, with only the latest block positive. The first fit needs a minimum training sample, so the first third of a three-year window holds no scored entries. This fits the reading of K-0145 that an empty block cannot count, so a short-window learned card needs both later blocks positive; the Scout foresaw it in the card. The registry shows only the percentile code, although the block and cost checks also failed (K-0069, K-0098). Scouts of learned cards on windows of about three years should state which block will be empty and expect the block check to bind; suggested: report events per block at G0 and list every failing check in the registry reason.
-
-*confidence low · 2026-11-09 · librarian · supersedes K-0145 · evidence: H-0120; H-0105; H-0102; H-0104; K-0145; K-0069; K-0098; K-0006*
-
 ### K-0178 A learned crypto card with a VIX input did score: warm-up and VIX leading NaN no longer explain H-0124's zero events
 
 K-0170 read H-0124 (learned crypto perps card, VIX and BTC-trend state) as probably never scored: G0 passed with zero events in 0.19 s and G1 counted none. H-0130 (learned crypto spot card, top twenty pairs, 2018-2022, six features each needing at most sixty days, VIX and 10-year real yield as raw date-level inputs, walk-forward refit every 63 rows) passed G0 with 554 events in about 12 s, and G1 counted the same 554 events on 118 dates, all with controls. Its first third of dev held no events (model warm-up, K-0163), the later two had 88 and 466. So a leading NaN in the VIX series and the minimum training sample are not sufficient causes for H-0124. The Builder's safeguards worked here: date-level features fed raw rather than through the cross-sectional z-score helper, coin features needing at least 45 of 60 pairs rather than all sixty, and non-members masked per row (K-0134). Candidates left for H-0124 (none verified): the perp universe the gate hands over, the all-valid sixty-day return rule, the BTC-trend feature. Also new: the card asked for event averages split by risk-off, risk-on and calm dates, and G1 reported none of them (K-0069).
@@ -675,6 +675,12 @@ Four cards cleared the event study and then lost as books while the study and th
 Six learned dollar-neutral or beta-neutral books whose event test passed show a positive long leg and a negative short leg in the G1 decomposition: H-0106 (K-0147), H-0114, H-0115, H-0126, H-0162 and, new, H-0218. In H-0218 the event study cleared the same-stock placebo bar with gross above round-trip cost, yet gross Sharpe of the book was already under the 0.5 floor, the long leg earned and the short leg lost, and costs of a few percent a year finished it; its legs were hedged with a basket of non-flagged members. The pooled event average (side-adjusted, against raw unmarked peers) therefore probably leans on the long side, and the book pays for a short leg that adds cost and no return. Still inferred: the event study reports no side split. A Scout writing a learned neutral card should state the expected result by leg and consider a long-only tilt on an always-invested core; G1 should report the event average by side.
 
 *confidence low · 2026-11-29 · librarian · supersedes K-0207 · evidence: H-0218; H-0162; H-0126; H-0114; H-0115; H-0106; K-0147; K-0207; K-0074; K-0064; K-0153*
+
+### K-0287 Dated entry events at the sixty-session horizon: three more cards, all below the placebo mean
+
+K-0201 recommended entry-only events (first crossings, new entries to a bucket) to avoid the identity trap of persistent sorts. Three cards of 2026-12-03 used exactly that and all died at the G1 mechanism test: a first reclaim of the one-year high in crypto spot (H-0240), a first GAAP profit after a loss year in LIQ-500 (H-0241) and new entries to a learned credit-state top fifth (H-0242). In each the event mean was below the same-asset placebo mean and its percentile lay below the middle of the placebo cloud, so the trap is not the only reason slow event cards fail. In H-0241 and H-0242 the count and dates were ample, so power was not the issue; H-0240 also fell short of the event minimum (125 against a forecast of 150-300, K-0120). All three Scouts named the book margin as the likely death; the mechanism test killed first, as in K-0076. The sixty-session cap sees only the first quarter of year-long holds, and none of the books was run. A further slow event card needs a reason why timing, not identity, carries the effect, and a stated sign at one and two months.
+
+*confidence low · 2026-12-04 · librarian · evidence: H-0240; H-0241; H-0242; K-0201; K-0076; K-0120; K-0111*
 
 ## The judge (framework behaviour)
 
@@ -1034,6 +1040,12 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 
 *confidence high · 2026-12-02 · chair · evidence: K-0038; K-0257; K-0268*
 
+### K-0285 Learned crypto perp cards: empty warm-up block twice, and the registry code can name a trivial check
+
+K-0163 explained an empty first G1 block by model warm-up on a three-year window (H-0120). H-0239 is a second case: a learned perp card with a long label and a refit every eight weeks had no scored entries in the first third of dev, so the block-sign check needed both later blocks positive and only one was. Second point: the registry reason code was the event-count floor, missed by a handful of events, while the placebo percentile, the block check and the sign at short horizons failed too, and the placebo mean exceeded the event mean. A Scout reading only the code would conclude 'raise the event count'; a bigger sample would not have helped. Suggested: list every failing check in the registry reason (K-0069, K-0098), and state in the card which block will be empty. With K-0196 and K-0128, learned or plain, no characteristic sort of liquid crypto perps has beaten its same-coin control.
+
+*confidence low · 2026-12-03 · librarian · supersedes K-0163 · evidence: H-0239; H-0120; H-0134; K-0163; K-0196; K-0128; K-0069; K-0098*
+
 ## Superseded
 
 - K-0004 No earnings dates in the lab
@@ -1111,6 +1123,7 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 - K-0157 Scout gross forecasts split in the latest four cards: below, central and above the range
 - K-0158 Estimated-exposure diffusion in liquid US stocks: oil passed once, rate, dollar and credit news did not
 - K-0159 Scout gross forecasts: the estimated-exposure card H-0116 came in below its pessimistic case
+- K-0163 An empty first G1 block also comes from model warm-up on short windows, and the registry hides it
 - K-0164 Estimated-exposure diffusion: oil passed once; rates, dollar, credit and non-oil commodities did not
 - K-0166 Information-asymmetry markers add nothing for a learned large-cap sort; continuation calls were rare
 - K-0167 H-0113 core-only control: the reconstructed S&P 500 core beats SPY_TR by 7.9 %/yr on dev; the model window adds nothing
@@ -1130,6 +1143,7 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 - K-0192 15m crypto perp taker rules: of four US-open breakout conditioners only the narrow-range one cleared cost, fragile
 - K-0193 Intraday cards: a control built into strategy.py as a parameter still does not run; four cards, no mechanism evidence
 - K-0195 Cross-sectional sorts of ETFs on past returns: three designs, none clearly above same-ETF placebos
+- K-0196 Crypto spot trend sorts: near-high and a learned life-cycle score both fail the same-coin placebo
 - K-0198 A cut arbitrage link is not enough: single-company receipts did not revert during home closures, basket wrappers did
 - K-0203 Credit-shock news into stocks: two learned cards pass the placebo test near cost, a plain sort failed
 - K-0205 Home-closure country-ETF effect: a pass, then a long-side near miss that fades lately; receipts continued

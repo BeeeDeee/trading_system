@@ -2125,3 +2125,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not flip the sign and refile: a mirror chosen from a wrong-signed result is a new trial. Do not retune lookback_days, z_entry or the currency basket; neighbours share the same four ETFs and dates. Do not refile as a commodity trend card without saying how the own-move subtraction differs.
 - open questions: Untested: the signal against futures-based or index series (not loadable), a single-commodity pair with an unmistakable link (oil and NOK, copper and CAD), and a version that does not residualise on the ETF's own move, which would need its own trend control.
 - related: H-0056, H-0179, H-0156, H-0051
+
+## H-0238 – Auction dealer overload spills into credit, re-run on real auction sessions - short (long) IG credit ETFs vs Treasury ETFs for 5 sessions after a high (low) dealer takedown
+
+- family: `dealer-balance-sheet-capacity` · mechanism: liquidity_provision · instruments: investment-grade credit ETFs (LQD, VCIT) against unmarked Treasury ETFs (IEF, IEI, TLH), after Treasury coupon auctions with high or low primary-dealer takedown, 2008 to 2020
+- outcome: rejected at G1: side-adjusted credit-minus-Treasury average about zero and slightly wrong-signed, mid placebo cloud, below cost, right sign in only one dev block
+- lesson: First valid test of the dealer-capacity spillover into credit: auction sessions were found as value changes and the event-date count fell inside the card's own validity window. Credit ETFs did not cheapen against Treasury ETFs after a heavy takedown, nor richen after a light one. The average was about zero and sat in the middle of the placebo cloud, below cost. Only the latest third was right-signed; the longest horizons were increasingly wrong-signed, slow drift the card itself named as a failure. The placebo bar was under cost and events were plentiful, so this is a null, not a power problem.
+- avoid: Do not refile with another k, hold, tenor subset, credit ETF or peer set, and do not flip the sign: the owner's rule closes the line on a wrong-signed result and a mirror chosen from it is a new trial. Do not cite the invalid H-0225 run as extra support. A Treasury-leg card on the same dealer-share dates (H-0221) would be this evidence seen a third time.
+- open questions: Not tested: a design that only fires when dealer constraints visibly bind (acute stress episodes, too few events for this schema), direct capacity data (dealer positions, bond-level bid-ask), high versus low side split, per tenor. Residual duration of the VCIT leg was not hedged (K-0074). The latest third being right-signed is one block inside the cloud, not a lead.
+- related: H-0225, H-0221, H-0127, H-0038, H-0043, H-0080
+
+## H-0239 – Lottery demand vs coin news in crypto perps, learned - top-30 perps beta-balanced, weekly 8-week sleeves, LightGBM on residual tail shape x liquidity, surge, age
+
+- family: `skewness-lottery-preference` · mechanism: behavioral · instruments: top thirty Binance perps, beta-balanced long/short, weekly, eight-week sleeves, LightGBM
+- outcome: rejected at G1 mechanism test: entrants below same-coin placebos, one positive block, first block empty; code shows only the event floor
+- lesson: The lottery-versus-news switch was not visible. Entrants earned less than the same coins on shifted dates, so the sort picked coin identity, not timing. The average was negative in the middle block and positive only in the 2022 bear block, the beta or bear-tilt reading the card named as a kill condition. Nothing built toward the eight-week hold. The first block was empty from warm-up, so both later blocks had to be positive. The ridge control never ran: the idea may be wrong, but this test also had little power.
+- avoid: Do not file another learned sort of liquid perps on return-shape, liquidity, volume or age features held weeks to months in the 2020-2022 window: the same-coin placebo has beaten every such crypto sort so far. Do not read the code g1_mechanism_events as 'too few events' without the other failed checks. Do not rely on a pass that depends on the bear year.
+- open questions: Untested: the plain linear tail-shape sort as the primary claim, the lottery marker as a dated own-price event (a coin's own spike day) instead of a weekly sort, a beta-matched or bear-excluded peer set, and a shorter label or faster refit so the first block is not empty.
+- related: H-0111, H-0120, H-0134, H-0236, H-0144, H-0085, H-0058
+
+## H-0240 – Overhead-supply release in liquid crypto - Binance spot top-100, 6-month slots on a BTC core in coins that reclaim their one-year closing high after a 40 % drawdown
+
+- family: `52-week-high-anchoring` · mechanism: behavioral · instruments: Binance spot top-100 coins; first reclaim of the one-year high after a deep drawdown
+- outcome: rejected at G1: too few events, and the event mean was below the same-coin placebo mean
+- lesson: The event count was the first failed check, not the reason for death. Reclaim events earned less than the same coins on shifted dates (a boom-era placebo mean), the effect was largest at five days and faded toward sixty (a burst, not the slow drift claimed), the first block was nearly empty and the 2021-2022 block was negative. Gross was just under round-trip cost. So no timing content beyond coin identity and the cycle; more events would not rescue it. The strategy was not run.
+- avoid: Do not loosen drawdown_min, shorten the history requirement or switch horizon to get more events: the card forbade that and the sign is the problem. Do not refile a near-high or reclaim event on spot coins under a new name (H-0135, H-0240 share the mechanism).
+- open questions: BTC alone as the traded asset, or the same event in US stocks with a drawdown-and-recovery path control, are untested; the sixty-day schema cap hides a year-long hold, but the short horizons here gave no sign of a slow build.
+- related: H-0135, H-0011, H-0083, H-0192, H-0144
+
+## H-0241 – First profit after a loss year - LIQ-500 long-only, hold for 12 months each stock whose filed trailing and latest-quarter GAAP net income turn positive after at least a year of trailing losses
+
+- family: `profitability-screen-eligibility` · mechanism: flow_structural · instruments: LIQ-500 US stocks; first filed GAAP profit after a year of trailing losses
+- outcome: rejected at G1: wrong-signed average, below the same-stock placebo mean, one positive block of three
+- lesson: A wrong-signed null, not a power problem: plenty of events on many dates, the placebo bar above cost, but the event mean was below zero and below the placebo mean, and also flat or negative at the one- and two-month horizons and about zero at five days. No sign of slow buying by newly eligible holders, nor of a filing-day reaction. Likely the first profit is already priced in liquid names at the filing, and one-off GAAP gains add noise. The first and latest blocks were negative. The strategy was not run.
+- avoid: Do not retune loss_days or hold_days, or add a surprise size, recovery-year or beta filter on the same events: same events, new trials. Do not refile as a loss-to-profit or earnings-turnaround drift card (PEAD family, K-0185).
+- open questions: The S&P eligibility channel applies only to non-members and the judge does not split members from non-members; that split, and less covered stocks (not loadable), are untested. The year-long hold was never simulated; G1 saw only the first quarter, which showed nothing.
+- related: H-0033, H-0028, H-0221, H-0086
+
+## H-0242 – Credit-cycle distress premium, learned - LIQ-500 long-only monthly 3-tranche top fifth, LightGBM on leverage, vol, size, ROA x Baa-Aaa spread level and change
+
+- family: `default-spread-risk-premium-timing` · mechanism: risk_premium · instruments: LIQ-500 stocks, long-only top fifth of a LightGBM score crossed with the Baa-Aaa spread
+- outcome: rejected at G1: entries averaged below same-stock placebos; every other check passed
+- lesson: The percentile was far under the bar although the average was positive and above round-trip cost: the learned credit-state score marks stocks that earn on any date, not a timing effect. Entries were plentiful but sit on a few hundred overlapping monthly dates from a handful of credit cycles. Block signs alternated (the middle block negative), so not the usual early-era decay. G1 cannot split entries by credit state (K-0218) and no ridge control ran (K-0135), so whether post-peak entries carry timing content, the actual claim, is unseen. Death of the pooled design, cannot-tell on the state claim. The strategy was not run.
+- avoid: Do not refile with another n_estimators, top fraction, spread threshold chosen on dev history or extra feature: same entries, new trials. Do not file leverage or volatility sorts on credit moves as new families (H-0126, H-0128, H-0159, K-0204).
+- open questions: A dated event, the first month after a spread peak, with beta-matched peers and no model, would test the state claim directly, but dev holds few credit cycles. H-0061 (market direction) was wrong-signed; the relative claim inside equities is now unsupported on the pooled test too.
+- related: H-0061, H-0126, H-0128, H-0159, H-0158, H-0116
