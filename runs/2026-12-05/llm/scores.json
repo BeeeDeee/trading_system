@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-05",
+ "regime": {
+  "label": "Risk-off, kapitulace, extrémní volatilita",
+  "summary": "BTC spadl o 24 % za 3 dny na ~44–45k kvůli obavám z kvantových počítačů (varování NSA/CISA) a jestřábímu Fedu; Fear & Greed 4, likvidace přes 3,6 mld USD, záporný funding a RSI BTC 12,6 ukazují na kapitulaci, ale trend je jasně dolů. Kvantový narativ trestá hlavně BTC (ETH/BTC +9 %, ZEC roste), zvýšení sazeb 9. 12. je téměř plně zaceněno."
+ },
+ "events_7d": [
+  {"date": "2026-12-09", "title": "FOMC – rozhodnutí o sazbách (trh čeká zvýšení o 25 bp, ~90–98 %)", "type": "makro"},
+  {"date": "2026-12", "title": "Zcash: plánované nasazení kvantově odolných podpisů Bonsai (SPHINCS) během prosince, přesné datum neznámé", "type": "upgrade"},
+  {"date": "2026-12", "title": "Pokračující odliv ze spot BTC ETF (listopad rekord −6,2 mld USD, 3. 12. −716 mil. USD)", "type": "jine"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -2, "mr": 2, "news": -1, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.52, "expected_move_7d_pct": 1.0,
+   "event": true, "event_type": "jine", "risk_flag": false,
+   "note": "Kapitulační výprodej (RSI 12,6, −24 % za 3 dny, záporný funding) dává šanci na odraz, ale kvantový narativ míří právě na BTC a ETF dál odtékají.",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/",
+    "https://coinmarketcap.com/academy/article/crypto-news-today-dec-4-2026",
+    "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crashes-below-44000-down-50-in-2026/"
+   ]
+  },
+  "ETH": {
+   "trend": -1, "mr": 2, "news": 0, "conviction": 4,
+   "p_outperform_btc_7d": 0.55, "p_up_7d": 0.53, "expected_move_7d_pct": 2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Hluboce přeprodaný (RSI 17,8) a relativně silný vůči BTC díky jasnější kvantové roadmapě; skok ETH/BTC je už částečně zaceněn.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/crypto-news-today-dec-4-2026",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/"
+   ]
+  },
+  "BNB": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta (1,08) a RSI 15,7 – kopíruje BTC, bez vlastní zprávy; kladná nerovnováha knihy je jediný drobný plus.",
+   "sources": []
+  },
+  "XRP": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.49, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Přeprodaný s betou ~1; Ripple urychluje postkvantovou práci, ale jde o deklaraci bez vlivu do 7 dnů.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/crypto-news-today-dec-4-2026"
+   ]
+  },
+  "SOL": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.49, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Přeprodaný, ale přeplněné longy (L/S 3,49) a záporná nerovnováha knihy zvyšují riziko dalších likvidací.",
+   "sources": []
+  },
+  "TRX": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nízká beta (0,3) chrání při pádu, ale při odrazu trhu zaostane; bez nové zprávy.",
+   "sources": []
+  },
+  "HYPE": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Výrazná relativní síla vůči BTC (rel7 +21) a nižší korelace, ale rekordní likvidace longů na HYPE a měsíční unlocky drží tlak.",
+   "sources": [
+    "https://www.kucoin.com/news/flash/hyperliquid-hype-liquidations-exceed-60m-in-24-hours",
+    "https://coinstats.app/news/8807308a8f3b9b32e99b7ce5ad742cfed865e37b29cd44675ece8e64cf492e14_Hyperliquid-News-Today-Bitfinex-Joins-Oracle-What-Changes-for-HYPE/"
+   ]
+  },
+  "ZEC": {
+   "trend": 1, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.5, "expected_move_7d_pct": 1.0,
+   "event": true, "event_type": "upgrade", "risk_flag": false,
+   "note": "Kvantový „bezpečný přístav“ s plánem podpisů Bonsai v prosinci; skok +17 % už zprávu zacenil a hrozí sell-the-news nebo rotace zpět při odrazu BTC.",
+   "sources": [
+    "https://decrypt.co/384534/zcash-pumps-bitcoin-crashes-quantum-safe-upgrade",
+    "https://coinmarketcap.com/academy/article/qrl-zcash-quantum-resistant-tokens-outperform-market"
+   ]
+  },
+  "DOGE": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.49, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Přeprodaný memecoin s betou ~1 a nízkou likviditou; při risk-off obvykle ztrácí víc než BTC.",
+   "sources": []
+  },
+  "NEAR": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.48, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Předchozí relativní síla se zlomila denním propadem −15,5 %; spuštění NEAR AI Cloud je drobná, už zaceněná zpráva.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/"
+   ]
+  },
+  "U": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Stablecoin držící paritu ~1 USD; překoná BTC jen při dalším poklesu BTC.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/united-stables/latest-updates/"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "ETH", "reason": "Přeprodaný a relativní vítěz kvantového narativu vůči BTC."},
+  {"coin": "HYPE", "reason": "Silná relativní výkonnost a nižší korelace s BTC."},
+  {"coin": "ZEC", "reason": "Kvantový narativ a prosincový upgrade, nekorelovaný s BTC; vysoké riziko obratu."},
+  {"coin": "BTC", "reason": "Referenční aktivum, kapitulační přeprodanost."},
+  {"coin": "XRP", "reason": "Přeprodaný, beta ~1, postkvantová roadmapa."},
+  {"coin": "BNB", "reason": "Přeprodaný, kladná nerovnováha knihy, jinak kopíruje BTC."},
+  {"coin": "TRX", "reason": "Nízká beta jako obrana při dalším pádu."},
+  {"coin": "NEAR", "reason": "Relativní síla se zlomila, vysoká volatilita."},
+  {"coin": "SOL", "reason": "Přeplněné longy a záporná kniha."},
+  {"coin": "DOGE", "reason": "Memecoin v risk-off obvykle zaostává."}
+ ],
+ "claude_volne": {
+  "comment": "Nízká expozice ~34 % s většinou v hotovosti: kapitulace nabízí odraz, ale trend, odliv z ETF, Fed a kvantový narativ drží riziko vysoko.",
+  "positions": [
+   {"coin": "ETH", "weight_pct": 10, "reason": "Přeprodaný (RSI 17,8) a relativně zvýhodněný vůči BTC v kvantovém narativu.", "invalidation": "ETH/BTC smaže páteční zisk nebo ETH uzavře den pod 1 300 USD."},
+   {"coin": "BTC", "weight_pct": 10, "reason": "Ponechat menší pozici na kapitulační odraz (RSI 12,6, záporný funding, extrémní strach).", "invalidation": "Denní uzávěra pod 42 000 USD (pod flash-crash minimem)."},
+   {"coin": "HYPE", "weight_pct": 9, "reason": "Udržet pozici kvůli relativní síle vůči BTC a nízké korelaci.", "invalidation": "HYPE ztratí relativní sílu a uzavře pod 55 USD."},
+   {"coin": "ZEC", "weight_pct": 5, "reason": "Malá nekorelovaná pozice na kvantový narativ a prosincový upgrade Bonsai.", "invalidation": "Odklad upgradu nebo pád ZEC pod 800 USD při odrazu BTC (rotace zpět)."}
+  ]
+ }
+}
