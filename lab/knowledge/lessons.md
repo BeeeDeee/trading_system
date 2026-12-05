@@ -2170,3 +2170,30 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another n_estimators, top fraction, spread threshold chosen on dev history or extra feature: same entries, new trials. Do not file leverage or volatility sorts on credit moves as new families (H-0126, H-0128, H-0159, K-0204).
 - open questions: A dated event, the first month after a spread peak, with beta-matched peers and no model, would test the state claim directly, but dev holds few credit cycles. H-0061 (market direction) was wrong-signed; the relative claim inside equities is now unsupported on the pooled test too.
 - related: H-0061, H-0126, H-0128, H-0159, H-0158, H-0116
+
+## H-0243 – Currency value net of carry - 10 country equity ETFs, 12-month beta-neutral sleeves, long cheapest / short richest currency vs 5-year average within carry halves
+
+- family: `long-term-reversal` · mechanism: risk_premium · instruments: ten country equity ETFs, market-neutral, year-long beta-weighted sleeves on currency value inside carry halves
+- outcome: mechanism test passed; rejected at G1 on the strategy: net Sharpe about equal to T-bills, far under the absolute floor, bootstrap bound of the difference below zero
+- lesson: Carry matching and beta-neutral sizing did not rescue the H-0088 pattern. The sixty-session test passed clearly: cheap-minus-rich marks beat every shifted placebo, gross several times cost, positive in all three dev blocks, though the latest was much weaker (K-0060). Yet the year-long book earned about T-bill returns: gross near zero, the long leg earned and the short leg lost a similar amount, the card's own kill condition. Study and book still disagree: the test sees only the first quarter of a year hold and uses raw unmarked peers (K-0074), while the book is inverse-beta weighted and partly in cash.
+- avoid: Do not file another country-ETF currency-value book (new lookback, hold, country set, hedge ratio or carry split): three cards share this signal and their trials count together. Do not cite the mechanism pass as support for a strategy, and do not lever the book to reach the floor.
+- open questions: Only a different test adds information: the event average by leg and at horizons past a quarter (G1 does not report them), a vehicle without the equity leg, or a long-only tilt on an always-invested country core. Whether the weaker latest block is publication decay or regime is not separated.
+- related: H-0088, H-0062, H-0060, H-0182, H-0153, H-0179
+
+## H-0244 – Sudden insider silence before the next release - LIQ-500 neutral, long habitual sellers who stopped selling, short heavy sellers, 5 sessions around the predicted 8-K
+
+- family: `insider-trading-silence` · mechanism: other · instruments: LIQ-500 stocks, market-neutral: long habitual insider sellers gone silent, short heavy sellers, around the predicted 8-K
+- outcome: rejected at G1 mechanism test: average abnormal return slightly right-signed but inside the same-stock placebo cloud and a fraction of cost; G0 passed
+- lesson: Sudden silence in routine insider selling (and its heavy-selling mirror) did not show up as a release-window return in liquid US stocks. Entries averaged barely above zero, indistinguishable from the same stocks on shifted dates and a fraction of cost, with ample events and dates, so this is a null for this form, not low power. The average did not step up over the sessions that contain the release, horizons were mixed in sign rather than building, and the latest third of dev was wrong-signed (K-0060). Both sides were pooled, so which side carried the small average is unknown.
+- avoid: Do not refile with other habit_quarters, lead_days, silence windows or percentile bands: grid neighbours are the same events. Do not re-wrap the same insider-sale filings with another anchor (filing date, post-release, monthly) or as one more conditioner on insider purchases; the insider channel in LIQ-500 now has several nulls on both signs.
+- open questions: Untested: a by-side split (silence alone is the paper's claim), insider-level rather than firm-level routine (the dataset counts transactions, not persons), the measured hit rate of predicted release dates, and less covered stocks (not loadable). Per-person insider data would need an Archivist request first.
+- related: H-0012, H-0193, H-0194, H-0200, H-0093, H-0032, H-0023
+
+## H-0245 – Unscheduled earnings disclosures - LIQ-500 market-neutral, follow a large reaction to an off-cycle 8-K Item 2.02 (no release a year earlier at that date), liquid net hedge, hold 5 days
+
+- family: `post-earnings-announcement-drift` · mechanism: behavioral · instruments: LIQ-500 stocks, market-neutral slots: follow big reactions to off-calendar earnings 8-Ks, five-day hold
+- outcome: rejected at G1 mechanism test: average abnormal return wrong-signed, inside the same-stock placebo cloud, gross below cost, one of three dev blocks positive; strategy not run
+- lesson: Unscheduled earnings news, the content-without-a-schedule case that K-0094 left open, showed no drift in liquid US stocks. Events and dates were ample, so this is a null for this form, not low power. The shape: slightly positive over the first sessions, then negative at ten sessions and a month, a small move that gives back, not slow absorption. The earliest and latest thirds were wrong-signed, only the middle positive; the latest third failing is the card's own kill condition. Reading: drift on scheduled releases probably needs the schedule bundle (consensus anchor, attention, known date).
+- avoid: Do not refile with another z threshold, hold or unscheduled window (grid neighbours are the same events), and do not widen the window for more events. Do not trade the sign flip: the longer-horizon reversal is inside the cloud.
+- open questions: Unmeasured: split by side (warnings versus positive), the scheduled complement on the same dates, share of events that are merely shifted regular releases. Needs a cleaner marker of an unplanned warning; not loadable now.
+- related: H-0028, H-0031, H-0033, H-0034, H-0136, H-0104, H-0105

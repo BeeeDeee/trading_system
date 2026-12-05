@@ -166,5 +166,13 @@
   "reason": "Same counterparty and same reason: primary dealers who must absorb Treasury coupon-auction supply and are compensated for inventory and balance-sheet cost. H-0225 (dealer takedown overload spilling into credit) and H-0221 (dealer-inventory concession, already filed under treasury-auction-supply-concession) use the same dealer_share signal from treasury_auction_results_1d on the same auction dates, and H-0038 is the same supply-absorption concession seen before and after the auction. Only the traded instrument differs (credit ETFs versus Treasury ETFs). This is not a merge on shared trigger dates alone (K-0257): the counterparty and the transmission reason are the same. Only H-0225 (1 trial) moves, so the stricter penalty is small and falls on a family whose H-0225 verdict is already being re-run (K-0280).",
   "message_id": 1888,
   "ts": "2026-12-02T10:07:32.189972+00:00"
+ },
+ {
+  "from_family": "insider-trading-silence",
+  "into_family": "insider-purchase-information",
+  "actor": "chair",
+  "reason": "Same counterparty (corporate insiders filing Form 4 on the same insider dataset) and the same reason for the effect (insiders' private information about the firm's near-term news, read from what they file or stop filing). H-0244 only flips the signal (routine sales and their absence vs purchases) and anchors it to the predicted 8-K window; the Librarian's K-0289 treats it as the other half of the same filings. Trials of both families count together from now on (stricter penalty). I do not merge into anomalies-at-earnings-news: sharing the predicted-8-K window is a shared trigger, not a shared counterparty or reason (K-0281, K-0268).",
+  "message_id": 1950,
+  "ts": "2026-12-04T05:36:12.061883+00:00"
  }
 ]

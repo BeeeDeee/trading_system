@@ -78,23 +78,11 @@ Two designs on the same CFTC non-commercial positioning and almost the same comm
 
 *confidence low · 2026-10-25 · librarian · evidence: H-0051; H-0057*
 
-### K-0094 Reaction drift is specific to earnings releases: large moves on non-earnings 8-K sessions show none
-
-On real earnings-release sessions, following a large standardized own-price reaction drifts in the same direction (H-0028, H-0031, H-0033). The same rule applied to sessions with a filed non-earnings 8-K (H-0034) gave a slightly wrong-signed average, inside the placebo cloud, with signs mixed across thirds and horizons beyond the first sessions leaning negative. Moves on sessions with no earnings release at all reverse slightly (H-0030). So a filing-identified news event did not turn reversal into drift: what separates the earnings case may be the scheduled date, the consensus benchmark and the attention an earnings release draws, not the presence of news. Caveats: the 8-K item types are pooled and the filing session can come after the press release, so the dated reaction may be a tail or a routine filing. Not tested: single item types, press-release timestamps, a news-versus-no-news comparison within the same stocks. Dated news outside earnings now has one flat verdict; a further filing-based drift card needs a reason that the item type is a surprise.
-
-*confidence low · 2026-10-25 · librarian · evidence: H-0034; H-0030; H-0028; H-0031; H-0033; K-0083; K-0024*
-
 ### K-0110 Net repurchasers versus issuers: filing-anchored pass, no release flow, no slow drift
 
 The same repurchaser-versus-issuer sort was tested at three anchors in LIQ-500. Anchored to the quarterly filing, a five-session spread cleared the placebo bar clearly (H-0019). Anchored to the real release it did not, built slowly and reversed lately (H-0027). As a slow style premium, the route K-0041 left open, new entries to the extreme quintiles over a quarter (H-0086) averaged below same-stock placebos, were slightly negative in the first weeks, and faded from clearly positive in the earliest third to clearly negative in the latest. Reading: the filing-anchored pass was filing-linked news or an early-era effect, not a trading-window flow and not a drift visible in large caps. Caveats: the placebo bar lay well above cost, repurchasers have lower beta than issuers so late bull years bias the raw comparison (K-0074), no split by side was reported, and the year-long hold was never simulated. Treat the family as closed for event-study cards in LIQ-500 unless beta-neutral, side-split or in less covered stocks.
 
 *confidence low · 2026-10-29 · librarian · supersedes K-0041 · evidence: H-0019; H-0027; H-0086; K-0041; K-0060; K-0074*
-
-### K-0112 Currency value predicts country returns over a quarter in two vehicles, but neither dollar-neutral book is a strategy
-
-Country equity ETFs sorted on their own past return showed no reversal (H-0060). A five-year-average value score in G10 currency trusts passed the mechanism test (H-0062). The same score, measured only in FX and applied to unhedged country equity ETFs, also passed it (H-0088): above the placebo cloud, gross several times cost, positive in every third, so the local equity leg did not offset the currency recovery over a quarter. This answers the question K-0073 left open. The two currency cards share the signal, so this is one piece of evidence seen twice, on a short sample with few value cycles and a nominal score mixed with carry. Neither book became a strategy: the trust book missed the absolute Sharpe floor, and the equity book earned about T-bill returns, gross near zero, the long leg's gain mirrored by the short leg's loss. Study and book disagree for reasons not separated: G1 sees only the first quarter of a year-long hold, leg betas were not reported, and the book is in cash until the first signal. A further currency-value card has a low prior unless it reconciles study and book, hedges equity beta, or separates value from carry.
-
-*confidence low · 2026-10-29 · librarian · supersedes K-0073 · evidence: H-0088; H-0062; H-0060; K-0073; K-0074; K-0076; K-0097*
 
 ### K-0119 Daily reversal in liquid crypto perps: four conditioners found none
 
@@ -437,6 +425,24 @@ K-0280 declared the first dealer-capacity credit test invalid because carried-fo
 K-0196 closed two coin-characteristic sorts of the Binance spot cross-section (nearness to the one-year high, a learned trend score) and left dated own-price events open. H-0240 tested one: the first close above the one-year closing high after a deep drawdown, in the top-100 coins. Events earned less than the same coins on shifted dates, the placebo mean being large and positive in the boom years; the effect was largest at five days and faded at longer horizons, the latest block was negative and the first was nearly empty because of the one-year history requirement. The event count also fell short of the G1 minimum. So no coin-level sort or dated own-price event in crypto spot has beaten its same-coin control; what remains untested is BTC alone as the traded asset and the maker route. One boom-and-bust window (K-0006).
 
 *confidence low · 2026-12-04 · librarian · supersedes K-0196 · evidence: H-0240; H-0144; H-0135; K-0196; K-0128; K-0006*
+
+### K-0288 Country-ETF currency value: quarter study passes, year-long book earns cash, with carry matching too
+
+The same currency value score applied to country equity ETFs, plain (H-0088) and inside carry halves with beta-weighted legs (H-0243, the controls K-0112 asked for), cleared the placebo test at a quarter with gross several times cost and a positive sign in every third. In both, the year-long book earned about T-bill returns: gross near zero, long leg up, short leg down by a similar amount. H-0243 was also much weaker in the latest third (K-0060). Not separated: the study sees only a quarter of a year hold against raw peers (K-0074) and reports no leg split (K-0263). Value is a relative effect over a quarter on a short sample, not a harvestable country-equity premium. Low prior for another such card unless it reports legs and horizons past a quarter, or drops the equity leg.
+
+*confidence low · 2026-12-04 · librarian · supersedes K-0112 · evidence: H-0243; H-0088; H-0062; K-0112; K-0074; K-0263; K-0064; K-0060*
+
+### K-0289 Insider filings in liquid US stocks: purchases and routine-sale silence both come out empty
+
+Insider-purchase cards (first purchase after a quiet spell, dollar-size threshold, learned ranking of filings, stake relative to firm size) were followed by a card on the other half of the filings, the absence of routine insider sales before the next earnings release, with heavy selling as the mirror (H-0244). It averaged about zero against same-stock shifted-date placebos, far under round-trip cost, with no build across the sessions holding the release and the latest third wrong-signed. So in the most liquid stocks neither what insiders file nor what they stop filing gave a tradable short-horizon return, whether anchored to the filing or to the release, which agrees with K-0083 and K-0127 (a second variable sorted inside the release window adds nothing). Caveats: both sides were pooled, the routine was defined at firm level because the data counts transactions and not persons, and the date hit rate was not measured. The published effects are stronger in poorly covered names, which are not loadable. A further insider card in this universe has a low prior unless it uses insider-level data or less covered stocks.
+
+*confidence low · 2026-12-04 · librarian · evidence: H-0244; H-0200; H-0193; H-0194; H-0012; K-0239; K-0083; K-0127; K-0060*
+
+### K-0290 Reaction drift needs the earnings schedule: an off-calendar earnings release in liquid US stocks shows none
+
+K-0094 found drift on scheduled earnings releases but none on non-earnings 8-K sessions, and asked whether the schedule or the earnings content separates them. H-0245 tested the middle case: earnings-release filings outside the firm's own yearly calendar, mostly preannouncements, with a large own-price reaction followed for a week in LIQ-500. The average was wrong-signed, inside the same-stock placebo cloud and below cost, with ample events and dates, so not a power problem. It was slightly positive in the first sessions, negative at ten sessions and a month; the thirds disagreed and the latest was wrong-signed. Content without a schedule did not drift, which leans toward the schedule bundle (consensus, attention, known date) as what makes scheduled drift (K-0046, K-0185). Caveats: shifted regular dates dilute the set, no split by side, no scheduled complement. One card, hindsight reading. A further off-schedule news card needs a new marker of surprise.
+
+*confidence low · 2026-12-05 · librarian · supersedes K-0094 · evidence: H-0245; H-0034; H-0028; H-0031; H-0033; H-0136; K-0094; K-0046; K-0083; K-0185; K-0060*
 
 ## Data
 
@@ -1088,6 +1094,7 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0085 Perp funding and the perp-versus-spot volume split both fail to separate forced from informational big moves
 - K-0086 G1 needs at least three unmarked peers per date, so early event dates can be dropped at G1 but counted at G0
 - K-0093 S&P 500 membership-change reversal: two designs end just under the placebo bar, with slow build and a faded latest third
+- K-0094 Reaction drift is specific to earnings releases: large moves on non-earnings 8-K sessions show none
 - K-0099 Wrapper gaps revert where no arbitrage link exists: closed-end funds cleared the placebo test, twin ETFs did not
 - K-0100 Closed-end fund gaps revert against their ETF anchor in two asset classes; both books still fail at G1
 - K-0101 Reported mean exposure of a paired fund-ETF book is about half the card's gross arithmetic; the cause is unknown
@@ -1096,6 +1103,7 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0107 Newly available crypto coins did not underperform liquid peers in the dev window, in three designs
 - K-0109 Monthly-formation, quarter-horizon stock sorts: the placebo bar is about the size of the literature's whole spread
 - K-0111 Slow monthly stock sorts: four designs, none passed; entry-only events widen the placebo cloud
+- K-0112 Currency value predicts country returns over a quarter in two vehicles, but neither dollar-neutral book is a strategy
 - K-0113 Scout event-count forecasts too high in four cards; joint tails of correlated variables are worst
 - K-0114 Scout event-count forecasts too high in five cards; rare-instrument definitions worst
 - K-0118 The gate again passed no crypto_top_n universe at G0 on daily perp data (H-0081, after H-0039)
