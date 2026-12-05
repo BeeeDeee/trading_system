@@ -1,0 +1,300 @@
+{
+ "claude_volne": {
+  "comment": "Opatrné navýšení expozice na ~41 % po kapitulaci s RSI BTC 12,6, většina zůstává v hotovosti kvůli téměř jistému zvýšení sazeb 9. 12. a nevyřešenému kvantovému narativu.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzavření pod 41 600 USD (intradenní dno) nebo další eskalace kvantových varování.",
+    "reason": "Extrémní přeprodanost a rekordní likvidace typicky předcházejí odrazu.",
+    "weight_pct": 12.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "Uzavření pod 1 300 USD nebo zhoršení poměru ETH/BTC.",
+    "reason": "Méně zasažen kvantovou panikou, RSI 17,8 nabízí odraz.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Ztráta relativní síly – rel7 vůči BTC pod 0 nebo uzavření pod 55 USD.",
+    "reason": "Výrazně lepší než BTC za týden i měsíc, RSI neutrální.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "SOL",
+    "invalidation": "Uzavření pod 52 USD.",
+    "reason": "Přeprodaný po likvidacích s mírnou relativní silou.",
+    "weight_pct": 5.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Odklad Bonsai upgradu nebo pokles ZEC pod 800 USD při odrazu BTC (rotace zpět).",
+    "reason": "Kvantový narativ a Bonsai upgrade v prosinci, diverzifikace mimo BTC.",
+    "weight_pct": 8.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 2,
+   "news": 0,
+   "note": "Denní propad −17 % a RSI 15,7 dávají šanci na odraz, ale beta 1,08 a odlivy z BNB fondů neukazují relativní sílu.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": -2
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 2,
+   "news": -1,
+   "note": "Kapitulace s RSI 12,6 a rekordními likvidacemi láká k odrazu, ale kvantový narativ zasahuje přímo BTC a Fed zvyšuje sazby.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://news.bitcoin.com/market-updates/bitcoin-price-sinks-to-41666-as-3-62b-in-liquidations-shake-markets/",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/",
+    "https://theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 2,
+   "news": 0,
+   "note": "Hluboce přeprodaný (RSI 23,5, −16,6 % za den), ale v medvědím trhu s klesajícím OI a nulovými ETF toky chybí poptávka.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": -2
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.5,
+   "mr": 2,
+   "news": 0,
+   "note": "Výrazně menší pokles než BTC za týden (rel7 +9) a RSI 17,8, kvantová panika míří hlavně na BTC; trend však zůstává dolů.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/"
+   ],
+   "trend": -1
+  },
+  "HYPE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Silná relativní odolnost (rel7 +21, RSI 38,7) při nižší korelaci k BTC, ale bez nové zprávy a s odlivy z HYPE ETF.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.coingabbar.com/en/hyperliquid-news-today-bitfinex-spot-oracle-upgrade-hype-traders",
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": 0
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Po předchozí relativní síle včera −15,5 %, kniha výrazně převážená na prodej (−0,30); bez nové zprávy.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": 0
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.5,
+   "mr": 2,
+   "news": 0,
+   "note": "Denně −16 % a RSI 20,7 po likvidacích, mírně lepší než BTC za týden i měsíc, ETF toky nulové.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": -1
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nízká beta (0,3) chrání při dalším pádu, ale při odrazu BTC zaostane; záporný funding naznačuje převahu shortů.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://finance.yahoo.com/news/tron-network-hits-record-user-045335942.html"
+   ],
+   "trend": -1
+  },
+  "U": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Stablecoin navázaný na USD – výkon vůči BTC závisí jen na tom, zda BTC poklesne; peg stabilní.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/united-stables/what-is/"
+   ],
+   "trend": 0
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Kopíruje BTC (beta ~1) bez vlastního katalyzátoru; postkvantová připravenost XRPL je až plán na 2027.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/69052"
+   ],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 4,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": 2.0,
+   "mr": -1,
+   "news": 1,
+   "note": "Jediný jasný příjemce kvantového narativu (Bonsai upgrade v prosinci), nulová korelace k BTC; po +24 % za týden je část již v ceně a hrozí rotace zpět při odrazu BTC.",
+   "p_outperform_btc_7d": 0.55,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://decrypt.co/384534/zcash-pumps-bitcoin-crashes-quantum-safe-upgrade",
+    "https://cryptobriefing.com/zcash-rallies-quantum-resistant-bonsai-upgrade/",
+    "https://www.benzinga.com/crypto/cryptocurrency/26/12/63865615/zcash-surges-30-against-bitcoin-thanks-to-crisis-of-confidence"
+   ],
+   "trend": 1
+  }
+ },
+ "date": "2026-12-05",
+ "events_7d": [
+  {
+   "date": "2026-12-09",
+   "title": "FOMC – rozhodnutí o sazbách, trh čeká zvýšení o 25 bb (FedWatch ~85–98 %), tisková konference Warsh",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "US CPI za listopad",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12",
+   "title": "Zcash – kvantově odolný podpisový schéma Bonsai má být nasazeno v prosinci (přesné datum neznámé)",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12",
+   "title": "Hyperliquid – upgrade sítě přidá Bitfinex do spot orákula (datum nezveřejněno)",
+   "type": "upgrade"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, kapitulace a extrémní přeprodanost",
+  "summary": "BTC spadl za 3 dny o 24 % na ~45,5k (intradenně 41,7k) po varování NSA a technologických firem ohledně postkvantové kryptografie, s likvidacemi ~3,6 mld. USD a rekordními odlivy z ETF. RSI14 BTC 12,6 nabízí prostor pro odraz, ale zvýšení sazeb Fedem 9. 12. je téměř jisté a trend zůstává medvědí."
+ },
+ "top10": [
+  {
+   "coin": "ZEC",
+   "reason": "Kvantový narativ a blížící se Bonsai upgrade, nezávislý na BTC."
+  },
+  {
+   "coin": "HYPE",
+   "reason": "Relativní odolnost a nižší korelace k BTC."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Menší zasažení kvantovou panikou, přeprodaný."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Přeprodaný s beta 1, mírná relativní síla."
+  },
+  {
+   "coin": "TRX",
+   "reason": "Nízká beta jako obrana při dalším propadu."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Silný odrazový potenciál po −17 % za den."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Měsíční relativní síla, ale slábnoucí momentum."
+  },
+  {
+   "coin": "U",
+   "reason": "Stablecoin – vyhraje jen při dalším poklesu BTC."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Bez katalyzátoru, kopíruje BTC."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Meme v medvědím trhu, slabá poptávka."
+  }
+ ]
+}
