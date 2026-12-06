@@ -444,6 +444,18 @@ K-0094 found drift on scheduled earnings releases but none on non-earnings 8-K s
 
 *confidence low · 2026-12-05 · librarian · supersedes K-0094 · evidence: H-0245; H-0034; H-0028; H-0031; H-0033; H-0136; K-0094; K-0046; K-0083; K-0185; K-0060*
 
+### K-0292 Reaction drift selected by attention: quieter stocks drift, but the extra edge is eaten by the extra cost
+
+Three ways to pick where large earnings-release reactions drift more in liquid US stocks have now been tried: market-wide release load (H-0101), institutional ownership with arbitrage risk (H-0102) and, new and plain, the low-turnover half by a point-in-time rank (H-0248). The learned ones fell to the placebo level. The plain one kept the drift above same-stock placebos with the predicted sign in every third, but gross stayed just under the round-trip cost, because the quiet names are the dearer ones to trade. So a selector on attention or liquidity moves edge and cost together, and the plain positive-reaction rule of H-0033 remains the only form near a pass. The attention reading itself is untested because the high-turnover half was not reported next to it. A further attention, coverage or size cut of release reactions in this universe has a low prior.
+
+*confidence low · 2026-12-06 · librarian · evidence: H-0248; H-0101; H-0102; H-0033; K-0046; K-0143; K-0185*
+
+### K-0293 Plain dividend-month and tax-deadline premia fade to wrong-signed in liquid US stocks
+
+Two published stock calendar effects were tested in their original, plain form in the liquid universe: the monthly dividend-month premium (H-0249) and the sign flip of winners and losers around the October and December tax deadlines (H-0251). Neither beat same-stock shifted-date placebos. In both, the earliest third had the predicted sign and the latest was wrong-signed, with a steady fade across the thirds, and in both the first sessions were about zero while the average moved only with the horizon. So the plain calendar claims join the fade of K-0060, and the near miss of the learned tax-clock card (H-0118, K-0162) does not carry over to the plain rule. The shape is slow drift of persistent stock identity, not a flow absorbed within days. A further published monthly or yearly calendar premium on the liquid universe has a low prior unless it shows the latest third on its own.
+
+*confidence low · 2026-12-06 · librarian · evidence: H-0249; H-0251; H-0010; H-0118; H-0110; K-0060; K-0162; K-0024*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -905,6 +917,12 @@ The catalog lists about 880 auction rows over 2008-2026 for the 5, 7, 10 and 30 
 The loader aligns every generic dataset by its clock and carries the last value forward, so an event series such as treasury_auction_results_1d has a finite value on every session after its first event. H-0225's card said the series was absent on other sessions, and the Builder took non-NaN values, so every session was an auction and the 12-auction windows were 12 sessions. This confirms K-0269. The wrong-signed G1 verdict of H-0225 is not reliable. Event sessions are rows where the value changes from the previous row. The Scout and Builder briefs now say so, and owner-queue entry R-0225 re-runs the rule with the correct event definition.
 
 *confidence high · 2026-12-02 · human · evidence: owner check on the real dataset 2026-12-02; K-0269; #1806; owner_queue R-0225*
+
+### K-0291 Per-day file sources exceed the fetch cap: FINRA daily short-sale volume was parked on request count, not availability
+
+H-0246 needed FINRA Reg SHO daily short-sale volume (free, public, files served back to 2009). The Archivist found one file per day and facility, roughly 6,500 plain requests and 1.5-2 GB for the history needed, against the fetch cap of 500 requests and 200 MB per run (K-0124): under two years of consolidated files, below the 3-year dev minimum and not reaching the 2021 holdout boundary. Monthly zip URLs returned 403 and the query API returns a few thousand rows per call, so no shortcut. The card was parked with registry code no_free_source, which names the wrong cause: the source is free and reachable, the limit is the fetcher. Three kinds of park now exist for new-dataset cards: fetcher cannot read the fields (K-0255), publisher refuses the client (K-0271), and request volume over the cap (H-0246). Scout rule: before filing a dataset that is one file per day, estimate files = days x facilities against the 500-request cap, or ask the Archivist first. Owner decision pending on a bulk download outside the fetcher; the lab has never had short-sale data.
+
+*confidence low · 2026-12-05 · librarian · evidence: H-0246; K-0124; K-0255; K-0271; K-0091; decision log 2026-12-05*
 
 ## How the lab works
 

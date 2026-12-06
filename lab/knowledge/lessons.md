@@ -2197,3 +2197,57 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another z threshold, hold or unscheduled window (grid neighbours are the same events), and do not widen the window for more events. Do not trade the sign flip: the longer-horizon reversal is inside the cloud.
 - open questions: Unmeasured: split by side (warnings versus positive), the scheduled complement on the same dates, share of events that are merely shifted regular releases. Needs a cleaner marker of an unplanned warning; not loadable now.
 - related: H-0028, H-0031, H-0033, H-0034, H-0136, H-0104, H-0105
+
+## H-0246 – Abnormal short-selling flow against short-term buying, learned - LIQ-500 dollar-neutral weekly, LightGBM 5-day score on FINRA daily short-volume ratio x past return x off-exchange share, hold 5 days
+
+- family: `short-selling-flow-information` · mechanism: liquidity_provision · instruments: US liquid stocks (LIQ-500), dollar-neutral weekly, learned score on FINRA short-sale volume, five-day hold
+- outcome: parked at the data stage, never implemented, no gate run: the free source needs far more requests than the fetch cap allows
+- lesson: This is a data limit, not a result: nothing was learned about short-selling flow, and the lab still has no short-sale data. The registry code says no free source, but the source exists and is free; the block is the fetch cap on requests. Sources delivered as one file per day or facility over a decade cannot be ingested by the current fetcher. The card's period also began before the first published file, which the period check would have blocked later (K-0091).
+- avoid: Do not refile with the same dataset until the owner decides on a bulk download. Do not shrink to the recent consolidated files: too short for a learned card. Do not use volume or off-exchange proxies for short flow (H-0008, H-0015).
+- open questions: Whether the owner allows a bulk download. Whether a coarser series with few files, such as twice-monthly short interest, is reachable: unchecked. If reopened, report results by leg: the central claim is the short leg (K-0264).
+- related: H-0199, H-0227, H-0223, H-0117
+
+## H-0247 – Peer-news overreaction corrected at the own release - LIQ-500 market-neutral, fade a late announcer's move on its peers' 8-K release sessions over its own predicted release window, hold 5 days
+
+- family: `peer-lead-lag-diffusion` · mechanism: cross_asset_information · instruments: US liquid stocks (LIQ-500), market-neutral: fade a late announcer's move on its peers' release sessions, five-day slots
+- outcome: rejected at G1: event average right-signed and just above the placebo bar, but the book earned about nothing gross, net Sharpe below the T-bill bar, bootstrap bound below zero; short leg lost
+- lesson: Fading sympathy moves on peers' releases gave a thin positive event average, strongest in the earliest third and weakest in the latest. It was about nil at one session and larger at ten to twenty-one: slow drift, which the card's own kill condition names, not a correction at the late announcer's release. As a book it did not show: the short leg lost, the long leg was flat, and the hedge basket cost far more than the event legs. Study peers and book hedge also differed, so the pass was weak support.
+- avoid: Do not retune z_min or peers_k, or lengthen the hold because the average is larger at ten to twenty-one sessions: dev-selected. No more correlation-peer earnings read-through cards (H-0013, H-0066, H-0247).
+- open questions: Event average by side was never reported; the leg result hints the short side does not work. The predicted-date hit rate is unmeasured. Untested: long-only tilt on stocks that fell on peer releases, beta-matched controls.
+- related: H-0066, H-0013, H-0064, H-0023, H-0197
+
+## H-0248 – Earnings-reaction drift in low-attention large caps - LIQ-500 long-only, cap-weighted core plus a 5-day overweight in large positive 8-K release reactions of the low-turnover half
+
+- family: `post-earnings-announcement-drift` · mechanism: behavioral · instruments: LIQ-500 US stocks, long-only core plus one-week tilt in positive release reactions of the low-turnover half
+- outcome: rejected at G1 on cost: passed the placebo test, but gross per event stayed just under round-trip cost
+- lesson: The quiet half does carry reaction drift: events beat shifted-date placebos clearly, the sign held in all three thirds and the gain was already there in the first session after entry (not a slow style drift). But gross stayed just under the cost of trading these names, whose spreads are wider. Selecting where the drift is larger also selected where trading is dearer, so the gap to cost did not close. The latest third was weaker than the earliest again (K-0060). The attention reading is untested: the high-turnover half and a core-only run were not logged.
+- avoid: Do not slice the same release reactions by another liquidity or attention proxy (turnover, volume, size, coverage) hoping for gross above cost: each cut raises the edge and the cost together. Do not retune z_threshold or hold_days.
+- open questions: Reporting the high-turnover half next to the low-turnover half on the same rule would show whether attention matters at all. Only a cheaper way to take the same drift is different enough to deserve a card.
+- related: H-0033, H-0028, H-0031, H-0101, H-0102, H-0104
+
+## H-0249 – Dividend-month premium - LIQ-500 dollar-neutral, monthly: long regular payers in their predicted ex-dividend month, short regular payers outside it, hold one month
+
+- family: `dividend-month-premium` · mechanism: flow_structural · instruments: LIQ-500 US stocks, monthly dollar-neutral: regular payers long in predicted ex-dividend month, quiet-month payers short
+- outcome: rejected at G1: average inside the same-stock placebo cloud, earliest third carried it, latest third negative
+- lesson: The published monthly premium is not visible in liquid stocks. The same payers earned most of the average in months without a predicted dividend, so it is stock identity and market drift, not a dividend-month clock. About zero in the first week, building only toward the month: not the ex-day effect of H-0010 either. The earliest third carried it and the latest, after the 2013 publication, was negative (K-0060). The placebo bar was above cost, so a small effect is unresolved, but the decay gives no reason to expect one.
+- avoid: Do not retry with another years_back, payer-regularity rule or leg weighting, or rename it dividend-clientele or income demand: the within-stock control already took the average.
+- open questions: Both dividend cards (H-0010, H-0249) are answered in LIQ-500; the published effect may live in less covered stocks that are not loadable. A by-side split was never reported.
+- related: H-0010, H-0015, H-0053
+
+## H-0250 – Accruals that need outside money, learned at the 10-Q/10-K filing - LIQ-500 market-neutral 5-day slots in fresh filers ranked by a small LightGBM on accruals x external financing x idiosyncratic risk
+
+- family: `anomalies-at-earnings-news` · mechanism: behavioral · instruments: LIQ-500 US stocks at the quarterly filing, market-neutral week-long slots ranked by LightGBM on accruals and financing
+- outcome: rejected at G1: entries below same-stock placebos, gross under half of round-trip cost
+- lesson: The claim that accruals mislead only where the firm needs outside money, learned as a tree interaction, did not show. Entries were below same-stock placebos, so the picks mark stocks that do well on any date, not a filing-week gap. The first sessions were nearly flat and the average built only toward a month: slow drift. Unlike the plain accrual sort (H-0092), the earliest third was about zero. The ridge check was never triggered, and nothing supports a nonlinear filing effect.
+- avoid: Do not add another conditioner (financing, volatility, size, reaction) to fresh-filer rows with another learner: two learned filing cards (H-0097, H-0250) are now at or under the placebo level. Do not retune top or n_estimators.
+- open questions: Plain accrual and issuance sorts passed the filing event study (K-0139); the long leg alone, with beta-matched legs, was never reported. Less covered stocks are not loadable.
+- related: H-0092, H-0097, H-0019, H-0032, H-0093, H-0033
+
+## H-0251 – Tax-deadline loss selling, plain rule - LIQ-500 beta-matched 12-month losers vs winners, short losers into the Oct/Dec deadlines, long after, 5-day cohorts
+
+- family: `capital-gains-tax-timing` · mechanism: flow_structural · instruments: LIQ-500 US stocks, beta-matched 12-month winners and losers around the October and December tax deadlines
+- outcome: rejected at G1: wrong-signed, below the placebo mean, faded from right-signed to clearly wrong-signed across thirds
+- lesson: The plain sign flip at the tax deadlines is absent in liquid stocks. This is the control H-0118 left open: its near miss came from a learned score, and the fixed-sign rule did not reproduce it, so the deadline clock shows no content (K-0162 weakened). The first session was about zero and the average grew more negative toward a month: slow continuation, not a week-long pressure and release. Beta was matched by tercile. The judge does not split pressure from release, so which phase lost is unknown.
+- avoid: Do not flip the sign (it would be selected on dev) and do not tune cohorts_per_phase or leg_quantile. Do not add loss state, volume or another deadline to the same legs: three cards (H-0110, H-0118, H-0251) are in this family.
+- open questions: A tax clock needs a shared purchase date such as an IPO or spin-off; none is loadable. A phase split would be one more trial on the same events.
+- related: H-0118, H-0110, H-0065, H-0091
