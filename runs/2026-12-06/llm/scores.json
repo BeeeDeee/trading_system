@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-06",
+ "regime": {
+  "label": "Risk-off, kapitulace a extrémní volatilita",
+  "summary": "BTC za 3 dny −27 % na ~43 tis. USD po kvantové panice (NSA, nepotvrzená fáma o OpenAI), likvidace ~3,9 mld. USD, odlivy z ETF a Fear & Greed 9; o víkendu první odraz k 44,6 tis. po vyvrácení fámy. Ve středu Fed se ~95% pravděpodobností zvyšuje sazby a ve čtvrtek vychází CPI, takže riziko dalšího výprodeje trvá."
+ },
+ "events_7d": [
+  {"date": "2026-12-06", "title": "Odemčení ~9,92 mil. HYPE (≈1 % nabídky) pro tým Hyperliquid", "type": "unlock"},
+  {"date": "2026-12-09", "title": "Rozhodnutí FOMC + dot plot, trh čeká zvýšení o 25 bb", "type": "makro"},
+  {"date": "2026-12-10", "title": "US CPI za listopad (13:30 UTC)", "type": "makro"},
+  {"date": "2026-12-11", "title": "Možná aktivace lending amendmentu na XRP Ledgeru", "type": "upgrade"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.54, "expected_move_7d_pct": 3,
+   "event": true, "event_type": "jine", "risk_flag": false,
+   "note": "Kapitulace s RSI 11 a rekordními likvidacemi dává prostor k odrazu, ale trend je rozbitý a ve středu hrozí zvýšení sazeb Fedem.",
+   "sources": ["https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december", "https://tldrdailynews.com/news/business/business/bitcoin-rebounds-to-dollar44600-as-ai-firms-downplay-encryption-threats-a1endhmrz", "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crash-btc-plunges-17-to-43k-as-quantum-panic-3-79b-liquidations-hit/"]
+  },
+  "ETH": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.54, "expected_move_7d_pct": 3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Silně přeprodaný (RSI 15,5), v kvantovém narativu má lepší pozici než BTC díky PQ plánu, ale beta 0,82 tlumí odraz.",
+   "sources": ["https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december", "https://coinstats.app/news/475c90862516e1f946232fa34fb2be85cdaf5173677984282a980a5223e2c50a_Ethereum-PQAI-Readiness-How-Is-the-Network-Preparing"]
+  },
+  "BNB": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.53, "expected_move_7d_pct": 3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Padá s trhem (−24 % za 3 dny, RSI 15) bez vlastních zpráv, takže je to čistá sázka na beta odraz.",
+   "sources": ["https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december"]
+  },
+  "XRP": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.52, "expected_move_7d_pct": 2,
+   "event": true, "event_type": "upgrade", "risk_flag": false,
+   "note": "Přeprodaný, ale už 14 % nad 30d minimem a možná aktivace lendingu na XRPL kolem 11. 12. je malý, očekávaný katalyzátor.",
+   "sources": ["https://www.kucoin.com/news/ai-daily-report/kucoin-crypto-daily-2026-12-02"]
+  },
+  "SOL": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.51, "p_up_7d": 0.53, "expected_move_7d_pct": 3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "RSI 20 a záporný funding při vysokém L/S naznačují možný short squeeze, ale nové zprávy chybí.",
+   "sources": ["https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december"]
+  },
+  "TRX": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.52, "expected_move_7d_pct": 1,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nízká beta (0,34) chránila v propadu, ale při odrazu trhu bude za BTC zaostávat; je na 30d minimu.",
+   "sources": []
+  },
+  "HYPE": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 1,
+   "event": true, "event_type": "unlock", "risk_flag": false,
+   "note": "Relativně silný (rel7 +21) a Fidelity fond je známý, ale dnešní odemčení ~1 % nabídky týmu je nabídkový převis.",
+   "sources": ["https://coinranking.com/news/hyperliquids-team-unlock-december-6-9-92-million-hype-0-99", "https://coinstats.app/news/8807308a8f3b9b32e99b7ce5ad742cfed865e37b29cd44675ece8e64cf492e14_Hyperliquid-News-Today-Bitfinex-Joins-Oracle-What-Changes-for-HYPE/"]
+  },
+  "ZEC": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.45, "expected_move_7d_pct": -3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Rally na kvantovém narativu (Bonsai) je zaceněná a s ústupem kvantové paniky ZEC včera ztratil 9,5 %, prémie může dál vyprchávat.",
+   "sources": ["https://primexbt.com/news/zcash-jumps-past-900-as-bonsai-upgrade-and-futures-activity-drive-rally/"]
+  },
+  "DOGE": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.53, "expected_move_7d_pct": 3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Beta 1,0 a RSI 21 po −23 % za 3 dny, takže je to čistý vysoce rizikový odrazový obchod bez vlastních zpráv.",
+   "sources": []
+  },
+  "NEAR": {
+   "trend": 0, "mr": 0, "news": 1, "conviction": 3,
+   "p_outperform_btc_7d": 0.53, "p_up_7d": 0.52, "expected_move_7d_pct": 2,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Relativně silný (rel7 +22) a Fidelity podal návrh fondu FNEA se stakingem, cena to zatím nepromítla (ret1 −4,4 %).",
+   "sources": ["https://thecryptodesk.substack.com/p/the-crypto-desk-saturday-5-december"]
+  },
+  "U": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.5, "expected_move_7d_pct": 0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Stablecoin drží peg 1,000, takže BTC překoná jen tehdy, když BTC dál padá.",
+   "sources": ["https://coinmarketcap.com/cmc-ai/united-stables/latest-updates/"]
+  }
+ },
+ "top10": [
+  {"coin": "NEAR", "reason": "Relativní síla a nezaceněná zpráva o fondu Fidelity."},
+  {"coin": "SOL", "reason": "Přeprodaný, záporný funding a možný short squeeze."},
+  {"coin": "ETH", "reason": "RSI 15 a lepší kvantový narativ než BTC."},
+  {"coin": "DOGE", "reason": "Vysoká beta pro odraz z kapitulace."},
+  {"coin": "BNB", "reason": "Hluboce přeprodaný a s betou 1,05."},
+  {"coin": "HYPE", "reason": "Nízká korelace a relativní síla, brzdí ho ale unlock."},
+  {"coin": "BTC", "reason": "Benchmark, kapitulace s RSI 11."},
+  {"coin": "XRP", "reason": "Přeprodaný, ale odraz už částečně proběhl."},
+  {"coin": "U", "reason": "Stablecoin, zajištění pro případ dalšího propadu."},
+  {"coin": "TRX", "reason": "Nízká beta, při odrazu zaostane."}
+ ],
+ "claude_volne": {
+  "comment": "Expozici zvyšuji na ~45 % s důrazem na přeprodané majory, protože jde o kapitulaci; vyšší ji nedělám kvůli středečnímu Fedu (očekávané zvýšení) a CPI.",
+  "positions": [
+   {"coin": "BTC", "weight_pct": 12, "reason": "Kapitulace (RSI 11, Fear & Greed 9, rekordní likvidace longů) a vyvrácená kvantová fáma.", "invalidation": "Uzavření dne pod 40 tis. USD nebo jestřábí překvapení Fedu nad rámec 25 bb."},
+   {"coin": "ETH", "weight_pct": 12, "reason": "Přeprodaný s RSI 15,5 a v kvantové debatě je na tom relativně lépe.", "invalidation": "Uzavření pod 1 240 USD nebo nové kvantové zprávy mířící na ECDSA."},
+   {"coin": "SOL", "weight_pct": 8, "reason": "Záporný funding a RSI 20, odraz s vysokou betou.", "invalidation": "Pád pod 30d minimum (~52 USD)."},
+   {"coin": "HYPE", "weight_pct": 8, "reason": "Nízká korelace a relativní síla vůči BTC, pozici držím.", "invalidation": "Výprodej po unlocku pod 54 USD."},
+   {"coin": "NEAR", "weight_pct": 5, "reason": "Relativní síla a zpráva o fondu Fidelity zatím nezaceněná.", "invalidation": "Pád pod 2,50 USD nebo ztráta relativní síly vůči BTC."}
+  ]
+ }
+}
