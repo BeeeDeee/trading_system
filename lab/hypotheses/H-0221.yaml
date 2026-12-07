@@ -187,10 +187,7 @@ notes: 'Brief fit: the brief asked for a cross-asset card (signal in one market,
   bars see a few-bp concession through yield noise), the latest third weaker after dealers'' share of auctions fell
   and Fed purchases absorbed supply, and the strategy''s absolute Sharpe floor. No dates, no named episodes; the
   12-auction baseline takes out the secular fall in dealer takedown without any full-sample normalisation.'
-status: PARKED
-terminal:
-  stage: BLOCKED_DATA
-  reason_code: null
+status: IDEA
 history:
 - ts: '2026-11-29T04:46:36.078081+00:00'
   version: 1
@@ -221,3 +218,16 @@ history:
   invocation_id: null
   reason: period starts 2007-07-02 but treasury_auction_results_1d starts 2008-05, so the requirement can never
     resolve; refile with the later start (owner queue R-0221)
+- ts: '2026-12-06T09:06:46.544587+00:00'
+  version: 1
+  from: PARKED
+  to: IDEA
+  agent: chair
+  invocation_id: null
+  reason: 'reopened: H-0221 was parked at BLOCKED_DATA because its card asked for primary-dealer takedown data from
+    2007 and the dataset starts in 2008. The data now exists with a loader: catalog treasury_auction_results_1d
+    (loader: generic, dealer_share for y05..y30, 2008-04-24 to 2026-10-08, ingested 2026-11-29). The blocker is
+    gone. The Scout needs to file a new version with a 2008 start (y20 only from 2020-05). The event must be the
+    session where dealer_share changes, not every session after the first auction, and the 12-auction baseline must
+    count auctions (lessons H-0221). The new version counts in treasury-auction-supply-concession, which already
+    holds the merged dealer-balance-sheet-capacity trials (H-0225 and H-0238 share the same dealer-share dates).'

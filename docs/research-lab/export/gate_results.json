@@ -6576,5 +6576,57 @@
   "thresholds_sha256": "75ee8bf3a44ac9788cedb47b9b983f793d9547d63f5d60cb769daec6ee142d08",
   "evaluator": "qlab",
   "ts": "2026-12-05T13:30:01.778804+00:00"
+ },
+ {
+  "id": 507,
+  "run_id": 577,
+  "hypothesis_id": "H-0252",
+  "version": 1,
+  "gate": "G0",
+  "passed": 1,
+  "reason_code": null,
+  "metrics_json": "{\"event_controls\":{\"events\":202772,\"min_controls\":3,\"with_controls\":202772},\"events_in_dev\":202772,\"events_lookahead_failures\":{\"cuts_tested\":25,\"perturbation\":[],\"truncation\":[]},\"lookahead_failures\":{\"cuts_tested\":25,\"perturbation\":[],\"truncation\":[]},\"problems\":[],\"runtime_s\":14.594}",
+  "thresholds_sha256": "75ee8bf3a44ac9788cedb47b9b983f793d9547d63f5d60cb769daec6ee142d08",
+  "evaluator": "qlab",
+  "ts": "2026-12-06T03:47:50.885281+00:00"
+ },
+ {
+  "id": 508,
+  "run_id": 578,
+  "hypothesis_id": "H-0252",
+  "version": 1,
+  "gate": "G1",
+  "passed": 0,
+  "reason_code": "g1_mechanism_abnormal_return",
+  "metrics_json": "{\"checks\":{\"mechanism_abnormal_return\":{\"op\":\">\",\"pass\":false,\"threshold\":0.0,\"value\":-0.000556},\"mechanism_blocks\":{\"op\":\">=\",\"pass\":true,\"threshold\":2.0,\"value\":2.0},\"mechanism_controls\":{\"op\":\">=\",\"pass\":true,\"threshold\":0.5,\"value\":1.0},\"mechanism_costs\":{\"op\":\">=\",\"pass\":false,\"threshold\":1.0,\"value\":-0.459635},\"mechanism_event_dates\":{\"op\":\">=\",\"pass\":true,\"threshold\":30.0,\"value\":1067.0},\"mechanism_events\":{\"op\":\">=\",\"pass\":true,\"threshold\":200.0,\"value\":202096.0},\"mechanism_placebo_percentile\":{\"op\":\">=\",\"pass\":false,\"threshold\":0.95,\"value\":0.21}},\"mechanism\":{\"blocks\":[{\"events\":55465,\"mean_abnormal\":7.798670436891108e-05},{\"events\":73383,\"mean_abnormal\":-0.0017711741233839315},{\"events\":73248,\"mean_abnormal\":0.00018085617953270271}],\"cost_ratio\":-0.45963526731168947,\"events_per_year\":8798.9,\"horizon_days\":20,\"mean_abnormal\":-0.0005561771865848408,\"n_event_dates\":1067,\"n_events\":202096,\"n_events_no_controls\":0,\"other_horizons_mean_abnormal\":{\"1\":-0.0005073112998598129,\"10\":-0.0004571714361220845,\"40\":-0.0007240019124501684,\"5\":-0.0003844309704748743},\"placebo\":{\"mean\":-5.397194430350524e-05,\"p95\":0.0007753066298499283,\"runs\":200,\"sd\":0.0005574683578821475},\"placebo_percentile\":0.21,\"round_trip_cost\":0.0012100402778877366,\"z_vs_placebo\":-0.9008677087776613},\"strategy_not_run\":true}",
+  "thresholds_sha256": "75ee8bf3a44ac9788cedb47b9b983f793d9547d63f5d60cb769daec6ee142d08",
+  "evaluator": "qlab",
+  "ts": "2026-12-06T03:54:39.445719+00:00"
+ },
+ {
+  "id": 509,
+  "run_id": 579,
+  "hypothesis_id": "H-0254",
+  "version": 2,
+  "gate": "G0",
+  "passed": 1,
+  "reason_code": null,
+  "metrics_json": "{\"event_controls\":{\"events\":8715,\"min_controls\":3,\"with_controls\":8715},\"events_in_dev\":8715,\"events_lookahead_failures\":{\"cuts_tested\":25,\"perturbation\":[],\"truncation\":[]},\"lookahead_failures\":{\"cuts_tested\":11,\"perturbation\":[],\"truncation\":[]},\"problems\":[],\"runtime_s\":47.251}",
+  "thresholds_sha256": "75ee8bf3a44ac9788cedb47b9b983f793d9547d63f5d60cb769daec6ee142d08",
+  "evaluator": "qlab",
+  "ts": "2026-12-06T08:49:16.619283+00:00"
+ },
+ {
+  "id": 510,
+  "run_id": 580,
+  "hypothesis_id": "H-0254",
+  "version": 2,
+  "gate": "G1",
+  "passed": 0,
+  "reason_code": "g1_mechanism_costs",
+  "metrics_json": "{\"checks\":{\"mechanism_abnormal_return\":{\"op\":\">\",\"pass\":true,\"threshold\":0.0,\"value\":0.000883},\"mechanism_blocks\":{\"op\":\">=\",\"pass\":true,\"threshold\":2.0,\"value\":2.0},\"mechanism_controls\":{\"op\":\">=\",\"pass\":true,\"threshold\":0.5,\"value\":1.0},\"mechanism_costs\":{\"op\":\">=\",\"pass\":false,\"threshold\":1.0,\"value\":0.78556},\"mechanism_event_dates\":{\"op\":\">=\",\"pass\":true,\"threshold\":30.0,\"value\":2109.0},\"mechanism_events\":{\"op\":\">=\",\"pass\":true,\"threshold\":200.0,\"value\":8714.0},\"mechanism_placebo_percentile\":{\"op\":\">=\",\"pass\":true,\"threshold\":0.95,\"value\":0.95}},\"mechanism\":{\"blocks\":[{\"events\":1832,\"mean_abnormal\":0.0009432174696150976},{\"events\":3226,\"mean_abnormal\":-0.00028102322934531106},{\"events\":3656,\"mean_abnormal\":0.0018805278365909592}],\"cost_ratio\":0.78556005930467,\"events_per_year\":533.0,\"horizon_days\":5,\"mean_abnormal\":0.0008832457237828131,\"n_event_dates\":2109,\"n_events\":8714,\"n_events_no_controls\":0,\"other_horizons_mean_abnormal\":{\"1\":-0.00026706598059637757,\"10\":-0.00035862137047365896,\"21\":-0.000698224489817893,\"3\":0.0004436464601119753},\"placebo\":{\"mean\":-1.5694605065960394e-05,\"p95\":0.0008335674380484784,\"runs\":200,\"sd\":0.0005518270509800706},\"placebo_percentile\":0.95,\"round_trip_cost\":0.0011243516180858388,\"z_vs_placebo\":1.6290254840755152},\"strategy_not_run\":true}",
+  "thresholds_sha256": "75ee8bf3a44ac9788cedb47b9b983f793d9547d63f5d60cb769daec6ee142d08",
+  "evaluator": "qlab",
+  "ts": "2026-12-06T08:53:00.750728+00:00"
  }
 ]

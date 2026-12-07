@@ -2251,3 +2251,21 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not flip the sign (it would be selected on dev) and do not tune cohorts_per_phase or leg_quantile. Do not add loss state, volume or another deadline to the same legs: three cards (H-0110, H-0118, H-0251) are in this family.
 - open questions: A tax clock needs a shared purchase date such as an IPO or spin-off; none is loadable. A phase split would be one more trial on the same events.
 - related: H-0118, H-0110, H-0065, H-0091
+
+## H-0252 – Overnight-daytime tug of war - LIQ-500 beta-matched long/short, weekly 4-week cohorts, long stocks whose up-opens were most often erased by the close
+
+- family: `overnight-intraday-tug-of-war` · mechanism: behavioral · instruments: US liquid stocks (LIQ-500), beta-matched long/short on how often up-opens were erased by the close (event study only)
+- outcome: rejected at G1 mechanism test: entrants earned slightly less than peers and sat well inside the placebo cloud, so gross was negative against cost; events were ample, so not a power problem
+- lesson: The frequency of erased up-opens carried no slow correction in liquid large caps. Entrants were wrong-signed already in the first session and at every horizon tested, so it is neither the slow-correction shape the card claimed nor a fast reversal. The placebo mean was near zero, so the identity trap the card feared was not the cause; the sort simply had no content. The middle block of the dev period carried the loss, while the earliest and latest blocks were about zero. The published decile spread comes from all US stocks. Within beta terciles of the most liquid names this proxy for daytime over-selling shows nothing above cost.
+- avoid: Do not retest this sign-pattern count with another lookback, leg size, hold or horizon: same signal, new trials. Do not rebuild it as a reversal, overnight-gap or opening-auction variant, because the one-session and weekly horizons were no better than the month. Do not rescue it by flipping the sign: the wrong sign is small, sits inside the cloud, and was concentrated in one block.
+- open questions: Not reported by the judge: long and short legs separately, and the effect in low-priced or less liquid names where the published spread should live (not loadable in LIQ-500). Untested: a continuous overnight-minus-intraday return gap rather than a count of sign patterns. Any new card should argue why small caps or another clock would differ and state the gross it needs relative to cost.
+- related: H-0007, H-0103, H-0115, H-0117, H-0195, H-0105
+
+## H-0254 – Accrual-driven reactions reverse at the next release, learned - LIQ-500 long/short 5-day slots in predicted 8-K window entrants, LightGBM on last reaction x accruals
+
+- family: `post-earnings-announcement-drift` · mechanism: behavioral · instruments: LIQ-500 stocks, long/short week-long slots in predicted-release window entrants ranked by a gbm on reaction x accruals
+- outcome: rejected at G1: right-signed and at the placebo bar, but gross per entry was below round-trip cost; book not run
+- lesson: Accrual-conditioned reversal did not show as a tradable event. Learned leg entrants beat peers over the week and just reached the placebo percentile bar, but gross per entry stayed under round-trip cost, far below the card's own forecast. No release-correction shape: the effect appeared at the primary horizon only, was flat or negative at one, ten and twenty-one sessions, and the middle dev block was wrong-signed. H-0204's plain ratchet beat cost on similar dev data, so the learned accrual conditioning added nothing visible. Leg split and ridge control never ran: the short-leg and sign-flip claims are untested, not refuted.
+- avoid: Do not add another conditioner to release-window entrants with a learner, or retune num_leaves or top: same events, one more family trial (K-0245). Do not cite this for or against the sign flip (chosen on dev, K-0279).
+- open questions: Does the short leg earn anything? Does a ridge on the same features match the gbm? A control matched on reaction history away from the release (K-0185) would separate timing from identity.
+- related: H-0204, H-0197, H-0092, H-0096, H-0097, H-0250

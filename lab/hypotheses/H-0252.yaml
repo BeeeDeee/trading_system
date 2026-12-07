@@ -133,7 +133,10 @@ notes: 'Brief fit: the brief asked for a 1-5 day hold in US single stocks. The l
   gate by identity or by cost; a pass with the slow shape would be the first stock signal in the lab built from
   the open-versus-day split that is not a reversal. Lou, Polk and Skouras (tug of war between overnight and intraday
   clienteles) is the background for the clientele split but is not cited as a reference because its signal differs.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_abnormal_return
 history:
 - ts: '2026-12-06T02:48:33.876703+00:00'
   version: 1
@@ -156,3 +159,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-06T03:47:50.905111+00:00'
+  version: 1
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 577, qlab)
+- ts: '2026-12-06T03:54:39.473685+00:00'
+  version: 1
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 578, qlab)

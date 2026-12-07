@@ -456,6 +456,18 @@ Two published stock calendar effects were tested in their original, plain form i
 
 *confidence low · 2026-12-06 · librarian · evidence: H-0249; H-0251; H-0010; H-0118; H-0110; K-0060; K-0162; K-0024*
 
+### K-0294 Open-versus-close split of liquid US stocks: six designs, none above the placebo bar
+
+Cards that use the open-versus-close split of liquid US stocks as the information source have now failed in several forms: intraday-component reversal and momentum (H-0007), learned path shapes (H-0103), a linear score in the volatile half (H-0115, not reproduced by H-0117), no-filing overnight gaps (H-0105), overnight supply shocks that held the open (H-0195) and, new, the monthly frequency of up-opens erased by the close, held for a month (H-0252). The last was built to differ from reversal: a slow clientele correction rather than a fast give-back. Its entrants were wrong-signed from the first session, flat across horizons and below the same-stock placebos, with a placebo mean near zero, so neither fast reversal nor slow correction, and not an identity artifact. The published daytime-reversal effect did not appear in beta-matched liquid large caps. A further card whose only new input is a different transformation of the overnight and intraday returns of LIQ-500 has a low prior, as in K-0238 and K-0169. Untested: less liquid stocks (not loadable), a continuous overnight-minus-intraday gap, and leg-by-leg reporting.
+
+*confidence low · 2026-12-06 · librarian · evidence: H-0252; H-0007; H-0103; H-0115; H-0117; H-0105; H-0195; K-0169; K-0238*
+
+### K-0295 Learned accrual conditioning of the release reversal stayed under cost
+
+K-0143 found that learned cards on release reactions (ownership, event time, non-filed gaps) added nothing to the plain drift rule. H-0254 tested the reversal side after K-0256 and K-0279: last quarter's reaction crossed with accruals, scored by a gradient-boosted model, with new leg entrants in the predicted release window as events. They beat peers over the week and just reached the placebo percentile bar, but gross per entry was under round-trip cost, the effect existed at one horizon only (flat or negative at one, ten and twenty-one sessions), and the middle dev block was wrong-signed. The plain reversal rule of H-0204 had gross well above cost on similar dev data, so the learned accrual conditioning did not improve it. Lean, not a refutation: the reversal, if real, is carried by the plain extreme-reaction rule, and the accrual split does not add at the release in liquid stocks, as it did not at the filing when learned (H-0097, H-0250). Not tested: leg split, ridge control. A further learned conditioner on release-window entrants has a low prior.
+
+*confidence low · 2026-12-06 · librarian · evidence: H-0254; H-0204; H-0197; H-0097; H-0250; K-0143; K-0256; K-0279*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
