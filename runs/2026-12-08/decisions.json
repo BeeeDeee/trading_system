@@ -1,0 +1,292 @@
+{
+ "date": "2026-12-08",
+ "llm_ok": true,
+ "locked_at": "2026-12-08T05:02:15.405Z",
+ "locked_ms": 1796706135405,
+ "portfolios": {
+  "b_btc": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_btc_eth": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_cash": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_ew20": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_mcap10": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "bez_brany": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BTC",
+     "ETH",
+     "NEAR",
+     "SUI",
+     "HYPE",
+     "SOL",
+     "DOGE",
+     "XRP",
+     "BNB",
+     "LTC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.0714285714,
+    "BTC": 0.1785714286,
+    "DOGE": 0.0714285714,
+    "ETH": 0.0714285714,
+    "HYPE": 0.1428571429,
+    "LTC": 0.0714285714,
+    "NEAR": 0.1071428571,
+    "SOL": 0.0714285714,
+    "SUI": 0.1428571429,
+    "XRP": 0.0714285714
+   }
+  },
+  "btc_filtr": {
+   "exits": {},
+   "info": {
+    "overlay": "BTC pod SMA50 → hotovost",
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "claude_volne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BTC",
+     "ETH",
+     "HYPE",
+     "NEAR",
+     "SOL"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BTC": 0.15,
+    "ETH": 0.12,
+    "HYPE": 0.06,
+    "NEAR": 0.05,
+    "SOL": 0.08
+   }
+  },
+  "inv_vol": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "jen_mr": {
+   "exits": {
+    "DOGE": "max_hold",
+    "SOL": "max_hold",
+    "TRX": "max_hold"
+   },
+   "info": {
+    "selected": [
+     "BTC",
+     "UNI",
+     "BNB",
+     "SUI",
+     "ETH",
+     "XRP",
+     "LTC",
+     "HYPE"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.125,
+    "BTC": 0.125,
+    "ETH": 0.125,
+    "HYPE": 0.125,
+    "LTC": 0.125,
+    "SUI": 0.125,
+    "UNI": 0.125,
+    "XRP": 0.125
+   }
+  },
+  "jen_trend": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "jen_zpravy": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BTC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BTC": 0.25
+   }
+  },
+  "kontrarian": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ZEC",
+     "UNI",
+     "SOL",
+     "BNB",
+     "PEPE",
+     "ETH",
+     "DOGE",
+     "XRP",
+     "LTC",
+     "HBAR"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1,
+    "DOGE": 0.1,
+    "ETH": 0.1,
+    "HBAR": 0.1,
+    "LTC": 0.1,
+    "PEPE": 0.1,
+    "SOL": 0.1,
+    "UNI": 0.1,
+    "XRP": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "mech_momentum": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "PEPE"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "PEPE": 0.25
+   }
+  },
+  "nahodny": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BTC",
+     "DOGE",
+     "HYPE",
+     "LTC",
+     "PEPE",
+     "SOL",
+     "TRX",
+     "UNI",
+     "XRP",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BTC": 0.1,
+    "DOGE": 0.1,
+    "HYPE": 0.1,
+    "LTC": 0.1,
+    "PEPE": 0.1,
+    "SOL": 0.1,
+    "TRX": 0.1,
+    "UNI": 0.1,
+    "XRP": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "pravdepodobnost": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "rovne": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "skore_vol": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "stop": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "top3": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "tydenni": {
+   "exits": {},
+   "info": {
+    "hold": "rebalanc jen v pondělí"
+   },
+   "kind": "variant",
+   "targets": null
+  },
+  "vol_target": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "zaklad": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  }
+ },
+ "scores_sha256": "e7ab7ea829688d725fc7ffc814c840c8dad5cc12a3b85eddf727845eaf08b76c"
+}
