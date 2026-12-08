@@ -2269,3 +2269,21 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not add another conditioner to release-window entrants with a learner, or retune num_leaves or top: same events, one more family trial (K-0245). Do not cite this for or against the sign flip (chosen on dev, K-0279).
 - open questions: Does the short leg earn anything? Does a ridge on the same features match the gbm? A control matched on reaction history away from the release (K-0185) would separate timing from identity.
 - related: H-0204, H-0197, H-0092, H-0096, H-0097, H-0250
+
+## H-0256 – Cash-backed earnings at the 10-Q/10-K filing, long side only - LIQ-500 cap-weighted core plus 5-session overweight in fresh filers with bottom-quintile TTM accruals
+
+- family: `anomalies-at-earnings-news` · mechanism: behavioral · instruments: LIQ-500 US stocks: fresh 10-Q/10-K filers in the lowest accrual quintile (trailing-twelve-month fields), week-long long-only slots proposed as a tilt on a cap-weighted core
+- outcome: rejected at G1 mechanism test: abnormal return positive but at the same-stock placebo level, gross below round-trip cost; book not run
+- lesson: The long (low-accrual) half of the filing events did not carry the effect alone. The week's average was positive, but same-stock placebos on shifted dates earned most of it, so low-accrual, cash-rich filers behave like stocks that earn on any date (identity), not a filing-week repricing. Gross was under round-trip cost and the placebo bar lay above cost, so power was not the limit. The first session was flat and the earliest third wrong-signed, unlike H-0092. Inferred, not shown: H-0092's pass came from the contrast between legs or from the high-accrual side, which cancels identity. Fields and event timing differ from H-0092 (K-0188). The book was never run.
+- avoid: Do not refile the low-accrual long leg as a core tilt with other hold days, quantiles or ARQ instead of TTM fields: same events, new trials, and the leg-level mechanism already failed, so no core arithmetic can rescue it. Do not add accrual or cash-flow conditioners at the filing: H-0097, H-0250 and H-0256 are now all at placebo level.
+- open questions: Untested: the high-accrual side alone (costly to short, and the unhedged short lost in H-0092), a peer set matched on cash richness, size and beta that cancels identity, and filing events in less covered names (not loadable). A new card must argue why an accrual effect would be timing rather than identity.
+- related: H-0092, H-0097, H-0250, H-0019, H-0033
+
+## H-0258 – Fire sales of 13F-crowded stocks, learned - LIQ-500 long-only weekly top fifth of a LightGBM 5-day score on own sell-off x abnormal volume x observed 13F crowding-in, 2013-2020
+
+- family: `trend-follower-deleveraging` · mechanism: liquidity_provision · instruments: liquid US stocks (LIQ-500), long-only weekly top fifth of a gradient-boosted 5-day score on own sell-off, abnormal volume and quarterly 13F ownership change, 2013-2020
+- outcome: rejected at G1: entrants that were recent losers with rising institutional ownership matched same-stock placebos, far under the 95th percentile bar, gross a fraction of cost; book not run
+- lesson: Observed holdings did not rescue the fire-sale idea. The average was near zero with a placebo mean near zero, so not stock identity, and the placebo bar sat well above cost: only a large effect was visible, and none appeared. The next session was negative and the gain showed only at a month, so selling continued, then drifted: news, not a concession absorbed in days. The middle third was clearly wrong-signed. Quarterly 13F, usable weeks after quarter end, is a stale crowding label for a one-week sell-off. Events were far fewer than forecast; the first block was nearly empty from model warm-up.
+- avoid: Do not refile with other crowding cut-offs, top fractions, sell-off depths or holds: same weekly dates, same loser sort, new trial. Do not read the month-horizon average as support. Name who sells and how their book is observed in time.
+- open questions: Not reported: the ridge control (the judge stopped earlier) and the plain loser sort without the crowding condition. A fresher holdings or flow source than quarterly 13F is not loadable now.
+- related: H-0190, H-0169, H-0176, H-0102, H-0099, H-0094, H-0117

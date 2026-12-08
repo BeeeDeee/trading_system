@@ -141,7 +141,10 @@ notes: 'Brief fit: US single stocks, cross-sectional (LIQ-500), five-session hol
   second likely death is the mechanism cost check: if most of H-0092''s spread sat in the high-accrual short side,
   the long side alone will be under round-trip cost, which is itself the answer the lab asked for. Banks and insurers
   have uninformative accruals and add noise (the universe is ticker-blind, so no sector exclusion is possible).'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_placebo_percentile
 history:
 - ts: '2026-12-07T03:17:13.494450+00:00'
   version: 1
@@ -164,3 +167,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-07T04:06:43.968637+00:00'
+  version: 1
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 581, qlab)
+- ts: '2026-12-07T04:11:35.091656+00:00'
+  version: 1
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 582, qlab)

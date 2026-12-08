@@ -108,12 +108,6 @@ Four cards tried to short coins on a supply-side characteristic: young spot list
 
 *confidence low · 2026-11-03 · librarian · supersedes K-0107 · evidence: H-0085; H-0058; H-0082; H-0004; K-0107; K-0074; K-0006; K-0025*
 
-### K-0139 Filing-anchored sorts pass twice in LIQ-500; a learned conditional form did not
-
-Two sorts with different content, net repurchasers against issuers (H-0019) and low against high quarterly accruals (H-0092), were both timed to the quarterly filing and held for a week in LIQ-500. Both cleared the same-stock placebo bar with gross above round-trip cost, and both books ended near T-bills (K-0064). They share filing dates, universe and seasons, so this is one piece of evidence seen twice. H-0019 faded era by era, H-0092 was positive in every third, and the effect in H-0092 was present in the first session and kept building. New: H-0097 added the release reaction and event time in a learned long-only form. Fresh-filer entries stayed inside the placebo cloud, gross was under cost, and the latest third was wrong-signed, so the claim that filing information is conditional on the headline reaction adds nothing visible over the plain accrual sort. The release-anchored sort (H-0027) and the slow style (H-0086) also failed, so the anchor matters and the pass may be filing-linked or early-era. A further filing card in LIQ-500 has a low prior; untested are the long leg alone, beta-matched legs and less covered stocks.
-
-*confidence low · 2026-11-05 · librarian · supersedes K-0126 · evidence: H-0092; H-0097; H-0019; H-0027; H-0086; K-0110; K-0064; K-0074; K-0060*
-
 ### K-0143 Learned earnings-reaction cards: ownership, event time and non-filed gaps added nothing
 
 K-0141 asked for a new information source or for the interaction to be reported directly. Both came in and failed. Institutional ownership with arbitrage risk (H-0102) gave entries below same-stock placebos, gross a fraction of cost and a slow-drift horizon shape. Event-time features of the latest reaction scored over all members (H-0104), tested as picks only the gbm makes against a ridge, were also below placebos and grew with horizon instead of fading. Overnight gaps with no filing and earnings windows excluded (H-0105) went wrong-signed against the ridge. With H-0095, H-0100 and H-0101, five learned cards in the reaction family have died on the mechanism test, and none beat the plain reaction rule of H-0033; the only near miss (H-0100) had a bar under cost. Second variables did not add at the release (K-0083), and a learned combination of them does not either. A further learned card on release reactions or overnight news in LIQ-500 has a low prior. Untested: other stocks (not loadable) and holds beyond a week argued from the slow build.
@@ -263,12 +257,6 @@ The stop-cascade claim has now been tested at two clocks on liquid Binance perps
 The claim that high beta is paid on scheduled-information days has now been tried on three clocks: the month turn (H-0016, H-0025; K-0038), the Fed calendar (H-0042, H-0045; K-0063) and, new, the predicted earnings-season weeks in liquid US stocks (H-0189). The newest cleared the same-quintile placebo test with gross just above cost, the best event-level result of the three, and still lost as a book: gross Sharpe was barely above SPY, the active return was below the cost drag, and the bound of the difference was below zero. In all three the gap is largest in the earliest third and thin in the latest (K-0060), and the early blocks include the 2009 rebound when high beta led, so a market-direction reading (K-0074) is not excluded. A long-only rotation holds the low-beta leg most of the time, which the event study, scoring both legs, does not test; no core-only or static low-beta control exists (K-0153). A fourth beta clock has a low prior unless it reports the static low-beta control or works as a tilt on an always-invested core.
 
 *confidence low · 2026-11-22 · librarian · evidence: H-0189; H-0016; H-0025; H-0042; H-0045; K-0038; K-0063; K-0027; K-0060; K-0074; K-0153*
-
-### K-0233 Crowded-book deleveraging concessions: three designs on three traders, none beats its placebo
-
-The claim that forced de-risking of a crowded systematic book leaves a concession that liquidity providers earn has been tried on three traders: a replicated trend-following book spilling into ETFs (H-0169), a volatility-target de-risking cycle in ETFs (H-0176) and the equity multi-factor quant book in style-unwind weeks (H-0190). All died at the mechanism test: gross about cost or a fraction of it, and horizon shapes either a one-day reversal fading within two weeks or slow drift building toward a month, not a concession absorbed in days. In each the crowded book is inferred from prices, not holdings, and events sit on few dates, so the placebo cloud is wide. A fourth deleveraging card has a low prior unless positions or flows are observed, or the unwind week is the event against a static-tilt control; near misses look like generic stress rebound (K-0084).
-
-*confidence low · 2026-11-22 · librarian · evidence: H-0190; H-0169; H-0176; K-0084; K-0135; K-0209*
 
 ### K-0234 A scheduled non-information flow event in large caps (post-split) also failed: past-winner give-back, not drift
 
@@ -467,6 +455,18 @@ Cards that use the open-versus-close split of liquid US stocks as the informatio
 K-0143 found that learned cards on release reactions (ownership, event time, non-filed gaps) added nothing to the plain drift rule. H-0254 tested the reversal side after K-0256 and K-0279: last quarter's reaction crossed with accruals, scored by a gradient-boosted model, with new leg entrants in the predicted release window as events. They beat peers over the week and just reached the placebo percentile bar, but gross per entry was under round-trip cost, the effect existed at one horizon only (flat or negative at one, ten and twenty-one sessions), and the middle dev block was wrong-signed. The plain reversal rule of H-0204 had gross well above cost on similar dev data, so the learned accrual conditioning did not improve it. Lean, not a refutation: the reversal, if real, is carried by the plain extreme-reaction rule, and the accrual split does not add at the release in liquid stocks, as it did not at the filing when learned (H-0097, H-0250). Not tested: leg split, ridge control. A further learned conditioner on release-window entrants has a low prior.
 
 *confidence low · 2026-12-06 · librarian · evidence: H-0254; H-0204; H-0197; H-0097; H-0250; K-0143; K-0256; K-0279*
+
+### K-0296 Filing accrual sort: the long leg alone is placebo-level
+
+K-0139 listed the long leg alone as untested after the accrual sort (H-0092) and the repurchaser sort (H-0019) passed at the quarterly filing in LIQ-500. H-0256 marked only low-accrual fresh filers on trailing-twelve-month fields. The week's average was positive but about as large as that of the same stocks on shifted dates, gross was under round-trip cost, the first session was flat and the earliest third wrong-signed, so the long side picks cash-rich stocks that earn on any date, not a filing-week repricing. With H-0097 and H-0250 (learned long-only and market-neutral forms, both at placebo level), every filing card that is not the plain two-sided sort has now failed. Reading, inferred: the H-0092 pass came from the two-sided contrast (which cancels persistent identity) or from the high-accrual side, and a long-only tilt on a core cannot reproduce it. Caveats: fields and event timing differ from H-0092, whose code the Builder did not have (K-0188); peers were raw (K-0074); the short side alone, a matched peer set and less covered stocks were not tested. The filing family in LIQ-500 now has a low prior for any one-sided or learned form.
+
+*confidence low · 2026-12-07 · librarian · supersedes K-0139 · evidence: H-0256; H-0092; H-0097; H-0250; H-0019; K-0139; K-0064; K-0074; K-0188*
+
+### K-0297 Crowded-book deleveraging: observed holdings also fail
+
+K-0233 closed three price-inferred designs and left one exception: unless positions or flows are observed. H-0258 observed crowding through quarterly 13F ownership in liquid US stocks and also died at the mechanism test: entrants matched same-stock placebos and gross was a fraction of cost. The next session was negative and the gain appeared only at a month, continued selling then drift, not a short concession. The middle third was wrong-signed. The forced-seller concession has now failed with inferred and observed crowding, in ETFs and in stocks. Caveats: 13F is quarterly and weeks late, so it cannot time a weekly sell-off, and the test sees only a large effect. A further deleveraging card on daily or weekly bars has a low prior unless holdings or flows are fresh or the event is a dated forced sale with a known seller.
+
+*confidence low · 2026-12-08 · librarian · supersedes K-0233 · evidence: H-0258; H-0190; H-0169; H-0176; K-0233; K-0238; K-0272*
 
 ## Data
 
@@ -1145,6 +1145,7 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0136 Learned models on earnings-release events: near miss, wrong sign, no nonlinearity shown
 - K-0137 Learned date-level state and calendar interactions in liquid US stocks: no timing value in two designs
 - K-0138 A gbm-versus-ridge disagreement event runs the ridge control inside G1; first result is a small gain inside the cloud
+- K-0139 Filing-anchored sorts pass twice in LIQ-500; a learned conditional form did not
 - K-0140 Scout effect-size forecasts ran above G1 in seven cards; counts and cost were close
 - K-0141 Learned release-event cards: a new information source, market attention load, did not help
 - K-0142 Disagreement events against a ridge control: four cards, no nonlinear gain; G0 and G1 counts agree
@@ -1193,6 +1194,7 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0216 Closed-end fund gaps against ETF anchors: four books on one event, a slower hold did not help
 - K-0217 ETF cross-sections sorted on price-derived state: four designs, none above same-ETF placebos
 - K-0231 No-news peer-adjusted reversal in the S&P 500: daily and monthly holds are both right-signed, neither covers cost
+- K-0233 Crowded-book deleveraging concessions: three designs on three traders, none beats its placebo
 - K-0235 Insider purchase filings in liquid US stocks: no drift in three designs; the one pass is the crisis era
 - K-0237 No-news reversal in large caps: sorts, tail conditioners and a supply-shock event filter all stay near cost
 - K-0240 S&P 500 quarterly share-update pressure: event passes, neutral book does not
