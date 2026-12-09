@@ -2287,3 +2287,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with other crowding cut-offs, top fractions, sell-off depths or holds: same weekly dates, same loser sort, new trial. Do not read the month-horizon average as support. Name who sells and how their book is observed in time.
 - open questions: Not reported: the ridge control (the judge stopped earlier) and the plain loser sort without the crowding condition. A fresher holdings or flow source than quarterly 13F is not loadable now.
 - related: H-0190, H-0169, H-0176, H-0102, H-0099, H-0094, H-0117
+
+## H-0259 – Low-volatility index reconstitution pre-positioning - S&P 500 dollar-neutral, long predicted entrants / short exits, reference date to effective date
+
+- family: `index-inclusion-price-pressure` · mechanism: flow_structural · instruments: S&P 500 stocks, dollar-neutral: long predicted entrants, short predicted exits of a rebuilt low-volatility index
+- outcome: rejected at G1 mechanism test: positive, above cost, but percentile just under the placebo bar; no book run
+- lesson: A near miss, closer to a cannot-tell than a refutation. Entrants minus exits earned a positive abnormal return over the window, above round-trip cost, with a placebo mean about zero (so not stock identity) and the latest third not the weakest, unlike K-0060. The profile peaked mid-window and was gone after the effective date: a window shape, not slow drift, so the card's shape kill did not trigger. But the average was well short of the gross the card's own arithmetic said a book needs, and a few dozen dates stand behind it, so the placebo cloud was wide. No book was run.
+- avoid: Do not retune vol_window, exit_offset or the reference date to chase the missing sliver of percentile: a new trial on the same events. Do not file another smart-beta list under a new family name.
+- open questions: Untested: side split (entrants vs exits), a beta-matched peer set (K-0074), and the real index's published dates; the calendar here was weekday arithmetic and the list a reconstruction, which dilutes the test.
+- related: H-0201, H-0205, H-0113, H-0181, H-0017, H-0022
+
+## H-0260 – Periodic-report timing after the earnings release - LIQ-500 neutral, long unusually fast 10-Q/10-K filers, short unusually slow ones vs own habit, 5 days
+
+- family: `earnings-date-delay-signal` · mechanism: behavioral · instruments: Liquid US large-cap stocks: long unusually fast 10-Q/10-K filers, short unusually slow ones against their own habit, five sessions
+- outcome: rejected at G1 mechanism test, strategy not run: abnormal return wrong-signed, below the placebo median, negative against cost; only the latest third had the predicted sign
+- lesson: The gap between earnings release and periodic report, read against the firm's own habit, carried no tradable information in liquid US stocks. Events and event dates were plentiful and the event mean sat below the placebo mean, so this is not a power problem. No effect over the first sessions and a negative mean at two weeks: not an announcement effect. The wrong sign was in the earlier thirds and the right sign only in the latest, the reverse of K-0060; the XBRL phase-in may sit in the early third, not separated. With H-0026, both disclosure-timing variants are dead in this universe.
+- avoid: Do not refile disclosure timing in LIQ-500 with another lag definition, threshold, hold or filing type: same events and family as H-0026, trials count together. Do not read the right-signed latest third as support.
+- open questions: Untested: late filers alone, an episode split excluding the XBRL phase-in years, and less covered stocks (not loadable). Filing content (restatement or non-reliance language) is a different information source from timing.
+- related: H-0026, H-0092, H-0256, H-0019
+
+## H-0261 – Merger-arbitrage spread in pinned takeover targets - LIQ-500 long-only, buy stocks whose price jumped and then froze near an offer price, hold to delisting or 126 sessions
+
+- family: `merger-arbitrage-spread` · mechanism: risk_premium · instruments: LIQ-500 US stocks, long-only: price-inferred pinned takeover targets held to delisting
+- outcome: rejected at G1: too few events, and the abnormal return was negative at every horizon and in every dev third
+- lesson: This test could not tell, and the point estimate leans against it. Inferring takeover targets from price alone gave fewer events than the minimum and fewer than the card forecast. The pinned stocks lagged the other members past a week, the gap growing with horizon, in every third. Two readings are not separated: the beta gap the card predicted (a pinned target has near-zero market exposure against raw peers, K-0074), and a price-only filter that also catches non-deal jumps or mishandles delisted targets. No deal data identified the events, so the spread itself was never measured.
+- avoid: Do not loosen jump_min, the pinning ratio or the refractory rule to reach the event count: that is a retune aimed at the gate. Do not refile the same price-pinned filter at another hold or universe. A raw-peer comparison for a near-zero-beta set cannot pass in a rising market.
+- open questions: A fair test needs announced deals with offer price and completion or break dates (not loadable) and beta-matched peers. Whether delisted targets enter at terminal consideration was not reported. Liquid-500 cash deals are rare per year, so power needs a wider universe (K-0026).
+- related: H-0021, H-0017, H-0206
+
+## H-0262 – Dealer delta-hedging of net single-stock option demand, learned - LIQ-500 dollar-neutral daily 5-day cohorts on Cboe call-vs-put shock days, LightGBM on shock x option-intensity proxies
+
+- family: `option-demand-pressure` · mechanism: flow_structural · instruments: LIQ-500 US stocks, dollar-neutral daily cohorts on Cboe call-put shock days, LightGBM leg entrants
+- outcome: rejected at G1: average sat mid-cloud of the placebos, gross a small fraction of cost, one dev third positive
+- lesson: A clean null, not a near miss. Leg entrants on shock days matched same-stock shifted dates, with the first sessions already wrong-signed, so the front-loaded unwind of H-0203 did not reappear. The signed net call-versus-put state and put-heavy days added no information. Thousands of events came from a few hundred correlated dates, so the count adds little power. With H-0165 and H-0203 this is the third aggregate-Cboe card; the earlier near misses now read as luck or as the static speculativeness sort, not the option state.
+- avoid: Do not file another aggregate Cboe state (call surge, put-call deviation, net shock, other smoothings) as a conditioner for a stock sort: same series, same dates, now three trials. The gbm-minus-ridge contrast is not tested at G1, so it cannot be the claim (K-0135).
+- open questions: Per-stock option volume, skew and open interest, which the dealer-hedging story needs, are not loadable, so the mechanism is untested in its own terms. A new card needs a stock-level option source, not another market-wide ratio. The Cboe holdout from 2014-12 is untouched.
+- related: H-0203, H-0165, H-0020, H-0099
+
+## H-0263 – Pre-release attention run-up of past winners - LIQ-500 long-only core plus 4-session slots in 12-month top-decile winners before their predicted 8-K release
+
+- family: `earnings-announcement-premium` · mechanism: behavioral · instruments: LIQ-500 US stocks, long-only: slots in 12-month winners before their predicted 8-K release
+- outcome: rejected at G1: pre-release abnormal return negative at every horizon and in every dev third, below placebos
+- lesson: The pre-release half of the attention story is absent, and the sign is wrong, not just small. Past winners before their predicted release did worse than the same stocks on shifted dates, whose placebo mean was positive from momentum, as the card expected. No horizon showed a run-up, so the claim was not just a few sessions too short or long. With H-0068, K-0121 and K-0234, winners in large caps lag or give back around the release; the run-up has no support. Power was not the limit.
+- avoid: Do not retune lead_sessions, winner_quantile or the guard window, and do not refile the predicted-date window as a pre-announcement or attention premium: this family already holds several date-anchored premium trials. A slot of this size could not move a core book anyway (K-0153).
+- open questions: The predicted-date hit rate was never measured and only dilutes. Untested: winners matched on beta and past return against raw peers (K-0074), and winners on actual release sessions split by reaction sign. Less covered stocks are not loadable.
+- related: H-0068, H-0023, H-0015, H-0091, H-0136

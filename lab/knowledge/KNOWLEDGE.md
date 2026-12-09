@@ -288,12 +288,6 @@ K-0058 read the long-only BTC-led catch-up rule as strong at its primary setting
 
 *confidence low · 2026-11-24 · librarian · supersedes K-0058 · evidence: H-0202; H-0040; H-0074; K-0058; K-0059; K-0060; K-0193*
 
-### K-0244 Aggregate option demand: two near misses of the predicted sign, in ETFs and in stocks, neither above the placebo bar
-
-The option-demand-pressure family has two cards, both reading market-wide option volume from the Cboe series. H-0165 used excess equity put demand against price and VIX to tilt stocks versus bonds; the stock-bond premium was contrarian as claimed. H-0203 used call-volume surges as a state for a boosted score on stock speculativeness; new leg entrants in surge weeks beat peers in every third. Both ended just under the 95th-percentile placebo bar with a placebo mean near zero and gross above cost, both with a wide cloud from few event dates, and the latest third was the weakest in each (K-0060). The shapes differ: H-0165 built slowly toward two weeks, H-0203 was front-loaded and gone by ten sessions. Neither card separated the option state from what it was crossed with: H-0165 had no state-free control and H-0203 had no ridge contrast at the gate. So aggregate option demand has produced two right-signed near misses and no clear pass, and whether the option series itself adds information is unknown. Per-stock option volume, skew and open interest are not loadable. A further aggregate-Cboe card has a low prior unless the state-free baseline is the control or the instrument changes.
-
-*confidence low · 2026-11-25 · librarian · evidence: H-0203; H-0165; K-0060; K-0209; K-0162; K-0135*
-
 ### K-0249 S&P 500 quarterly share-update pressure: the event passed pooled, the long side alone did not clear; no book
 
 H-0201 cleared the placebo bar with both sides marked, positive in every third, but its book lost: the long leg earned and the short leg lost (K-0240). H-0205 isolated the long side as a tilt on an always-invested core, with the other members as peers. Increase names beat other members on the point estimate and gross was above cost, but same-stock placebos also earned a positive amount and the event stayed under the percentile bar. The gain again came in the last sessions before the rebalance, flat at shorter horizons, and the middle third was near zero. So the pooled pass cannot be attributed to the long side; the decrease side, the contrast with other members or noise near the bar remain open. The two cards share events, so this is one piece of evidence seen twice. H-0205 was rebuilt without the parent's code, so event equality is unverified. A further card on this event needs the decrease side as a tilt, a size- and beta-matched peer set, and a core-only control; the long-only form has a low prior.
@@ -467,6 +461,30 @@ K-0139 listed the long leg alone as untested after the accrual sort (H-0092) and
 K-0233 closed three price-inferred designs and left one exception: unless positions or flows are observed. H-0258 observed crowding through quarterly 13F ownership in liquid US stocks and also died at the mechanism test: entrants matched same-stock placebos and gross was a fraction of cost. The next session was negative and the gain appeared only at a month, continued selling then drift, not a short concession. The middle third was wrong-signed. The forced-seller concession has now failed with inferred and observed crowding, in ETFs and in stocks. Caveats: 13F is quarterly and weeks late, so it cannot time a weekly sell-off, and the test sees only a large effect. A further deleveraging card on daily or weekly bars has a low prior unless holdings or flows are fresh or the event is a dated forced sale with a known seller.
 
 *confidence low · 2026-12-08 · librarian · supersedes K-0233 · evidence: H-0258; H-0190; H-0169; H-0176; K-0233; K-0238; K-0272*
+
+### K-0298 Index-list flows: three designs show a right-signed gain before the effective date, each just under the placebo bar
+
+Three cards on index funds that trade a known list at one close ended near but under the same-stock placebo bar: quarterly share-update pressure as a long/short book (H-0201, which passed the event test but lost as a book) and as a long-only tilt (H-0205), and a predicted low-volatility index reconstitution (H-0259). In all three the gain sat in the window before the effective date, was flat or gone at the shortest and longest horizons, and had a placebo mean near zero, so it is not stock identity. None reached a tradable book: gross was thin against the break-even, the cloud was wide because independent evidence is a few dozen dates, and one leg usually lost. By contrast the commodity-index roll (K-0261) showed nothing in daily fund bars. Reading, inferred: a pre-positioning concession around published S&P-type lists may exist but is small. A further card on the same dates is the same evidence again unless it splits the legs or matches peers on beta.
+
+*confidence low · 2026-12-08 · librarian · evidence: H-0201; H-0205; H-0259; H-0113; K-0249; K-0261; K-0074; K-0060*
+
+### K-0299 Disclosure-timing signals in liquid US stocks: late earnings release and late periodic report both fail
+
+Two timing-of-disclosure cards in LIQ-500 have ended at the mechanism test. H-0026 flagged a release that came later than the same quarter a year before; H-0260 flagged a 10-Q/10-K that arrived unusually late or early after the release, measured against the firm's own lag. Neither cleared the same-universe placebo bar. In H-0260 the average was wrong-signed, below the placebo mean, so the null was not a power problem, with events and event dates plentiful. The wrong sign sat in the earlier thirds and only the latest third had the predicted sign, the reverse of K-0060; the horizon profile was empty at short horizons and negative at two weeks, not an announcement effect. Pre-announced dates and a within-firm baseline both gave nothing, so the idea that managers' delay of bad news is priced slowly is not supported in large caps over days. Untested: side split (late filers alone), exclusion of the XBRL phase-in years, and less covered stocks (not loadable). Extends K-0039 and K-0083: second variables around earnings did not add beyond the stock's own price move.
+
+*confidence low · 2026-12-08 · librarian · evidence: H-0260; H-0026; K-0039; K-0083; K-0060*
+
+### K-0300 Aggregate option demand in stocks: the near miss of H-0203 did not reproduce in a third card
+
+K-0244 read two aggregate Cboe cards as right-signed near misses. H-0262 changed the state to the signed net call-versus-put mix, added put-heavy days, moved to daily cohorts and used a learned score on option-intensity proxies. Entrants matched same-stock shifted dates, were not positive in the first sessions where H-0203 was front-loaded, and only one third of dev was positive; gross was a small fraction of cost. Thousands of events sat on a few hundred correlated dates, so event count was no help. The family now has three cards on market-wide option volume and none shows an effect distinguishable from placebos. The earlier near misses are best read as luck or as the static speculativeness sort. Per-stock option volume, skew and open interest remain unloadable, so the dealer-hedging mechanism is untested in its own terms. A further market-wide Cboe card has a very low prior.
+
+*confidence low · 2026-12-09 · librarian · supersedes K-0244 · evidence: H-0262; H-0203; H-0165; K-0244; K-0135; K-0060*
+
+### K-0301 Past winners in large caps lag around scheduled events on both sides of the release; no attention run-up
+
+K-0083 and K-0234 found winners giving back after a release and after a split. H-0263 tested the other half, the days before the predicted release, for twelve-month winners: the abnormal return was wrong-signed at every horizon and in every third, below same-stock placebos whose mean was positive from momentum. So in the most liquid US stocks past winners underperform both before and after scheduled attention events, which fits plain winner fading or identity drift more than attention-driven buying that is later reversed. Reading, inferred: raw peers carry a beta and style gap (K-0074) that was not neutralised, and the predicted-date hit rate was never measured. A further card that marks past winners around a scheduled event in LIQ-500 has a low prior. A different design would need beta- and past-return-matched peers, or less covered stocks, which are not loadable.
+
+*confidence low · 2026-12-09 · librarian · evidence: H-0263; H-0068; H-0091; K-0083; K-0234; K-0121; K-0074*
 
 ## Data
 
@@ -1198,6 +1216,7 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0235 Insider purchase filings in liquid US stocks: no drift in three designs; the one pass is the crisis era
 - K-0237 No-news reversal in large caps: sorts, tail conditioners and a supply-shock event filter all stay near cost
 - K-0240 S&P 500 quarterly share-update pressure: event passes, neutral book does not
+- K-0244 Aggregate option demand: two near misses of the predicted sign, in ETFs and in stocks, neither above the placebo bar
 - K-0246 Expectation ratchet at the next release: previous-reaction reversal reproduces, long leg carries it
 - K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
 - K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too

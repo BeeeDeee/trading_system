@@ -3562,5 +3562,53 @@
   "actor": "librarian",
   "message_id": 2040,
   "ts": "2026-12-08T03:11:42.098561+00:00"
+ },
+ {
+  "id": "K-0298",
+  "kind": "market",
+  "title": "Index-list flows: three designs show a right-signed gain before the effective date, each just under the placebo bar",
+  "statement": "Three cards on index funds that trade a known list at one close ended near but under the same-stock placebo bar: quarterly share-update pressure as a long/short book (H-0201, which passed the event test but lost as a book) and as a long-only tilt (H-0205), and a predicted low-volatility index reconstitution (H-0259). In all three the gain sat in the window before the effective date, was flat or gone at the shortest and longest horizons, and had a placebo mean near zero, so it is not stock identity. None reached a tradable book: gross was thin against the break-even, the cloud was wide because independent evidence is a few dozen dates, and one leg usually lost. By contrast the commodity-index roll (K-0261) showed nothing in daily fund bars. Reading, inferred: a pre-positioning concession around published S&P-type lists may exist but is small. A further card on the same dates is the same evidence again unless it splits the legs or matches peers on beta.",
+  "evidence": "[\"H-0201\",\"H-0205\",\"H-0259\",\"H-0113\",\"K-0249\",\"K-0261\",\"K-0074\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2047,
+  "ts": "2026-12-08T05:36:35.664229+00:00"
+ },
+ {
+  "id": "K-0299",
+  "kind": "market",
+  "title": "Disclosure-timing signals in liquid US stocks: late earnings release and late periodic report both fail",
+  "statement": "Two timing-of-disclosure cards in LIQ-500 have ended at the mechanism test. H-0026 flagged a release that came later than the same quarter a year before; H-0260 flagged a 10-Q/10-K that arrived unusually late or early after the release, measured against the firm's own lag. Neither cleared the same-universe placebo bar. In H-0260 the average was wrong-signed, below the placebo mean, so the null was not a power problem, with events and event dates plentiful. The wrong sign sat in the earlier thirds and only the latest third had the predicted sign, the reverse of K-0060; the horizon profile was empty at short horizons and negative at two weeks, not an announcement effect. Pre-announced dates and a within-firm baseline both gave nothing, so the idea that managers' delay of bad news is priced slowly is not supported in large caps over days. Untested: side split (late filers alone), exclusion of the XBRL phase-in years, and less covered stocks (not loadable). Extends K-0039 and K-0083: second variables around earnings did not add beyond the stock's own price move.",
+  "evidence": "[\"H-0260\",\"H-0026\",\"K-0039\",\"K-0083\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2053,
+  "ts": "2026-12-08T07:06:39.739968+00:00"
+ },
+ {
+  "id": "K-0300",
+  "kind": "market",
+  "title": "Aggregate option demand in stocks: the near miss of H-0203 did not reproduce in a third card",
+  "statement": "K-0244 read two aggregate Cboe cards as right-signed near misses. H-0262 changed the state to the signed net call-versus-put mix, added put-heavy days, moved to daily cohorts and used a learned score on option-intensity proxies. Entrants matched same-stock shifted dates, were not positive in the first sessions where H-0203 was front-loaded, and only one third of dev was positive; gross was a small fraction of cost. Thousands of events sat on a few hundred correlated dates, so event count was no help. The family now has three cards on market-wide option volume and none shows an effect distinguishable from placebos. The earlier near misses are best read as luck or as the static speculativeness sort. Per-stock option volume, skew and open interest remain unloadable, so the dealer-hedging mechanism is untested in its own terms. A further market-wide Cboe card has a very low prior.",
+  "evidence": "[\"H-0262\",\"H-0203\",\"H-0165\",\"K-0244\",\"K-0135\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": "K-0244",
+  "actor": "librarian",
+  "message_id": 2067,
+  "ts": "2026-12-09T02:06:47.268235+00:00"
+ },
+ {
+  "id": "K-0301",
+  "kind": "market",
+  "title": "Past winners in large caps lag around scheduled events on both sides of the release; no attention run-up",
+  "statement": "K-0083 and K-0234 found winners giving back after a release and after a split. H-0263 tested the other half, the days before the predicted release, for twelve-month winners: the abnormal return was wrong-signed at every horizon and in every third, below same-stock placebos whose mean was positive from momentum. So in the most liquid US stocks past winners underperform both before and after scheduled attention events, which fits plain winner fading or identity drift more than attention-driven buying that is later reversed. Reading, inferred: raw peers carry a beta and style gap (K-0074) that was not neutralised, and the predicted-date hit rate was never measured. A further card that marks past winners around a scheduled event in LIQ-500 has a low prior. A different design would need beta- and past-return-matched peers, or less covered stocks, which are not loadable.",
+  "evidence": "[\"H-0263\",\"H-0068\",\"H-0091\",\"K-0083\",\"K-0234\",\"K-0121\",\"K-0074\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2068,
+  "ts": "2026-12-09T02:06:47.288043+00:00"
  }
 ]
