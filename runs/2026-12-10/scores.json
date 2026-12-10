@@ -1,0 +1,360 @@
+{
+ "claude_volne": {
+  "comment": "Expozice ~59 % s důrazem na relativně silné a málo korelované mince, zbytek v hotovosti kvůli jestřábímu Fedu, CPI a riziku titulků o AI/kvantech.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Nové minimum pod 40,8k USD nebo návrat silných odlivů z ETF.",
+    "reason": "Jádrová pozice při extrémně překoupeném výprodeji a obnovených přílivech do ETF.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "ETH/BTC se vrátí pod úroveň před odrazem (rel7 < 0) nebo pád pod 1 300 USD.",
+    "reason": "Relativně silnější než BTC, post-kvantová připravenost jako protiváha k panice.",
+    "weight_pct": 12.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Pokles pod 58 USD (zpět pod SMA20) nebo ztráta relativní síly vůči BTC o >8 % za týden.",
+    "reason": "Nejsilnější relativní trend, katalyzátory (ETF Fidelity, post-kvantový upgrade) a nízká korelace s BTC.",
+    "weight_pct": 15.0
+   },
+   {
+    "coin": "NEAR",
+    "invalidation": "Další den výrazně slabší než trh nebo pád pod 2,5 USD.",
+    "reason": "Pozice zmenšena; rel30 +10,5 a ETF podání drží střednědobý příběh.",
+    "weight_pct": 6.0
+   },
+   {
+    "coin": "TRX",
+    "invalidation": "Pokles pod 30d minimum (~0,254 USD) nebo negativní regulační zprávy kolem Tronu/USDT.",
+    "reason": "Nízká beta a silná 30denní relativní výkonnost jako obrana v risk-off režimu.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Propad pod 30d minimum (~663 USD) nebo odklad Bonsai.",
+    "reason": "Diverzifikace – téměř nulová korelace s BTC a post-kvantový narativ.",
+    "weight_pct": 6.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejslabší RSI (29,7) a odraz zaostává za BTC (ret3 −0,1), bez nového katalyzátoru; L/S 2,24 ukazuje přeplněné longy.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -2
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "jine",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod SMA50/100 po panice z AI kryptografie, odraz +8,6 % za 3 dny a návrat přílivů do ETF, ale jestřábí Fed a CPI drží riziko oboustranné.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/fed-rate-hike-bitcoin-50000-december-2026/",
+    "https://stockanalysis.com/news/bitcoin-etf-outflows-first-week-december-2026/",
+    "https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Vysoká beta (0,94) bez vlastního katalyzátoru a odraz zaostává za BTC; velryby prodávají.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -2
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Relativně silnější než BTC (rel7 +6,1) a EF komunikuje post-kvantovou připravenost, absolutní trend ale stále pod všemi SMA.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cointelegraph.com/news/ethereums-next-post-quantum-test-validators-clock",
+    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-10-2026"
+   ],
+   "trend": -1
+  },
+  "HBAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Nízká korelace a rel7 +12,2, záporný funding může vyvolat short squeeze, ale nízká likvidita a nejistá akvizice Hashgraph.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://genfinity.io/2026/12/02/hedera-november-2026-intelligence-report/"
+   ],
+   "trend": 0
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 2.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Nejsilnější relativní trend (rel7 +14,6, nad SMA20) díky ETF žádosti Fidelity a plánu post-kvantových podpisů; zprávy jsou již v ceně, unlock 6.12. vstřebán.",
+   "p_outperform_btc_7d": 0.56,
+   "p_up_7d": 0.53,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://theblock.co/news/regulation/2026-12-04-wall-street-giant-fidelity-files-for-near-and-hyperliquid-etfs-450740",
+    "https://coinranking.com/news/hyperliquids-team-unlock-december-6-9-92-million-hype-0-99"
+   ],
+   "trend": 1
+  },
+  "LTC": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Kopíruje BTC s vysokou betou, hluboko pod SMA a bez nových zpráv.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -2
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "ETF žádost Fidelity (4.12.) je v ceně, včera −4,4 % proti růstu trhu ukazuje slábnoucí poptávku, rel30 však stále +10,5.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://theblock.co/news/regulation/2026-12-04-wall-street-giant-fidelity-files-for-near-and-hyperliquid-etfs-450740"
+   ],
+   "trend": -1
+  },
+  "PEPE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": -1,
+   "news": 0,
+   "note": "Silný relativní týden (rel7 +24, +46 % od 30d minima) už hodně vybral odraz, široký spread a jestřábí makro zvyšují riziko návratu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coincentral.com/pepe-price-jumps-20-as-cryptography-concerns-ease-across-markets/"
+   ],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Odraz slabší než BTC (ret3 +1,9 vs +8,6), velmi přeplněné longy (L/S 3,12, funding 0,01 %) a přesuny SOL od Samaniho na trading firmy.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/solana/latest-updates"
+   ],
+   "trend": -1
+  },
+  "SUI": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Relativně držel lépe než BTC za týden, prosincový unlock proběhl 1.12.; bez čerstvého katalyzátoru.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinranking.com/news/suis-december-vesting-unlock-releases-about-14-million-sui"
+   ],
+   "trend": -1
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Defenzivní nízká beta (0,34) a rel30 +18,6 chrání při dalším propadu, ale v případě pokračování odrazu BTC zaostane.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": 0
+  },
+  "UNI": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejhorší 30denní výkon (−43,6 %, rel30 −10,5) s betou ~1; REX-Osprey ETF s UNI až 18.12., mimo horizont.",
+   "p_outperform_btc_7d": 0.44,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/uniswap/latest-updates"
+   ],
+   "trend": -2
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Mírně lepší než BTC na 30 dní, novinky Ripple (licence MAS, výzkum) nejsou pro cenu v řádu dní podstatné.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://u.today/excited-for-next-chapter-of-innovation-ripple-exec-speaks-on-latest-research-move"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Téměř nekorelovaný s BTC (corr 0,04) a podpořený post-kvantovým návrhem Bonsai, ale extrémní volatilita (vol30 147 %) a rostoucí OI s kladným fundingem.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://zechub.substack.com/p/zcash-shielded-news-vol60"
+   ],
+   "trend": 0
+  }
+ },
+ "date": "2026-12-10",
+ "events_7d": [
+  {
+   "date": "2026-12-10",
+   "title": "US CPI za listopad (core čekáno 2,9 % r/r)",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Konec financování vlády USA (riziko shutdownu)",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Pokračující obavy z AI/kvantového prolomení ECDSA – riziko titulků",
+   "type": "jine"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, zvýšená volatilita (relief rally)",
+  "summary": "BTC po pádu na ~40,8k kvůli obavám, že AI prolomí kryptografii, odskočil nad 50k díky přílivům do ETF (~632 mil. USD za po–út), ale Fed zvýšil sazby na 4–4,25 % a signalizuje další zvýšení v 2027. Trend zůstává jasně medvědí, odraz je zatím jen technický a krátkodobě citlivý na CPI a titulky o kvantové/AI hrozbě."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejsilnější relativní trend, ETF žádost Fidelity a post-kvantový plán."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Lepší než BTC v odrazu i 30 dní, důvěryhodná post-kvantová roadmapa."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Nekorelovaný s BTC, post-kvantový narativ Bonsai."
+  },
+  {
+   "coin": "HBAR",
+   "reason": "Nízká korelace, rel7 +12, záporný funding."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Rel30 +10,5 a ETF podání, ale včerejší slabost."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Mírně silnější než BTC na 30 dní, stabilní."
+  },
+  {
+   "coin": "TRX",
+   "reason": "Defenzivní nízká beta pro případ dalšího propadu."
+  },
+  {
+   "coin": "SUI",
+   "reason": "Týdenní relativní síla, unlock za námi."
+  },
+  {
+   "coin": "PEPE",
+   "reason": "Momentum, ale přepnuté – spíše konsolidace."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Kopíruje trh, přeplněné longy brzdí."
+  }
+ ]
+}
