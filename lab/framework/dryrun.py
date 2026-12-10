@@ -29,7 +29,8 @@ TEST_TIMEOUT_S = 300
 TEST_EXTRA_IMPORTS = ("pytest", "strategy", "lab.framework.intraday")
 
 
-EVENT_FLAGS = ("ea_reaction_day", "nonearn_8k_reaction_day")   # attached 0/1 event flags (attached.py)
+EVENT_FLAGS = ("ea_reaction_day", "nonearn_8k_reaction_day", "preclosure_8k_day", "nonreliance_402_reaction_day",
+               "nt_filing_reaction_day", "prosp424_reaction_day")   # attached 0/1 event flags (attached.py)
 EVENT_FLAG_RATE = 0.012                                         # about 3 reaction sessions a year per stock
 
 def instruments(card: dict, cat: dict) -> tuple[list[str], list[str], int | None]:
