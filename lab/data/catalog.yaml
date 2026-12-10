@@ -1952,3 +1952,74 @@ datasets:
     - XSHG.closed_next
     location: LAB_HOME/data/exchange_holidays_row_1d
     cost_model: null
+
+  - id: dts_withheld_taxes_1d
+    loader: generic
+    asset_class: macro
+    instruments: 'Daily Treasury Statement (U.S. Treasury) daily federal withheld individual
+      income and FICA tax deposits, USD millions. Keys per XNYS session: withheld (amount
+      of the latest DTS record date usable on that session), withheld_cum (running sum
+      of the daily amounts over all record dates from the first record, 2005-10-03,
+      up to and including that record date; no gaps filled), record_date (that record
+      date, days since 1970-01-01). Signal only, not tradable.'
+    frequency: 1d
+    range:
+    - '2005-10-05'
+    - '2026-12-08'
+    clock: next_morning
+    source: 'U.S. Treasury Fiscal Data API (free, public, no key, U.S. government open
+      data), https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/
+      : endpoint federal_tax_deposits (DTS Table IV, line ''Withheld Income and Employment
+      Taxes'', field tax_deposit_today_amt) for record dates 2005-10-03..2023-02-13,
+      endpoint deposits_withdrawals_operating_cash (DTS Table II, line ''Taxes - Withheld
+      Individual/FICA'', transaction_type Deposits, field transaction_today_amt) for
+      record dates from 2023-02-14.'
+    quality: 'lab ingest 2026-12-09: 15858 rows, 3 series, see LAB_HOME/data/dts_withheld_taxes_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - 'Table splice at 2023-02-14, not February 2022: the old Table IV (federal_tax_deposits)
+      ends with the record date 2023-02-13 and the new Table II line starts 2023-02-14
+      (the new endpoint carries no withheld line before that date). The two tables do
+      not overlap in time, so there is no day-by-day overlap check. Level check at the
+      splice done in the fetcher: the new table''s fiscal-year-to-date on 2023-02-14
+      is about 4 % below the old table''s FYTD on 2023-02-13 plus the new day (the old
+      table is internally consistent with its own FYTD), so the new line is defined
+      slightly narrower than the old one: expect a level step of about -4 % at the splice,
+      kept as published, not rebased. Same-season ratio of the first 130 days of the
+      new table to the same window a year earlier (old table) is about 1.0. Any year-over-year
+      or 364-day-lag ratio that crosses 2023-02-14 (windows up to about 2024-02) mixes
+      the two definitions and is biased down by roughly that step.'
+    - 'Point-in-time stamping is a rule, not a published timestamp: the DTS for record
+      date d is published about 16:00 ET on the next federal business day. The fetcher
+      takes that publication day as the next record date present in the data (the next
+      federal business day with a DTS), and stamps the record on the first XNYS session
+      strictly after it (normally d + 2 sessions; later after holidays or missing records,
+      which is conservative). When several records become usable on one session the
+      row carries the latest one (withheld_cum includes all). The last record in the
+      source at fetch time has no known successor and is dropped, so the newest row
+      is one record older than the source.'
+    - 'Revisions: DTS is not revised after publication, but the Fiscal Data API serves
+      the current table; the fetcher uses the old table as published up to 2023-02-13
+      and the new table only after it, never the new endpoint''s other rows, to avoid
+      later re-classification. A record date that is missing in the source or has an
+      empty amount adds nothing to withheld_cum (not filled).'
+    - 'Withheld tax deposits are daily, lumpy and calendar-driven (payroll cycles, month-start/month-end
+      and mid-month patterns, federal holidays): the daily value is not comparable across
+      weekdays; a window of whole weeks and year-ago windows with the same weekdays
+      are needed. Amounts are rounded to millions of USD. The line is withheld individual
+      income and FICA deposits as classified by Treasury, not a measure of payroll employment.'
+    - 'Calendar: the XNYS session calendar is coded in the fetcher (regular holiday
+      rules, Juneteenth from 2022, special closures 2001-09-11..14, 2004-06-11, 2007-01-02,
+      2012-10-29/30, 2018-12-05, 2025-01-09); a wrong closure shifts one stamp by one
+      session.'
+    forward_source: Same Fiscal Data API endpoint deposits_withdrawals_operating_cash
+      (filter transaction_catg 'Taxes - Withheld Individual/FICA', transaction_type
+      Deposits), refetch the full history daily; new record dates appear about 16:00
+      ET on the next federal business day.
+    calendar: XNYS
+    fields:
+    - record_date
+    - withheld
+    - withheld_cum
+    location: LAB_HOME/data/dts_withheld_taxes_1d
+    cost_model: null

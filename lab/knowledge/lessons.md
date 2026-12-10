@@ -2332,3 +2332,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not retune lead_sessions, winner_quantile or the guard window, and do not refile the predicted-date window as a pre-announcement or attention premium: this family already holds several date-anchored premium trials. A slot of this size could not move a core book anyway (K-0153).
 - open questions: The predicted-date hit rate was never measured and only dilutes. Untested: winners matched on beta and past return against raw peers (K-0074), and winners on actual release sessions split by reaction sign. Less covered stocks are not loadable.
 - related: H-0068, H-0023, H-0015, H-0091, H-0136
+
+## H-0264 – Japanese foreign-bond buying waves into US Treasuries - after an extreme weekly MoF net purchase (sale) of foreign long-term debt, hold a 60/40 book's bond sleeve in TLT (SHY) for 5 sessions
+
+- family: `cross-border-flow-fx-pressure` · mechanism: flow_structural · instruments: TLT and IEF marked on both sides against SPY, SHY, SHV, BIL as peers; Japanese weekly MoF foreign-debt flow as signal only; 2007 to 2020
+- outcome: rejected at G1 mechanism test: wrong-signed, far under the placebo bar, positive in only one of three blocks; book not run
+- lesson: Moving the Japanese flow signal from the yen (H-0232) to the asset the flow actually buys did not help: events were plentiful, both sides were marked so the duration premium cancelled, and the average was still below placebos. The two earlier thirds were wrong-signed and only the latest positive, the reverse of the usual decay (K-0060). Horizons showed no coherent shape, so it is noise, not a burst or a slow build. The placebo bar lay above cost, so only a large effect could show. The yen near miss is more likely safe-haven drift or luck than a flow channel.
+- avoid: Do not file another Japanese MoF flow card on a different asset, flow key, lookback, z cut or hold: the series now has a yen near miss and a Treasury null, so a variant on the same release dates is the same evidence again. Do not flip the sign: the average is inside the placebo cloud.
+- open questions: Untested: the 2014 definition break and first-release values, hedged against unhedged buying, and the side split of net buying against net selling. A finer-frequency or first-release flow measure would be a different information source.
+- related: H-0232, H-0231, H-0044, H-0048, H-0184, H-0183
+
+## H-0265 – Tax-withholding nowcast of the jobs report - short (long) IEI/IEF/TLT for the 5 sessions up to each payrolls release when daily withheld-tax receipts accelerate (decelerate)
+
+- family: `tax-receipts-labor-nowcast` · mechanism: cross_asset_information · instruments: IEI, IEF and TLT long or short for the five sessions up to each payrolls release; near-cash Treasury ETFs as peers; 2007-2020
+- outcome: rejected at G1 on the absolute net-Sharpe floor only; mechanism test and margin checks passed
+- lesson: New fiscal-cash source and a rare Treasury mechanism pass: the side-adjusted move beat the placebo cloud (both sides marked, so bond drift of the dev years is not the explanation), kept its sign in every block and was larger through the release session than before it, as claimed. It died only on the net-Sharpe floor: gross per event was a small multiple of round-trip cost, there is about one bet per release, and costs took a large part of gross Sharpe. Independent evidence is the release dates, not the marks (three ETFs share each date).
+- avoid: Do not retune recent_days, base_days or the five-session window, add CPI or other releases, flip the sign or swap durations on these dates: same events, new trials of this family. Do not read the pass as proof that withholding predicts the payrolls surprise; the card never measured that. Do not refile with a longer hold to gain exposure.
+- open questions: Event average by side was not reported; the long leg earned more, so a bond-drift reading is open (K-0250). Cost binds: a duration switch on an always-invested Treasury core pays only on the change (K-0153 core-only control needed). Holdout windows cross the 2023 table splice.
+- related: H-0127, H-0038, H-0184, H-0207, H-0211, H-0214, H-0047, H-0042, H-0052
+
+## H-0266 – Withheld-tax nowcast into the stock cross-section, learned - LIQ-500 dollar-neutral, LightGBM on payroll-day sensitivity x DTS acceleration, 5 sessions up to payrolls
+
+- family: `tax-receipts-labor-nowcast` · mechanism: cross_asset_information · instruments: LIQ-500 US stocks, dollar-neutral top and bottom fifth of a LightGBM score before payrolls; withheld-tax nowcast as input
+- outcome: rejected at G1 mechanism test: picks averaged slightly below peers, mid placebo cloud, gross below cost, right sign in one of three blocks; book not run
+- lesson: The fiscal-cash nowcast did not reach the stock cross-section: picks ranked by payroll-day sensitivity crossed with the nowcast did no better than the same stocks on shifted dates, with no horizon shape. Counts matched the forecast, so power was not the limit. The two earlier dev blocks were wrong-signed and only the latest positive, but the first block held few dates. This is the card's own pre-registered fail, so the H-0265 Treasury pass reads more like bond drift or luck than labor information.
+- avoid: Do not file another stock or ETF cross-section on the withheld-tax nowcast or the payrolls dates (other sensitivities, holds, ridge or products variants, other releases): same signal, same dates, a second null. Do not retune top or n_estimators. Do not flip the sign: the average sits inside the placebo cloud.
+- open questions: Never measured: overlap of top-fifth picks between acceleration and deceleration months (does the model only pick high beta before payrolls), the nowcast's own link to the payrolls surprise, and the event average by side. The H-0265 pass still needs a side split.
+- related: H-0265, H-0214, H-0047, H-0042, H-0114
+
+## H-0267 – Yield-level demand and issuance in IG credit - after a large calm-VIX 10y yield move, IG credit ETFs vs rate-beta-matched Treasury ETFs in the move's direction, 5-day cohorts
+
+- family: `yield-level-credit-demand` · mechanism: flow_structural · instruments: IG credit ETFs (LQD, VCIT) vs rate-beta-weighted Treasury ETFs, week-long cohorts after calm-VIX ten-year yield moves
+- outcome: rejected at G1 mechanism test: slightly wrong-signed average inside the placebo cloud, one of three dev blocks right-signed
+- lesson: No week-long credit response to the Treasury yield level was visible. The average sat in the middle of the placebo cloud (not an effect either way), flat at one and three sessions and drifting wrong-signed toward a month: slow continuation of Treasuries rebounding against lower-beta credit, the H-0217 reading, not a concession absorbed within days. The latest block was the worst, the card's own decay kill. The placebo bar was under cost with plentiful events, so this is a null with power, not a cannot-tell. Marked ETFs share dates, so independent evidence is the event dates.
+- avoid: Do not file the mirror: the opposite reading was pre-registered, the average is inside the cloud, and a flip is a new trial. Do not retune threshold, window, credit ETF or peers. A fifth credit-vs-Treasury trigger is the same evidence again.
+- open questions: Untested: direct issuance or buyer-flow data instead of a price trigger, a trigger from credit's own spread, a hold of weeks with a beta-matched control (the wrong-signed drift grew with horizon), and a yields-up versus yields-down split.
+- related: H-0217, H-0219, H-0238, H-0225, H-0080
+
+## H-0268 – US macro-release reactions drifting in crypto perps - top-20 Binance perps dollar-neutral, after each CPI, payrolls or FOMC session follow the coins' BTC-residual release reaction, hold 5 days
+
+- family: `post-macro-announcement-drift` · mechanism: cross_asset_information · instruments: top-20 Binance perps ex BTC, dollar-neutral by BTC-residual reaction to CPI, payrolls and FOMC, five-day holds
+- outcome: rejected at G1 on event-count and event-date minimums; average barely positive, inside a wide placebo cloud, far under cost
+- lesson: Cannot tell, and no hint of an edge. The release trigger produced far fewer cohorts than forecast, below the gate's minimum of dates, and eight events per date share a date, so independent evidence was a couple of dozen cohorts. The pooled average was barely positive, well inside a very wide cloud, with gross a small fraction of the perp round trip, so even the point estimate could not be traded. Only the earliest block, a couple of cohorts, was strongly positive; later blocks were flat to negative. Gains sat in the first sessions and were gone by ten: nothing like multi-day diffusion.
+- avoid: Do not loosen top_k, hold or eligibility to push events up: events per date share one date. Do not refile one release type alone (fewer dates). Count real release resets on the perp calendar before filing (K-0120). The ETF version died at the same test (H-0047).
+- open questions: Untested: BTC alone as a time series around release sessions, and a longer window if crypto history allows (K-0006). Release-day against ordinary-day sort is unmeasured because the test never had power. Otherwise low prior (K-0229).
+- related: H-0047, H-0042, H-0186, H-0081

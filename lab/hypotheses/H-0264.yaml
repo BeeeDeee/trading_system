@@ -157,7 +157,10 @@ notes: 'Brief: short horizon (5 sessions), cross-asset (Japanese cross-border fl
   break moves investment trusts out of long-term debt, so z-scores whose lookback window crosses early 2014 mix
   definitions (about one year of events). No references are cited, because I could not verify a paper on weekly
   Japanese flows into Treasury prices within the search budget.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_abnormal_return
 history:
 - ts: '2026-12-09T03:17:00.630015+00:00'
   version: 1
@@ -180,3 +183,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-09T03:38:41.216575+00:00'
+  version: 1
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 595, qlab)
+- ts: '2026-12-09T03:38:41.772009+00:00'
+  version: 1
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 596, qlab)

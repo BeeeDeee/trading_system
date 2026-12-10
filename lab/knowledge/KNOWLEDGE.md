@@ -366,12 +366,6 @@ K-0179 left stablecoin data as the untested channel into the crypto cross-sectio
 
 *confidence low · 2026-12-01 · librarian · evidence: H-0230; H-0005; H-0130; K-0179; K-0002; K-0006; K-0128; K-0196*
 
-### K-0276 Flow pressure into G10 currency trusts: measured Japanese flows are a near miss
-
-K-0275 left hedge ratios and fund flows as the information source that might change the verdict on equity-gap-to-FX cards. Measured cross-border flow arrived with H-0232: weekly Japanese residents' outward securities purchases, extremes taken against their own history, traded as the yen against five other currency trusts for a week. It was right-signed, near but under the same-trust placebo bar, gross about equal to cost, the latest third wrong-signed, and the shape was slow rather than a reaction in the first session. So the channel is not empty the way the ordinary-week equity-gap card was (H-0231), nor confirmed. Together with the month-end pass that did not extend (H-0044) the reading is that daily trusts show at most a small, slowly building and decaying flow effect. Caveats: the yen is a safe-haven currency whose weekly moves follow global risk, a confound (K-0074) never separated, and the side split and flow vintages were not reported. A further flow-to-FX card on daily trusts has a low prior unless it separates safe-haven moves, uses another measured flow, or argues a longer hold.
-
-*confidence low · 2026-12-02 · librarian · supersedes K-0275 · evidence: H-0232; H-0231; H-0044; K-0275; K-0074; K-0060*
-
 ### K-0277 Monthly option-expiration hedge cycle: null in a stock cross-section and at the index
 
 The dealer delta-hedge cycle around the monthly expiration (buying into expiration week, selling after) has been tested twice in the family option-expiration-hedging-flows. H-0020 sorted liquid US stocks by dollar volume as a proxy for option activity; H-0233 marked SPY against Treasury ETFs on both sides of the cycle, the cleaner design (K-0063). Neither cleared the time-shifted placebo bar, and gross was at or under round-trip cost in both. In H-0233 the earliest third carried the average, the middle third was wrong-signed, and ten sessions was negative, so neither a burst nor a slow drift is visible (K-0060). Both cards use the same third-Friday dates, so this is close to one piece of evidence seen twice. The direct dose measure, option open interest by strike, is not loadable, so a weak proxy is not separated from an absent effect. A further calendar-only expiration card has a low prior.
@@ -485,6 +479,24 @@ K-0244 read two aggregate Cboe cards as right-signed near misses. H-0262 changed
 K-0083 and K-0234 found winners giving back after a release and after a split. H-0263 tested the other half, the days before the predicted release, for twelve-month winners: the abnormal return was wrong-signed at every horizon and in every third, below same-stock placebos whose mean was positive from momentum. So in the most liquid US stocks past winners underperform both before and after scheduled attention events, which fits plain winner fading or identity drift more than attention-driven buying that is later reversed. Reading, inferred: raw peers carry a beta and style gap (K-0074) that was not neutralised, and the predicted-date hit rate was never measured. A further card that marks past winners around a scheduled event in LIQ-500 has a low prior. A different design would need beta- and past-return-matched peers, or less covered stocks, which are not loadable.
 
 *confidence low · 2026-12-09 · librarian · evidence: H-0263; H-0068; H-0091; K-0083; K-0234; K-0121; K-0074*
+
+### K-0302 Measured Japanese outward flows: the yen near miss did not extend to the Treasuries the flow buys
+
+K-0276 read the Japanese weekly outward-flow signal as a small near miss in the yen against other currency trusts and listed the safe-haven confound as the open problem. H-0264 removed that confound by trading the asset the flow buys: Treasury ETFs of long and intermediate maturity marked on both sides, bills and equities as unmarked peers, a five-session window. It was wrong-signed, under the same-instrument placebo mean, and showed no consistent shape across horizons, with the earlier thirds of dev wrong-signed and only the latest positive. So the same flow signal gave a right-signed near miss where the safe-haven confound was present and nothing where it was absent. The yen result is more likely global-risk drift or luck than a flow channel. Caveats: weekly aggregate flows mix hedged and unhedged buying, cover all foreign issuers, carry a 2014 definition break and current-vintage values; the placebo bar lay above cost; no side split was reported. Further Japanese-flow cards on daily ETFs or trusts have a low prior unless they use a finer or first-release measure.
+
+*confidence low · 2026-12-09 · librarian · supersedes K-0276 · evidence: H-0264; H-0232; K-0276; K-0074; K-0060*
+
+### K-0303 Withheld-tax nowcast before payrolls: null in stocks, so the Treasury pass is likely not labor information
+
+The Daily Treasury Statement withholding acceleration was used on the same pre-release dates in two instruments. In Treasury ETFs with both sides marked (H-0265) the mechanism test passed but the book missed the absolute floor, and the long leg earned more. In the LIQ-500 stock cross-section with a learned score (H-0266), where release-day dispersion is larger and both legs are tradable, the picks matched the same stocks on shifted dates, with no horizon shape and the predicted sign in one of three blocks. H-0266 pre-registered that this failure would make the H-0265 pass more likely bond drift than a read on labor income. The cards share signal and dates, so this is one piece of evidence seen twice (K-0038, K-0281). Not tested: the nowcast's link to the payrolls surprise, picks' overlap across nowcast signs, a side split. A further card on this signal has a low prior unless it measures the surprise link directly.
+
+*confidence low · 2026-12-09 · librarian · evidence: H-0266; H-0265; K-0038; K-0281; K-0153*
+
+### K-0304 Credit against Treasury ETFs over a week: four different triggers, no delayed response
+
+Four valid cards asked whether IG credit or muni ETFs respond with a lag, against matched Treasury ETFs, after a dated state: a Treasury loss week (H-0217), an equity-volatility jump (H-0219), auction dealer takedown (H-0238) and a large calm-volatility ten-year yield move (H-0267). None beat same-ETF placebos with the predicted sign. H-0217 passed its event test, but its legs show Treasuries rebounding against lower-beta munis, not munis falling on redemptions. H-0267 pre-registered the opposite reading and its wrong-signed average lay inside the cloud, so that is unsupported too. Where thirds were reported the latest was weak or wrong-signed, and longer horizons drifted wrong-signed instead of building. The invalid H-0225 run is excluded (K-0280). Reading, inferred: the spread carries stress rebound and a rate-beta gap, not a flow response a taker can reach. Untested: direct flow or issuance data, a trigger from credit's own spread, weeks-long holds with a beta-matched control. Low prior for another such card.
+
+*confidence low · 2026-12-10 · librarian · evidence: H-0267; H-0217; H-0219; H-0238; H-0225; K-0084; K-0272; K-0284; K-0280; K-0074; K-0060*
 
 ## Data
 
@@ -1222,3 +1234,4 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too
 - K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
 - K-0275 Equity performance gaps into G10 currency trusts: the month-end pass does not extend to ordinary weeks
+- K-0276 Flow pressure into G10 currency trusts: measured Japanese flows are a near miss
