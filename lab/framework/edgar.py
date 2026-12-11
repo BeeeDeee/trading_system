@@ -27,6 +27,11 @@ from pathlib import Path
 
 DATASET = "sec_8k_item202"
 DATASET_ITEMS = "sec_8k_items"
+DATASET_ACCT = "sec_accounting_flags"        # 8-K item 4.02 (non-reliance) and NT 10-K / NT 10-Q (late filing notices)
+DATASET_PRECLOSURE = "sec_8k_preclosure"      # derived from sec_8k_items: news 8-Ks accepted before a market closure
+DATASET_424B = "sec_424b_offerings"           # prospectuses 424B4 / 424B5 / 424B7
+FORMS_424B = frozenset({"424B4", "424B5", "424B7"})
+FORMS_NT = frozenset({"NT 10-K", "NT 10-Q"})
 NEWS_IGNORED = frozenset({"2.02", "5.07", "9.01"})     # earnings release, shareholder-vote results, exhibits only
 BASE = "https://data.sec.gov/submissions/"
 RATE_PER_S = 8                  # the SEC allows 10 requests per second
@@ -114,12 +119,31 @@ def parse_other(block: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+def parse_forms(block: dict) -> list[tuple[str, str, str]]:
+    """[(filing date, acceptance time UTC ISO, kind)] of the other filings the datasets need, primary filings only
+    (amendments such as 8-K/A, NT 10-K/A, 424B4/A are different form strings and drop out): kind "nonreliance_402"
+    for a form 8-K that lists item 4.02 (also when it lists 2.02), "nt" for NT 10-K and NT 10-Q, "424b" for
+    424B4, 424B5 and 424B7 (not 424B1, B2, B3, B8)."""
+    forms, filed = block.get("form") or [], block.get("filingDate") or []
+    accepted, items = block.get("acceptanceDateTime") or [], block.get("items") or []
+    out = []
+    for i, form in enumerate(forms):
+        if form == "8-K":
+            if "4.02" in {x.strip() for x in str(items[i]).split(",")}:
+                out.append((filed[i], accepted[i], "nonreliance_402"))
+        elif form in FORMS_NT:
+            out.append((filed[i], accepted[i], "nt"))
+        elif form in FORMS_424B:
+            out.append((filed[i], accepted[i], "424b"))
+    return out
+
+
 def fetch_cik(get, cik: int) -> dict:
     """{"first": earliest filing date EDGAR lists for the company | None, "e202": [[filed, accepted], ...],
-    "other": [[filed, accepted, items], ...]}"""
+    "other": [[filed, accepted, items], ...], "forms": [[filed, accepted, kind], ...]}"""
     body = get(f"{BASE}CIK{cik:010d}.json")
     if body is None:
-        return {"first": None, "e202": [], "other": []}
+        return {"first": None, "e202": [], "other": [], "forms": []}
     doc = json.loads(body)
     filings = doc.get("filings", {})
     blocks = [filings.get("recent", {})]
@@ -127,28 +151,31 @@ def fetch_cik(get, cik: int) -> dict:
         older = get(f"{BASE}{f['name']}")
         if older is not None:
             blocks.append(json.loads(older))
-    first, rows, other = None, [], []
+    first, rows, other, forms = None, [], [], []
     for b in blocks:
         b_first, b_rows = parse_block(b)
         first = min(x for x in (first, b_first) if x) if (first or b_first) else None
         rows += b_rows
         other += parse_other(b)
-    return {"first": first, "e202": sorted({tuple(r) for r in rows}), "other": sorted({tuple(r) for r in other})}
+        forms += parse_forms(b)
+    return {"first": first, "e202": sorted({tuple(r) for r in rows}), "other": sorted({tuple(r) for r in other}),
+            "forms": sorted({tuple(r) for r in forms})}
 
 
 def fetch_all(get, ciks: list[int], cache: Path, progress=None) -> dict[int, dict]:
     """Every CIK, resumable: finished CIKs are read back from `cache/<cik>.json`. A cache file from before the
-    "other" list existed is fetched again (a CIK EDGAR does not know, 404, has nothing to add and is completed
-    without a request); the item-2.02 list of such a file is kept as it was, so sec_8k_item202 does not move."""
+    "other" or "forms" list existed is fetched again (a CIK EDGAR does not know, 404, has nothing to add and is
+    completed without a request); the item-2.02 list of such a file is kept as it was, so sec_8k_item202 does
+    not move."""
     cache.mkdir(parents=True, exist_ok=True)
     out = {}
     for i, cik in enumerate(sorted(ciks)):
         f = cache / f"{cik}.json"
         old = json.loads(f.read_text()) if f.exists() else None
-        if old is not None and "other" in old:
+        if old is not None and "other" in old and "forms" in old:
             out[cik] = old
         elif old is not None and old["first"] is None:
-            out[cik] = {**old, "other": []}
+            out[cik] = {**old, "other": [], "forms": []}
             f.write_text(json.dumps(out[cik]))
         else:
             out[cik] = fetch_cik(get, cik)
@@ -182,6 +209,20 @@ def _write_filings(data: dict, key: str, out: Path, with_items: bool) -> dict:
             "first_filed": str(filings["filed"].min()), "last_filed": str(filings["filed"].max())}
 
 
+def _write_forms(data: dict, kinds: frozenset, out: Path) -> dict:
+    """filings.parquet (cik, filed, accepted, kind) of the "forms" entries of the given kinds and its report."""
+    import polars as pl
+    ev = [(c, *r) for c, d in data.items() for r in d["forms"] if r[2] in kinds]
+    filings = pl.DataFrame({"cik": [e[0] for e in ev], "filed": [e[1] for e in ev], "accepted": [e[2] for e in ev],
+                            "kind": [e[3] for e in ev]},
+                           schema={"cik": pl.Int64, "filed": pl.String, "accepted": pl.String, "kind": pl.String}
+                           ).with_columns(pl.col("filed").str.to_date())
+    filings.write_parquet(out / "filings.parquet")
+    by_kind = {k: int((filings["kind"] == k).sum()) for k in sorted(kinds)}
+    return {"ciks": len(data), "ciks_with_filings": filings["cik"].n_unique(), "n_filings": filings.height,
+            "by_kind": by_kind, "first_filed": str(filings["filed"].min()), "last_filed": str(filings["filed"].max())}
+
+
 def build(home: Path, src: Path, client: Client | None = None, limit: int | None = None, progress=None) -> dict:
     """Fetch all CIKs of the SEP stocks and store the tables. Returns the report of sec_8k_item202 (counts and
     dates only) with the one of sec_8k_items under "items". sec_8k_item202 is written once and then frozen (a
@@ -204,7 +245,17 @@ def build(home: Path, src: Path, client: Client | None = None, limit: int | None
     _write_first(data, out_i)
     items = {**_write_filings(data, "other", out_i, True), **extra}
     (out_i / "report.json").write_text(json.dumps(items, indent=2))
-    return {**report, "items": items}
+    out_a = home / "data" / DATASET_ACCT
+    out_a.mkdir(parents=True, exist_ok=True)
+    _write_first(data, out_a)
+    acct = {**_write_forms(data, frozenset({"nonreliance_402", "nt"}), out_a), **extra}
+    (out_a / "report.json").write_text(json.dumps(acct, indent=2))
+    out_o = home / "data" / DATASET_424B
+    out_o.mkdir(parents=True, exist_ok=True)
+    _write_first(data, out_o)
+    offerings = {**_write_forms(data, frozenset({"424b"}), out_o), **extra}
+    (out_o / "report.json").write_text(json.dumps(offerings, indent=2))
+    return {**report, "items": items, "acct": acct, "offerings": offerings}
 
 
 def catalog_entry(report: dict) -> dict:
@@ -231,6 +282,66 @@ def catalog_entry(report: dict) -> dict:
             "The EDGAR item list is as filed, never revised.",
         ],
     }
+
+
+_COMMON_BIASES = [
+    "CIKs come from the Sharadar tickers table (the current CIK of a security): companies that changed or "
+    "reused a CIK can miss or mix filings, and a CIK EDGAR no longer serves (404) has no data, so delisted "
+    "firms are under-covered and the event set leans to survivors (same as sec_8k_item202).",
+    "Reaction session = first XNYS session whose 16:00 ET close is at or after the EDGAR acceptance time (same "
+    "rule as sec_8k_item202); early-close days (13:00 ET) are treated as 16:00. Several filings on one session "
+    "count once. Amendments are dropped. 0 on other sessions, NaN before the company's first EDGAR filing.",
+]
+
+
+def _entry(dataset: str, rep: dict, what: str, flags: str, biases: list[str]) -> dict:
+    return {
+        "id": dataset, "loader": "sep_attached", "attaches_to": "sharadar_sep", "asset_class": "alt",
+        "instruments": f"{what} (SEC EDGAR), as the daily flag(s) {flags} on the stocks of sharadar_sep",
+        "frequency": "event", "range": ["2004-08-23", rep["last_filed"]], "clock": "us_close",
+        "source": "SEC EDGAR submissions API (data.sec.gov, free, public), fetched by the framework from the same "
+                  "per-CIK files as sec_8k_item202; CIK from the secfilings URL of the Sharadar tickers table",
+        "location": f"LAB_HOME/data/{dataset}",
+        "quality": f"lab edgar-fetch {rep['fetched']}: {rep['n_filings']} filings of "
+                   f"{rep['ciks_with_filings']} of {rep['ciks']} CIKs",
+        "holdout_from": "2021-01-01", "cost_model": None, "forward_source": None,
+        "known_biases": biases + _COMMON_BIASES,
+    }
+
+
+def catalog_entry_acct(report: dict) -> dict:
+    return _entry(DATASET_ACCT, report["acct"],
+                  "accounting red flags: primary 8-Ks with item 4.02 (non-reliance on previously issued financials) and "
+                  "form NT 10-K / NT 10-Q late-filing notices", "nonreliance_402_reaction_day, nt_filing_reaction_day",
+                  ["Item 4.02 exists since the August 2004 8-K reform, so the range starts 2004-08-23 although NT "
+                   "notices are older; a card's period should too. nonreliance_402_reaction_day counts every primary "
+                   "8-K that lists 4.02, also one filed together with 2.02.",
+                   "An NT 10-K or NT 10-Q is a notice that a periodic report will be late, for any reason (not only "
+                   "an accounting problem); the flag does not know the reason."])
+
+
+def catalog_entry_preclosure(report: dict) -> dict:
+    e = _entry(DATASET_PRECLOSURE, report["items"],
+               "pre-closure news 8-Ks: the sec_8k_items filings accepted after the 16:00 ET close of the last session "
+               "before a weekend or market holiday, or on a non-session day", "preclosure_8k_day",
+               ["Derived from the sec_8k_items filings (no new fetch): a primary 8-K with at least one item outside "
+                "{2.02, 5.07, 9.01} and no 2.02, accepted after 16:00 ET on a session whose next session is more than "
+                "one calendar day later, or accepted on a calendar day that is not a session. The flag is on the "
+                "reaction session r (the next session). Filings accepted on the calendar date of r are excluded. "
+                "Early-close days are treated as 16:00, so a filing between 13:00 and 16:00 before a holiday is "
+                "not flagged. The session calendar is the one of the sharadar_sep view.",
+                "Inherits every bias of sec_8k_items: earnings releases filed under 7.01 or 8.01 only count as news."])
+    e["location"] = f"LAB_HOME/data/{DATASET_ITEMS}"
+    return e
+
+
+def catalog_entry_offerings(report: dict) -> dict:
+    return _entry(DATASET_424B, report["offerings"],
+                  "prospectus supplements filed as form 424B4, 424B5 or 424B7", "prosp424_reaction_day",
+                  ["The issuer files its own 424(b) prospectuses, so the CIK of the submissions file is the stock. 424B4, "
+                   "424B5 and 424B7 include debt takedowns and selling-holder resales, not only underwritten share "
+                   "sales; a card must separate equity sales itself (for example by volume). 424B1, B2, B3 and B8 are "
+                   "excluded. Coverage before 2004 may be thin."])
 
 
 def catalog_entry_items(report: dict) -> dict:

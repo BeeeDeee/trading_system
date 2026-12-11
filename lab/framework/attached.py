@@ -24,6 +24,17 @@ every field is a float32 matrix of about 70 MB and this machine has 3.9 GB):
                                   8-Ks on one session count once. An earnings release filed under 7.01/8.01 only is
                                   counted here (contamination): condition on ea_reaction_day as well.
 
+    nonreliance_402_reaction_day, nt_filing_reaction_day
+                                  (dataset sec_accounting_flags) the same reaction-session flag for the primary
+                                  8-Ks that list item 4.02 (non-reliance on issued financials) and for the form
+                                  NT 10-K / NT 10-Q late-filing notices (primary only), from 2004-08.
+    preclosure_8k_day             (dataset sec_8k_preclosure) the nonearn_8k_reaction_day filings that were accepted
+                                  after the 16:00 ET close before a weekend or market holiday, or on a non-session
+                                  day: 1 on the reaction session (the next session). Filings accepted during a
+                                  session are excluded.
+    prosp424_reaction_day         (dataset sec_424b_offerings) the same flag for form 424B4, 424B5 and 424B7
+                                  prospectuses (debt takedowns and resales included).
+
     ea_reaction_day               (dataset sec_8k_item202, SEC EDGAR, from 2004-08) 1 on the reaction session of
                                   each primary form 8-K that lists Item 2.02 (earnings release): the first XNYS
                                   session whose 16:00 ET close is at or after the EDGAR acceptance time (a filing
@@ -57,13 +68,18 @@ SF1_COLUMNS = (
     "ncfdebt ncfdiv ncff ncfi ncfinv ncfo ncfx netinc netinccmn netincdis netincnci netmargin opex opinc payables "
     "payoutratio pb pe pe1 ppnenet prefdivis price ps ps1 receivables retearn revenue rnd roa roe roic ros sbcomp "
     "sgna sharesbas shareswa shareswadil sps tangibles taxassets taxexp taxliabilities tbvps workingcapital").split()
-DATASETS = ("sharadar_sf1", "sharadar_insiders", "sharadar_13f", "sec_8k_item202", "sec_8k_items")
+EVENT_DATASETS = ("sec_8k_item202", "sec_8k_items", "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings")
+DATASETS = ("sharadar_sf1", "sharadar_insiders", "sharadar_13f", "sec_8k_item202", "sec_8k_items",
+            "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings")
 GRAMMAR = {
     "sharadar_sf1": "sf1_<art|arq>_<column>, e.g. sf1_art_roe (columns: " + ", ".join(SF1_COLUMNS[:12]) + ", ...)",
     "sharadar_insiders": "ins_<buy|sell>_<value|n>_<91d|182d|365d>, e.g. ins_buy_value_91d",
     "sharadar_13f": "f13_<" + "|".join(F13_FIELDS) + ">, e.g. f13_io",
     "sec_8k_item202": "ea_reaction_day (1 on the reaction session of an earnings-release 8-K, 0 otherwise)",
     "sec_8k_items": "nonearn_8k_reaction_day (1 on the reaction session of a non-earnings 8-K, 0 otherwise)",
+    "sec_accounting_flags": "nonreliance_402_reaction_day (8-K item 4.02) or nt_filing_reaction_day (NT 10-K / NT 10-Q)",
+    "sec_8k_preclosure": "preclosure_8k_day (a non-earnings 8-K accepted before a weekend or market closure)",
+    "sec_424b_offerings": "prosp424_reaction_day (a 424B4, 424B5 or 424B7 prospectus)",
 }
 _PATTERN = {
     "sharadar_sf1": re.compile(r"^sf1_(art|arq)_(\w+)$"),
@@ -71,6 +87,18 @@ _PATTERN = {
     "sharadar_13f": re.compile(r"^f13_(\w+)$"),
     "sec_8k_item202": re.compile(r"^(ea_reaction_day)$"),
     "sec_8k_items": re.compile(r"^(nonearn_8k_reaction_day)$"),
+    "sec_accounting_flags": re.compile(r"^(nonreliance_402_reaction_day|nt_filing_reaction_day)$"),
+    "sec_8k_preclosure": re.compile(r"^(preclosure_8k_day)$"),
+    "sec_424b_offerings": re.compile(r"^(prosp424_reaction_day)$"),
+}
+# attached event flag -> (LAB_HOME/data directory, filter of that directory's filings.parquet)
+EVENT_FILES = {
+    "ea_reaction_day": ("sec_8k_item202", None),
+    "nonearn_8k_reaction_day": ("sec_8k_items", None),
+    "preclosure_8k_day": ("sec_8k_items", "preclosure"),
+    "nonreliance_402_reaction_day": ("sec_accounting_flags", "nonreliance_402"),
+    "nt_filing_reaction_day": ("sec_accounting_flags", "nt"),
+    "prosp424_reaction_day": ("sec_424b_offerings", None),
 }
 
 
@@ -86,7 +114,7 @@ def requirement_problems(card: dict, catalog_entries: dict) -> list[str]:
     out, total = [], 0
     reqs = [r for r in card.get("data_requirements", []) if catalog_entries.get(r["dataset"], {}).get("loader") == "sep_attached"]
     if reqs and not any(r["dataset"] == "sharadar_sep" for r in card["data_requirements"]):
-        out.append("sharadar_sf1 / sharadar_insiders / sharadar_13f / sec_8k_item202 / sec_8k_items attach to sharadar_sep: add it as a requirement "
+        out.append("sharadar_sf1 / sharadar_insiders / sharadar_13f / the sec_* event datasets attach to sharadar_sep: add it as a requirement "
                    "(universe kind liq_n or sp500)")
     for r in reqs:
         fields = r.get("fields") or []
@@ -149,6 +177,18 @@ def window_sum_matrix(cols: np.ndarray, filed: np.ndarray, value: np.ndarray, da
     return out
 
 
+def preclosure_mask(day: np.ndarray, after_close: np.ndarray, dates: np.ndarray) -> np.ndarray:
+    """True for the filings accepted before a market closure: on a calendar day that is not a session, or after the
+    16:00 ET close of a session whose next session is more than one calendar day later (weekend or holiday).
+    A filing accepted during a session (before the close) is never one. `dates` are the sessions."""
+    is_session = np.isin(day, dates)
+    nxt = np.searchsorted(dates, day, side="right")
+    gap = np.full(day.shape, 1, dtype=np.int64)
+    ok = nxt < len(dates)
+    gap[ok] = (dates[nxt[ok]] - day[ok]).astype(np.int64)
+    return ~is_session | (is_session & after_close & (gap > 1))
+
+
 def reaction_matrix(cols: np.ndarray, day: np.ndarray, after_close: np.ndarray, first: np.ndarray,
                     dates: np.ndarray) -> np.ndarray:
     """(T, N) float32 event flags. `day` = the New York calendar date of each filing's acceptance, `after_close` =
@@ -165,12 +205,13 @@ def reaction_matrix(cols: np.ndarray, day: np.ndarray, after_close: np.ndarray, 
     return out
 
 
-def _attach_8k(view, home: Path, dataset: str = "sec_8k_item202"):
-    """The ea_reaction_day (sec_8k_item202) or nonearn_8k_reaction_day (sec_8k_items) matrix from LAB_HOME/data/<dataset>
-    (see edgar.py), mapped permaticker -> CIK."""
+def _attach_8k(view, home: Path, flag: str = "ea_reaction_day"):
+    """The (T, N) event flag `flag` (EVENT_FILES) from the filings under LAB_HOME/data (see edgar.py), mapped
+    permaticker -> CIK."""
     import polars as pl
 
     from lab.framework import edgar
+    dataset, kind = EVENT_FILES[flag]
     d = home / "data" / dataset
     if not (d / "filings.parquet").exists():
         raise FileNotFoundError(f"{d}/filings.parquet is missing: run `lab edgar-fetch` first")
@@ -184,14 +225,20 @@ def _attach_8k(view, home: Path, dataset: str = "sec_8k_item202"):
     f = pl.read_parquet(d / "first.parquet").join(cc, on="cik")
     first[f["col"].to_numpy()] = f["first"].to_numpy().astype("datetime64[D]")
     ev = pl.read_parquet(d / "filings.parquet")
-    if dataset == "sec_8k_items":      # before the August 2004 reform the item numbers mean something else (5, 7, 12)
+    if dataset in ("sec_8k_items", "sec_accounting_flags"):
+        # before the August 2004 reform the item numbers mean something else (5, 7, 12)
         ev = ev.filter(pl.col("filed") >= date(2004, 8, 23))
+    if kind in ("nonreliance_402", "nt"):
+        ev = ev.filter(pl.col("kind") == kind)
     ev = (ev
           .with_columns(pl.col("accepted").str.to_datetime(time_zone="UTC").dt.convert_time_zone("America/New_York")
                         .alias("et")).join(cc, on="cik"))
     et = pl.col("et")
     after = (et.dt.hour() > 16) | ((et.dt.hour() == 16) & ((et.dt.minute() > 0) | (et.dt.second() > 0)))
     ev = ev.with_columns(et.dt.date().alias("day"), after.alias("after"))
+    if kind == "preclosure":
+        ev = ev.filter(pl.Series(preclosure_mask(ev["day"].to_numpy().astype("datetime64[D]"),
+                                                 ev["after"].to_numpy(), view.dates)))
     return reaction_matrix(ev["col"].to_numpy(), ev["day"].to_numpy().astype("datetime64[D]"),
                            ev["after"].to_numpy(), first, view.dates)
 
@@ -216,11 +263,10 @@ def attach(view, dataset: str, fields: list[str], src: Path, home: Path | None =
     for f in fields:
         if (p := field_problem(dataset, f)):
             raise NotImplementedError(p)
-    if dataset in ("sec_8k_item202", "sec_8k_items"):
+    if dataset in EVENT_DATASETS:
         if home is None:
             raise ValueError(f"{dataset} lives in LAB_HOME: pass home")
-        name = "ea_reaction_day" if dataset == "sec_8k_item202" else "nonearn_8k_reaction_day"
-        return replace(view, extras={**view.extras, name: _attach_8k(view, home, dataset)})
+        return replace(view, extras={**view.extras, **{f: _attach_8k(view, home, f) for f in fields}})
     tick = _ticker_cols(src, view.instruments)
     dates, N = view.dates, view.shape[1]
     extras = dict(view.extras)

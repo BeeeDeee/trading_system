@@ -98,7 +98,8 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--root", type=Path, help="scratch directory (default: LAB_HOME/calibration)")
     s = sub.add_parser("edgar-fetch", help="owner, network, long (resumable): fetch the SEC 8-K filings of all SEP "
                                            "stocks, add datasets sec_8k_item202 (Item 2.02, frozen once written) and "
-                                           "sec_8k_items (non-earnings news), unblock waiting hypotheses")
+                                           "sec_8k_items (non-earnings news), sec_accounting_flags, sec_8k_preclosure and sec_424b_offerings, "
+                                           "unblock waiting hypotheses")
     s.add_argument("--limit", type=int, help="only the first N CIKs (a trial run; the entry is not added)")
     s.add_argument("--contact", help="contact e-mail for the SEC User-Agent (default: $EDGAR_CONTACT); sent only to sec.gov")
     s = sub.add_parser("intraday-build", help="owner: build the 15m / 5m crypto perpetual panel for the scalping branch "
@@ -330,7 +331,11 @@ def _direct(args) -> int:
                 catalog.add(lab.paths.catalog, edgar.catalog_entry(rep))
             if edgar.DATASET_ITEMS not in known:
                 catalog.add(lab.paths.catalog, edgar.catalog_entry_items(rep))
-            print("unblocked:", tick.unblock(lab, f"datasets {edgar.DATASET}, {edgar.DATASET_ITEMS} fetched") or "none")
+            for name, entry in ((edgar.DATASET_ACCT, edgar.catalog_entry_acct), (edgar.DATASET_PRECLOSURE,
+                                edgar.catalog_entry_preclosure), (edgar.DATASET_424B, edgar.catalog_entry_offerings)):
+                if name not in known:
+                    catalog.add(lab.paths.catalog, entry(rep))
+            print("unblocked:", tick.unblock(lab, "edgar datasets fetched") or "none")
         case "intraday-build":
             from lab.framework import data, intraday_data
             snap = "binance_2026-10-03"

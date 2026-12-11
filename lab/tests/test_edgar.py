@@ -42,7 +42,7 @@ def test_fetch_cik_follows_older_files_and_unknown_cik_is_empty():
         return None
     got = edgar.fetch_cik(get, 5)
     assert got["first"] == "2009-01-05" and len(got["e202"]) == 2 and len(calls) == 2
-    assert edgar.fetch_cik(get, 6) == {"first": None, "e202": [], "other": []}
+    assert edgar.fetch_cik(get, 6) == {"first": None, "e202": [], "other": [], "forms": []}
 
 
 def test_fetch_all_resumes_from_cache(tmp_path):
@@ -126,7 +126,7 @@ def test_fetch_cik_collects_other_news_from_older_files_too():
 def test_old_cache_is_refetched_but_keeps_its_item_202_list(tmp_path):
     (tmp_path / "1.json").write_text(json.dumps({"first": "2010-01-04", "e202": [["2010-02-01", "2010-02-01T21:00:00.000Z"]]}))
     (tmp_path / "2.json").write_text(json.dumps({"first": None, "e202": []}))     # a 404 CIK: nothing to fetch again
-    (tmp_path / "3.json").write_text(json.dumps({"first": "2010-01-04", "e202": [], "other": [["2011-01-03", "x", "1.01"]]}))
+    (tmp_path / "3.json").write_text(json.dumps({"first": "2010-01-04", "e202": [], "other": [["2011-01-03", "x", "1.01"]], "forms": []}))
     calls = []
 
     def get(url):
@@ -197,3 +197,29 @@ def test_filings_before_the_first_row_are_not_events_on_the_first_row():
     m = attached.reaction_matrix(np.array([0, 1]), day, np.array([True, False]),
                                  np.array([D("2000-01-01"), D("2000-01-01")]), DATES)
     assert m[0, 0] == 0.0 and m[row("2024-01-02"), 1] == 1.0 and m[:, 0].sum() == 0.0
+
+
+def test_parse_forms_keeps_primary_402_nt_and_424b_only():
+    block = {"form": ["8-K", "8-K", "8-K/A", "NT 10-K", "NT 10-Q/A", "424B5", "424B3", "424B4", "10-K"],
+             "filingDate": ["2010-01-04"] * 9,
+             "acceptanceDateTime": [f"2010-01-04T2{i}:00:00.000Z" for i in range(9)],
+             "items": ["2.02,4.02", "5.02", "4.02", "", "", "", "", "", ""]}
+    got = edgar.parse_forms(block)
+    assert [k for _, _, k in got] == ["nonreliance_402", "nt", "424b", "424b"]
+    assert edgar.parse_forms({}) == []
+
+
+def test_preclosure_mask_friday_evening_weekend_and_holiday():
+    dates = np.array(["2024-05-22", "2024-05-23", "2024-05-24", "2024-05-28"], dtype="datetime64[D]")  # Memorial Day 05-27
+    day = np.array(["2024-05-22", "2024-05-23", "2024-05-24", "2024-05-24", "2024-05-25", "2024-05-27"], dtype="datetime64[D]")
+    after = np.array([True, False, False, True, False, False])
+    # Wed after close: next session Thu (1 day) no; Thu intraday no; Fri intraday no; Fri after close -> Tue: yes;
+    # Saturday: yes; the Monday holiday: yes
+    assert attached.preclosure_mask(day, after, dates).tolist() == [False, False, False, True, True, True]
+
+
+def test_new_event_datasets_have_fields_and_files():
+    for ds, f in (("sec_accounting_flags", "nt_filing_reaction_day"), ("sec_8k_preclosure", "preclosure_8k_day"),
+                  ("sec_424b_offerings", "prosp424_reaction_day")):
+        assert attached.field_problem(ds, f) is None and f in attached.EVENT_FILES
+    assert attached.field_problem("sec_424b_offerings", "ea_reaction_day")
