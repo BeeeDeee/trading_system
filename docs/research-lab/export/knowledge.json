@@ -3646,5 +3646,41 @@
   "actor": "librarian",
   "message_id": 2103,
   "ts": "2026-12-10T02:08:06.887152+00:00"
+ },
+ {
+  "id": "K-0305",
+  "kind": "market",
+  "title": "Month-end flow calendars in stock-bond ETFs: four designs, no tradable effect, early-era only",
+  "statement": "Four cards put the month-end and month-start sessions into daily stock and Treasury ETFs: full switching on the turn window (H-0001, a design handicap, mechanism never run), a drift-signed rebalancing spread (H-0002), a long-duration tilt over the last two sessions (H-0048) and a dash-for-cash offset by settlement convention (H-0269). The two that reached an event study did not give a tradable result: the duration tilt cleared the placebo bar narrowly with gross about half of cost, and the settlement offset sat inside the placebo cloud with gross far under cost. In H-0269 the earliest third carried the whole average and the later thirds were wrong-signed, the usual early-heavy decay (K-0060) and the same pattern as the month-turn beta cards (K-0038, K-0232). Month-end cash needs and index flows therefore show no concession in daily ETF bars after the first dev years. The same dates in stocks are covered by K-0038. Untested: futures or intraday data, and the Treasury and equity legs separately.",
+  "evidence": "[\"H-0269\",\"H-0048\",\"H-0002\",\"H-0001\",\"K-0038\",\"K-0060\",\"K-0232\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2111,
+  "ts": "2026-12-10T04:06:52.073375+00:00"
+ },
+ {
+  "id": "K-0306",
+  "kind": "market",
+  "title": "Funding, credit, curve and rate news weeks in stocks: a new money-market source fails too, the line is closed",
+  "statement": "K-0266 said a new card on credit, curve and rate news into stocks needed a new information source, not another sort on the shock. H-0270 supplied one: the second-tier commercial-paper spread, the maturity where rollover need binds, mapped to uncovered short-term debt by a gradient-boosted score in beta-balanced shock weeks. Entrants were no better than same-stock placebos, gross was far under cost, the placebo bar lay under cost (a null with power), the earliest third was wrong-signed as in H-0128 and H-0159, and the effect did not build with the horizon. With the plain, nonlinear and linear forms already failing (H-0128, H-0159, H-0210, H-0222) and the scheduled-rate form (H-0214), the earlier passes (H-0126, H-0158, H-0162) are best read as input-specific, stress-week overlap (K-0084) or trial-count luck. The stock-level delayed response to date-level macro or funding news is closed across Baa-Aaa, Treasury curve, scheduled rates and commercial paper. Untested: firm-level funding information (issuer spreads, loan or bond covenants), not loadable.",
+  "evidence": "[\"H-0270\",\"H-0222\",\"H-0210\",\"H-0162\",\"H-0158\",\"H-0126\",\"H-0159\",\"H-0128\",\"H-0214\",\"K-0204\",\"K-0266\",\"K-0084\"]",
+  "confidence": "low",
+  "supersedes": "K-0266",
+  "actor": "librarian",
+  "message_id": 2119,
+  "ts": "2026-12-10T07:53:29.743740+00:00"
+ },
+ {
+  "id": "K-0307",
+  "kind": "market",
+  "title": "Slow Treasury-ETF timing: four state variables, none above same-fund placebos",
+  "statement": "K-0250 covered three year-long Treasury-ETF timing cards. A fourth state, commodity open-interest growth from the CFTC report, was tested with a weekly hold and both sides marked, so the placebo mean was near zero. It was right-signed but inside the placebo cloud and under cost, small in the first sessions and growing to a month: slow drift, not a weekly effect. The earliest third was wrong-signed and the latest strongest (not K-0060 decay). The placebo bar lay above cost, so only a large effect would show, and the evidence is a few duration regimes. With K-0090 and K-0228, no core asset-class state or futures-activity gauge shows timing content for Treasury ETFs in daily bars. Low prior for another such card without a multi-year regime design.",
+  "evidence": "[\"H-0271\",\"H-0183\",\"H-0184\",\"H-0185\",\"K-0250\",\"K-0090\",\"K-0228\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": "K-0250",
+  "actor": "librarian",
+  "message_id": 2126,
+  "ts": "2026-12-10T08:36:47.324393+00:00"
  }
 ]

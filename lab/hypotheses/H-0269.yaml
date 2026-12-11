@@ -138,7 +138,10 @@ notes: 'Fit to the brief: the brief asks for a cross-asset short-horizon card. T
   entirely pre-publication and the holdout is the out-of-publication test. The XNYS schedule must come from a calendar
   of scheduled holidays (as in H-0001), not from the panel index; an unscheduled closure would shift k by one around
   it.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_placebo_percentile
 history:
 - ts: '2026-12-10T02:46:52.123559+00:00'
   version: 1
@@ -171,3 +174,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-10T03:39:10.780086+00:00'
+  version: 2
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 605, qlab)
+- ts: '2026-12-10T03:39:11.179669+00:00'
+  version: 2
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 606, qlab)

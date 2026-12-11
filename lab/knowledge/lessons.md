@@ -2377,3 +2377,30 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not loosen top_k, hold or eligibility to push events up: events per date share one date. Do not refile one release type alone (fewer dates). Count real release resets on the perp calendar before filing (K-0120). The ETF version died at the same test (H-0047).
 - open questions: Untested: BTC alone as a time series around release sessions, and a longer window if crypto history allows (K-0006). Release-day against ordinary-day sort is unmeasured because the test never had power. Otherwise low prior (K-0229).
 - related: H-0047, H-0042, H-0186, H-0081
+
+## H-0269 – Month-end dash for cash offset by settlement convention - 60/40 SPY/IEF core, SPY cut into bills over sessions T-7..T-4, SPY over IEF on T-3..T-2 while Treasuries are still being sold
+
+- family: `turn-of-month-flows` · mechanism: flow_structural · instruments: SPY long against IEF and TLT short before month end, bills as peers; stock-bond core tilt never run; daily ETFs 2007-2020
+- outcome: rejected at G1 mechanism test: positive but small average, inside the placebo cloud, gross under cost, predicted sign in only one dev block
+- lesson: The dash-for-cash offset (equities stop being sold before Treasuries) left no visible trace in daily ETF bars. The whole positive average came from the earliest third (the 2007-2009 era); the middle and latest thirds were wrong-signed, and the effect turned negative by a week. Both the card's own kill conditions (blocks, latest third) fired. Event count and controls were fine, so this is a null with power, not a thin test. The leg split was not reported, so whether bonds or equities misbehaved is unknown.
+- avoid: Do not retune the dash length, tilt or the two windows, or move the same month-end dates to other ETF pairs (TLT, AGG, QQQ). H-0001, H-0002, H-0048 and H-0269 all use the same month-end sessions in the same stock-bond ETFs. Do not refile it as settlement-cycle or cash-need timing: same dates, new trials.
+- open questions: The published reversal is measured in individual securities and futures at higher frequency, and the settlement-shortening argument says the equity cutoff moved during dev. Untested and probably not loadable: futures or intraday bars, a split of the equity leg from the Treasury leg, and a holdout-only view after the settlement change.
+- related: H-0001, H-0002, H-0048, H-0016, H-0025, H-0098
+
+## H-0270 – Commercial-paper funding shocks into refinancing-dependent stocks, learned - LIQ-500 ex banks, beta-balanced legs in tier-2 CP spread shock weeks, LightGBM on rollover gap x shock, 5 days
+
+- family: `oil-shock-equity-underreaction` · mechanism: cross_asset_information · instruments: LIQ-500 stocks ex banks, beta-balanced weekly legs in commercial-paper spread shock weeks, LightGBM on rollover gap
+- outcome: rejected at G1 mechanism test: entrants inside the same-stock placebo cloud, far under the percentile bar, gross tiny against cost; book not run
+- lesson: The new money-market information source did not rescue the funding-news line. Entrants were no better than the same stocks on shifted dates, gross was far under cost, and the placebo bar lay under cost, so this is not a power problem. The earliest third was wrong-signed and only the latest positive. The effect was slightly positive at one session, then negative at three, ten and twenty: no build, no delayed response. The rollover channel on the right maturity does no better than the Baa-Aaa proxy, so the earlier passes (H-0126, H-0158, H-0162) look like stress-week or trial-count luck.
+- avoid: Do not lower the shock threshold, retune trees, switch paper tenor or direction, or refile the flipped sign: same weeks, same trial pool, chosen on dev results. No further date-level funding or credit shock sorted on balance-sheet ratios.
+- open questions: Not reported: ridge with the product feature (K-0135), widening versus tightening split, leg split. Builder deviations (no carry-forward cap, approximate weekly dates, K-0175) are too small to explain this null. Only firm-level information would be a different card.
+- related: H-0126, H-0158, H-0162, H-0128, H-0159, H-0210, H-0214, H-0222
+
+## H-0271 – Commodity open interest into Treasury duration - 60/40 core, bond sleeve in TLT after weak (SHY after strong) CFTC open-interest growth, weekly, 5 sessions
+
+- family: `commodity-open-interest-macro` · mechanism: cross_asset_information · instruments: Treasury ETFs IEF and TLT (marked) against SPY, SHY, SHV, BIL; signal from CFTC commodity open interest
+- outcome: rejected at G1 mechanism test: right-signed but under the placebo percentile bar and gross below round-trip cost; book not run
+- lesson: Fast versus slow commodity open-interest growth did not separate Treasury duration from peers within a week. The average was right-signed with a placebo mean near zero (so not just the bond bull market) but inside the placebo cloud and under cost. It grew steadily out to a month: slow drift, not a weekly signal. The earliest third was wrong-signed and the latest strongest, the reverse of K-0060. The placebo bar lay above cost, so a small effect is unresolved, not excluded. The state changes a few times a year, so independent evidence is far smaller than the event count.
+- avoid: Do not retry with other growth or history windows or another Treasury sleeve (SHY, TLT, IEF) at a weekly hold: it samples the same few regimes again.
+- open questions: The commodity leg of the source paper (open interest into commodity ETFs or futures) is untested. A longer hold or a multi-market time-series design with an always-invested control would be a different card.
+- related: H-0051, H-0057, H-0183, H-0184, H-0185, H-0177

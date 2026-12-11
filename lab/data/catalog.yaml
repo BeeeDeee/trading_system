@@ -2023,3 +2023,52 @@ datasets:
     - withheld_cum
     location: LAB_HOME/data/dts_withheld_taxes_1d
     cost_model: null
+
+  - id: fred_cp_rates_1d
+    loader: generic
+    asset_class: macro
+    instruments: 'Federal Reserve Board Commercial Paper Rates (computed from DTCC trade
+      data), 30-day nonfinancial, percent, not seasonally adjusted, daily, via FRED:
+      RIFSPPNA2P2D30NB (A2/P2 tier-2) and RIFSPPNAAD30NB (AA); keys = the FRED series
+      ids; signal only, not tradable'
+    frequency: 1d
+    range:
+    - '1997-01-02'
+    - '2026-12-08'
+    clock: next_morning
+    source: FRED (St. Louis Fed) fredgraph.csv, https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SERIES>;
+      originally Board of Governors of the Federal Reserve System, Commercial Paper
+      Rates release; free, public, no key, used under FRED terms for research use
+    quality: 'lab ingest 2026-12-10: 14502 rows, 2 series, see LAB_HOME/data/fred_cp_rates_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - FRED serves only the latest vintage and no publication timestamps; the value of
+      day d is assumed known the next morning (clock next_morning), conservative for
+      the Fed's posting after the close or next morning. Rates are computed from trade
+      data and are not revised in the ordinary sense, but a later correction by the
+      Fed would not be visible with its date.
+    - 'Missing days (FRED ''.'', US holidays and days with too few trades in the tier)
+      are dropped, not filled. The two series do not share the same dates (framework
+      fetch 2026-12-10: A2/P2 7462 values, AA 7040 values, both 1997-01-02..2026-12-08;
+      AA has 11 gaps above 7 days, longest 19 days, A2/P2 none above 7 days), so the
+      tier-2 spread exists only on days when both have a value; consumers must not fill.'
+    - 'Methodology and market depth can change over the 30 years: the Fed''s computation
+      (data source, minimum trade counts) and the depth of the tier-2 market are not
+      visible in the series, so levels, the spread and the missing-day pattern can shift
+      with them; the 30-day tier-2 rate can rest on few trades. The framework flagged
+      105 (A2/P2) and 122 (AA) large day-to-day jumps, kept as published.'
+    - 'Year-end: 30-day paper crossing the year end carries a known calendar premium
+      visible in both series.'
+    - Rates are not tradable instruments; the A2/P2 minus AA spread mixes credit risk,
+      liquidity and issuer-composition drift. History runs from 1997-01-02, earlier
+      than the requested 1998-01-02, and to the fetch date; the framework sets the holdout
+      at 2021-01-01.
+    forward_source: same FRED endpoint (https://fred.stlouisfed.org/graph/fredgraph.csv?id=RIFSPPNA2P2D30NB
+      and id=RIFSPPNAAD30NB), refetched daily; FRED API series/observations with a free
+      key is an alternative
+    calendar: XNYS
+    fields:
+    - RIFSPPNA2P2D30NB
+    - RIFSPPNAAD30NB
+    location: LAB_HOME/data/fred_cp_rates_1d
+    cost_model: null

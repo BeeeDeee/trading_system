@@ -294,12 +294,6 @@ H-0201 cleared the placebo bar with both sides marked, positive in every third, 
 
 *confidence low · 2026-11-26 · librarian · supersedes K-0240 · evidence: H-0205; H-0201; H-0113; K-0240; K-0207; K-0153; K-0074*
 
-### K-0250 Slow Treasury-ETF timing cards: three state variables, none above same-fund placebos
-
-Three cards timed Treasury ETFs over a year-long hold: by curve slope (H-0183), by long-coupon auction supply (H-0184) and by breakeven inflation in TIPS versus nominals (H-0185). All ended under the placebo percentile bar at the mechanism test, for different reasons. The slope was a null at the point estimate. Auction supply had the shape of a slow premium and covered cost, but same-side placebos already earned most of it because long over short duration paid in the dev years: a cannot-tell. The breakeven card was wrong-signed in the earliest third, probably the 2008 liquidity episode (inferred). Each has few independent regimes behind many overlapping events and a bar above cost, so only a large effect is resolved (K-0026, K-0034). Consistent with K-0228. A further Treasury-ETF timing card has a low prior unless its placebo mean is near zero or both sides are balanced.
-
-*confidence low · 2026-11-26 · librarian · evidence: H-0183; H-0184; H-0185; K-0228; K-0210; K-0026; K-0034; K-0060*
-
 ### K-0256 Expectation ratchet at the next release: an owner check outside the judge shows the reversal on both legs
 
 The previous earnings reaction predicts the opposite direction around the next release in liquid US stocks (H-0197, rebuilt with real dates in H-0204; one piece of evidence seen twice, the second sign chosen after the first result). New: an owner check on the real data outside the judge, with equal-weight members as the market, found no bug. Both legs carry the reversal (the top-reaction leg lagged the market, the bottom-reaction leg beat it), each with beta near one, so it is not a beta artefact, and the sign held in three sub-periods. This corrects the earlier reading that the long leg alone carried it: that came from the book (K-0207); the event study shows both. Pooled t-statistics overstate the evidence because events cluster in earnings seasons. The idea is post hoc on this sample; a flipped H-0197 is not a rescue, and any reversal card needs its own mechanism and counts H-0197 as a trial in post-earnings-announcement-drift. It did not clear the deflated Sharpe hurdle.
@@ -335,12 +329,6 @@ K-0024 named mandated flows as the only short-horizon events that cleared placeb
 K-0248 and K-0260 left one control open for the delayed-overshooting reading: the same large two-year yield move on days without a CPI, payrolls or FOMC release. H-0216 supplied it with one liquid dollar ETF, the yield's sign marked, a calm-VIX filter and release days excluded. The average was wrong-signed, the placebo percentile far under the bar, other horizons about zero with no build, and only the latest block right-signed. The placebo bar lay near cost, so a gross effect above cost would have been visible. With H-0207 (scheduled days, right-signed near miss), H-0211 and H-0214 (null on the same dates) and the monthly home-yield sort H-0179, the rate-into-dollar delayed-response story has no support in daily bars on scheduled or unscheduled days; the H-0207 near miss is best read as dollar drift or luck. Caveats: daily bars cannot show a reaction inside the first hours; yield-up and yield-down were not split. A further rate-trigger dollar card has a low prior unless it uses intraday data or a different information source.
 
 *confidence low · 2026-11-28 · librarian · supersedes K-0248 · evidence: H-0216; H-0207; H-0179; H-0211; H-0214; K-0248; K-0260; K-0257*
-
-### K-0266 Credit, curve and rate news weeks in stocks: the linear form fails too
-
-K-0252 left the linear exposure-times-shock form as the one open route on the learned credit and curve passes (H-0126, H-0158, H-0162). H-0222 ran it as a long-only ridge tilt: shock-week entrants earned below zero, far under same-stock placebos, negative in every third of dev and more negative at longer horizons, the shape of continuation. Counts matched the forecast, so power was not the limit. Plain sorts (H-0128, H-0159), the nonlinear form (H-0210) and the linear form have all failed to reproduce the passes, which were input-specific, tied to beta-balanced books, or luck from the family's trial count on overlapping stress weeks (K-0084). The long-only form does not support the K-0264 inference that the long leg carries them, but it was measured against raw peers (K-0074). Not shown: split by widening against tightening, by channel, coefficient signs, core-only control (K-0153). A new card needs a new information source.
-
-*confidence low · 2026-11-29 · librarian · supersedes K-0252 · evidence: H-0222; H-0210; H-0126; H-0158; H-0162; H-0159; H-0128; K-0204; K-0252; K-0264; K-0084; K-0074; K-0153*
 
 ### K-0270 Clock conditioners of crypto perp reversal: the weekend state adds nothing
 
@@ -497,6 +485,24 @@ The Daily Treasury Statement withholding acceleration was used on the same pre-r
 Four valid cards asked whether IG credit or muni ETFs respond with a lag, against matched Treasury ETFs, after a dated state: a Treasury loss week (H-0217), an equity-volatility jump (H-0219), auction dealer takedown (H-0238) and a large calm-volatility ten-year yield move (H-0267). None beat same-ETF placebos with the predicted sign. H-0217 passed its event test, but its legs show Treasuries rebounding against lower-beta munis, not munis falling on redemptions. H-0267 pre-registered the opposite reading and its wrong-signed average lay inside the cloud, so that is unsupported too. Where thirds were reported the latest was weak or wrong-signed, and longer horizons drifted wrong-signed instead of building. The invalid H-0225 run is excluded (K-0280). Reading, inferred: the spread carries stress rebound and a rate-beta gap, not a flow response a taker can reach. Untested: direct flow or issuance data, a trigger from credit's own spread, weeks-long holds with a beta-matched control. Low prior for another such card.
 
 *confidence low · 2026-12-10 · librarian · evidence: H-0267; H-0217; H-0219; H-0238; H-0225; K-0084; K-0272; K-0284; K-0280; K-0074; K-0060*
+
+### K-0305 Month-end flow calendars in stock-bond ETFs: four designs, no tradable effect, early-era only
+
+Four cards put the month-end and month-start sessions into daily stock and Treasury ETFs: full switching on the turn window (H-0001, a design handicap, mechanism never run), a drift-signed rebalancing spread (H-0002), a long-duration tilt over the last two sessions (H-0048) and a dash-for-cash offset by settlement convention (H-0269). The two that reached an event study did not give a tradable result: the duration tilt cleared the placebo bar narrowly with gross about half of cost, and the settlement offset sat inside the placebo cloud with gross far under cost. In H-0269 the earliest third carried the whole average and the later thirds were wrong-signed, the usual early-heavy decay (K-0060) and the same pattern as the month-turn beta cards (K-0038, K-0232). Month-end cash needs and index flows therefore show no concession in daily ETF bars after the first dev years. The same dates in stocks are covered by K-0038. Untested: futures or intraday data, and the Treasury and equity legs separately.
+
+*confidence low · 2026-12-10 · librarian · evidence: H-0269; H-0048; H-0002; H-0001; K-0038; K-0060; K-0232*
+
+### K-0306 Funding, credit, curve and rate news weeks in stocks: a new money-market source fails too, the line is closed
+
+K-0266 said a new card on credit, curve and rate news into stocks needed a new information source, not another sort on the shock. H-0270 supplied one: the second-tier commercial-paper spread, the maturity where rollover need binds, mapped to uncovered short-term debt by a gradient-boosted score in beta-balanced shock weeks. Entrants were no better than same-stock placebos, gross was far under cost, the placebo bar lay under cost (a null with power), the earliest third was wrong-signed as in H-0128 and H-0159, and the effect did not build with the horizon. With the plain, nonlinear and linear forms already failing (H-0128, H-0159, H-0210, H-0222) and the scheduled-rate form (H-0214), the earlier passes (H-0126, H-0158, H-0162) are best read as input-specific, stress-week overlap (K-0084) or trial-count luck. The stock-level delayed response to date-level macro or funding news is closed across Baa-Aaa, Treasury curve, scheduled rates and commercial paper. Untested: firm-level funding information (issuer spreads, loan or bond covenants), not loadable.
+
+*confidence low · 2026-12-10 · librarian · supersedes K-0266 · evidence: H-0270; H-0222; H-0210; H-0162; H-0158; H-0126; H-0159; H-0128; H-0214; K-0204; K-0266; K-0084*
+
+### K-0307 Slow Treasury-ETF timing: four state variables, none above same-fund placebos
+
+K-0250 covered three year-long Treasury-ETF timing cards. A fourth state, commodity open-interest growth from the CFTC report, was tested with a weekly hold and both sides marked, so the placebo mean was near zero. It was right-signed but inside the placebo cloud and under cost, small in the first sessions and growing to a month: slow drift, not a weekly effect. The earliest third was wrong-signed and the latest strongest (not K-0060 decay). The placebo bar lay above cost, so only a large effect would show, and the evidence is a few duration regimes. With K-0090 and K-0228, no core asset-class state or futures-activity gauge shows timing content for Treasury ETFs in daily bars. Low prior for another such card without a multi-year regime design.
+
+*confidence low · 2026-12-10 · librarian · supersedes K-0250 · evidence: H-0271; H-0183; H-0184; H-0185; K-0250; K-0090; K-0228; K-0060*
 
 ## Data
 
@@ -1231,7 +1237,9 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0244 Aggregate option demand: two near misses of the predicted sign, in ETFs and in stocks, neither above the placebo bar
 - K-0246 Expectation ratchet at the next release: previous-reaction reversal reproduces, long leg carries it
 - K-0248 US rate information into G10 currency trusts: two designs, two right-signed near misses, both weakest lately
+- K-0250 Slow Treasury-ETF timing cards: three state variables, none above same-fund placebos
 - K-0252 Credit-news weeks in stocks: the nonlinear form against a ridge control failed too
+- K-0266 Credit, curve and rate news weeks in stocks: the linear form fails too
 - K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
 - K-0275 Equity performance gaps into G10 currency trusts: the month-end pass does not extend to ordinary weeks
 - K-0276 Flow pressure into G10 currency trusts: measured Japanese flows are a near miss
