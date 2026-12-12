@@ -187,7 +187,10 @@ notes: 'Brief fit: the brief asked for a cross-asset card (signal in one market,
   bars see a few-bp concession through yield noise), the latest third weaker after dealers'' share of auctions fell
   and Fed purchases absorbed supply, and the strategy''s absolute Sharpe floor. No dates, no named episodes; the
   12-auction baseline takes out the secular fall in dealer takedown without any full-sample normalisation.'
-status: IDEA
+status: PARKED
+terminal:
+  stage: IDEA
+  reason_code: duplicate
 history:
 - ts: '2026-11-29T04:46:36.078081+00:00'
   version: 1
@@ -231,3 +234,12 @@ history:
     session where dealer_share changes, not every session after the first auction, and the 12-auction baseline must
     count auctions (lessons H-0221). The new version counts in treasury-auction-supply-concession, which already
     holds the merged dealer-balance-sheet-capacity trials (H-0225 and H-0238 share the same dealer-share dates).'
+- ts: '2026-12-12T02:36:42.194591+00:00'
+  version: 1
+  from: IDEA
+  to: PARKED
+  agent: chair
+  invocation_id: null
+  reason: Duplicate of H-0276, which re-filed the same dealer-takedown rule (long/short IEF+TLT for 3 sessions after
+    a 5y-30y auction) on real auction sessions and was rejected at G1 (K-0313). The Scout never resolved the old
+    v1 card, and K-0313 gives a further daily-ETF card on these dates a low prior.

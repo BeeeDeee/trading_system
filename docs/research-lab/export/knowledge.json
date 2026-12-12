@@ -3682,5 +3682,77 @@
   "actor": "librarian",
   "message_id": 2126,
   "ts": "2026-12-10T08:36:47.324393+00:00"
+ },
+ {
+  "id": "K-0308",
+  "kind": "market",
+  "title": "Missing-participant concession during a home-venue closure: not seen when the underlying keeps trading",
+  "statement": "K-0282 left the home-closure effect as one Asia-Pacific pass on wrappers whose underlying was shut. Two cards removed the stale anchor: metal ETFs during mainland-China closures (H-0272) were right-signed but inside the same-metal placebo cloud and built slowly toward weeks, like drift; currency trusts over Tokyo and Sydney holidays (H-0273) were null and wrong-signed lately. Neither shows a quick give-back in daily US bars. Lean: the Asia-Pacific pass is a stale-anchor wrapper effect or luck, not a missing-liquidity-provider effect. Shared closure dates make this partly one piece of evidence (K-0038). Reopenings occur in Asian hours before the US open, so a fast give-back may be invisible.",
+  "evidence": "[\"H-0272\",\"H-0273\",\"H-0235\",\"H-0133\",\"K-0282\",\"K-0205\",\"K-0281\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2148,
+  "ts": "2026-12-11T04:07:08.100835+00:00"
+ },
+ {
+  "id": "K-0309",
+  "kind": "market",
+  "title": "Home-venue closure concession: not seen when the underlying trades; counterparties differ",
+  "statement": "Metal ETFs over mainland-China closures (H-0272) were right-signed but inside the placebo cloud and built slowly, like drift; currency trusts over Tokyo and Sydney holidays (H-0273) were null. Neither shows a quick give-back in daily US bars. Lean: a stale-anchor wrapper effect or luck, not a missing-liquidity-provider effect. Reopenings come in Asian hours, so a fast give-back may be invisible. The counterparties differ (mainland arbitrageurs in metals, home FX hedgers in currencies, stale-NAV wrappers in country ETFs), so these are separate mechanisms that share dates, which are one piece of evidence (K-0038). No merge with short-term-reversal or etf-premium-arbitrage; a home-closure card likely to reach G3 must declare related_families (K-0281). Revisit only if one counterparty is shown acting across wrappers.",
+  "evidence": "[\"H-0272\",\"H-0273\",\"H-0235\",\"H-0133\",\"K-0282\",\"K-0205\",\"K-0281\",\"K-0268\",\"K-0038\",\"chair reply 2026-12-11\"]",
+  "confidence": "low",
+  "supersedes": "K-0308",
+  "actor": "librarian",
+  "message_id": 2150,
+  "ts": "2026-12-11T05:06:21.010040+00:00"
+ },
+ {
+  "id": "K-0310",
+  "kind": "market",
+  "title": "On-chain active addresses into liquid crypto coins: no lagged price response at either clock",
+  "statement": "The claim that usage news on a chain reaches the exchange price with a delay has been tried at two clocks. A monthly long-only sort of spot coins on address growth net of the price run (H-0180) was right-signed with a negative placebo mean, but it was a cannot-tell: few event dates, one boom stretch, latest third losing. A weekly learned long and short sort of perps on activity shock crossed with persistence and price response (H-0274) was null: entries matched same-coin placebos, gross was a small fraction of cost, and all short horizons were slightly negative with no build to ten days. So the fast version has no support, and the slow near miss did not gain a second leg. Caveats: address counts are noisy (batching, spam, airdrops), the served series is a current vintage, coverage is older coins only, and the whole window is one boom-and-bust cycle (K-0006). Not tested: a plain linear activity sort, a side split, BTC and ETH alone, other chain metrics. A third active-address card on these coins has a low prior unless it adds a new information source or a longer history.",
+  "evidence": "[\"H-0274\",\"H-0180\",\"K-0228\",\"K-0006\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2156,
+  "ts": "2026-12-11T06:37:09.488710+00:00"
+ },
+ {
+  "id": "K-0311",
+  "kind": "method",
+  "title": "Learned perp cards: the first G1 block is empty in three cases, even when declared",
+  "statement": "K-0285 recorded an empty first block for H-0120 and H-0239. H-0274 is a third case (daily gbm, refit every sixty-three days, on-chain features with a sixty-day warm-up): the first third had no scored entries, so the block check needed both later thirds positive and the latest was negative. New: the card predicted the empty block in its notes and was still filed, so declaring it does not fix it; the check fails by construction for this design on this window. In H-0274 the placebo percentile and the cost ratio also failed on their own, so the registry code (the percentile) was a fair summary this time, unlike H-0239. Consequence for Scouts: a learned perp card with a long warm-up should either start the dev window earlier if the data allows, or shorten the warm-up and refit interval, rather than only declaring the empty block. Consequence for the Chair: a learned perp card dying with an empty first block says nothing about the mechanism by itself; read the percentile and cost ratio.",
+  "evidence": "[\"H-0274\",\"H-0239\",\"H-0120\",\"K-0285\",\"K-0163\",\"decision log 2026-12-11\"]",
+  "confidence": "low",
+  "supersedes": "K-0285",
+  "actor": "librarian",
+  "message_id": 2157,
+  "ts": "2026-12-11T06:37:09.535665+00:00"
+ },
+ {
+  "id": "K-0312",
+  "kind": "market",
+  "title": "Leveraged-twin lean: cross-section passes the placebo test, no book",
+  "statement": "Leveraged bull/bear twin trading was read as a retail sentiment gauge in three cards. The market-level stock-over-Treasury tilt (H-0229) and the put/call ratio (H-0165) were right-signed near misses (K-0273). The ETF cross-section (H-0275), long excess bear-twin trading and short excess bull-twin trading inside own-move halves, cleared the same-ETF placebo test: placebo mean near zero, gross just above round-trip cost, positive in every third including the latest, so not stress rebound or early-era decay. It was slow drift, not a give-back: near zero at one session, building to ten. The weekly book lost most of the gross to costs and ended far under the T-bill floor, so it is a real but non-tradable effect, like K-0258. Not separated: beta-matched legs, asset-class split, own-drift control.",
+  "evidence": "[\"H-0275\",\"H-0229\",\"H-0165\",\"H-0218\",\"K-0273\",\"K-0258\",\"K-0027\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2162,
+  "ts": "2026-12-11T08:07:00.090207+00:00"
+ },
+ {
+  "id": "K-0313",
+  "kind": "market",
+  "title": "Auction dealer takedown: no concession in the Treasury leg or the credit leg",
+  "statement": "K-0284 found no credit-against-Treasury effect after heavy or light primary-dealer takedown. H-0276 tested the Treasury leg on real auction sessions: intermediate and long Treasury ETFs against short-Treasury peers. The side-adjusted average was small and right-signed but inside the same-instrument placebo cloud, gross was about half of cost, the thirds disagreed in sign and longer horizons were wrong-signed, not building. The placebo bar lay near cost. Both legs read the same dates, so this is one test seen twice (K-0038, K-0257). With the plain calendar cards (H-0038, H-0127) the auction line has nothing visible in daily ETF bars. A further daily-ETF card on these dates has a low prior. Not loadable: on-the-run yields, futures, dealer positions.",
+  "evidence": "[\"H-0276\",\"H-0238\",\"H-0221\",\"H-0225\",\"H-0127\",\"H-0038\",\"K-0280\",\"K-0284\",\"K-0257\"]",
+  "confidence": "low",
+  "supersedes": "K-0284",
+  "actor": "librarian",
+  "message_id": 2169,
+  "ts": "2026-12-12T02:06:59.284530+00:00"
  }
 ]

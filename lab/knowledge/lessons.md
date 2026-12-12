@@ -1975,12 +1975,12 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 
 ## H-0221 – Dealer-inventory concession at Treasury auctions - long (short) IEF+TLT 3 sessions after a 5y-30y auction with unusually high (low) primary-dealer takedown
 
-- family: `treasury-auction-supply-concession` · mechanism: liquidity_provision · instruments: IEF and TLT against short-Treasury ETF peers after 5y to 30y Treasury auctions with high or low dealer takedown
-- outcome: parked at the data stage, never run: the period starts before the auction-results dataset does; refile with the later start
-- lesson: No verdict on the idea. The card asked for dealer-share data from 2007, but the dataset begins in 2008, so it never reached G0. More important for the refile: the loader carries event series forward, so the value is finite on every session after the first auction. An event must be a row where the value changes, and the 12-auction baseline must count auctions, not sessions. H-0225 used the same dealer-share dates and was run the wrong way, so its rejection is an invalid test (K-0280), not evidence for or against dealer takedown.
-- avoid: Do not state 'absent on sessions without an auction, never filled' as if the loader did it: write the event as the session where the value changes. Do not use the H-0225 result as a prior against this card, or as support. Do not tune z_cut or hold_days before the first valid run.
-- open questions: Whether a dealer-heavy minus dealer-light contrast in IEF and TLT shows a concession at all once events are real auction sessions. H-0127 (plain auction calendar) was a measured negative, so the contrast is the only new part. Check the G0 event count against the auction calendar before reading any G1 number.
-- related: H-0225, H-0127, H-0038, H-0048
+- family: `treasury-auction-supply-concession` · mechanism: liquidity_provision · instruments: IEF and TLT, long after high and short after low primary-dealer takedown at nominal Treasury coupon auctions, against short-Treasury ETF peers
+- outcome: parked as a duplicate at the idea stage, never run: the same rule was re-filed as H-0276 and rejected at G1
+- lesson: No verdict from this card itself. Its content was tested through H-0276, the same dealer-takedown rule on real auction sessions: no concession in IEF or TLT beyond time-shifted dates, gross below cost, thirds disagreeing. The card stalled twice on data (a start date before the dataset began, then an unresolved v1 text), so the lab paid for a blocked card and a re-file of one idea. Its remaining value is process: the correct event is the session where the value changes, and the baseline counts auctions.
+- avoid: Do not reopen or refile this rule with another z_cut, hold, tenor subset, ETF pair or peer set, and do not flip the sign. Do not count H-0221, H-0276 and H-0238 as independent evidence: same dealer-share dates. Check the registry for a re-filed twin before reopening a parked card.
+- open questions: Only a different information source could justify a new card on this mechanism, for example on-the-run yields, futures or dealer positions (not loadable), or a stress-only version tested against duration-matched peers.
+- related: H-0276, H-0238, H-0225, H-0127, H-0038
 
 ## H-0222 – Linear balance-sheet pass-through of credit, curve and rate news - LIQ-500 long-only, ridge on exposure x shock, shock-week top fifth over EW core, 5 days
 
@@ -2404,3 +2404,48 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not retry with other growth or history windows or another Treasury sleeve (SHY, TLT, IEF) at a weekly hold: it samples the same few regimes again.
 - open questions: The commodity leg of the source paper (open interest into commodity ETFs or futures) is untested. A longer hold or a multi-market time-series design with an always-invested control would be a different card.
 - related: H-0051, H-0057, H-0183, H-0184, H-0185, H-0177
+
+## H-0272 – China-closure liquidity gap in metals - 60/40 core, tilt into metal ETFs that fell while mainland exchanges are shut for a multi-day holiday, hold 3 sessions
+
+- family: `closed-venue-liquidity-gap` · mechanism: liquidity_provision · instruments: US metal ETFs tilted on a stock-bond core during China exchange closures
+- outcome: rejected at G1: positive, above cost, right-signed in all blocks, but below the placebo percentile bar; book not run
+- lesson: A near miss, not a clean null. Metals that fell during the closure beat the unmarked peers on average, but inside the same-metal placebo cloud, whose bar lay well above cost. The shape does not fit a give-back at the reopening: first and second sessions were tiny and the average kept building toward five and ten sessions, like slow metal drift. The earliest block was strongest, the latest weakest (K-0060). Many events share about a hundred and forty-five dates and correlated metals, so the evidence is the dates, not the events.
+- avoid: Do not refile with another hold, slot size, metal subset or holiday subset: same dates, same trial. Do not pick the horizon where the average is largest; it was seen after the fact.
+- open questions: Unreported: split by metal type (copper versus gold), by direction, and an ordinary-day control. Daily US bars may miss the Asian-hours reopening.
+- related: H-0273, H-0235, H-0133, H-0161, H-0228
+
+## H-0273 – Home-holiday FX overshoot - fade the yen (FXY) or Australian dollar (FXA) trust's move over a Tokyo or Sydney exchange holiday against the other four currency trusts, hold 5 sessions
+
+- family: `short-term-reversal` · mechanism: liquidity_provision · instruments: FXY and FXA fund trusts faded against four other currency trusts after Tokyo and Sydney holidays
+- outcome: rejected at G1: average about zero and slightly wrong-signed, mid placebo cloud, below cost, right-signed in one block only; book not run
+- lesson: The pre-registered FX control came back null. Fading the yen or Australian-dollar trust's residual move gave nothing at one session and no give-back shape at longer horizons. Only the earliest third was right-signed; the latest was worst (K-0060). If missing home liquidity were the channel of the Asia-Pacific pass (K-0282), the FX version should show it; it does not, leaning toward a stale-anchor wrapper effect or luck. Caveats: the reopening happens in Asian hours before the next US open, and the placebo bar lay above cost.
+- avoid: Do not refile with another hold, trust pair or peer set: same dates, same null. Do not flip the sign; the thirds disagree.
+- open questions: Untested: intraday FX around the reopening (not loadable), an ordinary-day control, split by yen and Australian dollar.
+- related: H-0272, H-0133, H-0157, H-0235, H-0167
+
+## H-0274 – On-chain usage news not yet in perp prices, learned - top-30 Binance perps with Coin Metrics active addresses, LightGBM on activity shock x persistence x price response, dollar-neutral 5-day cohorts
+
+- family: `crypto-network-adoption` · mechanism: cross_asset_information · instruments: liquid Binance perps with Coin Metrics address data, dollar-neutral five-day cohorts
+- outcome: rejected at G1: entries no better than same-coin shifted-date placebos, gross far under cost, first third empty and latest third negative; book never run
+- lesson: The fast, learned form of the on-chain usage idea is null. Entries were indistinguishable from same-coin placebos, gross was far under cost, and the one-, three- and ten-day horizons were all slightly negative, so the slow build that H-0180 hinted at is absent here too. Signs followed the usual cycle: empty warm-up third, positive middle third, negative latest third (K-0006, K-0060). Usage news does not show up as a lagged catch-up in perp prices at weekly scale, and the interaction claim (persistence times price response) was not separable from noise.
+- avoid: Do not retune n_estimators or top_k, or swap in transactions, new addresses or active senders on the same coins: same events, new trials. Do not file another learned perp card on this three-year dev window without accepting that the first third is empty and the block check then needs both later thirds positive.
+- open questions: Untested: a plain linear activity-shock sort and a ridge control (the gate stopped before them), a side split, a time-series use on BTC and ETH alone, and more than one cycle. Coverage is old coins and the series is a current vintage, so any future pass would need the forward paper test.
+- related: H-0180, H-0239, H-0120, H-0186, H-0130, H-0085
+
+## H-0275 – Leveraged-twin retail lean across asset classes - 30 unlevered ETFs, weekly market-neutral, long excess bear-twin trading, short excess bull-twin, within own-move halves, 5 days
+
+- family: `leveraged-etf-retail-sentiment` · mechanism: behavioral · instruments: thirty unlevered ETFs across asset classes, weekly dollar-neutral; signal from leveraged twin funds' dollar volume
+- outcome: rejected at G1: event test passed, but costs ate most of the gross; bootstrap bound of the Sharpe difference below zero.
+- lesson: First card of the family whose event study clearly cleared the placebo bar, so a relative twin-trading lean may carry a small real signal that the market-level tilt (H-0229) could not show. It was not a quick pressure give-back: near zero at one session, building to ten sessions, which is the card's own slow-drift kill condition. Gross was about one round trip per event, weekly turnover cost more than the card's arithmetic, and the short leg lost alone (bull-lean names kept rising; legs not beta-split). Event pass, no book (K-0027).
+- avoid: Do not refile the same lean with other lean_days, top_k, hold, buffer or a dropped short leg after seeing this: same signal, new dev-selected trial. Do not swap in another twin gauge. State turnover cost from this realised drag, not a guess.
+- open questions: Untested: beta-matched legs or a split by asset class; a slower lower-turnover design with its own mechanism, since the effect still built at ten sessions; whether the lean adds anything beyond each market's own past drift. Twin coverage over time unreported (K-0265).
+- related: H-0229, H-0218, H-0165, H-0169
+
+## H-0276 – Dealer-inventory concession at Treasury auctions, re-filed on real auction sessions - long (short) IEF+TLT 3 sessions after a 5y-30y auction with unusually high (low) primary-dealer takedown
+
+- family: `treasury-auction-supply-concession` · mechanism: liquidity_provision · instruments: IEF and TLT, long after high and short after low primary-dealer takedown at coupon auctions, against five short-Treasury ETF peers, 2008 to 2020
+- outcome: rejected at G1 mechanism test (book not run): positive average inside the placebo cloud, under the percentile bar, gross about half of round-trip cost
+- lesson: First valid test of the Treasury leg of the dealer-takedown story: auction sessions were found as value changes and the event-date count fell inside the card's own validity window, so this is a verdict, not an artifact. IEF and TLT showed no dealer-inventory concession. The average was small and right-signed, but not distinguishable from time-shifted dates and below cost. The thirds disagreed (the middle one wrong-signed) and longer horizons turned wrong-signed rather than building. The placebo bar lay near cost, so an effect of cost size would have shown.
+- avoid: Do not refile with another z_cut, hold, tenor subset, ETF pair or peer set, and do not flip the sign: a mirror chosen from this result is a new trial. Do not count this and H-0238 as two independent tests: same dealer-share dates (K-0038, K-0257). Do not rerun the plain auction calendar (H-0127).
+- open questions: Not loadable: on-the-run yields, futures, dealer positions. Untested: stress-only version, split by tenor or side, duration-matched peers (K-0074). Needs a new information source, not another cut of these events.
+- related: H-0221, H-0238, H-0225, H-0127, H-0038

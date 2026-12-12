@@ -378,12 +378,6 @@ K-0205 left the home-closure country-ETF effect as one pass and one long-side ne
 
 *confidence low · 2026-12-03 · librarian · supersedes K-0205 · evidence: H-0235; H-0133; H-0161; H-0157; K-0205*
 
-### K-0284 Treasury-auction dealer takedown does not move IG credit ETFs against Treasury ETFs over days, on real auction sessions
-
-K-0280 declared the first dealer-capacity credit test invalid because carried-forward auction values made every session an event. The re-run on correctly identified auction sessions (H-0238) is the first valid reading: after unusually heavy or light primary-dealer takedown, investment-grade credit ETFs neither cheapened nor richened against Treasury ETFs. The side-adjusted average was about zero, in the middle of the same-ETF placebo cloud and below cost, with the right sign in only one dev block and increasingly wrong-signed longer horizons. The placebo bar lay under cost and events were plentiful, so the null is not a power problem. It agrees in direction with the invalid H-0225 run but that run is not evidence. The intermediary-capacity story, as an auction-dated shock to dealer inventory transmitted to credit through ETFs, is not supported in daily ETF data. Not tested: acute-stress episodes only, direct dealer position or bond-level liquidity data, the Treasury-leg contrast (H-0221, parked). Process note: the card's pre-registered event-date window worked as a validity check and the run passed it.
-
-*confidence low · 2026-12-03 · librarian · evidence: H-0238; H-0225; H-0221; H-0127; K-0269; K-0280; K-0257; K-0060*
-
 ### K-0286 Crypto spot coin timing: a dated own-price event (reclaim of the one-year high) also fails the same-coin placebo
 
 K-0196 closed two coin-characteristic sorts of the Binance spot cross-section (nearness to the one-year high, a learned trend score) and left dated own-price events open. H-0240 tested one: the first close above the one-year closing high after a deep drawdown, in the top-100 coins. Events earned less than the same coins on shifted dates, the placebo mean being large and positive in the boom years; the effect was largest at five days and faded at longer horizons, the latest block was negative and the first was nearly empty because of the one-year history requirement. The event count also fell short of the G1 minimum. So no coin-level sort or dated own-price event in crypto spot has beaten its same-coin control; what remains untested is BTC alone as the traded asset and the maker route. One boom-and-bust window (K-0006).
@@ -503,6 +497,30 @@ K-0266 said a new card on credit, curve and rate news into stocks needed a new i
 K-0250 covered three year-long Treasury-ETF timing cards. A fourth state, commodity open-interest growth from the CFTC report, was tested with a weekly hold and both sides marked, so the placebo mean was near zero. It was right-signed but inside the placebo cloud and under cost, small in the first sessions and growing to a month: slow drift, not a weekly effect. The earliest third was wrong-signed and the latest strongest (not K-0060 decay). The placebo bar lay above cost, so only a large effect would show, and the evidence is a few duration regimes. With K-0090 and K-0228, no core asset-class state or futures-activity gauge shows timing content for Treasury ETFs in daily bars. Low prior for another such card without a multi-year regime design.
 
 *confidence low · 2026-12-10 · librarian · supersedes K-0250 · evidence: H-0271; H-0183; H-0184; H-0185; K-0250; K-0090; K-0228; K-0060*
+
+### K-0309 Home-venue closure concession: not seen when the underlying trades; counterparties differ
+
+Metal ETFs over mainland-China closures (H-0272) were right-signed but inside the placebo cloud and built slowly, like drift; currency trusts over Tokyo and Sydney holidays (H-0273) were null. Neither shows a quick give-back in daily US bars. Lean: a stale-anchor wrapper effect or luck, not a missing-liquidity-provider effect. Reopenings come in Asian hours, so a fast give-back may be invisible. The counterparties differ (mainland arbitrageurs in metals, home FX hedgers in currencies, stale-NAV wrappers in country ETFs), so these are separate mechanisms that share dates, which are one piece of evidence (K-0038). No merge with short-term-reversal or etf-premium-arbitrage; a home-closure card likely to reach G3 must declare related_families (K-0281). Revisit only if one counterparty is shown acting across wrappers.
+
+*confidence low · 2026-12-11 · librarian · supersedes K-0308 · evidence: H-0272; H-0273; H-0235; H-0133; K-0282; K-0205; K-0281; K-0268; K-0038; chair reply 2026-12-11*
+
+### K-0310 On-chain active addresses into liquid crypto coins: no lagged price response at either clock
+
+The claim that usage news on a chain reaches the exchange price with a delay has been tried at two clocks. A monthly long-only sort of spot coins on address growth net of the price run (H-0180) was right-signed with a negative placebo mean, but it was a cannot-tell: few event dates, one boom stretch, latest third losing. A weekly learned long and short sort of perps on activity shock crossed with persistence and price response (H-0274) was null: entries matched same-coin placebos, gross was a small fraction of cost, and all short horizons were slightly negative with no build to ten days. So the fast version has no support, and the slow near miss did not gain a second leg. Caveats: address counts are noisy (batching, spam, airdrops), the served series is a current vintage, coverage is older coins only, and the whole window is one boom-and-bust cycle (K-0006). Not tested: a plain linear activity sort, a side split, BTC and ETH alone, other chain metrics. A third active-address card on these coins has a low prior unless it adds a new information source or a longer history.
+
+*confidence low · 2026-12-11 · librarian · evidence: H-0274; H-0180; K-0228; K-0006; K-0060*
+
+### K-0312 Leveraged-twin lean: cross-section passes the placebo test, no book
+
+Leveraged bull/bear twin trading was read as a retail sentiment gauge in three cards. The market-level stock-over-Treasury tilt (H-0229) and the put/call ratio (H-0165) were right-signed near misses (K-0273). The ETF cross-section (H-0275), long excess bear-twin trading and short excess bull-twin trading inside own-move halves, cleared the same-ETF placebo test: placebo mean near zero, gross just above round-trip cost, positive in every third including the latest, so not stress rebound or early-era decay. It was slow drift, not a give-back: near zero at one session, building to ten. The weekly book lost most of the gross to costs and ended far under the T-bill floor, so it is a real but non-tradable effect, like K-0258. Not separated: beta-matched legs, asset-class split, own-drift control.
+
+*confidence low · 2026-12-11 · librarian · evidence: H-0275; H-0229; H-0165; H-0218; K-0273; K-0258; K-0027; K-0060*
+
+### K-0313 Auction dealer takedown: no concession in the Treasury leg or the credit leg
+
+K-0284 found no credit-against-Treasury effect after heavy or light primary-dealer takedown. H-0276 tested the Treasury leg on real auction sessions: intermediate and long Treasury ETFs against short-Treasury peers. The side-adjusted average was small and right-signed but inside the same-instrument placebo cloud, gross was about half of cost, the thirds disagreed in sign and longer horizons were wrong-signed, not building. The placebo bar lay near cost. Both legs read the same dates, so this is one test seen twice (K-0038, K-0257). With the plain calendar cards (H-0038, H-0127) the auction line has nothing visible in daily ETF bars. A further daily-ETF card on these dates has a low prior. Not loadable: on-the-run yields, futures, dealer positions.
+
+*confidence low · 2026-12-12 · librarian · supersedes K-0284 · evidence: H-0276; H-0238; H-0221; H-0225; H-0127; H-0038; K-0280; K-0284; K-0257*
 
 ## Data
 
@@ -747,6 +765,12 @@ Six learned dollar-neutral or beta-neutral books whose event test passed show a 
 K-0201 recommended entry-only events (first crossings, new entries to a bucket) to avoid the identity trap of persistent sorts. Three cards of 2026-12-03 used exactly that and all died at the G1 mechanism test: a first reclaim of the one-year high in crypto spot (H-0240), a first GAAP profit after a loss year in LIQ-500 (H-0241) and new entries to a learned credit-state top fifth (H-0242). In each the event mean was below the same-asset placebo mean and its percentile lay below the middle of the placebo cloud, so the trap is not the only reason slow event cards fail. In H-0241 and H-0242 the count and dates were ample, so power was not the issue; H-0240 also fell short of the event minimum (125 against a forecast of 150-300, K-0120). All three Scouts named the book margin as the likely death; the mechanism test killed first, as in K-0076. The sixty-session cap sees only the first quarter of year-long holds, and none of the books was run. A further slow event card needs a reason why timing, not identity, carries the effect, and a stated sign at one and two months.
 
 *confidence low · 2026-12-04 · librarian · evidence: H-0240; H-0241; H-0242; K-0201; K-0076; K-0120; K-0111*
+
+### K-0311 Learned perp cards: the first G1 block is empty in three cases, even when declared
+
+K-0285 recorded an empty first block for H-0120 and H-0239. H-0274 is a third case (daily gbm, refit every sixty-three days, on-chain features with a sixty-day warm-up): the first third had no scored entries, so the block check needed both later thirds positive and the latest was negative. New: the card predicted the empty block in its notes and was still filed, so declaring it does not fix it; the check fails by construction for this design on this window. In H-0274 the placebo percentile and the cost ratio also failed on their own, so the registry code (the percentile) was a fair summary this time, unlike H-0239. Consequence for Scouts: a learned perp card with a long warm-up should either start the dev window earlier if the data allows, or shorten the warm-up and refit interval, rather than only declaring the empty block. Consequence for the Chair: a learned perp card dying with an empty first block says nothing about the mechanism by itself; read the percentile and cost ratio.
+
+*confidence low · 2026-12-11 · librarian · supersedes K-0285 · evidence: H-0274; H-0239; H-0120; K-0285; K-0163; decision log 2026-12-11*
 
 ## The judge (framework behaviour)
 
@@ -1112,12 +1136,6 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 
 *confidence high · 2026-12-02 · chair · evidence: K-0038; K-0257; K-0268*
 
-### K-0285 Learned crypto perp cards: empty warm-up block twice, and the registry code can name a trivial check
-
-K-0163 explained an empty first G1 block by model warm-up on a three-year window (H-0120). H-0239 is a second case: a learned perp card with a long label and a refit every eight weeks had no scored entries in the first third of dev, so the block-sign check needed both later blocks positive and only one was. Second point: the registry reason code was the event-count floor, missed by a handful of events, while the placebo percentile, the block check and the sign at short horizons failed too, and the placebo mean exceeded the event mean. A Scout reading only the code would conclude 'raise the event count'; a bigger sample would not have helped. Suggested: list every failing check in the registry reason (K-0069, K-0098), and state in the card which block will be empty. With K-0196 and K-0128, learned or plain, no characteristic sort of liquid crypto perps has beaten its same-coin control.
-
-*confidence low · 2026-12-03 · librarian · supersedes K-0163 · evidence: H-0239; H-0120; H-0134; K-0163; K-0196; K-0128; K-0069; K-0098*
-
 ## Superseded
 
 - K-0004 No earnings dates in the lab
@@ -1243,3 +1261,6 @@ K-0163 explained an empty first G1 block by model warm-up on a three-year window
 - K-0267 Free weekly fund-flow history is not buildable point-in-time: ICI (H-0223) and the Archivist's refusal rule
 - K-0275 Equity performance gaps into G10 currency trusts: the month-end pass does not extend to ordinary weeks
 - K-0276 Flow pressure into G10 currency trusts: measured Japanese flows are a near miss
+- K-0284 Treasury-auction dealer takedown does not move IG credit ETFs against Treasury ETFs over days, on real auction sessions
+- K-0285 Learned crypto perp cards: empty warm-up block twice, and the registry code can name a trivial check
+- K-0308 Missing-participant concession during a home-venue closure: not seen when the underlying keeps trading

@@ -138,7 +138,10 @@ notes: 'Family (v3): system message 2140 ruled that etf-premium-arbitrage is thi
   of the reopened Tokyo or Sydney session, before the next US open, so a next-open taker misses it; or gross per
   event under cost; or fewer than 200 events. No date literals; holiday dates come only from the scheduled calendar
   dataset (known at the prior close). No threshold on |R|, to keep the event count up and avoid a tuned cut.'
-status: DATA_READY
+status: REJECTED
+terminal:
+  stage: G1
+  reason_code: g1_mechanism_abnormal_return
 history:
 - ts: '2026-12-10T10:16:34.321271+00:00'
   version: 1
@@ -183,3 +186,17 @@ history:
   agent: system
   invocation_id: null
   reason: all data requirements resolve in the catalog
+- ts: '2026-12-11T03:37:54.958639+00:00'
+  version: 3
+  from: DATA_READY
+  to: IMPLEMENTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G0 passed (run 614, qlab)
+- ts: '2026-12-11T03:37:55.285690+00:00'
+  version: 3
+  from: IMPLEMENTED
+  to: REJECTED
+  agent: gatekeeper
+  invocation_id: null
+  reason: G1 failed (run 615, qlab)
