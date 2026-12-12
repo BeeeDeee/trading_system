@@ -1,0 +1,142 @@
+{
+ "date": "2026-12-12",
+ "regime": {
+  "label": "Risk-off, zvýšená volatilita",
+  "summary": "BTC je po kvantové panice (3. 12.) a měsíčním propadu o 36 % pod všemi SMA s RSI kolem 30 a od dna se odrazil o 15 %; Fed 9. 12. zvedl sazby o 25 bp a naznačil další utahování. ETF toky jsou smíšené (9. 12. příliv +418 M$, jinak převažují odtoky), funding je mírně záporný a trh zůstává ve strachu."
+ },
+ "events_7d": [
+  {"date": "2026-12-16", "title": "Unlock ARB a CRO (mimo univerzum, sentiment altcoinů)", "type": "unlock"},
+  {"date": "2026-12-20", "title": "Unlock ZRO (LayerZero), týdenní vlna unlocků Aster/ARB/ZRO", "type": "unlock"},
+  {"date": "2026-12-18", "title": "Očekávané zasedání Bank of Japan (riziko pro globální likviditu, datum neověřeno)", "type": "makro"},
+  {"date": "2026-12-15", "title": "Pokračující debata o post-kvantové kryptografii po varování NSA; ZEC NU8 už běží na testnetu, mainnet bez data", "type": "jine"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Hluboko pod SMA50/100 po kvantové panice a zvýšení sazeb Fedem, RSI 30 a záporný funding nabízí jen mírný odraz.",
+   "sources": ["https://theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807", "https://theblock.co/news/markets/2026-12-09-spot-bitcoin-etfs-418-million-inflow-452566", "https://scmp.com/business/cryptocurrency/article/3376870/extreme-panic-over-code-red-crypto-sector-assets-lose-us200b-nsa-warning"]
+  },
+  "ETH": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 30 dní mírně silnější než BTC a blíž SMA20, ale ETF toky jsou dál záporné, takže beru neutrálně.",
+   "sources": ["https://www.kucoin.com/news/flash/bitcoin-and-ethereum-etfs-see-outflows-solana-gains-11m-inflows-on-dec-11"]
+  },
+  "BNB": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.49, "expected_move_7d_pct": 0.3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Kopíruje BTC (beta 0,92), RSI 29 je přeprodané, ale bez vlastního katalyzátoru.",
+   "sources": []
+  },
+  "XRP": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 7 i 30 dní mírně lepší než BTC, záporný funding, ale bez nové zprávy.",
+   "sources": []
+  },
+  "SOL": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Slabší než BTC za týden, nejvíc pod SMA100 z velkých mincí a přeplněné longy (L/S 3,2).",
+   "sources": []
+  },
+  "TRX": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nízká beta (0,33) a ATR 2,5 % z něj dělají obranné aktivum: při poklesu BTC vyhrává, při odrazu zaostává.",
+   "sources": []
+  },
+  "HYPE": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Rekordní týdenní poplatky (39 M$) a podání ETF od Fidelity drží relativní sílu za 30 dní, cena ale na zprávy nereaguje.",
+   "sources": ["https://www.fxstreet.com/cryptocurrencies/news/hyperliquid-weekly-fees-hit-record-39m-as-hype-price-falls-202612091121", "https://coincentral.com/hyperliquid-hype-price-eyes-80-after-franklin-templeton-index-debut-and-fidelity-filing"]
+  },
+  "ZEC": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Po propadu o 21 % za týden je blízko 30d minima; post-kvantové hlasování a NU8 na testnetu jsou už známé a moment zatím chybí.",
+   "sources": ["https://theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502", "https://www.thecoinrepublic.com/2026/12/10/zcash-price-tests-800-as-bulls-eye-a-breakout-toward-1000/"]
+  },
+  "DOGE": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.48, "expected_move_7d_pct": -0.3,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta (0,93) v medvědím trendu bez vlastního katalyzátoru.",
+   "sources": []
+  },
+  "NEAR": {
+   "trend": -2, "mr": 2, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 3 dny −12,6 % a jen 2,8 % nad 30d minimem, takže krátkodobý odraz je možný, trend je ale jasně slabý.",
+   "sources": ["https://pro.edgex.exchange/en-US/news/article/near-protocol-post-quantum-security-ai-payments"]
+  },
+  "LTC": {
+   "trend": 0, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.5, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Skok o 10–12 % 11. 12. byl short squeeze bez katalyzátoru, takže hrozí částečné vrácení, i když relativní moment je silný.",
+   "sources": ["https://wisevoter.com/world/2026/12/11/litecoin-rises-liquidations-coinbase-migration", "https://cryptodaily.co.uk/2026/12/ltc-jumps-11-for-its-best-day-since-september-as-bitcoin-and-ether-slip"]
+  },
+  "SUI": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Zařazení do indexu NCIQ je malé a už známé, objem klesá a trend je pod SMA.",
+   "sources": ["https://coinalertnews.com/news/2026/12/04/uniswap-sui-key-price-tests"]
+  },
+  "UNI": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.44, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejslabší trend v univerzu (−43,5 % od SMA100, rel30 záporný) a padající objem.",
+   "sources": []
+  },
+  "HBAR": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Lepší než BTC za 7 dní, záporný funding a rostoucí OI můžou vést ke squeeze, ale likvidita je malá.",
+   "sources": []
+  },
+  "PEPE": {
+   "trend": 1, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.48, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 7 dní +29 % a jako jediný nad SMA20, ale jde o memecoinový odraz po panice, který už vyprchává (ret3 −3 %).",
+   "sources": ["https://coincentral.com/pepe-price-jumps-20-as-cryptography-concerns-ease-across-markets/"]
+  }
+ },
+ "top10": [
+  {"coin": "HYPE", "reason": "Rekordní poplatky a institucionální zájem, relativní síla za 30 dní."},
+  {"coin": "TRX", "reason": "Obranné aktivum s nízkou betou v risk-off prostředí."},
+  {"coin": "XRP", "reason": "Mírná relativní síla za 7 i 30 dní a záporný funding."},
+  {"coin": "HBAR", "reason": "Relativní síla za týden a prostor pro short squeeze."},
+  {"coin": "ETH", "reason": "Za 30 dní lepší než BTC a nejblíž SMA20 z velkých mincí."},
+  {"coin": "LTC", "reason": "Silný relativní moment, ale po squeezi hrozí vrácení."},
+  {"coin": "PEPE", "reason": "Nejsilnější krátkodobý trend, ale vysoké riziko otočení."},
+  {"coin": "NEAR", "reason": "Hluboce přeprodaný blízko 30d minima, sázka na odraz."},
+  {"coin": "BNB", "reason": "Kopíruje BTC, je přeprodaný a má nízký spread."},
+  {"coin": "ZEC", "reason": "Po propadu je blízko minim, kvantový narativ je podpora, ale chybí moment."}
+ ],
+ "claude_volne": {
+  "comment": "Po zvýšení sazeb Fedem a v medvědím trendu držím asi 45 % expozice s důrazem na HYPE a obranný TRX, zbytek nechávám v hotovosti.",
+  "positions": [
+   {"coin": "HYPE", "weight_pct": 12, "reason": "Rekordní příjmy protokolu a podání ETF od Fidelity, relativní síla za 30 dní.", "invalidation": "Pokles pod 55 USD nebo týdenní výkon o víc než 5 b. horší než BTC."},
+   {"coin": "TRX", "weight_pct": 10, "reason": "Nízká beta a volatilita chrání portfolio při dalším poklesu.", "invalidation": "Propad pod 30d minimum nebo prudký risk-on, kdy TRX výrazně zaostává."},
+   {"coin": "BTC", "weight_pct": 10, "reason": "Přeprodaný jádrový trh (RSI 30) se záporným fundingem.", "invalidation": "Denní uzávěra pod 44 000 USD."},
+   {"coin": "ETH", "weight_pct": 8, "reason": "Za 30 dní relativně silnější než BTC, blíž SMA20.", "invalidation": "Pokračující ETF odtoky a pokles pod 1 350 USD."},
+   {"coin": "ZEC", "weight_pct": 5, "reason": "Malá pozice na odraz u 30d minima, nízká korelace s BTC.", "invalidation": "Uzávěra pod 30d minimem (zhruba 660 USD)."}
+  ]
+ }
+}
