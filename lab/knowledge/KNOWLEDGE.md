@@ -54,12 +54,6 @@ Two designs on the Fed's pre-announced calendar, the scheduled announcement sess
 
 *confidence low · 2026-10-16 · librarian · evidence: H-0042; H-0045; K-0060; K-0034*
 
-### K-0070 Macro-calendar cards fail in four designs; moving to a volatility ETP did not help
-
-Four designs on the scheduled US macro calendar have ended at the event-study gate: announcement-session beta premium (H-0042), even-week FOMC-cycle tilt (H-0045), cross-asset reaction drift (H-0047) and short volatility over release windows through a VIX-futures ETP (H-0052). The last was the route K-0063 and K-0065 left open. It gave a positive average, but placebo windows of the same instrument already earned over half of it through roll-down, the effect grew with the horizon like generic carry, and the first third of dev was flat while the middle third carried most (not the early-heavy decay of K-0060). The placebo bar lay above cost although gross was several times cost, because a volatility ETP is noisy. A release-time volatility crush is not visible in daily ETP bars. A further macro-calendar card on daily ETFs has a low prior; implied volatility or index futures measured directly are untested and not loadable.
-
-*confidence low · 2026-10-17 · librarian · supersedes K-0065 · evidence: H-0052; H-0047; H-0045; H-0042; K-0063; K-0065; K-0034; K-0025; K-0060*
-
 ### K-0083 On real earnings dates only own-price-move events cleared the placebo test; no such book survived
 
 On real 8-K earnings dates the mechanism tests that cleared the placebo bar condition on the stock's own price move at or around the release: reaction drift (H-0028, H-0031, H-0033), the pre-release reversal (H-0064) and, new, the post-release give-back of year-long winners (H-0068). Sorts on a second variable or another stock did not (H-0024, H-0026, H-0027, H-0032, H-0067, H-0066), nor did date-only premia (H-0023). New: H-0068 shows a slow own-price sort can pass, but only at the margin, with the mean in the earliest third and the effect still building beyond the hold: slow drift, not an announcement effect. Its market-neutral book lost to T-bills like those of H-0028, H-0031 and H-0064; only the long-only H-0033 came near. Hindsight pattern, not a tested rule. State the expected annual gain of the book, not the per-event gap.
@@ -522,6 +516,24 @@ K-0284 found no credit-against-Treasury effect after heavy or light primary-deal
 
 *confidence low · 2026-12-12 · librarian · supersedes K-0284 · evidence: H-0276; H-0238; H-0221; H-0225; H-0127; H-0038; K-0280; K-0284; K-0257*
 
+### K-0314 US macro-release clocks do not order the crypto cross-section: three designs, no signal on release days
+
+Three cards used the scheduled US macro calendar or US risk state to order liquid Binance coins. The release-day reaction followed for days (H-0268) was inside a wide placebo cloud and far under cost. The VIX and real-yield state sort (H-0130) was inside the cloud, with the gain in one block of dev. The learned release-eve tilt into high-beta, high-residual-risk coins on a BTC core (H-0278) was wrong-signed, near the bottom of the same-coin placebo cloud in both usable blocks, so not decay, and negative at one and two days with only slow positive drift at one to two weeks. The equity announcement-day beta premium (K-0232) therefore has no counterpart in crypto at daily bars: the release is outside news for coins, and levered holders do not visibly shed high-beta coins before it. Caveats: daily bars cannot show moves inside the release hours, one boom-and-bust window (K-0006), and the beta gap between picks was not neutralised (K-0074). Untested: BTC alone around releases and intraday data.
+
+*confidence low · 2026-12-12 · librarian · evidence: H-0278; H-0268; H-0130; K-0232; K-0179; K-0006; K-0074*
+
+### K-0316 Macro-calendar cards fail in five designs: a volatility ETP and currency carry did not help either
+
+K-0070 listed four designs on the scheduled US macro calendar that ended at the event-study gate: the announcement-session beta premium (H-0042), the even-week FOMC-cycle tilt (H-0045), cross-asset reaction drift (H-0047) and short volatility over release windows (H-0052). A fifth, H-0280, moved the premium to the asset class where the FOMC result was documented, a carry spread in G10 currency trusts across CPI, payrolls and FOMC windows. It was a null, not a near miss: gross a small fraction of the round trip, inside the placebo cloud, the shifted-date placebo mean near zero, every other horizon negative, and only the latest third positive. That separates it from the earlier cards, which had positive averages that generic drift or roll-down explained (K-0063, K-0088). The release-window premium has now been tried in equities, bonds, volatility and currencies, and the same dates drive the fx-delayed-overshooting cards, so these are one piece of evidence (K-0038, K-0281). Not tested: an FOMC-only subset, which would be a new trial, and intraday or futures data, which are not loadable. A further daily-bar macro-calendar card has a very low prior.
+
+*confidence low · 2026-12-13 · librarian · supersedes K-0070 · evidence: H-0280; H-0042; H-0045; H-0047; H-0052; K-0063; K-0070; K-0088; K-0089; K-0260; K-0281*
+
+### K-0317 Bond-demand waves in daily ETFs: pension glide path and muni calendar both end just under the bar
+
+Two cards claimed that a price-insensitive institutional bond buyer leaves a concession in daily ETF bars: pension glide-path duration demand (H-0279) and the muni reinvestment-season calendar (H-0281). Both were right-signed, gross a little above the round trip, positive in every third of dev, and under the same-fund placebo percentile bar by almost the same margin, with the bar above cost. Neither is a clean refutation, and neither is evidence of the counterparty. The claimed shape was not seen: the pension effect built toward a month, the muni effect was bunched in the first week, dipped, then rose again. Both compare bond buckets with peers of different duration or credit (K-0074, K-0263), and funds marked on one date share that date. With K-0259, K-0304 and K-0305, no bond demand-flow claim has given a tradable result in daily bars. A further card needs a duration-matched control and an argued annual gain.
+
+*confidence low · 2026-12-13 · librarian · evidence: H-0279; H-0281; H-0217; H-0048; K-0259; K-0263; K-0304; K-0305; K-0074; K-0034*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -766,11 +778,11 @@ K-0201 recommended entry-only events (first crossings, new entries to a bucket) 
 
 *confidence low · 2026-12-04 · librarian · evidence: H-0240; H-0241; H-0242; K-0201; K-0076; K-0120; K-0111*
 
-### K-0311 Learned perp cards: the first G1 block is empty in three cases, even when declared
+### K-0315 Starting the learned crypto card on the longer spot history did not remove the empty first G1 block
 
-K-0285 recorded an empty first block for H-0120 and H-0239. H-0274 is a third case (daily gbm, refit every sixty-three days, on-chain features with a sixty-day warm-up): the first third had no scored entries, so the block check needed both later thirds positive and the latest was negative. New: the card predicted the empty block in its notes and was still filed, so declaring it does not fix it; the check fails by construction for this design on this window. In H-0274 the placebo percentile and the cost ratio also failed on their own, so the registry code (the percentile) was a fair summary this time, unlike H-0239. Consequence for Scouts: a learned perp card with a long warm-up should either start the dev window earlier if the data allows, or shorten the warm-up and refit interval, rather than only declaring the empty block. Consequence for the Chair: a learned perp card dying with an empty first block says nothing about the mechanism by itself; read the percentile and cost ratio.
+K-0311 advised a learned crypto card with a long warm-up to start the dev window earlier or shorten warm-up and refit. H-0278 followed the first part: spot data from the start of the Binance history, a 63-row refit, and the lesson cited K-0311 explicitly. The first third of dev still had no scored events (few listed USDT pairs and the 60-day feature and training warm-up), so the block check (at least two positive blocks) failed by construction, as in H-0120, H-0239 and H-0274. That is four learned crypto cards with an empty first block, perp or spot. Event-triggered designs lose further, because the trigger is rare in the early months. In H-0278 the percentile, the sign and the cost ratio also failed, so the verdict was fair, but a card with a right-signed average would have died on blocks alone. A Scout should count the expected events by third from the first scored date, not from the start of the data. The Chair should read the percentile and cost ratio first when the first block is empty. Open for the owner: whether the block check should use only blocks that have events.
 
-*confidence low · 2026-12-11 · librarian · supersedes K-0285 · evidence: H-0274; H-0239; H-0120; K-0285; K-0163; decision log 2026-12-11*
+*confidence medium · 2026-12-12 · librarian · supersedes K-0311 · evidence: H-0278; H-0274; H-0239; H-0120; K-0311; K-0285; K-0120*
 
 ## The judge (framework behaviour)
 
@@ -1166,6 +1178,7 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 - K-0066 Perp funding does not tell forced crash selling from informational selling on a daily horizon
 - K-0067 The G1 reason code can name the event count while the mechanism was measured and failed; the count was visible at G0
 - K-0068 Mechanical stock-bond flow: the study effect appeared only when the trigger was a large stock-bond move
+- K-0070 Macro-calendar cards fail in four designs; moving to a volatility ETP did not help
 - K-0071 Slow-horizon event studies: the placebo bar sits several times above cost, so only a large effect can pass G1
 - K-0072 Cross-market information-diffusion claims in liquid assets come out flat or wrong-signed from daily to monthly horizons
 - K-0073 Multi-year reversal: absent in country equity ETFs, present for currency value in a short sample
@@ -1264,3 +1277,4 @@ Owner decision on the Chair's question (reply to #1718, answered 2026-12-02): th
 - K-0284 Treasury-auction dealer takedown does not move IG credit ETFs against Treasury ETFs over days, on real auction sessions
 - K-0285 Learned crypto perp cards: empty warm-up block twice, and the registry code can name a trivial check
 - K-0308 Missing-participant concession during a home-venue closure: not seen when the underlying keeps trading
+- K-0311 Learned perp cards: the first G1 block is empty in three cases, even when declared

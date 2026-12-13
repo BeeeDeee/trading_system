@@ -2449,3 +2449,39 @@ Written by the Librarian, rendered by the framework. Qualitative on purpose: no 
 - avoid: Do not refile with another z_cut, hold, tenor subset, ETF pair or peer set, and do not flip the sign: a mirror chosen from this result is a new trial. Do not count this and H-0238 as two independent tests: same dealer-share dates (K-0038, K-0257). Do not rerun the plain auction calendar (H-0127).
 - open questions: Not loadable: on-the-run yields, futures, dealer positions. Untested: stress-only version, split by tenor or side, duration-matched peers (K-0074). Needs a new information source, not another cut of these events.
 - related: H-0221, H-0238, H-0225, H-0127, H-0038
+
+## H-0278 – US macro-release beta premium in crypto, learned - spot top-20, BTC core plus a release-day tilt into top LightGBM picks (beta x release clock x VIX)
+
+- family: `variance-risk-premium-timing` · mechanism: risk_premium · instruments: Binance spot top-20 coins: BTC core plus a one-day long tilt into learned high-beta picks on US release eves
+- outcome: rejected at G1 mechanism test: wrong-signed, near the bottom of the placebo cloud; first dev block empty, strategy not run
+- lesson: The release-day beta premium did not show in crypto: picks of high-beta, high-residual-risk coins on release eves did worse than the same kind of coins on ordinary days, in both usable dev blocks, so it is not decay. The placebo bar lay below cost, so a cost-clearing effect would have been visible. One- and two-day results were negative and only the one- to two-week ones slightly positive: slow drift or beta, which the card listed as a kill. The eve count was far below the card's forecast, unexplained.
+- avoid: Do not file the mirror (underweight high beta on eves): a flipped sign chosen after the result is a new trial. Do not loosen the eve definition or the model to raise counts; events on one date share that date. A further US-release clock for crypto coins, whatever the learner, is the same evidence again (H-0268, H-0130).
+- open questions: Untested: BTC alone as a time series around release sessions, intraday bars around the release, and a ridge-with-products control (never run, the gate stopped first). First check the real count of release eves on the crypto calendar, because the forecast and the observed number of event dates differ by a large factor.
+- related: H-0268, H-0130, H-0189, H-0042, H-0045, H-0052, H-0274
+
+## H-0279 – Pension glide-path duration demand - after a funded-status jump (stocks up, Aaa yields up), 60/40 bond sleeve in TLT instead of IEF for 5 sessions
+
+- family: `pension-glide-path-duration-demand` · mechanism: flow_structural · instruments: Stock-bond core with the bond sleeve in TLT after a funded-status jump; TLT, TLH, EDV marked against SPY, IEF, SHY, AGG, IEI; daily ETFs 2004-2020
+- outcome: rejected at G1: right-signed, gross above cost, positive in every third, but just under the placebo percentile bar; bar above cost; strategy not run
+- lesson: Long-duration Treasury funds beat shorter peers after a stocks-up, corporate-yields-up week by more than the round trip, but the same funds on shifted dates also earned a positive average and the event stayed just under the percentile bar. The effect was nil on the first session and kept building toward a month, close to the card's own slow-drift kill shape, and the latest third was far the weakest. The marked set is long minus short duration, so yield direction and generic duration drift (K-0074, K-0263) are not separated. Bar above cost: a cannot-tell, not a refutation, and not evidence of pension flow.
+- avoid: Do not retune the quantile, hold or weights, swap in other long funds, or refile as LDI or pension rebalancing flow: same dates, new trials. Trigger dates overlap H-0131 and H-0046 (K-0038). Gross above cost is not an edge for a minority sleeve held a week a few times a year.
+- open questions: Does anything survive a duration-matched control (long end against belly, both marked, or yield-up weeks without the equity leg)? Is the funded-status interaction more than 'long bonds after yields rose'? Pension flow data is not loadable.
+- related: H-0131, H-0046, H-0048, H-0072, H-0038
+
+## H-0280 – Announcement-risk premium in currency carry - six G10 currency trusts, long 2 highest / short 2 lowest yield across each CPI, payrolls and FOMC release, 2 sessions
+
+- family: `variance-risk-premium-timing` · mechanism: risk_premium · instruments: Six G10 currency trusts, long two highest and short two lowest home yield across CPI, payrolls and FOMC windows; SHY, SHV, BIL peers; daily 2007-2020
+- outcome: rejected at G1: average far under cost, well under the placebo percentile bar, only one of three dev blocks positive; strategy not run
+- lesson: No announcement-risk premium is visible in currency carry at daily trust bars. The high-minus-low yield spread earned about nothing over the release window: gross a small fraction of the round trip, the shifted-date placebo mean near zero (so no generic carry drift to blame), the first two thirds slightly negative and only the latest positive. Every other horizon was negative and more so at longer holds, so the spread did not build into or out of the release. The average is nowhere near cost in either direction, so the placebo bar above cost leaves no obvious hidden tradable effect. This is a null, not a near miss.
+- avoid: Do not retune legs or exit lag, rank on another yield, flip to short carry, or narrow to FOMC days after this result: subsets or flips of the same events are new trials (K-0026). Trusts and dates are shared with the fx-delayed-overshooting cards (K-0281, K-0038).
+- open questions: The documented premium is FOMC-only; CPI and payrolls were pooled to reach exposure and may have diluted it. An FOMC-only version is a subset, a new trial, and would need a tilt on an always-invested core. Intraday FX is not loadable.
+- related: H-0042, H-0045, H-0052, H-0207, H-0216, H-0070, H-0179
+
+## H-0281 – Muni reinvestment-season demand - long national muni ETFs vs short duration-matched Treasury ETFs in June-July and December-January, flat otherwise, monthly
+
+- family: `muni-reinvestment-calendar-flow` · mechanism: calendar · instruments: Seven national muni ETFs long against four Treasury ETFs short in June, July, December, January, flat otherwise; Treasuries as peers; daily ETFs 2007-2020
+- outcome: rejected at G1: right-signed, gross above cost, positive in every third, but just under the placebo percentile bar; bar above cost; strategy not run
+- lesson: Muni ETFs beat Treasury peers over the in-season month by more than the round trip, in every third (the latest among the strongest, not the usual decay of K-0060), against a slightly negative shifted-month placebo mean. It still fell just under the percentile bar, and the bar lies above cost: a cannot-tell, not a refutation. The shape is not a clean seasonal wave: about as much was earned in the first week as over the month, it dipped at two weeks, then rose again toward six weeks. Independent evidence is a few dozen month starts paired inside seasons. At the point estimate a spread held a third of the year gives a small annual gain next to the Sharpe margin the book needs.
+- avoid: Do not retune season_months, add or drop months, or swap the ETF sets: same dates, new trials. Do not refile as muni seasonality or a January effect. Consistency across thirds is not confirmation: duration and credit were not matched (K-0074, K-0263) and the reference overlaps dev.
+- open questions: Is the in-season gap separable from ordinary muni-minus-Treasury drift in other months (a full-year control)? A new card needs a duration-matched hedge, an argued annual gain, and the first-week shape as the claim. Muni flow and issuance data are not loadable.
+- related: H-0217, H-0223, H-0077, H-0053, H-0048
