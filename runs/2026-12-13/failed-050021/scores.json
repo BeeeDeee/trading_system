@@ -1,0 +1,377 @@
+{
+ "claude_volne": {
+  "comment": "Zhruba 45 % v trhu s důrazem na defenzivní TRX a relativně silné coiny, zbytek v hotovosti kvůli jestřábímu makru a odlivům z ETF.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzavření pod 45 000 USD.",
+    "reason": "Základní expozice na případné ukončení devítitýdenní série poklesů.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "Pokles pod 1 300 USD nebo problém s Glamsterdam na testnetu.",
+    "reason": "Kladné rel30 a silná poptávka v knize, upgrade roadmapa na čas.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Pokles pod 52 USD nebo propad týdenních příjmů.",
+    "reason": "Rekordní příjmy a burny, relativní síla vůči BTC za 30 dní.",
+    "weight_pct": 10.0
+   },
+   {
+    "coin": "TRX",
+    "invalidation": "Pokles pod 0,26 USDT nebo rel7 vůči BTC pod −8 %.",
+    "reason": "Defenzivní nízkobetová pozice s relativní silou.",
+    "weight_pct": 12.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Pokles pod 650 USD nebo komplikace s NU8.",
+    "reason": "Malá diverzifikační pozice s nízkou korelací a post-quantum narativem.",
+    "weight_pct": 5.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "RSI 30,6 a slabý týden vůči BTC; Jenner hardfork z 8. 12. už proběhl bez cenového efektu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coingape.com/bnb-chain-activates-jenner-hardfork-with-3-major-protocol-upgrades/"
+   ],
+   "trend": -2
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod SMA50/100, odraz od 45k je tažen deriváty bez podpory ETF; obavy z kvanta a jestřábí Fed už jsou z velké části v ceně.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
+    "https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Velrybí peněženky prodávají a ETF bez přítoků; vysoká beta k BTC v medvědím trhu.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/dogecoin/latest-updates"
+   ],
+   "trend": -2
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Sestupný trend, ale rel30 vůči BTC kladné a kniha výrazně na bid straně; Glamsterdam na testnetu 15. 12. je očekávaný.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.coingabbar.com/en/ethereum-news-today-glamsterdam-mainnet-hegota-quantum-dbs-gold"
+   ],
+   "trend": -2
+  },
+  "HBAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Týden −12 % vůči BTC, ale záporný funding naznačuje shorty a možný squeeze; velmi nízká likvidita.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/hedera/latest-updates/"
+   ],
+   "trend": -1
+  },
+  "HYPE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Rekordní týdenní příjmy a burny drží relativní sílu (rel30 +14,8), ale −7,9 % za 3 dny a slabší trend; zprávy už známé.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/hyperliquid-record-revenue-hype-price-decline/",
+    "https://cryptobriefing.com/hyperliquids-hype-token-jumps-above-63-on-post-quantum-cryptography-move/"
+   ],
+   "trend": -1
+  },
+  "LTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": -1,
+   "news": 0,
+   "note": "Nejsilnější relativní momentum (rel7 +12,9), ale skok +11 % za 3 dny byl short squeeze bez fundamentální zprávy – hrozí návrat.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.cryptotimes.io/2026/12/12/litecoin-price-gains-12-as-short-traders-face-1-19m-in-liquidations/"
+   ],
+   "trend": 1
+  },
+  "NEAR": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 2,
+   "news": 0,
+   "note": "Na 30d minimu po −12 % za 3 dny a RSI 32 (silná bid strana knihy), ale trend je rozbitý a odrazy se zatím prodávají.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://diariobitcoin.com/analisis/near-retrocede-y-pierde-impulso-tecnico-el-12-de-diciembre-de-2026"
+   ],
+   "trend": -2
+  },
+  "PEPE": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Nad SMA20 a rel30 +11 %, ale bez zpráv, se širokým spreadem a memecoinovou betou v risk-off trhu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejslabší z velkých (SMA100 −39 %, rel7 −9,7) a přeplněné longy (L/S 3,1); NSA označila Ed25519 za nutné k migraci, post-quantum plán až v březnu 2027.",
+   "p_outperform_btc_7d": 0.44,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://solanacompass.com/news/solana-targets-post-quantum-asset-security-on-mainnet-by-march-31-2027"
+   ],
+   "trend": -2
+  },
+  "SUI": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Post-quantum podpisy na mainnetu od 8. 12. jsou v ceně; nízký objem (−35 %) a pod všemi SMA.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://blockchain.news/news/20261212-price-prediction-sui-059-tests-resistance-as-mainnet-quantum"
+   ],
+   "trend": -2
+  },
+  "TRX": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Nízká beta (0,34) a ATR 2,4 % z něj dělají defenzivní držení v risk-off trhu, rel30 +19,7 %; při silném odrazu BTC ale zaostane.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://finance.yahoo.com/news/tron-network-hits-record-user-045335942.html"
+   ],
+   "trend": 0
+  },
+  "UNI": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejhorší trend v univerzu (SMA100 −43 %, rel30 −4,3) při betě ~1, bez nového katalyzátoru.",
+   "p_outperform_btc_7d": 0.44,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://blockchain.news/news/20261211-price-prediction-uni-369-tests-support-as-bearish-trend"
+   ],
+   "trend": -2
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Pod všemi SMA a rel7 −5 %, bez nové podstatné zprávy; jde čistě s betou trhu.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Post-quantum narativ (NU8 na testnetu 11. 12., Grayscale hodnotí ZEC jako nejlépe připravený) je známý a cena přesto týden −13,6 %; nízká korelace s BTC, vysoká volatilita.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/zcash/latest-updates/",
+    "https://www.thecoinrepublic.com/2026/12/10/zcash-price-tests-800-as-bulls-eye-a-breakout-toward-1000/"
+   ],
+   "trend": -1
+  }
+ },
+ "date": "2026-12-13",
+ "events_7d": [
+  {
+   "date": "2026-12-14",
+   "title": "Coinbase začíná přesun LTC, DOGE, ZEC, BCH na jednorázové klíče (post-quantum opatření)",
+   "type": "jine"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Ethereum Glamsterdam na testnetu Hoodi",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Coinbase rotuje další BTC peněženky; HTX pozastavuje vklady/výběry ZEC kvůli upgradu",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Unlocky ARB a CRO (mimo univerzum, sentiment altů)",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Bank of Japan – očekávané zvýšení sazby na 1,5 %",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Expirace měsíčních opcí na IBIT (triple witching)",
+   "type": "jine"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Vypršelo financování vlády USA (11. 12.) – riziko shutdownu",
+   "type": "makro"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, medvědí trh s krátkým odrazem",
+  "summary": "BTC je 33 % pod 30d maximem a pod všemi SMA, víkendový odraz k 48k táhnou deriváty, zatímco spotová ETF dál ztrácejí (prosinec −800 mil. USD). Makro je jestřábí (Fed zvýšil sazby a signalizuje další zvýšení v 2027, BoJ 18. 12.) a trh tíží obavy z kvantových útoků na kryptografii."
+ },
+ "top10": [
+  {
+   "coin": "TRX",
+   "reason": "Nízká beta a stabilní relativní síla v risk-off prostředí."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Kladné rel30, silná bid strana knihy, Glamsterdam testnet bez rizika."
+  },
+  {
+   "coin": "HYPE",
+   "reason": "Rekordní příjmy a burny, relativní síla za 30 dní."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Post-quantum narativ a nízká korelace s BTC, po týdenním poklesu prostor k odrazu."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Velký likvidní coin s RSI u 30, chová se blízko BTC."
+  },
+  {
+   "coin": "LTC",
+   "reason": "Nejsilnější momentum, i když hrozí částečný návrat po squeezu."
+  },
+  {
+   "coin": "PEPE",
+   "reason": "Trend nad SMA20 a kladné rel30."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Kladné rel30, jinak jen beta trhu."
+  },
+  {
+   "coin": "HBAR",
+   "reason": "Záporný funding a možný short squeeze po slabém týdnu."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Výrazně přeprodaný u 30d minima, spekulace na odraz."
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "coins": [
+  {
+   "coin": "BTC",
+   "id": "bitcoin",
+   "market_cap": 955789591740.0,
+   "name": "Bitcoin",
+   "pair": "BTCUSDT",
+   "quote_volume_24h": 2099243448.3733094,
+   "rank": 1
+  },
+  {
+   "coin": "ETH",
+   "id": "ethereum",
+   "market_cap": 180939082715.0,
+   "name": "Ethereum",
+   "pair": "ETHUSDT",
+   "quote_volume_24h": 910334506.660494,
+   "rank": 2
+  },
+  {
+   "coin": "BNB",
+   "id": "binancecoin",
+   "market_cap": 60699265411.0,
+   "name": "BNB",
+   "pair": "BNBUSDT",
+   "quote_volume_24h": 99033141.22084,
+   "rank": 5
+  },
+  {
+   "coin": "XRP",
+   "id": "ripple",
+   "market_cap": 49631593153.0,
+   "name": "XRP",
+   "pair": "XRPUSDT",
+   "quote_volume_24h": 156389196.53196,
+   "rank": 6
+  },
+  {
+   "coin": "SOL",
+   "id": "solana",
+   "market_cap": 36661449350.0,
+   "name": "Solana",
+   "pair": "SOLUSDT",
+   "quote_volume_24h": 311802526.10153,
+   "rank": 7
+  },
+  {
+   "coin": "TRX",
+   "id": "tron",
+   "market_cap": 25154232780.0,
+   "name": "TRON",
+   "pair": "TRXUSDT",
+   "quote_volume_24h": 30773580.21312,
+   "rank": 9
+  },
+  {
+   "coin": "HYPE",
+   "id": "hyperliquid",
+   "market_cap": 14935651647.0,
+   "name": "Hyperliquid",
+   "pair": "HYPEUSDT",
+   "quote_volume_24h": 44518490.1557,
+   "rank": 10
+  },
+  {
+   "coin": "ZEC",
+   "id": "zcash",
+   "market_cap": 13684012670.0,
+   "name": "Zcash",
+   "pair": "ZECUSDT",
+   "quote_volume_24h": 184878481.94222,
+   "rank": 11
+  },
+  {
+   "coin": "DOGE",
+   "id": "dogecoin",
+   "market_cap": 7808038395.0,
+   "name": "Dogecoin",
+   "pair": "DOGEUSDT",
+   "quote_volume_24h": 43969270.83769,
+   "rank": 13
+  },
+  {
+   "coin": "NEAR",
+   "id": "near",
+   "market_cap": 3740662120.0,
+   "name": "NEAR Protocol",
+   "pair": "NEARUSDT",
+   "quote_volume_24h": 70964683.1567,
+   "rank": 22
+  },
+  {
+   "coin": "LTC",
+   "id": "litecoin",
+   "market_cap": 2759845955.0,
+   "name": "Litecoin",
+   "pair": "LTCUSDT",
+   "quote_volume_24h": 23817212.50014,
+   "rank": 26
+  },
+  {
+   "coin": "SUI",
+   "id": "sui",
+   "market_cap": 2476152149.0,
+   "name": "Sui",
+   "pair": "SUIUSDT",
+   "quote_volume_24h": 26793185.02708,
+   "rank": 30
+  },
+  {
+   "coin": "UNI",
+   "id": "uniswap",
+   "market_cap": 2474392986.0,
+   "name": "Uniswap",
+   "pair": "UNIUSDT",
+   "quote_volume_24h": 24627773.79081,
+   "rank": 31
+  },
+  {
+   "coin": "HBAR",
+   "id": "hedera-hashgraph",
+   "market_cap": 2232691081.0,
+   "name": "Hedera",
+   "pair": "HBARUSDT",
+   "quote_volume_24h": 22128536.57599,
+   "rank": 37
+  },
+  {
+   "coin": "PEPE",
+   "id": "pepe",
+   "market_cap": 1498951042.0,
+   "name": "Pepe",
+   "pair": "PEPEUSDT",
+   "quote_volume_24h": 95340461.11863384,
+   "rank": 48
+  }
+ ],
+ "date": "2026-12-07",
+ "rejected": [
+  {
+   "coin": "USDT",
+   "id": "tether",
+   "market_cap": 172582985465.0,
+   "name": "Tether",
+   "pair": "USDTUSDT",
+   "quote_volume_24h": null,
+   "rank": 3,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "USDC",
+   "id": "usd-coin",
+   "market_cap": 68844175531.0,
+   "name": "USDC",
+   "pair": "USDCUSDT",
+   "quote_volume_24h": 1237614594.8826,
+   "rank": 4,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "FIGR_HELOC",
+   "id": "figure-heloc",
+   "market_cap": 28359612702.0,
+   "name": "Figure Heloc",
+   "pair": "FIGR_HELOCUSDT",
+   "quote_volume_24h": null,
+   "rank": 8,
+   "reason": "bez obchodovatelného páru FIGR_HELOCUSDT na Binance (neexistuje)"
+  },
+  {
+   "coin": "LEO",
+   "id": "leo-token",
+   "market_cap": 8261192677.0,
+   "name": "LEO Token",
+   "pair": "LEOUSDT",
+   "quote_volume_24h": null,
+   "rank": 12,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "USDS",
+   "id": "usds",
+   "market_cap": 7024026157.0,
+   "name": "USDS",
+   "pair": "USDSUSDT",
+   "quote_volume_24h": 301168.1612,
+   "rank": 14,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "LINK",
+   "id": "chainlink",
+   "market_cap": 5875202558.0,
+   "name": "Chainlink",
+   "pair": "LINKUSDT",
+   "quote_volume_24h": 16832941.4029,
+   "rank": 16,
+   "reason": "objem 24h $16.8M < $20M"
+  },
+  {
+   "coin": "WBT",
+   "id": "whitebit",
+   "market_cap": 5874537408.0,
+   "name": "WhiteBIT Coin",
+   "pair": "WBTUSDT",
+   "quote_volume_24h": null,
+   "rank": 15,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "XMR",
+   "id": "monero",
+   "market_cap": 5695321333.0,
+   "name": "Monero",
+   "pair": "XMRUSDT",
+   "quote_volume_24h": null,
+   "rank": 17,
+   "reason": "bez obchodovatelného páru XMRUSDT na Binance (BREAK)"
+  },
+  {
+   "coin": "ADA",
+   "id": "cardano",
+   "market_cap": 4893403380.0,
+   "name": "Cardano",
+   "pair": "ADAUSDT",
+   "quote_volume_24h": 15351503.02766,
+   "rank": 18,
+   "reason": "objem 24h $15.4M < $20M"
+  },
+  {
+   "coin": "USDE",
+   "id": "ethena-usde",
+   "market_cap": 4814504694.0,
+   "name": "Ethena USDe",
+   "pair": "USDEUSDT",
+   "quote_volume_24h": 771839.643,
+   "rank": 19,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "XLM",
+   "id": "stellar",
+   "market_cap": 4255671178.0,
+   "name": "Stellar",
+   "pair": "XLMUSDT",
+   "quote_volume_24h": 9873253.7671,
+   "rank": 20,
+   "reason": "objem 24h $9.9M < $20M"
+  },
+  {
+   "coin": "DAI",
+   "id": "dai",
+   "market_cap": 4232481561.0,
+   "name": "Dai",
+   "pair": "DAIUSDT",
+   "quote_volume_24h": null,
+   "rank": 21,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "BCH",
+   "id": "bitcoin-cash",
+   "market_cap": 3670766751.0,
+   "name": "Bitcoin Cash",
+   "pair": "BCHUSDT",
+   "quote_volume_24h": 8669280.3574,
+   "rank": 23,
+   "reason": "objem 24h $8.7M < $20M"
+  },
+  {
+   "coin": "XAUT",
+   "id": "tether-gold",
+   "market_cap": 3022272539.0,
+   "name": "Tether Gold",
+   "pair": "XAUTUSDT",
+   "quote_volume_24h": 18321083.020238,
+   "rank": 24,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "CC",
+   "id": "canton-network",
+   "market_cap": 2959650272.0,
+   "name": "Canton",
+   "pair": "CCUSDT",
+   "quote_volume_24h": null,
+   "rank": 25,
+   "reason": "bez obchodovatelného páru CCUSDT na Binance (neexistuje)"
+  },
+  {
+   "coin": "RLUSD",
+   "id": "ripple-usd",
+   "market_cap": 2752296344.0,
+   "name": "Ripple USD",
+   "pair": "RLUSDUSDT",
+   "quote_volume_24h": 47851839.2854,
+   "rank": 27,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "AVAX",
+   "id": "avalanche-2",
+   "market_cap": 2579032865.0,
+   "name": "Avalanche",
+   "pair": "AVAXUSDT",
+   "quote_volume_24h": 9649032.13359,
+   "rank": 28,
+   "reason": "objem 24h $9.6M < $20M"
+  },
+  {
+   "coin": "USDG",
+   "id": "global-dollar",
+   "market_cap": 2510098054.0,
+   "name": "Global Dollar",
+   "pair": "USDGUSDT",
+   "quote_volume_24h": null,
+   "rank": 29,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "USDY",
+   "id": "ondo-us-dollar-yield",
+   "market_cap": 2376416595.0,
+   "name": "Ondo US Dollar Yield",
+   "pair": "USDYUSDT",
+   "quote_volume_24h": null,
+   "rank": 32,
+   "reason": "bez obchodovatelného páru USDYUSDT na Binance (neexistuje)"
+  },
+  {
+   "coin": "PYUSD",
+   "id": "paypal-usd",
+   "market_cap": 2367779352.0,
+   "name": "PayPal USD",
+   "pair": "PYUSDUSDT",
+   "quote_volume_24h": null,
+   "rank": 33,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "BTW",
+   "id": "bitway",
+   "market_cap": 2364116746.0,
+   "name": "Bitway",
+   "pair": "BTWUSDT",
+   "quote_volume_24h": null,
+   "rank": 34,
+   "reason": "bez obchodovatelného páru BTWUSDT na Binance (neexistuje)"
+  },
+  {
+   "coin": "GRAM",
+   "id": "the-open-network",
+   "market_cap": 2341332705.0,
+   "name": "Gram (prev. Toncoin)",
+   "pair": "GRAMUSDT",
+   "quote_volume_24h": 7390356.3811,
+   "rank": 35,
+   "reason": "objem 24h $7.4M < $20M"
+  },
+  {
+   "coin": "USYC",
+   "id": "hashnote-usyc",
+   "market_cap": 2233908087.0,
+   "name": "Circle USYC",
+   "pair": "USYCUSDT",
+   "quote_volume_24h": null,
+   "rank": 36,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "EURSAFO",
+   "id": "spiko-amundi-overnight-swap-fund-eur",
+   "market_cap": 2177362990.0,
+   "name": "Spiko Amundi Overnight Swap Fund (EUR)",
+   "pair": "EURSAFOUSDT",
+   "quote_volume_24h": null,
+   "rank": 38,
+   "reason": "bez obchodovatelného páru EURSAFOUSDT na Binance (neexistuje)"
+  },
+  {
+   "coin": "USD1",
+   "id": "usd1-wlfi",
+   "market_cap": 2136474247.0,
+   "name": "USD1",
+   "pair": "USD1USDT",
+   "quote_volume_24h": 143817303.55454,
+   "rank": 39,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "SHIB",
+   "id": "shiba-inu",
+   "market_cap": 1930568952.0,
+   "name": "Shiba Inu",
+   "pair": "SHIBUSDT",
+   "quote_volume_24h": 2148354.90993842,
+   "rank": 40,
+   "reason": "objem 24h $2.1M < $20M"
+  },
+  {
+   "coin": "TAO",
+   "id": "bittensor",
+   "market_cap": 1830848086.0,
+   "name": "Bittensor",
+   "pair": "TAOUSDT",
+   "quote_volume_24h": 16584455.53568,
+   "rank": 41,
+   "reason": "objem 24h $16.6M < $20M"
+  },
+  {
+   "coin": "CRO",
+   "id": "crypto-com-chain",
+   "market_cap": 1778442399.0,
+   "name": "Cronos",
+   "pair": "CROUSDT",
+   "quote_volume_24h": null,
+   "rank": 42,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "QNT",
+   "id": "quant-network",
+   "market_cap": 1769692721.0,
+   "name": "Quant",
+   "pair": "QNTUSDT",
+   "quote_volume_24h": 6092841.91124,
+   "rank": 43,
+   "reason": "objem 24h $6.1M < $20M"
+  },
+  {
+   "coin": "PAXG",
+   "id": "pax-gold",
+   "market_cap": 1671548274.0,
+   "name": "PAX Gold",
+   "pair": "PAXGUSDT",
+   "quote_volume_24h": 17742496.659729,
+   "rank": 44,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "BUIDL",
+   "id": "blackrock-usd-institutional-digital-liquidity-fund",
+   "market_cap": 1660326401.0,
+   "name": "BlackRock USD Institutional Digital Liquidity Fund",
+   "pair": "BUIDLUSDT",
+   "quote_volume_24h": null,
+   "rank": 45,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "U",
+   "id": "united-stables",
+   "market_cap": 1608739499.0,
+   "name": "United Stables",
+   "pair": "UUSDT",
+   "quote_volume_24h": 19141215.1116,
+   "rank": 46,
+   "reason": "objem 24h $19.1M < $20M"
+  },
+  {
+   "coin": "OKB",
+   "id": "okb",
+   "market_cap": 1571248881.0,
+   "name": "OKB",
+   "pair": "OKBUSDT",
+   "quote_volume_24h": null,
+   "rank": 47,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  },
+  {
+   "coin": "OUSD",
+   "id": "open-usd",
+   "market_cap": 1483888906.0,
+   "name": "Open USD",
+   "pair": "OUSDUSDT",
+   "quote_volume_24h": null,
+   "rank": 49,
+   "reason": "vyloučen podle názvu (Open USD)"
+  },
+  {
+   "coin": "USDF",
+   "id": "falcon-finance",
+   "market_cap": 1464025960.0,
+   "name": "Falcon USD",
+   "pair": "USDFUSDT",
+   "quote_volume_24h": null,
+   "rank": 50,
+   "reason": "vyloučen seznamem (stablecoin/wrapped/staked/komoditní)"
+  }
+ ],
+ "rules": {
+  "candidates": 50,
+  "min_quote_volume_usd": 20000000,
+  "size": 20
+ },
+ "source": "coingecko"
+}
