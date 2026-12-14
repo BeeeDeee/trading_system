@@ -2072,3 +2072,209 @@ datasets:
     - RIFSPPNAAD30NB
     location: LAB_HOME/data/fred_cp_rates_1d
     cost_model: null
+
+  - id: gold_platinum_monthly_1d
+    loader: generic
+    asset_class: macro
+    instruments: World Bank Commodity Price Data (Pink Sheet) monthly average prices
+      of gold and platinum in nominal USD per troy ounce; keys GOLD and PLATINUM; each
+      monthly value of month m is stamped on the first XNYS session of month m+2; signal
+      only, not tradable
+    frequency: 1d
+    range:
+    - '1960-03-01'
+    - '2026-12-01'
+    clock: next_morning
+    source: World Bank Commodity Markets, Pink Sheet monthly historical file CMO-Historical-Data-Monthly.xlsx
+      (sheet 'Monthly Prices', columns Gold and Platinum, USD/troy oz, from 1960), link
+      read from https://www.worldbank.org/en/research/commodity-markets; free, public,
+      no key, World Bank Open Data terms (CC BY 4.0). FRED serves no single gold/platinum
+      series from IMF PCPS, so the World Bank file is used.
+    quality: 'lab ingest 2026-12-13: 1604 rows, 2 series, see LAB_HOME/data/gold_platinum_monthly_1d/report.json'
+    holdout_from: '2021-01-01'
+    known_biases:
+    - 'Monthly data on a daily calendar: the value of month m is stamped by rule on
+      the first XNYS session of month m+2 (the World Bank normally publishes month m
+      on about the 2nd business day of m+1, so this is conservative by about a month).
+      The XNYS first session is computed in the fetcher (weekends, New Year and its
+      Monday observance, Good Friday, Labor Day, special closures 2001-09-11..14, 2004-06-11,
+      2007-01-02, 2012-10-29/30, 2018-12-05, 2025-01-09); an error shifts a stamp by
+      one session, mainly possible before 1990 (e.g. 1968 Wednesday closures not coded).
+      Between stamps the value is a step; the strategy carries the last value.'
+    - 'Monthly averages of daily prices, not end-of-month levels: the value of month
+      m already contains the whole month, so month-to-month changes mix two months.'
+    - 'Current vintage: the file is overwritten monthly and the World Bank may correct
+      past values or change definitions without a visible vintage; market price averages
+      are rarely revised, but a historical correction would be invisible look-ahead.
+      Rows whose stamp lies after the ''Updated on'' date of the file are dropped, so
+      the newest month is not stamped in the future.'
+    - 'Methodology change: the World Bank notes that gold and platinum are spot averages
+      of daily rates from June 2025, previously the London afternoon fixing (gold: UK
+      99.5% fine; platinum: UK 99.9% refined); a small level or spread difference at
+      the splice is possible. The file''s source notes list several providers over time
+      (Bloomberg, London Platinum and Palladium Market, Platts Metals Week, Datastream),
+      so early history is spliced from different quote sources.'
+    - Single source for both keys; months with a non-numeric cell in the file are dropped,
+      not filled, so GOLD and PLATINUM can in principle have different month sets. The
+      Archivist did not look at values.
+    forward_source: 'same World Bank file (link on https://www.worldbank.org/en/research/commodity-markets),
+      refetched monthly after the update on about the 2nd business day of the month;
+      the file always holds the full history. Cross-check: IMF Primary Commodity Prices
+      (PCPS) via the IMF data portal.'
+    calendar: XNYS
+    fields:
+    - GOLD
+    - PLATINUM
+    location: LAB_HOME/data/gold_platinum_monthly_1d
+    cost_model: null
+
+  - id: coinmetrics_mvrv_1d
+    loader: generic
+    asset_class: crypto_spot
+    instruments: Coin Metrics CapMVRVCur (MVRV = market cap / realized cap, dimensionless)
+      at 1d for the assets the community tier serves; key = Coin Metrics asset id upper-cased
+      + USDT.P (same convention and ticker identity map as coinmetrics_supply_1d and
+      coinmetrics_adractcnt_1d, e.g. BTCUSDT.P). Ambiguous or reused tickers dropped
+      (LUNA, LUNA2, LUNC, UST, USTC, REP, REPV2, BCC, ANT, MIR, BNB, AVAXC, AVAXP, AVAXX).
+      Signal only, not tradable
+    frequency: 1d
+    range:
+    - '2010-07-18'
+    - '2026-12-13'
+    clock: crypto
+    source: Coin Metrics Community API v4, https://community-api.coinmetrics.io/v4/timeseries/asset-metrics
+      (metrics=CapMVRVCur, frequency=1d, asset list from /v4/catalog-v2/asset-metrics?metrics=CapMVRVCur);
+      free, no key, Coin Metrics community data license (attribution)
+    quality: 'lab ingest 2026-12-14: 245863 rows, 95 series, see LAB_HOME/data/coinmetrics_mvrv_1d/report.json'
+    holdout_from: '2023-01-01'
+    known_biases:
+    - 'Revised: Coin Metrics documents historical corrections and backfills of network
+      data (address clustering, bug fixes, recomputation); the API serves the current
+      vintage only, so a value as served today is not what was visible on that day.
+      MVRV depends on realized cap, which is built from the whole UTXO / address history
+      and is more exposed to such retroactive revisions than supply: look-ahead of unknown
+      size in levels and in the own-history gap.'
+    - Realized cap for account-model assets and tokens (ETH, ERC-20) rests on Coin Metrics'
+      own address-level cost-basis methodology, with exchange and contract wallets treated
+      by heuristics; levels are not comparable across assets, only within one, and a
+      methodology change shows as a level shift.
+    - 'Coverage is the community tier only: it skews to older coins and ERC-20 tokens,
+      and several large Binance coins are absent; a strategy must treat a missing series
+      as ineligible. Truncated or restarted series are kept as served, not filled. Chain-suffixed
+      ids (e.g. MATIC_ETH) give keys that do not equal a Binance pair id and are not
+      bridged.'
+    - 'Framework fetch 2026-12-14: about 90 series, 245863 rows, 2010-07-18..2026-12-13,
+      no gap above 7 days except BUIDL. Of the 29 assets named in H-0288 these have
+      NO series in the community tier: XRP, XLM, ZEC, XTZ, ZRX, YFI; DOT only 2020-08-20..2022-06-03,
+      MKR ends 2026-03-25, NEO ends 2025-10-30. Pairs without a series are ineligible,
+      never filled. The Archivist did not look at values.'
+    - 'Ticker identity map is not a contract map: renamings (MATIC to POL, FTM to S,
+      RNDR to RENDER) are not bridged. Null values are dropped, not filled.'
+    - Daily value is stamped with the UTC day it refers to (end of day, known after
+      00:00 UTC of the next day); the newest rows may be provisional. The metric uses
+      the USD reference price of Coin Metrics, not the Binance price.
+    - Community API is rate limited and its terms and metric list can change (Coin Metrics
+      has cut community metrics before); if the tier shrinks the fetch returns what
+      it serves.
+    forward_source: same endpoint (https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,
+      metrics=CapMVRVCur, frequency=1d), refetched daily; only for assets still served
+      by the community tier
+    calendar: 24/7
+    fields:
+    - 1INCHUSDT.P
+    - AAVEUSDT.P
+    - ADAUSDT.P
+    - AE_ETHUSDT.P
+    - AION_ETHUSDT.P
+    - ALGOUSDT.P
+    - ALPHAUSDT.P
+    - BALUSDT.P
+    - BATUSDT.P
+    - BCHUSDT.P
+    - BNB_ETHUSDT.P
+    - BSVUSDT.P
+    - BTCUSDT.P
+    - BTGUSDT.P
+    - BTM_ETHUSDT.P
+    - BUIDL_ETHUSDT.P
+    - BUSDUSDT.P
+    - COMPUSDT.P
+    - CROUSDT.P
+    - CRVUSDT.P
+    - CRVUSD_ETHUSDT.P
+    - CVCUSDT.P
+    - DAIUSDT.P
+    - DASHUSDT.P
+    - DCRUSDT.P
+    - DGBUSDT.P
+    - DOGEUSDT.P
+    - DOTUSDT.P
+    - DRGNUSDT.P
+    - ELFUSDT.P
+    - EOS_ETHUSDT.P
+    - ETCUSDT.P
+    - ETHUSDT.P
+    - EURC_ETHUSDT.P
+    - FDUSD_ETHUSDT.P
+    - FRAX_ETHUSDT.P
+    - FTTUSDT.P
+    - FUNUSDT.P
+    - GASUSDT.P
+    - GNOUSDT.P
+    - GNTUSDT.P
+    - GUSDUSDT.P
+    - HBTCUSDT.P
+    - HEDGUSDT.P
+    - HTUSDT.P
+    - HUSDUSDT.P
+    - ICPUSDT.P
+    - ICX_ETHUSDT.P
+    - KNCUSDT.P
+    - LDOUSDT.P
+    - LENDUSDT.P
+    - LEO_ETHUSDT.P
+    - LINKUSDT.P
+    - LPTUSDT.P
+    - LRC_ETHUSDT.P
+    - LTCUSDT.P
+    - LUSD_ETHUSDT.P
+    - MAIDUSDT.P
+    - MANAUSDT.P
+    - MATIC_ETHUSDT.P
+    - MKRUSDT.P
+    - NAS_ETHUSDT.P
+    - NEOUSDT.P
+    - NXMUSDT.P
+    - OMGUSDT.P
+    - PAXGUSDT.P
+    - PAXUSDT.P
+    - PAYUSDT.P
+    - PERPUSDT.P
+    - POLYUSDT.P
+    - POL_ETHUSDT.P
+    - POWRUSDT.P
+    - PPTUSDT.P
+    - PYUSD_ETHUSDT.P
+    - QASHUSDT.P
+    - QNTUSDT.P
+    - QTUM_ETHUSDT.P
+    - RENBTCUSDT.P
+    - RENUSDT.P
+    - REV_ETHUSDT.P
+    - SAIUSDT.P
+    - SDAI_ETHUSDT.P
+    - SHIB_ETHUSDT.P
+    - SNTUSDT.P
+    - SNXUSDT.P
+    - SRMUSDT.P
+    - SUSDE_ETHUSDT.P
+    - SUSHIUSDT.P
+    - SWRVUSDT.P
+    - TRX_ETHUSDT.P
+    - TUSD_TRXUSDT.P
+    - UMAUSDT.P
+    - UNIUSDT.P
+    - USDCUSDT.P
+    - USDC_AVAXCUSDT.P
+    location: LAB_HOME/data/coinmetrics_mvrv_1d
+    cost_model: null

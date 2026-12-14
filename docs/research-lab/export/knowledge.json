@@ -3802,5 +3802,53 @@
   "actor": "librarian",
   "message_id": 2203,
   "ts": "2026-12-13T02:08:50.843171+00:00"
+ },
+ {
+  "id": "K-0318",
+  "kind": "market",
+  "title": "US-to-foreign and foreign-to-US lead-lag: null at daily, weekly and monthly horizons",
+  "statement": "Information flowing between the US equity market and other equity markets has been tried in both directions and at three horizons without a result that beats its control. Daily lead-lag scans across stocks, ETFs and FX found only artefacts of non-synchronous clocks and died out of sample (mrel). Foreign-equity moves read through ETFs and mapped to US stocks by estimated exposure, weekly, stayed inside the same-stock placebo cloud with longer horizons turning negative (H-0234). A large US month followed by foreign country funds against the US at a month hold (H-0283) averaged about the placebo mean with the sign changing across horizons and across thirds of dev, and gross was a fraction of cost. The published monthly predictability of foreign markets from lagged US returns is therefore not available to a taker through US-listed country funds, which are priced at the US close and so already remove the time-zone part. Independent evidence is the number of event months, because every marked fund shares the date. Untested: foreign futures, local-currency returns, a side split, a beta-matched peer set.",
+  "evidence": "[\"H-0283\",\"H-0234\",\"H-0013\",\"H-0066\",\"K-0278\",\"K-0228\",\"prior_studies mrel\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2215,
+  "ts": "2026-12-13T06:06:12.057236+00:00"
+ },
+ {
+  "id": "K-0319",
+  "kind": "method",
+  "title": "State-variable tilts on a stock-bond core: a passed event study does not predict a book that beats the benchmark",
+  "statement": "H-0285 is the first state-variable equity tilt on a stock-bond core to reach the book (H-0055 and H-0061 died at the event study). Its event study cleared the placebo bar with gross far above cost, and active return and information ratio matched the card's arithmetic, yet net Sharpe ended below the benchmark and drawdown was deeper. Inferred: the gauge trended, so a trailing z-score stayed mostly positive and the tilt added average equity exposure that the benchmark comparison penalises; the overweight also sits in fear states where crashes continue. G1 reports neither the average equity weight, the return by side, nor a static mix with the same average exposure, so K-0005's control cannot be read. A positive information ratio does not imply a Sharpe gain when the average weight drifts. Suggested: G1 reports the mean tilt and a same-exposure static mix. Scouts: state the expected average weight, and demean the signal so the average tilt is near zero.",
+  "evidence": "[\"H-0285\",\"H-0055\",\"H-0061\",\"K-0005\",\"K-0153\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2237,
+  "ts": "2026-12-14T02:07:58.222884+00:00"
+ },
+ {
+  "id": "K-0320",
+  "kind": "data",
+  "title": "Long-window monthly signals: early dev years are probably plain benchmark",
+  "statement": "H-0285 asked for monthly gold and platinum history from 1990 so the trailing ten-year z-score would exist from 2002. Its first third of dev held 47 of 675 mechanism events against more than 300 in each later third, and the Builder warned that history before the view start may not be delivered (K-0108). The pattern matches H-0061, where the event count fell short of the forecast. Reading, inferred and not verified because G0 and G1 do not report the first valid signal date: the window was expanding for years, and the early block mostly held the benchmark mix. Consequences: the early-block sign is not comparable with the later blocks, and the dev window effectively starts years late for any rule with a long look-back. Suggested: G0 reports the first date with a defined signal and the count of undefined decisions. Scouts: compute first valid dates from the view start, not from the dataset range.",
+  "evidence": "[\"H-0285\",\"H-0061\",\"K-0108\",\"K-0075\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2238,
+  "ts": "2026-12-14T02:07:58.281797+00:00"
+ },
+ {
+  "id": "K-0321",
+  "kind": "market",
+  "title": "Carry-matched currency yield sort: event-level effect, too small for a book",
+  "statement": "K-0228 left the monthly home-yield sort in currency trusts as a near miss with carry and risk-on beta untested. H-0287 sorted inside halves of similar yield level. Yield risers beat fallers, right-signed in every third, with a placebo mean near zero and gross above cost, building from the first week toward a quarter, and it cleared the percentile bar narrowly. The book still lost: the short leg added almost nothing, costs took a large part of the gross, and the bound against T-bills was at zero. So the slow response of a currency to its own bond yield survives a partial carry match as a small event-level effect, not as something six trusts and monthly decisions can harvest. The middle third was strongest and the latest weakest, as in K-0060. With the daily rate-news cards (K-0262) the story is a slow monthly effect, not a daily one. Open: risk-on beta, short-rate carry and the leg split.",
+  "evidence": "[\"H-0287\",\"H-0179\",\"H-0207\",\"H-0216\",\"K-0228\",\"K-0262\",\"K-0060\"]",
+  "confidence": "low",
+  "supersedes": null,
+  "actor": "librarian",
+  "message_id": 2239,
+  "ts": "2026-12-14T02:07:58.289860+00:00"
  }
 ]

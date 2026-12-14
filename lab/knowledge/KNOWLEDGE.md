@@ -534,6 +534,18 @@ Two cards claimed that a price-insensitive institutional bond buyer leaves a con
 
 *confidence low · 2026-12-13 · librarian · evidence: H-0279; H-0281; H-0217; H-0048; K-0259; K-0263; K-0304; K-0305; K-0074; K-0034*
 
+### K-0318 US-to-foreign and foreign-to-US lead-lag: null at daily, weekly and monthly horizons
+
+Information flowing between the US equity market and other equity markets has been tried in both directions and at three horizons without a result that beats its control. Daily lead-lag scans across stocks, ETFs and FX found only artefacts of non-synchronous clocks and died out of sample (mrel). Foreign-equity moves read through ETFs and mapped to US stocks by estimated exposure, weekly, stayed inside the same-stock placebo cloud with longer horizons turning negative (H-0234). A large US month followed by foreign country funds against the US at a month hold (H-0283) averaged about the placebo mean with the sign changing across horizons and across thirds of dev, and gross was a fraction of cost. The published monthly predictability of foreign markets from lagged US returns is therefore not available to a taker through US-listed country funds, which are priced at the US close and so already remove the time-zone part. Independent evidence is the number of event months, because every marked fund shares the date. Untested: foreign futures, local-currency returns, a side split, a beta-matched peer set.
+
+*confidence low · 2026-12-13 · librarian · evidence: H-0283; H-0234; H-0013; H-0066; K-0278; K-0228; prior_studies mrel*
+
+### K-0321 Carry-matched currency yield sort: event-level effect, too small for a book
+
+K-0228 left the monthly home-yield sort in currency trusts as a near miss with carry and risk-on beta untested. H-0287 sorted inside halves of similar yield level. Yield risers beat fallers, right-signed in every third, with a placebo mean near zero and gross above cost, building from the first week toward a quarter, and it cleared the percentile bar narrowly. The book still lost: the short leg added almost nothing, costs took a large part of the gross, and the bound against T-bills was at zero. So the slow response of a currency to its own bond yield survives a partial carry match as a small event-level effect, not as something six trusts and monthly decisions can harvest. The middle third was strongest and the latest weakest, as in K-0060. With the daily rate-news cards (K-0262) the story is a slow monthly effect, not a daily one. Open: risk-on beta, short-rate carry and the leg split.
+
+*confidence low · 2026-12-14 · librarian · evidence: H-0287; H-0179; H-0207; H-0216; K-0228; K-0262; K-0060*
+
 ## Data
 
 ### K-0001 Sharadar SFP adjusted-close spikes
@@ -625,6 +637,12 @@ K-0267 told Scouts to name publisher, format, first reachable date and first-rel
 H-0235 requested a holiday calendar for sixteen exchanges and wrote that exchanges without data are never marked. The ingested dataset had keys for five. G0 passed, and the shortfall appeared only as a low event count at G1 (115 events against a forecast of 250 to 350, minimum 200), found by reading the Builder summary. Neither G0 nor G1 reports which candidates had signal data, the same gap as K-0265 for late-listed funds. Consequence: when a card depends on many signal-only keys, the Scout and Builder should list which exist, and the Scout should forecast the event count from the delivered keys, not the requested ones. A fallback that silences missing keys turns a data gap into a thin test. The Archivist could report requested versus delivered keys at ingestion.
 
 *confidence low · 2026-12-03 · librarian · evidence: H-0235; K-0265; K-0226*
+
+### K-0320 Long-window monthly signals: early dev years are probably plain benchmark
+
+H-0285 asked for monthly gold and platinum history from 1990 so the trailing ten-year z-score would exist from 2002. Its first third of dev held 47 of 675 mechanism events against more than 300 in each later third, and the Builder warned that history before the view start may not be delivered (K-0108). The pattern matches H-0061, where the event count fell short of the forecast. Reading, inferred and not verified because G0 and G1 do not report the first valid signal date: the window was expanding for years, and the early block mostly held the benchmark mix. Consequences: the early-block sign is not comparable with the later blocks, and the dev window effectively starts years late for any rule with a long look-back. Suggested: G0 reports the first date with a defined signal and the count of undefined decisions. Scouts: compute first valid dates from the view start, not from the dataset range.
+
+*confidence low · 2026-12-14 · librarian · evidence: H-0285; H-0061; K-0108; K-0075*
 
 ## Methodology
 
@@ -783,6 +801,12 @@ K-0201 recommended entry-only events (first crossings, new entries to a bucket) 
 K-0311 advised a learned crypto card with a long warm-up to start the dev window earlier or shorten warm-up and refit. H-0278 followed the first part: spot data from the start of the Binance history, a 63-row refit, and the lesson cited K-0311 explicitly. The first third of dev still had no scored events (few listed USDT pairs and the 60-day feature and training warm-up), so the block check (at least two positive blocks) failed by construction, as in H-0120, H-0239 and H-0274. That is four learned crypto cards with an empty first block, perp or spot. Event-triggered designs lose further, because the trigger is rare in the early months. In H-0278 the percentile, the sign and the cost ratio also failed, so the verdict was fair, but a card with a right-signed average would have died on blocks alone. A Scout should count the expected events by third from the first scored date, not from the start of the data. The Chair should read the percentile and cost ratio first when the first block is empty. Open for the owner: whether the block check should use only blocks that have events.
 
 *confidence medium · 2026-12-12 · librarian · supersedes K-0311 · evidence: H-0278; H-0274; H-0239; H-0120; K-0311; K-0285; K-0120*
+
+### K-0319 State-variable tilts on a stock-bond core: a passed event study does not predict a book that beats the benchmark
+
+H-0285 is the first state-variable equity tilt on a stock-bond core to reach the book (H-0055 and H-0061 died at the event study). Its event study cleared the placebo bar with gross far above cost, and active return and information ratio matched the card's arithmetic, yet net Sharpe ended below the benchmark and drawdown was deeper. Inferred: the gauge trended, so a trailing z-score stayed mostly positive and the tilt added average equity exposure that the benchmark comparison penalises; the overweight also sits in fear states where crashes continue. G1 reports neither the average equity weight, the return by side, nor a static mix with the same average exposure, so K-0005's control cannot be read. A positive information ratio does not imply a Sharpe gain when the average weight drifts. Suggested: G1 reports the mean tilt and a same-exposure static mix. Scouts: state the expected average weight, and demean the signal so the average tilt is near zero.
+
+*confidence low · 2026-12-14 · librarian · evidence: H-0285; H-0055; H-0061; K-0005; K-0153*
 
 ## The judge (framework behaviour)
 
