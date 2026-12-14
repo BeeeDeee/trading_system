@@ -19,6 +19,14 @@ def test_parse_reads_columns_by_name_and_skips_the_trailer():
     assert finra.parse(NEW) == [("BRK.B", 10.5, 100.5)]
     with pytest.raises(finra.FinraError):
         finra.parse(b"<html>blocked</html>\n")
+    assert finra.parse(OLD.split(b"\n", 1)[1]) == finra.parse(OLD)       # no header line: the first row is data
+
+
+def test_one_unreadable_file_leaves_its_day_out(tmp_path):
+    days = [date(2020, 1, 2), date(2020, 1, 3)]
+    get = lambda url: b"<html>oops</html>\n" if "0102" in url else NEW  # noqa: E731
+    assert finra.fetch_all(get, days, tmp_path) == [date(2020, 1, 2)]
+    assert [f.name for f in tmp_path.glob("*.parquet")] == ["2020-01-03.parquet"]
 
 
 def test_fetch_day_sums_facilities_and_needs_both_exchanges():

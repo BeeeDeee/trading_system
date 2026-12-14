@@ -26,6 +26,8 @@ DATASET = "finra_regsho_shvol_1d"
 BASE = "https://cdn.finra.org/equity/regsho/daily/"
 FIRST_DAY = date(2009, 8, 3)
 CNMS_FROM = date(2018, 8, 1)           # earlier CNMS files are not served (403)
+COLUMNS = {5: ["Date", "Symbol", "ShortVolume", "TotalVolume", "Market"],          # for a file without a header line
+           6: ["Date", "Symbol", "ShortVolume", "ShortExemptVolume", "TotalVolume", "Market"]}
 REQUIRED_OLD, OPTIONAL_OLD = ("FNSQ", "FNYX"), ("FNRA",)        # FORF is OTC equities only: not read
 RATE_PER_S = 5
 MAX_MISSING_IN_A_ROW = 5               # the CDN answers 403 both for a missing file and when it blocks us
@@ -43,17 +45,19 @@ def symbol(s: str) -> str:
 
 def parse(body: bytes) -> list[tuple[str, float, float]]:
     """[(symbol, short volume, total volume)] of one daily file; columns by header name, the trailer (row count)
-    and empty lines are skipped."""
+    and empty lines are skipped. A file may lack the header line (FNSQ 2010-11-22): then the usual column order."""
     lines = body.decode("latin-1").splitlines()
     if not lines:
         raise FinraError("empty file")
-    head = lines[0].split("|")
+    head, rows = lines[0].split("|"), lines[1:]
+    if len(head[0]) == 8 and head[0].isdigit() and len(head) in COLUMNS:
+        head, rows = COLUMNS[len(head)], lines
     try:
         i, s, t = (head.index(c) for c in ("Symbol", "ShortVolume", "TotalVolume"))
     except ValueError:
         raise FinraError(f"unexpected header: {lines[0][:100]}") from None
     out = []
-    for line in lines[1:]:
+    for line in rows:
         cells = line.split("|")
         if len(cells) == len(head):
             out.append((symbol(cells[i]), float(cells[s]), float(cells[t])))
@@ -86,15 +90,20 @@ def fetch_day(get, day: date) -> dict[str, list[float]] | None:
 
 
 def fetch_all(get, days: list[date], cache: Path, progress=None) -> list[date]:
-    """Every session not yet in `cache`, returns the sessions without files. Several in a row mean a block or a
-    moved source, not holes in the history: stop instead of leaving a silent gap."""
+    """Every session not yet in `cache`, returns the sessions without readable files (they are fetched again by the
+    next run). Several in a row mean a block or a moved source, not holes in the history: stop instead of leaving a
+    silent gap."""
     import polars as pl
     cache.mkdir(parents=True, exist_ok=True)
     missing, streak = [], 0
     for k, day in enumerate(days):
         f = cache / f"{day}.parquet"
         if not f.exists():
-            got = fetch_day(get, day)
+            try:
+                got = fetch_day(get, day)
+            except (FinraError, ValueError) as e:       # one malformed file must not end an hour-long run
+                print(f"{day}: unreadable, left out ({e})", flush=True)
+                got = None
             if got is None:
                 missing.append(day)
                 streak += 1
