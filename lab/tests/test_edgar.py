@@ -1,6 +1,7 @@
 """SEC 8-K Item 2.02 dataset: parsing, resumable fetching, and the point-in-time reaction-day matrix."""
 
 import json
+from datetime import date
 
 import numpy as np
 
@@ -223,3 +224,21 @@ def test_new_event_datasets_have_fields_and_files():
                   ("sec_424b_offerings", "prosp424_reaction_day")):
         assert attached.field_problem(ds, f) is None and f in attached.EVENT_FILES
     assert attached.field_problem("sec_424b_offerings", "ea_reaction_day")
+
+
+def test_a_midnight_placeholder_time_counts_as_after_the_close(tmp_path, monkeypatch):
+    """Before 2002 EDGAR's acceptance time is midnight ET: the filing may be from the evening of that day."""
+    from types import SimpleNamespace
+
+    import polars as pl
+    monkeypatch.setattr(edgar, "cik_map", lambda src: {1: 10, 2: 11})
+    d = tmp_path / "data" / edgar.DATASET_424B
+    d.mkdir(parents=True)
+    pl.DataFrame({"cik": [10, 11], "first": [date(2001, 1, 2)] * 2}).write_parquet(d / "first.parquet")
+    pl.DataFrame({"cik": [10, 11], "filed": [date(2001, 3, 1)] * 2,
+                  "accepted": ["2001-03-01T05:00:00.000Z", "2001-03-01T17:00:00.000Z"],      # midnight, noon ET
+                  "kind": ["424b"] * 2}).write_parquet(d / "filings.parquet")
+    dates = np.array(["2001-03-01", "2001-03-02"], dtype="datetime64[D]")
+    view = SimpleNamespace(instruments=("E1", "E2"), dates=dates, shape=(2, 2))
+    out = attached._attach_8k(view, tmp_path, "prosp424_reaction_day")
+    assert out.tolist() == [[0.0, 1.0], [1.0, 0.0]]

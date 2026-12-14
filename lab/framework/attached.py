@@ -268,6 +268,8 @@ def _attach_8k(view, home: Path, flag: str = "ea_reaction_day"):
                         .alias("et")).join(cc, on="cik"))
     et = pl.col("et")
     after = (et.dt.hour() > 16) | ((et.dt.hour() == 16) & ((et.dt.minute() > 0) | (et.dt.second() > 0)))
+    # until 2002 EDGAR gives no time of day, only midnight: the filing may be from after the close, so next session
+    after = after | ((et.dt.hour() == 0) & (et.dt.minute() == 0) & (et.dt.second() == 0))
     ev = ev.with_columns(et.dt.date().alias("day"), after.alias("after"))
     if kind == "preclosure":
         ev = ev.filter(pl.Series(preclosure_mask(ev["day"].to_numpy().astype("datetime64[D]"),
