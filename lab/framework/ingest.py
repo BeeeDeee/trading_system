@@ -66,7 +66,11 @@ class Http:
             raise IngestError(f"more than {MAX_REQUESTS} requests")
         if params:
             url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
-        req = urllib.request.Request(url, headers={"User-Agent": "research-lab-ingest/1", **(headers or {})})
+        # FRED's CDN never answers the lab's own agent name sent by the production Python build (read timeout,
+        # 2026-12-14); urllib's default agent is answered in about 10 s.
+        own = {} if (urllib.parse.urlsplit(url).hostname or "").endswith(".stlouisfed.org") else {
+            "User-Agent": "research-lab-ingest/1"}
+        req = urllib.request.Request(url, headers={**own, **(headers or {})})
         self.urls.append(url)
         with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_S) as r:
             body = r.read(MAX_BYTES - self.bytes + 1)

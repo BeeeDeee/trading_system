@@ -74,3 +74,31 @@ def test_fields_and_catalog_entry(tmp_path):
     rep = {"first_day": "2009-08-03", "last_day": "2026-09-25", "fetched": "2026-12-14", "rows": 10, "stocks": 2,
            "sessions_without_files": [], "coverage_top_liquid": {"2010": 0.98}}
     assert catalog.entry_errors(finra.catalog_entry(rep)) == []
+
+
+def test_dryrun_generates_the_volumes():
+    from lab.framework import dryrun
+    entry = lambda i, cls: {"id": i, "asset_class": cls, "range": ["2009-08-03", "2026-09-25"],  # noqa: E731
+                            "holdout_from": "2021-01-01"}
+    report = {"first_day": "2009-08-03", "last_day": "2026-09-25", "fetched": "2026-12-14", "rows": 1, "stocks": 1,
+              "sessions_without_files": [], "coverage_top_liquid": {"2010": 1.0}}
+    cat = {"sharadar_sep": entry("sharadar_sep", "us_equity"), finra.DATASET: finra.catalog_entry(report)}
+    card = {"universe": {"kind": "liq_n", "n": 50}, "data_requirements": [
+        {"dataset": "sharadar_sep", "fields": ["ret_co", "ret_oc"]},
+        {"dataset": finra.DATASET, "fields": ["finra_short_volume", "finra_total_volume"]}]}
+    view = dryrun.synthetic_view(card, cat, seed=1)
+    s, v = view.extras["finra_short_volume"], view.extras["finra_total_volume"]
+    assert s.shape == view.shape and (s <= v).all()
+
+
+def test_fred_gets_the_default_agent(monkeypatch):
+    import io
+    import urllib.request
+
+    from lab.framework import ingest
+    seen = []
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: seen.append(req) or io.BytesIO(b"x"))
+    http = ingest.Http()
+    http.get("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": "ICNSA"})
+    http.get("https://cdn.finra.org/equity/regsho/daily/x.txt")
+    assert [r.get_header("User-agent") for r in seen] == [None, "research-lab-ingest/1"]
