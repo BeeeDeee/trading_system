@@ -88,7 +88,8 @@ def test_dryrun_generates_the_volumes():
         {"dataset": finra.DATASET, "fields": ["finra_short_volume", "finra_total_volume"]}]}
     view = dryrun.synthetic_view(card, cat, seed=1)
     s, v = view.extras["finra_short_volume"], view.extras["finra_total_volume"]
-    assert s.shape == view.shape and (s <= v).all()
+    seen = np.isfinite(v)                                  # NaN before the data starts and where not listed
+    assert s.shape == view.shape and seen.any() and (np.isfinite(s) == seen).all() and (s[seen] <= v[seen]).all()
 
 
 def test_fred_gets_the_default_agent(monkeypatch):
