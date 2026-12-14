@@ -102,6 +102,10 @@ def _parser() -> argparse.ArgumentParser:
                                            "unblock waiting hypotheses")
     s.add_argument("--limit", type=int, help="only the first N CIKs (a trial run; the entry is not added)")
     s.add_argument("--contact", help="contact e-mail for the SEC User-Agent (default: $EDGAR_CONTACT); sent only to sec.gov")
+    s = sub.add_parser("finra-fetch", help="owner, network, long (resumable): fetch the FINRA Reg SHO daily short "
+                                           "volume files from 2009-08, add dataset finra_regsho_shvol_1d, unblock "
+                                           "waiting hypotheses")
+    s.add_argument("--limit", type=int, help="only the first N sessions (a trial run; the entry is not added)")
     s = sub.add_parser("intraday-build", help="owner: build the 15m / 5m crypto perpetual panel for the scalping branch "
                                               "from the raw Binance zips (long, writes under LAB_DATA_ROOT/derived)")
     s.add_argument("--tf", choices=["15m", "5m"], default="15m")
@@ -336,6 +340,16 @@ def _direct(args) -> int:
                 if name not in known:
                     catalog.add(lab.paths.catalog, entry(rep))
             print("unblocked:", tick.unblock(lab, "edgar datasets fetched") or "none")
+        case "finra-fetch":
+            from lab.framework import data, finra
+            rep = finra.build(lab.paths.home, data.DATA_ROOT / "parquet" / data.SHARADAR, limit=args.limit,
+                              progress=lambda i, n: print(f"{i}/{n} sessions", flush=True))
+            print(json.dumps(rep))
+            if args.limit:
+                return 0
+            if finra.DATASET not in catalog.load(lab.paths.catalog):
+                catalog.add(lab.paths.catalog, finra.catalog_entry(rep))
+            print("unblocked:", tick.unblock(lab, f"dataset {finra.DATASET} fetched") or "none")
         case "intraday-build":
             from lab.framework import data, intraday_data
             snap = "binance_2026-10-03"

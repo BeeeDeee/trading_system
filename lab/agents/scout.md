@@ -155,7 +155,9 @@ compute budget. What you design is the **hypothesis around the model**:
    `f13_putcall`; quarter usable 46 days after its end; from 2013), `sec_8k_item202` real earnings-release
    dates (`ea_reaction_day`: 1 on the first session whose close is at or after the SEC acceptance time of an 8-K
    with Item 2.02, 0 otherwise, NaN before the company's first filing; from 2004-08; once the owner has fetched it,
-   see the dataset list in the fact sheets). They exist only for the stocks of
+   see the dataset list in the fact sheets), `finra_regsho_shvol_1d` off-exchange short-sale and total volume of the
+   previous session (`finra_short_volume`, `finra_total_volume`; from 2009-08, so the period starts 2009-08-04; once
+   the owner has fetched it). They exist only for the stocks of
    `sharadar_sep`, have no forward data, so such a card can pass at most G4.
 
    Pick instruments that exist
@@ -232,7 +234,9 @@ never trades and the event never marks; say so in `notes`, and name the beta or 
 ## Card details the checker enforces
 
 - `data_requirements[].period`: optional `[start, end]` inside the dataset range; use it to start after the
-  instruments exist. The gate runner uses dev data only (until the day before `holdout_from`).
+  instruments exist. The gate runner uses dev data only (until the day before `holdout_from`) of the
+  card's datasets, the earliest one, signal-only series included: `macro_release_calendar_1d` or `fred_macro` cut a
+  crypto card to 2020-12-31 (H-0268 was tested on one year).
 - `universe.kind: instruments` lists exactly the tradable instruments; the strategy may not trade anything else.
 - `signal.description` is the specification the Builder implements, so make it unambiguous: inputs, formula,
   ranking/thresholds, weights, rebalancing schedule, what happens with missing data or an instrument that

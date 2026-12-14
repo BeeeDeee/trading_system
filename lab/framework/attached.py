@@ -24,6 +24,10 @@ every field is a float32 matrix of about 70 MB and this machine has 3.9 GB):
                                   8-Ks on one session count once. An earnings release filed under 7.01/8.01 only is
                                   counted here (contamination): condition on ea_reaction_day as well.
 
+    finra_short_volume, finra_total_volume
+                                  (dataset finra_regsho_shvol_1d, FINRA Reg SHO daily files, from 2009-08) short-sale
+                                  and total volume (shares) of the off-exchange trades of one day, published after its
+                                  close: on the row of the NEXT session. NaN where the stock has no row.
     nonreliance_402_reaction_day, nt_filing_reaction_day
                                   (dataset sec_accounting_flags) the same reaction-session flag for the primary
                                   8-Ks that list item 4.02 (non-reliance on issued financials) and for the form
@@ -69,8 +73,9 @@ SF1_COLUMNS = (
     "payoutratio pb pe pe1 ppnenet prefdivis price ps ps1 receivables retearn revenue rnd roa roe roic ros sbcomp "
     "sgna sharesbas shareswa shareswadil sps tangibles taxassets taxexp taxliabilities tbvps workingcapital").split()
 EVENT_DATASETS = ("sec_8k_item202", "sec_8k_items", "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings")
+FINRA = "finra_regsho_shvol_1d"
 DATASETS = ("sharadar_sf1", "sharadar_insiders", "sharadar_13f", "sec_8k_item202", "sec_8k_items",
-            "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings")
+            "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings", "finra_regsho_shvol_1d")
 GRAMMAR = {
     "sharadar_sf1": "sf1_<art|arq>_<column>, e.g. sf1_art_roe (columns: " + ", ".join(SF1_COLUMNS[:12]) + ", ...)",
     "sharadar_insiders": "ins_<buy|sell>_<value|n>_<91d|182d|365d>, e.g. ins_buy_value_91d",
@@ -80,6 +85,7 @@ GRAMMAR = {
     "sec_accounting_flags": "nonreliance_402_reaction_day (8-K item 4.02) or nt_filing_reaction_day (NT 10-K / NT 10-Q)",
     "sec_8k_preclosure": "preclosure_8k_day (a non-earnings 8-K accepted before a weekend or market closure)",
     "sec_424b_offerings": "prosp424_reaction_day (a 424B4, 424B5 or 424B7 prospectus)",
+    "finra_regsho_shvol_1d": "finra_short_volume or finra_total_volume (FINRA off-exchange volumes of the previous session)",
 }
 _PATTERN = {
     "sharadar_sf1": re.compile(r"^sf1_(art|arq)_(\w+)$"),
@@ -90,6 +96,7 @@ _PATTERN = {
     "sec_accounting_flags": re.compile(r"^(nonreliance_402_reaction_day|nt_filing_reaction_day)$"),
     "sec_8k_preclosure": re.compile(r"^(preclosure_8k_day)$"),
     "sec_424b_offerings": re.compile(r"^(prosp424_reaction_day)$"),
+    "finra_regsho_shvol_1d": re.compile(r"^finra_(short|total)_volume$"),
 }
 # attached event flag -> (LAB_HOME/data directory, filter of that directory's filings.parquet)
 EVENT_FILES = {
@@ -189,6 +196,32 @@ def preclosure_mask(day: np.ndarray, after_close: np.ndarray, dates: np.ndarray)
     return ~is_session | (is_session & after_close & (gap > 1))
 
 
+def next_session_matrix(cols: np.ndarray, day: np.ndarray, value: np.ndarray, dates: np.ndarray,
+                        n_cols: int) -> np.ndarray:
+    """(T, N) float32: the value of day d on the first session strictly after d (published after d's close);
+    NaN where nothing was published."""
+    T = len(dates)
+    out = np.full((T, n_cols), np.nan, dtype=np.float32)
+    idx = np.searchsorted(dates, day, side="right")
+    keep = (idx < T) & (day >= dates[0])
+    out[idx[keep], cols[keep]] = value[keep]
+    return out
+
+
+def _attach_finra(view, home: Path, fields: list[str]) -> dict:
+    import polars as pl
+
+    f = home / "data" / FINRA / "volumes.parquet"
+    if not f.exists():
+        raise FileNotFoundError(f"{f} is missing: run `lab finra-fetch` first")
+    col_of = {int(n[1:]): j for j, n in enumerate(view.instruments) if n.startswith("E")}
+    v = pl.read_parquet(f).filter(pl.col("permaticker").is_in(list(col_of)))
+    cols = np.array([col_of[p] for p in v["permaticker"].to_list()], dtype=np.int64)
+    day = v["date"].to_numpy().astype("datetime64[D]")
+    return {name: next_session_matrix(cols, day, v[name.split("_")[1]].to_numpy(), view.dates, view.shape[1])
+            for name in fields}
+
+
 def reaction_matrix(cols: np.ndarray, day: np.ndarray, after_close: np.ndarray, first: np.ndarray,
                     dates: np.ndarray) -> np.ndarray:
     """(T, N) float32 event flags. `day` = the New York calendar date of each filing's acceptance, `after_close` =
@@ -263,6 +296,10 @@ def attach(view, dataset: str, fields: list[str], src: Path, home: Path | None =
     for f in fields:
         if (p := field_problem(dataset, f)):
             raise NotImplementedError(p)
+    if dataset == FINRA:
+        if home is None:
+            raise ValueError(f"{dataset} lives in LAB_HOME: pass home")
+        return replace(view, extras={**view.extras, **_attach_finra(view, home, fields)})
     if dataset in EVENT_DATASETS:
         if home is None:
             raise ValueError(f"{dataset} lives in LAB_HOME: pass home")

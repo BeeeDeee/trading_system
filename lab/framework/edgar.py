@@ -65,8 +65,9 @@ def user_agent() -> str:
 class Client:
     """The one network door: https, throttled to RATE_PER_S, retries with backoff on 429/5xx."""
 
-    def __init__(self, agent: str, rate: float = RATE_PER_S):
+    def __init__(self, agent: str, rate: float = RATE_PER_S, missing: tuple[int, ...] = (404,)):
         self.agent, self.gap, self.last, self.n = agent, 1.0 / rate, 0.0, 0
+        self.missing = missing       # statuses that mean "no such file" (FINRA's CDN says 403)
 
     def get(self, url: str) -> bytes | None:
         """The body, or None for a 404 (a CIK EDGAR does not know)."""
@@ -81,7 +82,7 @@ class Client:
                 with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
                     return r.read()
             except urllib.error.HTTPError as e:
-                if e.code == 404:
+                if e.code in self.missing:
                     return None
                 if e.code not in (429, 500, 502, 503, 504) or attempt == RETRIES:
                     raise EdgarError(f"{url}: HTTP {e.code}") from None

@@ -128,11 +128,16 @@ def synthetic_view(card: dict, cat: dict, seed: int, sources: tuple[str, ...] = 
         f = np.where(perp[None, :] & listed, rng.normal(3e-4, 4e-4, (T, N)), np.nan)
         view = replace(view, extras={**view.extras, "funding": f, "funding_paid": np.nan_to_num(f),
                                      "basis": np.where(perp[None, :] & listed, rng.normal(0, 2e-3, (T, N)), np.nan)})
-    series, attached_extras = {}, {}
+    series, attached_extras, finra = {}, {}, None
     for r in reqs:                                                 # signal-only datasets (Archivist ingest)
         if cat[r["dataset"]].get("loader") == "sep_attached":      # SF1 / insiders / 13F: (T, N) extras on the stocks
             for f in r.get("fields") or []:
-                if f in EVENT_FLAGS:                                 # sparse 0/1 event flag, like the real one
+                if f.startswith("finra_"):                           # daily volumes, short never above total
+                    if finra is None:
+                        total = np.exp(rng.normal(12, 1, (T, N)))
+                        finra = {"finra_total_volume": total, "finra_short_volume": total * rng.uniform(0.2, 0.7, (T, N))}
+                    m = finra[f].astype(np.float32)
+                elif f in EVENT_FLAGS:                               # sparse 0/1 event flag, like the real one
                     m = (rng.random((T, N)) < EVENT_FLAG_RATE).astype(np.float32)
                 else:
                     step = rng.random((T // 63 + 2, N)).astype(np.float32) * 10
