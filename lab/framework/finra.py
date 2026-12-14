@@ -168,17 +168,19 @@ def coverage(src: Path, intervals, matched) -> dict[str, float]:
     """Per year, the share of (stock, day) among the TOP_LIQUID most traded stocks of the day that have a FINRA
     row: the check of the symbol mapping."""
     import polars as pl
-    days = matched.select("date").unique()
-    px = (pl.scan_parquet(src / "stocks.parquet").select("ticker", "date", (pl.col("close") * pl.col("volume")).alias("dv"))
-          .join(days.lazy(), on="date").drop_nulls("dv")
-          .filter(pl.col("dv").rank("ordinal", descending=True).over("date") <= TOP_LIQUID).collect())
     perma = (pl.read_parquet(src / "tickers.parquet", columns=["table", "ticker", "permaticker"])
              .filter(pl.col("table") == "SEP").select("ticker", "permaticker"))
-    px = px.join(perma, on="ticker").join(matched.select("permaticker", "date", pl.lit(1).alias("hit")),
-                                          on=["permaticker", "date"], how="left")
-    by_year = (px.group_by(pl.col("date").dt.year().alias("y")).agg(pl.col("hit").fill_null(0).mean().alias("c"))
-               .sort("y"))
-    return {str(y): round(float(c), 4) for y, c in by_year.iter_rows()}
+    out = {}
+    for year in matched["date"].dt.year().unique().sort().to_list():       # a year at a time keeps memory small
+        hits = matched.filter(pl.col("date").dt.year() == year).select("permaticker", "date", pl.lit(1).alias("hit"))
+        px = (pl.scan_parquet(src / "stocks.parquet")
+              .filter(pl.col("date").is_between(date(year, 1, 1), date(year, 12, 31)))
+              .select("ticker", "date", (pl.col("close") * pl.col("volume")).alias("dv"))
+              .join(hits.select("date").unique().lazy(), on="date").drop_nulls("dv")
+              .filter(pl.col("dv").rank("ordinal", descending=True).over("date") <= TOP_LIQUID).collect())
+        px = px.join(perma, on="ticker").join(hits, on=["permaticker", "date"], how="left")
+        out[str(year)] = round(float(px["hit"].fill_null(0).mean()), 4)
+    return out
 
 
 def build(home: Path, src: Path, client=None, limit: int | None = None, progress=None) -> dict:
