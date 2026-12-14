@@ -145,7 +145,9 @@ def synthetic_view(card: dict, cat: dict, seed: int, sources: tuple[str, ...] = 
             continue
         fields = cat[r["dataset"]].get("fields") or r.get("fields") or []   # what the gate runner will attach
         if cat[r["dataset"]].get("per_instrument"):        # keys "<PAIR>.<field>" for the card's pairs
+            # traded pairs and the signal-only ones the requirement names (a stock card reading BTCUSDT, H-0277)
             pairs = [n.removesuffix(".P") for n, c in zip(names, classes) if c.startswith("crypto")]
+            pairs = list(dict.fromkeys(pairs + [i.removesuffix(".P") for i in r.get("instruments") or []]))
             fields = [f"{p}.{f}" for p in pairs for f in fields]
         for f in fields:
             x = 20 + np.cumsum(rng.normal(0, 1, T))

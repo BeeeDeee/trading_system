@@ -177,3 +177,18 @@ def test_etf_core_next_to_a_stock_universe_is_inside_the_synthetic_universe(card
     spy, stocks = v.col("SPY"), [j for j, i in enumerate(v.instruments) if i.startswith("E")]
     assert (v.universe[:, spy] == v.listed[:, spy]).all() and v.universe[:, spy].mean() > 0.7
     assert v.universe[:, stocks].sum(axis=1).max() == 40            # the stock universe itself is unchanged
+
+
+def test_stock_card_gets_the_signal_only_pair_of_a_per_instrument_series(card):
+    """H-0277: a stock card reading BTCUSDT session returns had no series at all in lab try (no crypto instrument of
+    its own), so a strategy that fails loudly on a missing series could not pass."""
+    from lab.framework import catalog
+    from lab.framework.paths import LAB_DIR
+    cat = catalog.load(LAB_DIR / "data" / "catalog.yaml")
+    c = dict(card, asset_classes=["us_equity"], universe={"kind": "liq_n", "n": 500},
+             data_requirements=[{"dataset": "sharadar_sep", "frequency": "1d", "period": ["2017-03-01", "2020-12-31"]},
+                                {"dataset": "binance_1h_features", "frequency": "1d", "instruments": ["BTCUSDT"],
+                                 "fields": ["ret_asia"]}])
+    v = dryrun.synthetic_view(c, cat, seed=3)
+    assert {f"binance_1h_features.BTCUSDT.{f}" for f in ("ret_asia", "ret_europe", "ret_us")} <= set(v.series)
+    assert np.isfinite(v.series["binance_1h_features.BTCUSDT.ret_asia"]).mean() > 0.8
