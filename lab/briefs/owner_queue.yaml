@@ -1,6 +1,7 @@
 # Owner queue: ideas the owner wants tested, taken by the Scout one per `propose` run, in this order, before the
 # diversity brief (lab/framework/briefs.py: owner_seed). An entry is done once a card has `owner_seed: <id>` in its
-# notes. Add `skip: true` to take an entry out. Append new entries at the end; never reuse an id.
+# notes. Add `skip: true` to take an entry out
+# (`needs_dataset: <id>` holds it until the catalog has the dataset). Append new entries at the end; never reuse an id.
 #
 # 2026-11-10, ORB batch: hypotheses from the owner's literature review "ORB strategie hypotezy a validace"
 # (reports/ in the owner's workspace). Only the crypto analogues are queued: the lab has no US intraday stock,
@@ -305,3 +306,16 @@
     12-auction window runs over those rows only. State in the card how the auction sessions are found. Same
     family; H-0225 (credit leg of the same events) is in the owner queue as R-0225, so keep the two cards'
     dates identical and say so.
+
+# 2026-12-14: the owner approved the FINRA bulk download (`lab finra-fetch`); H-0246 was parked for lack of the data.
+- id: R-0246
+  needs_dataset: finra_regsho_shvol_1d
+  title: Abnormal short-selling flow, learned - H-0246 refiled with a period the FINRA files cover
+  families: [short-selling-flow-information, short-term-reversal]
+  text: |
+    Re-file H-0246 (parked for lack of data, not on a result) unchanged in mechanism, features, model, grids, book and
+    falsification criteria: read its card and reuse its text word for word. Change only (1) the data period of every
+    requirement to start no earlier than 2009-08-04 (the first row with FINRA data; the files begin 2009-08-03);
+    (2) state the alignment: finra_short_volume and finra_total_volume on row t are the volumes of session t-1, so the
+    consolidated share volume in AOFF (dollar_volume / close_u) is taken from row t-1 as well. The dataset is in the
+    catalog; before 2018-08 it sums the exchange trade reporting facility files, later the consolidated file.

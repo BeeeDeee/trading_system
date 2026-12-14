@@ -110,3 +110,14 @@ def test_owner_queue_goes_first_and_is_consumed_by_a_card_that_cites_it(lab, car
     submit(lab, dict(card, title="another", notes="owner_seed: Q-3"))
     assert briefs.next_task(lab, q) == briefs.text(briefs.choose(lab))       # empty queue: the diversity brief
     assert briefs.owner_seed(lab, tmp_path / "missing.yaml") is None
+
+
+def test_owner_queue_entry_waits_for_its_dataset(lab, tmp_path):
+    from lab.framework import briefs, catalog
+    q = tmp_path / "queue.yaml"
+    q.write_text("- {id: Q-1, title: first, text: idea one, needs_dataset: nothing_yet}\n"
+                 "- {id: Q-2, title: second, text: idea two}\n")
+    assert briefs.owner_seed(lab, q)["id"] == "Q-2"
+    present = next(iter(catalog.load(lab.paths.catalog)))
+    q.write_text("- {id: Q-1, title: first, text: idea one, needs_dataset: %s}\n" % present)
+    assert briefs.owner_seed(lab, q)["id"] == "Q-1"

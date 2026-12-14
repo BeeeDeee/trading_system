@@ -12,6 +12,7 @@ from pathlib import Path
 
 import yaml
 
+from lab.framework import catalog
 from lab.framework.blackboard import Lab
 
 HORIZONS = (("scalp", "minutes to a day (5m / 15m candles)", 0, 1), ("short", "1-5 trading days", 1, 5), ("swing", "1-4 weeks", 5, 25),
@@ -102,7 +103,8 @@ def text(brief: dict) -> str:
 
 # Owner queue (owner, 2026-11-10): ideas the owner wants tested go first, one per Scout `propose` run, before the
 # diversity brief. An entry is consumed once a card cites it with `owner_seed: <id>` in its notes; `skip: true`
-# takes an entry out by hand. The Scout still writes the whole card (mechanism, forecasts, falsification).
+# takes an entry out by hand, `needs_dataset: <id>` holds it until the catalog has that dataset. The Scout still writes
+# the whole card (mechanism, forecasts, falsification).
 OWNER_QUEUE = Path(__file__).resolve().parents[1] / "briefs" / "owner_queue.yaml"
 SEED_RE = re.compile(r"owner_seed:\s*([A-Za-z0-9_-]+)")
 
@@ -114,7 +116,9 @@ def owner_seed(lab: Lab, path: Path | None = None) -> dict | None:
         return None
     seeds = yaml.safe_load(path.read_text()) or []
     done = {m for h in lab.hypotheses() for m in SEED_RE.findall(json.loads(h["card_json"]).get("notes") or "")}
-    return next((s for s in seeds if s["id"] not in done and not s.get("skip")), None)
+    have = set(catalog.load(lab.paths.catalog)) if any(s.get("needs_dataset") for s in seeds) else set()
+    return next((s for s in seeds if s["id"] not in done and not s.get("skip")
+                 and (not s.get("needs_dataset") or s["needs_dataset"] in have)), None)
 
 
 def seed_families(card: dict, path: Path | None = None) -> list[str]:
