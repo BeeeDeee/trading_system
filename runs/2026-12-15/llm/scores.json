@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-15",
+ "regime": {
+  "label": "Risk-off, medvědí trend, extrémní strach",
+  "summary": "BTC je ~29 % pod úrovní před měsícem a hluboko pod SMA50/100; tlačí ho zvýšení sazeb Fedem 9. 12. a výprodej na Wall Street, Fear & Greed je u dna. RSI kolem 29–31 u většiny mincí a záporný funding na altech dávají šanci na krátký odraz, trend ale zůstává dolů."
+ },
+ "events_7d": [
+  {"date": "2026-12-15", "title": "Ethereum Glamsterdam aktivace na testnetu Hoodi (19:12 UTC), mainnet předběžně 26. 1. 2027", "type": "upgrade"},
+  {"date": "2026-12-14/18", "title": "USA: PPI a maloobchodní tržby (týden 14.–18. 12.)", "type": "makro"},
+  {"date": "2026-12-17", "title": "Rozhodnutí ECB a Bank of England (BoE čeká zvýšení na 4,25 %)", "type": "makro"},
+  {"date": "2026-12-18", "title": "Rozhodnutí Bank of Japan + tisková konference Uedy", "type": "makro"},
+  {"date": "2026-12-15/22", "title": "Odemčení tokenů v hodnotě ~309 mil. USD napříč trhem (žádné velké u mincí z universa; HYPE až 29. 12.)", "type": "unlock"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Hluboký sestupný trend po jestřábím Fedu a odlivech z ETF, RSI 29 ale ukazuje přeprodanost a minulý týden se vrátily přílivy do ETF.",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/12/14/crypto-market-today-dec-14-crypto-slides-as-risk-off-mood-prevails/",
+    "https://thedefiant.io/news/markets/bitcoin-falls-below-46-000-as-ether-slips-under-1-400",
+    "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
+   ]
+  },
+  "ETH": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0,
+   "event": true, "event_type": "upgrade", "risk_flag": false,
+   "note": "Glamsterdam jde jen na testnet (očekávané), záporný funding a RSI 31 nabízí odraz, ale ETF dál krvácí a trend je dolů.",
+   "sources": [
+    "https://theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051",
+    "https://www.bankless.com/read/news/ethereum-devs-pencil-in-jan-26th-for-glamsterdam-mainnet",
+    "https://thedefiant.io/news/markets/bitcoin-falls-below-46-000-as-ether-slips-under-1-400"
+   ]
+  },
+  "BNB": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.49, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Bez podstatné novinky (devnet nového L1, nezávazné MoU s 3ERA), chová se jako BTC s betou 0,9 a RSI 28.",
+   "sources": [
+    "https://crypto.news/bnb-chain-schedules-devnet-3-rollout-for-new-layer-1-on-december-14/",
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/bnb-price-binance-and-3era-sign-tokenization-mou/70663735"
+   ]
+  },
+  "XRP": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.45, "expected_move_7d_pct": -1.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odklad lending upgradu XRPL kvůli chybám v auditu a největší odlivy z XRP ETF od ledna, z velké části už v ceně po −5 % za den.",
+   "sources": [
+    "https://www.newslocker.com/en-us/news/cryptocurrency/xrp-etfs-suffer-largest-outflows-solana-etfs-continue-decline/",
+    "https://u.today/price-analysis/xrp-monero-xmr-and-dogecoin-doge-price-analysis-for-december-14-bounce-comes-unexpectedly"
+   ]
+  },
+  "SOL": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.45, "expected_move_7d_pct": -1.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Pokračující odlivy ze Solana ETF a nejslabší vzdálenost od SMA100, jen 7,5 % nad 30d minimem; vysoký L/S 3,08 zvyšuje riziko likvidací longů.",
+   "sources": [
+    "https://solanacompass.com/news/solana-token-market-14-december-2026-anthropic-rises-as-banks-start-coverage-crypto-slides",
+    "https://www.newslocker.com/en-us/news/cryptocurrency/xrp-etfs-suffer-largest-outflows-solana-etfs-continue-decline/"
+   ]
+  },
+  "HYPE": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Výrazně nejsilnější relativně (rel30 +23, nízká korelace s BTC), ale buybacky a poplatky prudce klesly a další unlock je 29. 12. mimo okno.",
+   "sources": [
+    "https://coinalertnews.com/news/2026/12/14/hyperliquid-hype-support-analysis",
+    "https://u.today/hyperliquid-hype-main-price-support-mechanism-is-shrinking",
+    "https://www.tronweekly.com/hyperliquid-records-22-65m-in-buybacks-as-hype/"
+   ]
+  },
+  "ZEC": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.44, "expected_move_7d_pct": -3.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Pád −12 % za den bez zjištěné konkrétní příčiny po ochlazení přílivů do Grayscale ZEC ETF; blízko 30d minima, ale momentum a volatilita (147 %) jsou proti.",
+   "sources": [
+    "https://www.globalbankingandfinance.com/zcash-falls-11-10-percent-zec-2026-12-15/",
+    "https://www.cryptotimes.io/2026/12/11/zcash-price-falls-9-6-as-nu8-upgrade-tests-post-quantum-signatures/",
+    "https://cryptoticker.io/en/zcash-price-prediction-zec-drops-quantum-rally/"
+   ]
+  },
+  "DOGE": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.44, "expected_move_7d_pct": -2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Žádné nové zprávy, slabý objem a vysoká beta 0,88 v risk-off prostředí, jen přeprodanost (RSI 31) mluví pro krátký odraz.",
+   "sources": [
+    "https://u.today/price-analysis/xrp-monero-xmr-and-dogecoin-doge-price-analysis-for-december-14-bounce-comes-unexpectedly"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "HYPE", "reason": "Nejsilnější relativní trend a nízká korelace s BTC."},
+  {"coin": "BTC", "reason": "Benchmark; v risk-off prostředí relativně defenzivní."},
+  {"coin": "BNB", "reason": "Kopíruje BTC, nejnižší ATR mezi alty, bez negativních zpráv."},
+  {"coin": "ETH", "reason": "Záporný funding a přeprodanost, testnet upgrade bez překvapení."},
+  {"coin": "XRP", "reason": "Odlivy z ETF a odklad lending upgradu, jinak beta k BTC."},
+  {"coin": "SOL", "reason": "Odlivy z ETF a přeplněné longy (L/S 3,08)."},
+  {"coin": "DOGE", "reason": "Vysoká beta, slabý objem, žádný katalyzátor."},
+  {"coin": "ZEC", "reason": "Silný idiosynkratický výprodej s extrémní volatilitou."}
+ ],
+ "claude_volne": {
+  "comment": "Nízká expozice ~24 % s držením stávajících pozic, zbytek v hotovosti kvůli medvědímu trendu a jestřábím centrálním bankám.",
+  "positions": [
+   {"coin": "BTC", "weight_pct": 10, "reason": "Jádrová pozice, trh je silně přeprodaný a ETF minulý týden zaznamenaly přílivy.", "invalidation": "Denní uzávěra BTC pod 44 000 USD nebo obnovené vícedenní odlivy z ETF."},
+   {"coin": "HYPE", "weight_pct": 8, "reason": "Nejsilnější relativní trend v universu a nízká korelace s BTC.", "invalidation": "Proražení podpory 57 USD nebo další propad poplatků/buybacků."},
+   {"coin": "ETH", "weight_pct": 6, "reason": "Záporný funding a RSI 31 dávají šanci na short squeeze; malá pozice.", "invalidation": "Uzávěra pod 1 300 USD nebo problém s Glamsterdamem na testnetu Hoodi."}
+  ]
+ }
+}
