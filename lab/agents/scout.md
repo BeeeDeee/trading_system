@@ -146,6 +146,11 @@ compute budget. What you design is the **hypothesis around the model**:
    last value is on every later session. Write the card's event rule on the values changing ("an auction session is a
    row where the value differs from the previous row"), never as "absent on other sessions" (H-0225).
 
+   A daily 24/7 series (crypto) read by a card on the stock calendar delivers one value per session row only, the
+   latest: the days between two sessions are lost (on a Monday row only Sunday's stamp, never the UTC Friday and
+   Saturday; 29 % of all days, more around holidays; H-0277). Do not write rules that sum, count or compare calendar-week
+   moves of such a series on a stock card; use a rule on the last value or on a short trailing change of it.
+
    **Stock-attached data** (list the dataset next to `sharadar_sep` and name the `fields`; at most 6 fields per
    card in total, RAM): `sharadar_sf1` fundamentals as reported (`sf1_art_<column>` trailing twelve months,
    `sf1_arq_<column>` quarter, e.g. `sf1_art_roe`, `sf1_art_netinc`, `sf1_arq_revenue`; usable from the day after
