@@ -84,6 +84,10 @@ def target_weights(data, params):
   and run "the previous 12 events" over those rows only; a window over rows counts sessions, not events (H-0225
   marked an event on nearly every session). Say in your IMPL_DONE how you found the event sessions. The key
   names are the catalog's `fields` of that dataset (the card's `fields` may be a guess from before the ingest).
+  On a stock-calendar view a daily 24/7 series (crypto) delivers only the last value on each session row, so the days
+  between two sessions are lost: on a Monday row only Sunday's stamp arrives, the UTC Friday and Saturday never do
+  (29 % of all days even without holidays, more in holiday weeks; H-0277). A weekly sum or count of such a series is
+  built from the delivered rows only: say so in your IMPL_DONE and do not call it a calendar week.
 - **Fail loudly on missing inputs**: index `data.series[...]` and `data.col(...)` directly so a missing series
   or instrument raises. Never fall back to "no position" when an input is missing: a strategy that silently
   holds nothing passes G0 and dies at G1 for the wrong reason.
