@@ -1,0 +1,239 @@
+{
+ "claude_volne": {
+  "comment": "Držím malou expozici (~25 %) beze změny a zbytek nechávám v hotovosti, protože trh je přeprodaný, ale trend a makro (Fed, BoJ) zůstávají proti.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzavření pod 41 000 USD (minimum z 5. 12.).",
+    "reason": "Základní expozice na možný odraz z extrémního strachu.",
+    "weight_pct": 9.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "Denní uzavření pod 1 250 USD nebo odklad Glamsterdamu.",
+    "reason": "Za 30 dní lepší než BTC, RSI u 30, plán upgradu drží termín.",
+    "weight_pct": 7.5
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Pokles pod 55 USD nebo rel7 vůči BTC záporné.",
+    "reason": "Relativní síla vůči BTC a rekordní příjmy protokolu.",
+    "weight_pct": 8.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Kopíruje BTC s betou 0,89 a RSI 27; spuštění Devnet-3 s post-kvantovým podepisováním je technická novinka bez vlivu na cenu v řádu týdne.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/bnb-chain-schedules-devnet-3-rollout-for-new-layer-1-on-december-14/"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod všemi SMA s pokračujícími odlivy z ETF a jestřábím Fedem, ale RSI 27 a extrémní strach dělají další propad méně pravděpodobným.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/crypto-market-december-15-2026/",
+    "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+    "https://stockanalysis.com/news/bitcoin-etf-outflows-first-week-december-2026/"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Cena na úrovních z února 2021 a ETF prakticky bez poptávky; má vysokou betu a nemá vlastní katalyzátor.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptodaily.co.uk/2026/12/grayscales-doge-etf-holds-just-7m-as-nearly-every-dogecoin-buyer-since-2021-sits-at-a-loss"
+   ],
+   "trend": -2
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Absolutní trend dolů, ale za 30 dní o 7,5 b. lepší než BTC; Glamsterdam na testnetu Hoodi byl očekávaný a mainnet je až 26. 1.",
+   "p_outperform_btc_7d": 0.51,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.coingabbar.com/en/ethereum-news-today-hoodi-testnet-upgrade-japan-whale-eth-move"
+   ],
+   "trend": -1
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Jasná relativní síla (rel30 +23, cena u SMA20) a rekordní příjmy protokolu při nízké betě 0,53; při prudkém odrazu trhu ale může zaostat.",
+   "p_outperform_btc_7d": 0.56,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/hyperliquid-record-revenue-hype-price-decline/",
+    "https://cryptobriefing.com/hyperliquids-hype-token-jumps-above-63-on-post-quantum-cryptography-move/"
+   ],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Blízko 30denního minima s RSI 29, ale poměr L/S 3,2 ukazuje přeplněné longy; post-kvantový prototyp už je v ceně.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://thecryptobasic.com/2026/12/15/solana-confirms-post-quantum-prototype-sustains-18000-tps-as-quantum-resistant-signatures-reach-mainnet/"
+   ],
+   "trend": -1
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Záporný funding ukazuje převahu shortů a menší riziko vyčištění longů, ale odlivy z ETF a slabý trend to vyvažují; RLUSD na L2 je drobnost.",
+   "p_outperform_btc_7d": 0.51,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coincentral.com/xrp-down-58-in-2026-can-it-reclaim-1-before-year-end/",
+    "https://cryptoticker.io/en/crypto-market-december-15-2026/"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 2,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Upgrade NU8 17. 12. je binární událost, zatímco pět sezení odlivů z ETF a likvidace longů drží silný sestupný trend; ATR 14,7 % znamená vysoké riziko.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.43,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.thecoinrepublic.com/2026/12/15/why-is-zcash-crypto-down-nearly-13-ahead-of-thursdays-upgrade/",
+    "https://www.cryptotimes.io/2026/12/15/zcash-zec-price-drops-10-as-long-liquidations-reach-28-46m/"
+   ],
+   "trend": -2
+  }
+ },
+ "date": "2026-12-16",
+ "events_7d": [
+  {
+   "date": "2026-12-16",
+   "title": "USA: index cen výrobců (PPI), 13:30 UTC",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Odemčení tokenů ARB, CRO a dalších (mimo univerzum)",
+   "type": "unlock"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Zcash NU8 (post-kvantové podpisy Bonsai) na mainnetu, blok 3 685 000 ~03:22 UTC",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Rozhodnutí ECB a BoE o sazbách",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Bank of Japan: očekávané zvýšení sazby na 1,5 %",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Odemčení ZRO (LayerZero), 3,9 % oběžné nabídky",
+   "type": "unlock"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, extrémní strach",
+  "summary": "BTC −32 % za 30 dní kvůli panice z AI/kvantového prolomení kryptografie, odlivům z ETF a zvýšení sazeb Fedem (další zvýšení v projekci); Fear & Greed 5/100 a RSI pod 30 dávají šanci na odraz, ale trend zůstává silně dolů."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejsilnější relativní trend a nízká beta v padajícím trhu."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Lepší než BTC za 30 dní, RSI kolem 30."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Záporný funding, menší riziko likvidace longů."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Stabilní kopie BTC, mírně lepší relativně."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Referenční aktivum, přeprodané, ale v sestupném trendu."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Přeprodaná, ale přeplněné longy."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Vysoká beta bez katalyzátoru, slabá poptávka."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Silný sestupný trend a binární riziko upgradu NU8."
+  }
+ ]
+}
