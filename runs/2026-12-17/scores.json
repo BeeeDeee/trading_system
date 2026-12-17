@@ -1,0 +1,230 @@
+{
+ "claude_volne": {
+  "comment": "Defenzivně kolem 25 % investováno a zbytek v hotovosti, dokud BTC nepotvrdí dno nad 45 tis.; převažuje relativně silný HYPE.",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Týdenní uzavření pod 40 tis. USD nebo zrychlení odlivů z ETF.",
+    "reason": "Malá jádrová pozice na přeprodaný trh (RSI 27, extrémní strach).",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "Pokles pod 30d minimum (cca 1 240 USD) nebo rel7 zpět do záporu.",
+    "reason": "Mírná relativní síla vůči BTC a přeprodanost, pozice snížena kvůli odlivům z ETF.",
+    "weight_pct": 5.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Denní uzavření pod 55 USD (čtyřměsíční minimum) nebo obrat ETF přítoků do odlivů.",
+    "reason": "Relativní síla, nad SMA20, přítoky do ETF a nízká beta k BTC.",
+    "weight_pct": 12.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Bez specifických zpráv; nejlepší relativní výkon mezi velkými coiny (rel7 +6,7) a menší pokles drží mírnou výhodu vůči BTC.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": -1,
+   "note": "Silný sestupný trend a pokračující odlivy z ETF i přesun 8 410 BTC od Metaplanetu na Coinbase převažují nad přeprodaností (RSI 27).",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.trendingtopics.eu/bitcoin-below-44000-dollars-crypto-market/",
+    "https://cryptoslate.com/bitcoin-falls-below-44000-as-wall-street-prepares-for-another-major-test-of-the-ai-boom/",
+    "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-for-cuts-452807"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Pod víceletou podporou 0,047 USD s rostoucím pákovým OI; vysoká beta v risk-off prostředí je proti relativnímu výkonu.",
+   "p_outperform_btc_7d": 0.45,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.fxstreet.com/cryptocurrencies/news/dogecoin-price-forecast-doge-hints-at-a-possible-bullish-reversal-despite-strong-headwinds-202612160345",
+    "https://www.cryptobreak.net/data-analysis/dogecoin-holds-near-0-044-as-futures-oi-surges-by-610-million-doge.html"
+   ],
+   "trend": -2
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": -1,
+   "note": "ETH ETF mají čtvrtý den odlivů v řadě (−224 mil. USD 16. 12.), relativní síla vůči BTC za 7 d je jen mírná.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://beincrypto.com/ethereum-etfs-record-outflow-streak-bitcoin/"
+   ],
+   "trend": -2
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 2.0,
+   "mr": 0,
+   "news": 1,
+   "note": "Jediný coin nad SMA20 s rel30 +23 %, třetí týden přítoků do HYPE ETF a nákupy velryb; nízká beta k BTC chrání v propadu.",
+   "p_outperform_btc_7d": 0.58,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.fxstreet.com/cryptocurrencies/news/hyperliquid-price-forecast-hype-extends-recovery-as-etf-inflows-continue-202612161015",
+    "https://crypto.news/hyperliquid-price-jumps-5-as-whale-buying-and-etf-inflows-return/"
+   ],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejnižší uzavření od roku 2023, blízko 30d minima a přeprodaný, ale přeplněné long pozice (L/S 3,2) zvyšují riziko dalšího vyčištění.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/solana-price-sol-lowest-close-since-2023/",
+    "https://www.tokenpost.com/news/investing/76840"
+   ],
+   "trend": -2
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Uzavřel pod 0,75 USD pod klesající trendovou linií, odlivy z ETF pokračují; neúspěch zákona CLARITY v Senátu je už v ceně.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://finance.yahoo.com/markets/crypto/articles/happened-xrp-went-3-65-164939703.html",
+    "https://adalytica.com/news/xrp-falls-below-075-exchange-outflows-2ee4d268"
+   ],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": -2.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Upgrade NU8 se aktivuje 17. 12. a je dlouho očekávaný; před ním ZEC spadl o 18 %, takže výsledek je binární a vysoká volatilita (ATR 13,7 %) nedává jasnou výhodu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://zfnd.org/zebra-8-0-0-is-out-nu8-activates-on-mainnet-at-block-3-685-000",
+    "https://www.thecoinrepublic.com/2026/12/15/why-is-zcash-crypto-down-nearly-13-ahead-of-thursdays-upgrade/",
+    "https://www.cryptotimes.io/2026/12/15/zcash-zec-price-drops-10-as-long-liquidations-reach-28-46m/"
+   ],
+   "trend": -2
+  }
+ },
+ "date": "2026-12-17",
+ "events_7d": [
+  {
+   "date": "2026-12-17",
+   "title": "Zcash NU8 upgrade na mainnetu (blok 3 685 000, post-kvantové Bonsai adresy, konec vkladů do Sapling)",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Měsíční expirace opcí na BlackRock IBIT",
+   "type": "jine"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Poslední obchodní den prosincových BTC opcí na CME, zkrácené obchodování na NYSE",
+   "type": "jine"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Čtvrtletní expirace opcí na Deribitu (těsně za oknem 7 dní)",
+   "type": "jine"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, kapitulace, extrémní strach",
+  "summary": "BTC pod 44 tis. USD (−32 % za 30 d, RSI 27), pokračují odlivy ze spot ETF a Fed 9. 12. zvýšil sazby s výhledem dalších zvýšení; index strachu a chamtivosti kolem 6. Trh je přeprodaný, ale bez potvrzeného dna – Wintermute varuje, že týdenní uzavření pod 45 tis. otevírá cestu pod 40 tis."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejsilnější relativní trend, přítoky do ETF, nízká korelace s BTC."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Nejmenší pokles mezi velkými coiny, stabilní relativní síla."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Referenční aktivum; přeprodaný, ale bez dna."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Mírná relativní síla, ale odlivy z ETF."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Nekorelovaný s BTC, ale binární výsledek upgradu NU8 a extrémní volatilita."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Přeprodaný, ale pod trendovou linií a s odlivy z ETF."
+  },
+  {
+   "coin": "SOL",
+   "reason": "U 30d minima, přeplněné long pozice."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Vysoká beta a pákové pozice v risk-off trhu."
+  }
+ ]
+}
