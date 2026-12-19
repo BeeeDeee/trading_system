@@ -1,0 +1,232 @@
+{
+ "claude_volne": {
+  "comment": "Nízká expozice kolem 31 % a zbytek v hotovosti kvůli extrémnímu strachu, odlivům z ETF a svátečně tenké likviditě před expirací 25. 12.; nad BTC je převážena relativní síla (HYPE, ETH).",
+  "positions": [
+   {
+    "coin": "BTC",
+    "invalidation": "Denní uzávěr pod 42 500 USD a pokračující odlivy z ETF.",
+    "reason": "Malá základní pozice v extrémním strachu s potenciálem odrazu.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "ETH",
+    "invalidation": "Návrat pod 1 430 USD (smazání odrazu z 18. 12.).",
+    "reason": "Relativní síla vůči BTC a návrat nad SMA20.",
+    "weight_pct": 8.0
+   },
+   {
+    "coin": "HYPE",
+    "invalidation": "Denní uzávěr pod 60 USD nebo ztráta relativní síly (rel7 vůči BTC záporné).",
+    "reason": "Nejsilnější relativní trend v universu, rekordní příjmy protokolu a přítoky do ETF.",
+    "weight_pct": 15.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Kopíruje BTC s nižší betou; tokenizované zlato s HKGX a testnetový fork Hooke jsou drobné zprávy bez vlivu na 7 dní, funding je mírně zvýšený.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://tokenpost.com/news/technology/77322",
+    "https://cryptonews.net/news/blockchain/33920111"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "jine",
+   "expected_move_7d_pct": 0.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Silný sestupný trend a odlivy z ETF proti extrémnímu strachu a RSI 33; klíčová je obrana 45k do expirace 25. 12.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.goodman-macro.com/en/articles/20261210-crypto-flows/",
+    "https://martyau79.substack.com/p/18dec2026-crypto-and-macro-liquidity",
+    "https://crypto.news/could-bitcoin-price-swing-around-the-dec-25-options-expiry/"
+   ],
+   "trend": -2
+  },
+  "DOGE": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Odraz s vysokou betou (+8,5 % za 3 d) v sestupném trendu bez nových zpráv; v risk-off prostředí obvykle zaostává.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/dogecoin/latest-updates/"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": -1,
+   "news": 0,
+   "note": "Relativně nejsilnější z majorů (rel30 +12,8, nad SMA20), ale skok +5,4 % byl hlavně short squeeze, takže krátkodobě je část pohybu už v ceně.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.cryptotimes.io/2026/12/18/why-is-ethereum-price-up-while-bitcoin-falls-short-sellers-just-lost-102m/",
+    "https://businessupturn.com/usa/money/cryptocurrency/crypto-markets-rally-broadly-on-friday-evening-as-ethereum-leads-gains/"
+   ],
+   "trend": 1
+  },
+  "HYPE": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 2.0,
+   "mr": -1,
+   "news": 0,
+   "note": "Nejsilnější relativní trend (rel30 +26,7, nad SMA20), nízká korelace s BTC, rekordní příjmy a přítoky do ETF; registrace ETF z 18. 12. je po skoku +6 % už v ceně.",
+   "p_outperform_btc_7d": 0.56,
+   "p_up_7d": 0.53,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/hyperliquid-record-revenue-hype-price-decline/",
+    "https://www.thecoinrepublic.com/2026/12/17/hyperliquid-price-in-focus-as-hype-etfs-attract-fresh-millions/",
+    "https://thecryptobasic.com/2026/12/18/hyperliquid-jumps-but-stalls-just-below-65-as-hype-tests-resistance/"
+   ],
+   "trend": 2
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Sestupný trend a přeplněné longy (L/S 2,93, rostoucí OI); ztráty treasury firmy Forward Industries zatěžují sentiment.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/solana-treasury-giant-forward-industries-reports-548m-annual-loss/",
+    "https://crypto.news/solana-price-weekly-decline-breakout-december-17/"
+   ],
+   "trend": -1
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Pod všemi SMA a s RSI 37 lehce přeprodané; post-kvantové podpisy na AlphaNetu jsou jen vývojová zpráva bez cenového dopadu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://thecryptobasic.com/2026/12/17/tcb-daily-edition-what-happened-in-crypto-on-december-17-2026/"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Upgrade NU8 se aktivoval 17. 12. a hrozí výprodej po zprávě; ATR 12 % a velmi nízká korelace s BTC dávají široký rozptyl bez jasného směru.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptobriefing.com/zcash-nu8-mainnet-upgrade-december-17/",
+    "https://www.kucoin.com/news/flash/zec-spot-etf-sees-1-58m-net-inflow-on-december-18"
+   ],
+   "trend": -1
+  }
+ },
+ "date": "2026-12-19",
+ "events_7d": [
+  {
+   "date": "2026-12-21",
+   "title": "BNB Smart Chain: hardfork Hooke na testnetu (post-kvantové podpisy)",
+   "type": "upgrade"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "USA: core PCE / PCE index",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "USA: HDP za Q3 (třetí odhad), důvěra spotřebitelů",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Deribit expirace BTC opcí ~9,8 mld USD (max pain 64k, put wall 45k), trhy v USA zavřené",
+   "type": "jine"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, extrémní strach, krátkodobý odraz",
+  "summary": "BTC je hluboko pod SMA50/100 (−27 % za 30 d), Fear & Greed kolem 5 a spotové BTC ETF mají šestý den odlivů; 18. 12. přišel odraz tažený ETH a likvidacemi shortů. Svátečně tenká likvidita a velká opční expirace 25. 12. zvyšují riziko prudkých pohybů oběma směry."
+ },
+ "top10": [
+  {
+   "coin": "HYPE",
+   "reason": "Nejsilnější relativní trend a fundamenty, nízká korelace s BTC."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Relativní síla vůči BTC a nad SMA20, rotace kapitálu do ETH."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Benchmark; v risk-off prostředí méně padá než altcoiny s vysokou betou."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Nižší beta a lehce přeprodaný stav."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Přeprodaný stav a nižší beta, ale slabý trend."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Nekorelovaný s BTC, ale po upgradu hrozí výprodej po zprávě a je velmi volatilní."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Přeplněné longy a slabý trend."
+  },
+  {
+   "coin": "DOGE",
+   "reason": "Vysoká beta v risk-off prostředí a žádný katalyzátor."
+  }
+ ]
+}
