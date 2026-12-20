@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-20",
+ "regime": {
+  "label": "Risk-off, úlevová rally v medvědím trhu",
+  "summary": "BTC se po dnu u ~40,9k odrazil na ~47k díky short squeeze a konci rekordní série extrémního strachu, ale zůstává hluboko pod SMA50/SMA100 a Fed v prosinci zvýšil sazby. ETF toky jsou nestálé a objemy před svátky klesají."
+ },
+ "events_7d": [
+  {"date": "2026-12-23", "title": "USA: PCE inflace a 3. odhad HDP za Q3", "type": "makro"},
+  {"date": "2026-12-24", "title": "Zkrácené obchodování v USA, 25. 12. trhy zavřené – nízká likvidita", "type": "jine"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odraz o 13 % ode dna je hlavně short squeeze, cena je stále 22 % pod SMA50 a rezistence leží u 50k.",
+   "sources": [
+    "https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-46000",
+    "https://primexbt.com/news/bitcoin-retakes-47000-as-record-14-day-fear-streak-ends/",
+    "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-for-cuts-452807"
+   ]
+  },
+  "ETH": {
+   "trend": 1, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Relativní síla vůči BTC (rel30 +13 %, nad SMA20), ale skok o 15 % za 3 dny už je v ceně a ETF na ETH dál odtékají.",
+   "sources": [
+    "https://cryptobriefing.com/ethereum-regains-1500-after-13-percent-jump/",
+    "https://cryptobriefing.com/bitcoin-spot-etfs-571m-inflows-altcoin-outflows/"
+   ]
+  },
+  "BNB": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Sleduje BTC s nízkou betou a pod SMA50, žádná nová zpráva, objem silně klesá.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/bnb-chain-news-sector-erases-december-dump-as-macro-tailwinds-fuel-meme-activity"
+   ]
+  },
+  "XRP": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Mírně silnější než BTC za 30 dní, ale pod SMA50, ETF na XRP mají odtoky a L/S 2,19 ukazuje přeplněné longy.",
+   "sources": [
+    "https://cryptobriefing.com/bitcoin-spot-etfs-571m-inflows-altcoin-outflows/"
+   ]
+  },
+  "SOL": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.46, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odraz +11 % za 3 dny, ale nejvyšší poměr L/S (2,54) ve vesmíru a odtoky z ETF na SOL zvyšují riziko výprodeje longů.",
+   "sources": [
+    "https://cryptobriefing.com/bitcoin-spot-etfs-571m-inflows-altcoin-outflows/"
+   ]
+  },
+  "HYPE": {
+   "trend": 1, "mr": 0, "news": 0, "conviction": 4,
+   "p_outperform_btc_7d": 0.56, "p_up_7d": 0.52, "expected_move_7d_pct": 1.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejsilnější relativní trend (rel30 +24 %) s nízkou korelací k BTC, podpořený třetím týdnem přítoků do ETF a zpětnými odkupy, i když zprávy už jsou známé.",
+   "sources": [
+    "https://www.fxstreet.com/cryptocurrencies/news/hyperliquid-price-forecast-hype-extends-recovery-as-etf-inflows-continue-202612161015",
+    "https://crypto.news/hyperliquid-price-jumps-5-as-whale-buying-and-etf-inflows-return/",
+    "https://www.thecoinrepublic.com/2026/12/17/hyperliquid-price-in-focus-as-hype-etfs-attract-fresh-millions/"
+   ]
+  },
+  "ZEC": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.45, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Upgrade NU8 (post-kvantová ochrana) proběhl 17. 12. a je v ceně, ZEC je 10 % pod SMA20 a s extrémní volatilitou bez vazby na BTC.",
+   "sources": [
+    "https://forklog.com/en/zcash-activates-quantum-resistant-protection-for-transparent-addresses-on-mainnet/",
+    "https://cryptobriefing.com/zcash-holders-back-quantum-security-proposals/"
+   ]
+  },
+  "DOGE": {
+   "trend": 0, "mr": -1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.45, "expected_move_7d_pct": -1.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta (0,91) a skok +14 % za 3 dny bez nové zprávy, v risk-off prostředí hrozí vrácení odrazu.",
+   "sources": []
+  }
+ },
+ "top10": [
+  {"coin": "HYPE", "reason": "Nejsilnější relativní trend, přítoky do ETF a nízká korelace k BTC."},
+  {"coin": "ETH", "reason": "Relativní síla nad SMA20, ale po prudkém skoku hrozí konsolidace."},
+  {"coin": "BTC", "reason": "Referenční aktivum, úlevová rally v medvědím trendu."},
+  {"coin": "BNB", "reason": "Nízká beta tlumí pokles, žádný katalyzátor."},
+  {"coin": "XRP", "reason": "Neutrální, odtoky z ETF a přeplněné longy."},
+  {"coin": "ZEC", "reason": "Upgrade v ceně, idiosynkratická volatilita."},
+  {"coin": "SOL", "reason": "Přeplněné longy (L/S 2,54) a odtoky z ETF."},
+  {"coin": "DOGE", "reason": "Vysoká beta po rychlém odrazu bez zpráv."}
+ ],
+ "claude_volne": {
+  "comment": "Zhruba 32 % investováno a zbytek v hotovosti, protože jde jen o úlevovou rally v medvědím trhu před svátky s nízkou likviditou.",
+  "positions": [
+   {"coin": "HYPE", "weight_pct": 15, "reason": "Držet nejsilnější relativní trend s přítoky do ETF a nízkou korelací k BTC.", "invalidation": "Uzavření pod 60 USD nebo obrat přítoků ETF do odtoků."},
+   {"coin": "BTC", "weight_pct": 9, "reason": "Základní expozice na úlevovou rally po extrémním strachu.", "invalidation": "Návrat pod 43k, který by znamenal selhání odrazu."},
+   {"coin": "ETH", "weight_pct": 8, "reason": "Relativní síla vůči BTC a cena nad SMA20, pozice je v zisku.", "invalidation": "Pád zpět pod 1 450 USD a ztráta relativní síly vůči BTC."}
+  ]
+ }
+}

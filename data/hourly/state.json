@@ -1,35 +1,51 @@
 {
- "last_label": "2026-12-19T05",
+ "last_label": "2026-12-20T05",
  "meta": {
   "funding_kontra": {
-   "BTC": {
-    "entry_t": 1797494400000,
-    "ref_open": 45112.64
+   "BNB": {
+    "entry_t": 1797724800000,
+    "ref_open": 454.4
+   },
+   "ETH": {
+    "entry_t": 1797696000000,
+    "ref_open": 1559.63
    },
    "HYPE": {
     "entry_t": 1797321600000,
     "ref_open": 60.08
-   }
-  },
-  "h_breakout": {
-   "BNB": {
-    "entry_t": 1797645600000,
-    "ref_open": 447.6
-   }
-  },
-  "h_kniha": {},
-  "h_momentum": {
-   "DOGE": {
-    "entry_t": 1797645600000,
-    "ref_open": 0.04876
    },
    "SOL": {
-    "entry_t": 1797649200000,
-    "ref_open": 59.53
+    "entry_t": 1797724800000,
+    "ref_open": 60.19
+   }
+  },
+  "h_breakout": {},
+  "h_kniha": {
+   "BTC": {
+    "entry_t": 1797742800000,
+    "ref_open": 46503.28
+   }
+  },
+  "h_momentum": {
+   "DOGE": {
+    "entry_t": 1797728400000,
+    "ref_open": 0.05015
+   },
+   "ETH": {
+    "entry_t": 1797721200000,
+    "ref_open": 1561.57
+   },
+   "HYPE": {
+    "entry_t": 1797732000000,
+    "ref_open": 67.07
    }
   },
   "h_reverze": {},
   "llm_nacasovani": {
+   "ETH": {
+    "entry_t": 1797721200000,
+    "ref_open": 1561.57
+   },
    "HYPE": {
     "entry_t": 1797548400000,
     "ref_open": 64.02
@@ -41,19 +57,28 @@
   "funding_kontra": {
    "base": {
     "blocked": {},
-    "cash": 1741.27207883,
-    "fees": 1152.63004237,
+    "cash": 567.50292361,
+    "fees": 1154.98409467,
     "last_rebalance": null,
-    "n_trades": 1033,
+    "n_trades": 1037,
     "positions": {
-     "BTC": {
-      "avg_px": 45080.458965,
-      "entry_date": "2026-12-17",
-      "entry_ms": 1797494523324,
-      "high": 45057.925,
-      "qty": 0.0126153049,
-      "ref_px": 45057.925,
-      "stop_checked_ms": 1797494523324
+     "BNB": {
+      "avg_px": 454.1325,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 452.95,
+      "qty": 1.2934858431,
+      "ref_px": 452.95,
+      "stop_checked_ms": 1797724923820
+     },
+     "ETH": {
+      "avg_px": 1563.471345,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797696125087,
+      "high": 1562.685,
+      "qty": 0.3760259383,
+      "ref_px": 1562.685,
+      "stop_checked_ms": 1797696125087
      },
      "HYPE": {
       "avg_px": 59.738975,
@@ -63,27 +88,45 @@
       "qty": 9.1474385516,
       "ref_px": 59.585,
       "stop_checked_ms": 1797321723208
+     },
+     "SOL": {
+      "avg_px": 60.15009,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 60.085,
+      "qty": 9.7658035035,
+      "ref_px": 60.085,
+      "stop_checked_ms": 1797724923820
      }
     },
-    "slippage": 2587.75507979,
+    "slippage": 2590.51183935,
     "started": "2026-09-30T22",
-    "turnover": 1152630.0422325
+    "turnover": 1154984.09452734
    },
    "gross": {
     "blocked": {},
-    "cash": 3377.63894225,
+    "cash": 1112.69572988,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 1030,
+    "n_trades": 1034,
     "positions": {
-     "BTC": {
-      "avg_px": 45057.925,
-      "entry_date": "2026-12-17",
-      "entry_ms": 1797494523324,
-      "high": 45057.925,
-      "qty": 0.0240976647,
-      "ref_px": 45057.925,
-      "stop_checked_ms": 1797494523324
+     "BNB": {
+      "avg_px": 452.95,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 452.95,
+      "qty": 2.4980128216,
+      "ref_px": 452.95,
+      "stop_checked_ms": 1797724923820
+     },
+     "ETH": {
+      "avg_px": 1562.685,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797696125087,
+      "high": 1562.685,
+      "qty": 0.7244525264,
+      "ref_px": 1562.685,
+      "stop_checked_ms": 1797696125087
      },
      "HYPE": {
       "avg_px": 59.585,
@@ -93,27 +136,45 @@
       "qty": 17.3810271579,
       "ref_px": 59.585,
       "stop_checked_ms": 1797321723208
+     },
+     "SOL": {
+      "avg_px": 60.085,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 60.085,
+      "qty": 18.8312375394,
+      "ref_px": 60.085,
+      "stop_checked_ms": 1797724923820
      }
     },
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 1522931.07525751
+    "turnover": 1527456.21386778
    },
    "stress": {
     "blocked": {},
-    "cash": 602.20644286,
-    "fees": 3155.318644,
+    "cash": 191.29699679,
+    "fees": 3158.63096272,
     "last_rebalance": null,
-    "n_trades": 1039,
+    "n_trades": 1043,
     "positions": {
-     "BTC": {
-      "avg_px": 45102.98793,
-      "entry_date": "2026-12-17",
-      "entry_ms": 1797494523324,
-      "high": 45057.925,
-      "qty": 0.0044875728,
-      "ref_px": 45057.925,
-      "stop_checked_ms": 1797494523324
+     "BNB": {
+      "avg_px": 455.265,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 452.95,
+      "qty": 0.4521360399,
+      "ref_px": 452.95,
+      "stop_checked_ms": 1797724923820
+     },
+     "ETH": {
+      "avg_px": 1564.25269,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797696125087,
+      "high": 1562.685,
+      "qty": 0.1317913504,
+      "ref_px": 1562.685,
+      "stop_checked_ms": 1797696125087
      },
      "HYPE": {
       "avg_px": 59.88795,
@@ -123,176 +184,200 @@
       "qty": 3.2891623564,
       "ref_px": 59.585,
       "stop_checked_ms": 1797321723208
+     },
+     "SOL": {
+      "avg_px": 60.21018,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797724923820,
+      "high": 60.085,
+      "qty": 3.4187194622,
+      "ref_px": 60.085,
+      "stop_checked_ms": 1797724923820
      }
     },
-    "slippage": 3507.23265188,
+    "slippage": 3509.12438425,
     "started": "2026-09-30T22",
-    "turnover": 788829.66102683
+    "turnover": 789657.74070489
    }
   },
   "h_breakout": {
    "base": {
     "blocked": {},
-    "cash": 5966.18181091,
-    "fees": 311.92804707,
+    "cash": 7451.80070432,
+    "fees": 313.41515307,
     "last_rebalance": null,
-    "n_trades": 179,
-    "positions": {
-     "BNB": {
-      "avg_px": 452.9295,
-      "entry_date": "2026-12-19",
-      "entry_ms": 1797645726705,
-      "high": 454.4,
-      "qty": 3.2939308045,
-      "ref_px": 451.75,
-      "stop": 440.768,
-      "stop_checked_ms": 1797652800001
-     }
-    },
-    "slippage": 982.05666667,
+    "n_trades": 180,
+    "positions": {},
+    "slippage": 985.94844592,
     "started": "2026-09-30T22",
-    "turnover": 311928.04704777
+    "turnover": 313415.15304718
    },
    "gross": {
     "blocked": {},
-    "cash": 6919.31123228,
+    "cash": 8652.58529387,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 179,
-    "positions": {
-     "BNB": {
-      "avg_px": 451.75,
-      "entry_date": "2026-12-19",
-      "entry_ms": 1797645726705,
-      "high": 454.4,
-      "qty": 3.8291705768,
-      "ref_px": 451.75,
-      "stop": 440.768,
-      "stop_checked_ms": 1797652800001
-     }
-    },
+    "n_trades": 180,
+    "positions": {},
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 334960.67637754
+    "turnover": 336693.95043913
    },
    "stress": {
     "blocked": {},
-    "cash": 4796.78517911,
-    "fees": 1127.77885075,
+    "cash": 5982.57978435,
+    "fees": 1132.54107808,
     "last_rebalance": null,
-    "n_trades": 179,
-    "positions": {
-     "BNB": {
-      "avg_px": 454.059,
-      "entry_date": "2026-12-19",
-      "entry_ms": 1797645726705,
-      "high": 454.4,
-      "qty": 2.6437020111,
-      "ref_px": 451.75,
-      "stop": 440.768,
-      "stop_checked_ms": 1797652800001
-     }
-    },
-    "slippage": 1760.01815208,
+    "n_trades": 180,
+    "positions": {},
+    "slippage": 1766.13303483,
     "started": "2026-09-30T22",
-    "turnover": 281944.71268126
+    "turnover": 283135.26951383
    }
   },
   "h_kniha": {
    "base": {
     "blocked": {},
-    "cash": 4192.34097511,
-    "fees": 1589.49378565,
+    "cash": 3353.24005567,
+    "fees": 1592.0111778,
     "last_rebalance": null,
-    "n_trades": 1178,
-    "positions": {},
-    "slippage": 3635.56577702,
+    "n_trades": 1181,
+    "positions": {
+     "BTC": {
+      "avg_px": 46391.62422,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797742923513,
+      "high": 46368.435,
+      "qty": 0.0180748068,
+      "ref_px": 46368.435,
+      "stop_checked_ms": 1797742923513
+     }
+    },
+    "slippage": 3636.82453227,
     "started": "2026-09-30T22",
-    "turnover": 1589493.78544602
+    "turnover": 1592011.17759643
    },
    "gross": {
     "blocked": {},
-    "cash": 9181.81761579,
+    "cash": 7350.31992181,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 1178,
-    "positions": {},
+    "n_trades": 1181,
+    "positions": {
+     "BTC": {
+      "avg_px": 46368.435,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797742923513,
+      "high": 46368.435,
+      "qty": 0.0396299763,
+      "ref_px": 46368.435,
+      "stop_checked_ms": 1797742923513
+     }
+    },
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 2254614.67670944
+    "turnover": 2260131.06602268
    },
    "stress": {
     "blocked": {},
-    "cash": 1219.05573279,
-    "fees": 4023.06437076,
+    "cash": 972.96422379,
+    "fees": 4025.99007303,
     "last_rebalance": null,
-    "n_trades": 1178,
-    "positions": {},
-    "slippage": 4399.42902112,
+    "n_trades": 1181,
+    "positions": {
+     "BTC": {
+      "avg_px": 46414.80844,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797742923513,
+      "high": 46368.435,
+      "qty": 0.0052458375,
+      "ref_px": 46368.435,
+      "stop_checked_ms": 1797742923513
+     }
+    },
+    "slippage": 4400.16028211,
     "started": "2026-09-30T22",
-    "turnover": 1005766.09270155
+    "turnover": 1006497.51826891
    }
   },
   "h_momentum": {
    "base": {
     "blocked": {},
-    "cash": 123.32091113,
-    "fees": 2026.76350156,
+    "cash": 0.0,
+    "fees": 2029.75850908,
     "last_rebalance": null,
-    "n_trades": 2282,
+    "n_trades": 2307,
     "positions": {
      "DOGE": {
-      "avg_px": 0.049934525,
-      "entry_date": "2026-12-19",
-      "entry_ms": 1797645726705,
-      "high": 0.049805,
-      "qty": 2446.4541123335,
-      "ref_px": 0.049805,
-      "stop_checked_ms": 1797645726705
+      "avg_px": 0.050175125,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797728525525,
+      "high": 0.050045,
+      "qty": 2365.2356057877,
+      "ref_px": 0.050045,
+      "stop_checked_ms": 1797728525525
      },
-     "SOL": {
-      "avg_px": 59.3593,
+     "ETH": {
+      "avg_px": 1564.59303,
       "entry_date": "2026-12-19",
-      "entry_ms": 1797649331562,
-      "high": 59.295,
-      "qty": 1.9931569817,
-      "ref_px": 59.295,
-      "stop_checked_ms": 1797649331562
+      "entry_ms": 1797721324278,
+      "high": 1563.025,
+      "qty": 0.0761376419,
+      "ref_px": 1563.025,
+      "stop_checked_ms": 1797721324278
+     },
+     "HYPE": {
+      "avg_px": 66.836675,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797732123720,
+      "high": 66.665,
+      "qty": 1.7459929015,
+      "ref_px": 66.665,
+      "stop_checked_ms": 1797732123720
      }
     },
-    "slippage": 4890.44488242,
+    "slippage": 4896.60864069,
     "started": "2026-09-30T22",
-    "turnover": 2026763.50181259
+    "turnover": 2029758.50931908
    },
    "gross": {
     "blocked": {},
-    "cash": 1597.82993849,
+    "cash": 0.0,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 2282,
+    "n_trades": 2307,
     "positions": {
      "DOGE": {
-      "avg_px": 0.049805,
-      "entry_date": "2026-12-19",
-      "entry_ms": 1797645726705,
-      "high": 0.049805,
-      "qty": 31827.7618327636,
-      "ref_px": 0.049805,
-      "stop_checked_ms": 1797645726705
+      "avg_px": 0.050045,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797728525525,
+      "high": 0.050045,
+      "qty": 31581.9624383138,
+      "ref_px": 0.050045,
+      "stop_checked_ms": 1797728525525
      },
-     "SOL": {
-      "avg_px": 59.295,
+     "ETH": {
+      "avg_px": 1563.025,
       "entry_date": "2026-12-19",
-      "entry_ms": 1797649331562,
-      "high": 59.295,
-      "qty": 26.2123129176,
-      "ref_px": 59.295,
-      "stop_checked_ms": 1797649331562
+      "entry_ms": 1797721324278,
+      "high": 1563.025,
+      "qty": 1.0131091745,
+      "ref_px": 1563.025,
+      "stop_checked_ms": 1797721324278
+     },
+     "HYPE": {
+      "avg_px": 66.665,
+      "entry_date": "2026-12-20",
+      "entry_ms": 1797732123720,
+      "high": 66.665,
+      "qty": 23.5141954699,
+      "ref_px": 66.665,
+      "stop_checked_ms": 1797732123720
      }
     },
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 4961848.30791051
+    "turnover": 5001377.9319234
    },
    "stress": {
     "blocked": {},
@@ -354,11 +439,20 @@
   "llm_nacasovani": {
    "base": {
     "blocked": {},
-    "cash": 4802.52054872,
-    "fees": 163.4899108,
+    "cash": 3185.09185989,
+    "fees": 165.10572368,
     "last_rebalance": null,
-    "n_trades": 135,
+    "n_trades": 136,
     "positions": {
+     "ETH": {
+      "avg_px": 1564.59303,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797721324278,
+      "high": 1563.025,
+      "qty": 1.0327368491,
+      "ref_px": 1563.025,
+      "stop_checked_ms": 1797721324278
+     },
      "HYPE": {
       "avg_px": 64.0798,
       "entry_date": "2026-12-17",
@@ -369,17 +463,26 @@
       "stop_checked_ms": 1797548522941
      }
     },
-    "slippage": 368.46215867,
+    "slippage": 370.08152103,
     "started": "2026-09-30T22",
-    "turnover": 163489.91080636
+    "turnover": 165105.72368232
    },
    "gross": {
     "blocked": {},
-    "cash": 5105.17526141,
+    "cash": 3386.54341639,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 134,
+    "n_trades": 135,
     "positions": {
+     "ETH": {
+      "avg_px": 1563.025,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797721324278,
+      "high": 1563.025,
+      "qty": 1.0995549304,
+      "ref_px": 1563.025,
+      "stop_checked_ms": 1797721324278
+     },
      "HYPE": {
       "avg_px": 63.915,
       "entry_date": "2026-12-17",
@@ -392,15 +495,24 @@
     },
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 168248.12487566
+    "turnover": 169966.75672068
    },
    "stress": {
     "blocked": {},
-    "cash": 4351.0819843,
-    "fees": 625.1022691,
+    "cash": 2881.86259367,
+    "fees": 630.95573281,
     "last_rebalance": null,
-    "n_trades": 135,
+    "n_trades": 136,
     "positions": {
+     "ETH": {
+      "avg_px": 1566.15606,
+      "entry_date": "2026-12-19",
+      "entry_ms": 1797721324278,
+      "high": 1563.025,
+      "qty": 0.934367886,
+      "ref_px": 1563.025,
+      "stop_checked_ms": 1797721324278
+     },
      "HYPE": {
       "avg_px": 64.2396,
       "entry_date": "2026-12-17",
@@ -411,44 +523,44 @@
       "stop_checked_ms": 1797548522941
      }
     },
-    "slippage": 683.37102473,
+    "slippage": 686.29658664,
     "started": "2026-09-30T22",
-    "turnover": 156275.56727911
+    "turnover": 157738.93320603
    }
   },
   "seance_usa": {
    "base": {
     "blocked": {},
-    "cash": 5302.78877055,
-    "fees": 1147.94363328,
+    "cash": 5242.43544948,
+    "fees": 1158.48880768,
     "last_rebalance": null,
-    "n_trades": 790,
+    "n_trades": 800,
     "positions": {},
-    "slippage": 1429.84700461,
+    "slippage": 1445.13476518,
     "started": "2026-09-30T22",
-    "turnover": 1147943.63325532
+    "turnover": 1158488.80766722
    },
    "gross": {
     "blocked": {},
-    "cash": 7565.40399067,
+    "cash": 7516.01131594,
     "fees": 0.0,
     "last_rebalance": null,
-    "n_trades": 790,
+    "n_trades": 800,
     "positions": {},
     "slippage": 0.0,
     "started": "2026-09-30T22",
-    "turnover": 1347410.00975041
+    "turnover": 1362491.42505698
    },
    "stress": {
     "blocked": {},
-    "cash": 2722.39768238,
-    "fees": 3489.05778251,
+    "cash": 2667.91006163,
+    "fees": 3510.61848667,
     "last_rebalance": null,
-    "n_trades": 790,
+    "n_trades": 800,
     "positions": {},
-    "slippage": 2142.02701571,
+    "slippage": 2157.33112592,
     "started": "2026-09-30T22",
-    "turnover": 872264.44564359
+    "turnover": 877654.62167996
    }
   }
  },
