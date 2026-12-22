@@ -1,0 +1,122 @@
+{
+ "command": [
+  "claude",
+  "-p",
+  "<prompt.md>",
+  "--model",
+  "claude-opus-5-5",
+  "--tools",
+  "WebSearch,WebFetch,Read,Write",
+  "--allowedTools",
+  "WebSearch WebFetch Read Write",
+  "--permission-mode",
+  "dontAsk",
+  "--restricted",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "exit_code": 0,
+ "finished_at": "2026-12-22T05:01:56.911Z",
+ "model_init": "claude-opus-5-5",
+ "model_ok": true,
+ "models_used": [
+  "claude-haiku-4-5-20251001",
+  "claude-opus-5-5"
+ ],
+ "repair": null,
+ "result": {
+  "duration_ms": 93213,
+  "is_error": false,
+  "modelUsage": {
+   "claude-haiku-4-5-20251001": {
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "canonicalModel": "claude-haiku-4-5",
+    "contextWindow": 200000,
+    "costBasis": "list",
+    "costUSD": 0.334374,
+    "inputTokens": 162399,
+    "maxOutputTokens": 32000,
+    "outputTokens": 6395,
+    "provider": "firstParty",
+    "thinkingTokens": 0,
+    "webSearchRequests": 14
+   },
+   "claude-opus-5-5": {
+    "cacheCreationInputTokens": 37960,
+    "cacheReadInputTokens": 163368,
+    "canonicalModel": "claude-opus-5-5",
+    "contextWindow": 1000000,
+    "costBasis": "list",
+    "costUSD": 0.4707576,
+    "inputTokens": 16,
+    "maxOutputTokens": 128000,
+    "outputTokens": 6717,
+    "provider": "firstParty",
+    "thinkingTokens": 685,
+    "webSearchRequests": 0
+   }
+  },
+  "num_turns": 21,
+  "session_id": "d5345dff-2ae5-497e-9bd8-852cb737718f",
+  "stop_reason": "end_turn",
+  "subtype": "success",
+  "terminal_reason": "completed",
+  "total_cost_usd": 0.8051316,
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37960,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 37960,
+   "cache_read_input_tokens": 163368,
+   "fallback_credit": null,
+   "inference_geo": "global",
+   "input_tokens": 16,
+   "iterations": [
+    {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 301,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 301,
+     "cache_read_input_tokens": 40118,
+     "input_tokens": 2,
+     "output_tokens": 161,
+     "type": "message"
+    }
+   ],
+   "output_tokens": 6717,
+   "output_tokens_details": {
+    "thinking_tokens": 685
+   },
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "session_id": "d5345dff-2ae5-497e-9bd8-852cb737718f",
+ "started_at": "2026-12-22T05:00:19.925Z",
+ "stderr_tail": "",
+ "timed_out": false,
+ "tool_calls": {
+  "Read": 5,
+  "WebSearch": 14,
+  "Write": 1
+ },
+ "tools": [
+  "Read",
+  "WebFetch",
+  "WebSearch",
+  "Write"
+ ],
+ "wall_s": 97.0,
+ "web_fetch_requests": 0,
+ "web_search_requests": 14
+}
