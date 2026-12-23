@@ -1,0 +1,231 @@
+# Výzkum 25 – MTF counter-trend: long proti poklesu na 1h, když vyšší timeframy ukazují nahoru (pre-registrace)
+
+Verze 1.0 · 2026-12-23 · Stav: **schváleno vlastníkem 2026-12-23, nic nespočítáno**. Po commitu verze 1.0 platí: každá změna = řádek
+v §14 s důvodem a každá nová konfigurace = nový pokus v registru, zapsaný **před** výpočtem.
+Navazuje na výzkumy 14 (MTF pullback BTC/ETH 1h, zamítnuto), 15, 16 (pullback rodina, zamítnuto) a 19 H2
+(RSI(2) na ETF denně, prošlo in-sample).
+
+## 1. Otázka
+
+Když dva vyšší timeframy (**M**, **H**) ukazují nahoru a nejnižší (**L** = 1 h) jde dolů, vstoupit long
+u supportu nebo po obratu na L a vybrat zisk podle jednoho z několika schémat výstupu (včetně částečného výběru).
+
+**Má některá varianta po nákladech vyšší Sharpe než prostý long po celou dobu trendu vyšších timeframů (B_HTF),
+průměrný obchod nad 95. percentilem náhodných vstupů ve stejném režimu se stejnou geometrií výstupu (B_RND)
+a nad stejným vstupem bez filtru vyššího trendu (B_NOHTF)?**
+
+Kontroly jsou závazné (rozhodnutí vlastníka 2026-12-23): výzkum 14 ukázal, že u téže myšlenky na BTC/ETH byl
+celý edge ve vyšším trendu (B_HTF Sharpe 0,74 vs strategie 0,18) a 1h načasování nepřidalo nic.
+
+## 2. Poctivá omezení předem
+
+- **Apriorní očekávání:** u krypta negativní (výzkum 14 je skoro tatáž hypotéza, výzkumy 15/16 zamítnuty).
+  U ETF otevřené: denní verze (výzkum 19 H2, RSI(2) nad SMA200) prošla in-sample, 1h verze na ETF nebyla
+  testována nikdy. U jednotlivých akcií spíš negativní (mean reversion na akciích zamítly výzkumy 5 a 21).
+- **Vývoj je explorace bez omezení** (rozhodnutí vlastníka): stovky variant, přidávání nových variant během
+  vývoje je dovoleno. Každá jde do registru, takže N roste a DSR to započítá. Rozhoduje jen holdout.
+- **Holdout není neviděný.** Krypto 2024–2026 použily výzkumy 14–17, 23 a Lab (výzkum 14 dokonce velmi
+  podobné pravidlo). ETF a akcie 2023–2026 použily na denních datech výzkumy 1–22. Na 1h datech ETF a akcií
+  nebylo počítáno nic. Holdout je „první aplikace těchto přesných pravidel“, ne čistý test. Kladný verdikt =
+  kandidát na paper forward test (samostatná pre-registrace), ne důkaz.
+- **Survivorship.** Krypto i akcie jsou vybrané podle dnešní známosti (SOL, NVDA, TSLA, META…). Absolutní
+  výnosy jsou proto nadsazené. Kontroly B_HTF/B_RND/B_NOHTF běží na týchž aktivech, takže relativní srovnání
+  je zkreslené méně; i tak to omezuje závěr.
+- **Částečný výběr zisku edge nevytváří**, jen mění rozdělení výsledků. Vliv schématu výstupu se proto měří
+  i na náhodných vstupech (§9), aby se oddělil od vstupu.
+- **Zprávy:** deterministický kalendář makro událostí (FOMC, CPI, NFP) a earnings se backtestuje (§7).
+  LLM sentiment ze zpráv (newslog) jde ověřit jen forward a do tohoto výzkumu nepatří; přijde až do paper
+  testu, pokud se na něj dojde (rozhodnutí vlastníka: paper až po kladném holdoutu).
+- **Jen long** (rozhodnutí vlastníka).
+
+## 3. Univerzum a timeframy
+
+Tři **knihy**, každá se vyhodnocuje samostatně (vlastní výběr, vlastní kritéria):
+
+| Kniha | Aktiva | L / M / H | Data |
+|---|---|---|---|
+| **CRYPTO** | BTC, ETH, SOL, XRP, BNB (USDⓈ-M perpy) | 1h / 4h / 1d (UTC) | `binance_2026-10-03`, `perp_15m` převzorkováno na 1h, funding z `funding/` |
+| **ETF** | SPY, QQQ, IWM, SMH, GLD, TLT, XLE | 1h / 1d / 1w | Alpaca Basic, SIP, `adjustment=all`, 30min bary → 1h RTH |
+| **STOCKS** | NVDA, TSLA, AAPL, MSFT, META | 1h / 1d / 1w | jako ETF; earnings data z panelu `extra_earn8k` (Sharadar 8-K 2.02) |
+
+- **1h RTH bary (ETF, akcie):** jen 9:30–16:00 ET, kotva 9:30: šest hodinových svíček 9:30–15:30 a poslední
+  půlhodinová 15:30–16:00 (7 svíček denně). Mimo seanci se neobchoduje; výnos přes noc je v open první svíčky.
+  Denní svíčka = agregace RTH svíček dne, týdenní = agregace týdne (končí posledním obchodním dnem týdne).
+- **Krypto:** 4h a 1d svíčky zarovnané na UTC (00, 04, …), převzorkované z 1h.
+- **Point-in-time:** v 1h svíčce *t* se používají jen **uzavřené** svíčky M a H (poslední M/H svíčka, která
+  skončila nejpozději s koncem *t*). Rozestavěná M/H svíčka se nepoužívá.
+- Chybějící 1h svíčka: close se přenese, v ní se nevstupuje.
+
+## 4. Etapy
+
+| Kniha | Vývoj | Holdout | Podúseky holdoutu |
+|---|---|---|---|
+| CRYPTO | 2020-01-01 → 2023-12-31 | 2024-01-01 → 2026-09-30 | 2024-01..2025-04 / 2025-05..2026-09 |
+| ETF, STOCKS | 2016-01-04 → 2022-12-31 | 2023-01-03 → 2026-09-25 | 2023-01..2024-10 / 2024-11..2026-09 |
+
+Rozběh indikátorů se bere z dat před začátkem etapy (signál jen při plně definovaných indikátorech). Aktivum
+vstupuje do knihy, když má definované všechny indikátory (SOL od ~2020-11, ETF a akcie efektivně od ~2017-01
+kvůli týdenní SMA50). Holdout chrání trezor `runs/vault_r25/` (hranice pro každou knihu, zámek metodiky,
+jedno otevření). Konec 2026-09 je kvůli earnings datům (Sharadar končí 2026-09-25) a snapshotu Binance.
+
+## 5. Pravidla (vše z dat uzavřených do konce 1h svíčky *t*; rozhodnutí po close *t*)
+
+**Společné konstanty (pevné, mimo mřížku).** `ATR` = průměr true range 14 posledních 1h svíček. `buf = 0,25·ATR`.
+Minimální riziko `0,5·ATR` (bližší stop se posune na `vstup − 0,5·ATR`). Okno připravenosti `K = 6` svíček.
+Max. doba držení `T_max`: CRYPTO 120 svíček (5 dní), ETF/STOCKS 35 svíček (5 obchodních dní).
+
+**Režim vyššího trendu H (musí platit na M i na H současně):**
+
+| Kód | Pravidlo |
+|---|---|
+| `H1 SMA` | close > SMA(50) |
+| `H2 EMA` | EMA(20) > EMA(50) |
+| `H3 MOM` | close / close[−20] − 1 > 0 |
+
+**Protipohyb na L (1h), C:**
+
+| Kód | Pravidlo |
+|---|---|
+| `C1 TREND` | EMA(20) < EMA(50) na 1h |
+| `C2 SHOCK` | `z = ln(c_t / c_{t−6}) / (σ·√6) ≤ −1,5`, σ = sm. odchylka 1h log výnosů za posledních 240 (CRYPTO) / 140 (ETF, STOCKS ≈ 20 dní) svíček |
+| `C3 RSI` | RSI(14) na 1h < 30 |
+
+**Připravenost (armed)** v *t*: H platí v *t* a C platilo v některé z posledních K svíček (včetně *t*).
+
+**Spoušť S a stop (support):**
+
+| Kód | Spoušť v *t* (při armed) | Stop |
+|---|---|---|
+| `S1 NOW` | první svíčka, kdy C začne platit (C[t] a ne C[t−1]) | `close_t − 2·ATR` |
+| `S2 PIVOT` | support = poslední potvrzené 1h swing low (fraktál 3 svíčky z každé strany, potvrzení 3 svíčky po něm) pod close; `low_t ≤ support + 0,1·ATR` a `close_t > support` | `min(low_t, support) − buf` |
+| `S3 PDL` | support = low předchozího dne (CRYPTO UTC den, ETF/STOCKS RTH den); stejný dotyk a návrat jako S2 | `min(low_t, support) − buf` |
+| `S4 REV` | `close_t > high_{t−1}` (první obrat na 1h) | `min(low_{t−5..t}) − buf` |
+
+**Výstup E** (`risk = vstup − stop`, cíl `= vstup + R·risk`, R ∈ {1,5; 2; 3}):
+
+| Kód | Pravidlo | Variant |
+|---|---|---|
+| `E0 FULL` | celá pozice na cíli nebo stopu | 3 (R) |
+| `E1 THIRD` | 1/3 ven na `vstup + (R/3)·risk` (první třetina cesty k cíli), zbytek na cíli / původním stopu | 3 (R) |
+| `E2 THIRD_BE` | jako E1, po prvním výběru se stop zbytku posune na vstupní cenu | 3 (R) |
+| `E3 HALF_TRAIL` | 1/2 ven na +1R, zbytek bez cíle s trailing stopem `max close od vstupu − 2·ATR_vstup` (nikdy pod původním stopem) | 1 |
+| `E4 LADDER` | 1/3 na +1R, 1/3 na +2R, 1/3 na +3R, původní stop pro zbytek | 1 |
+| `E5 TIME` | bez cíle, jen původní stop a výstup za close po T_max (kontrola schémat) | 1 |
+
+Všechna schémata navíc končí nejpozději za close svíčky T_max po vstupu.
+
+**Mřížka:** 3 H × 3 C × 4 S × 12 E = **432 konfigurací na knihu** (1 296 celkem). Další varianty přidané během
+vývoje se zapisují do registru dané knihy.
+
+## 6. Obchod
+
+- Plnění za **open svíčky *t*+1** (u ETF/akcií po poslední svíčce dne = open dalšího dne, včetně gapu).
+- Stop a cíle se hlídají od svíčky vstupu. Ve stejné svíčce má **stop přednost** před cílem i částečným výběrem.
+  Gap přes stop se plní za open. Cíl/částečný výběr = limit: plní se za svou cenu, nebo za open, pokud je open za
+  ním. Trailing stop a posun na breakeven platí od další svíčky.
+- Signál se zahodí, pokud stop leží nad plněním. Na aktivum a variantu nejvýš jedna pozice; signály během pozice
+  se ignorují.
+- **STOCKS:** povinně se nevstupuje v posledních 5 obchodních dnech před earnings (8-K 2.02) ani v den po nich,
+  takže žádný obchod nedrží přes výsledky. Platí ve všech variantách i kontrolách knihy STOCKS.
+- **Velikost:** každé aktivum je rukáv s 1/N kapitálu knihy; pozice = 100 % rukávu (bez páky), částečné výstupy
+  zmenšují expozici. Volná hotovost nenese nic. Denní výnos knihy = průměr denních výnosů rukávů. Sharpe =
+  denní výnosy × √365 (CRYPTO) / √252 (ETF, STOCKS).
+- **Náklady na stranu, z nominálu každého plnění (včetně částečných):** CRYPTO 7,5 bps (taker 5 + skluz 2,5)
+  + skutečný funding přes vypořádání během držení; ETF 2 bps; STOCKS 3 bps. Zátěž ×2.
+
+## 7. Druhá vrstva: kalendář událostí a ML (jen na vybraných variantách)
+
+Po výpočtu mřížky na vývoji se pro každou knihu vezme **5 nejlepších konfigurací** podle vývojového Sharpe
+(mezi těmi, které mají ≥ 100 obchodů) a ke každé se přidají dvě varianty (10 pokusů na knihu, zapsané před
+výpočtem):
+
+- **`EVT` – kalendář událostí.** Nevstupuje se v den zveřejnění FOMC statementu, CPI a NFP ani v obchodní den
+  před ním (data podle ET). Otevřené pozice běží dál. Zdroj: historické kalendáře Fedu a BLS, uložené jako
+  `docs/research25/data/events.json` (commit před výpočtem, s odkazy na zdroj).
+- **`ML` – meta-labeling.** Pravidlo generuje obchody, LightGBM (pevné hyperparametry: 200 stromů, hloubka 3,
+  learning rate 0,05, min. 20 vzorků v listu) predikuje `P(čistý výsledek obchodu > 0)`. Obchod se vezme, když
+  `p >` podíl kladných obchodů v trénovacích datech. Featury (všechny k close *t*): vzdálenost close od SMA50
+  na M a H v ATR, sklon EMA50 na M a H, z-skóre 6 a 24 svíček na L, RSI(14) na L, ATR/close, vzdálenost
+  k supportu v ATR, risk v ATR, hodina dne, den v týdnu, dní do nejbližší události z `events.json`, výnos B_HTF
+  aktiva za posledních 20 dní. Vývoj: rozšiřující se okno s ročním přetrénováním, purge = T_max; první rok
+  vývoje slouží jen k tréninku (vývojové metriky ML varianty se počítají od druhého roku a srovnávají se
+  s pravidlem na stejném období). Pro holdout se model natrénuje na celém vývoji a zmrazí.
+
+## 8. Kontroly a benchmarky
+
+- **B_HTF(H):** long v každém aktivu, kdykoli platí režim H (vstup open *t*+1 po prvním splnění, výstup open
+  *t*+1 po prvním nesplnění), stejné rukávy, náklady a u STOCKS stejný earnings filtr. Jeden pro každé H.
+- **B_RND (500 běhů, seed 0..499):** pro každý obchod varianty náhodná vstupní svíčka **téhož aktiva ve
+  stejném kalendářním měsíci**, ve které platí H, se stejným rizikem v násobcích ATR a stejným schématem
+  výstupu. Náhodné obchody se navzájem neblokují (poučení z výzkumu 23). Statistika = průměrný čistý obchod
+  (% nominálu). `p = (1 + #{běhy ≥ varianta}) / 501`.
+- **B_NOHTF:** stejné C, S a E bez podmínky H. Statistika = průměrný čistý obchod.
+- **B_HOLD:** rovné váhy buy & hold aktiv knihy (popisně).
+
+## 9. Vývoj (explorace)
+
+1. Spočítat celou mřížku (§5) pro všechny tři knihy na vývojových datech, s kontrolami pro každou variantu.
+2. **Vliv výstupu odděleně:** pro každé schéma E průměrný čistý obchod na B_RND vstupech (bez vlivu spouště).
+   Ukazuje, jestli částečný výběr sám něco přidává.
+3. Druhá vrstva (§7).
+4. Vlastník smí během vývoje přidávat varianty (zápis do registru před výpočtem).
+5. **Výběr kandidátů pro holdout:** pro každou knihu nejvýš **2 kandidáti**: nejlepší čistě pravidlová
+   konfigurace a nejlepší varianta druhé vrstvy, pokud je lepší než její základ. Kandidát musí na vývoji splnit
+   **bránu**: Sharpe > 0, ≥ 100 obchodů, průměrný čistý obchod > 0, Sharpe > B_HTF(H), B_RND p ≤ 0,10,
+   průměrný obchod > B_NOHTF. Kniha bez kandidáta holdout neotevře.
+6. Seznam kandidátů a jejich přesná pravidla se zapíšou do `docs/research25/CANDIDATES.md`, commitnou a zamknou
+   (otisk metodiky v trezoru) **před** otevřením holdoutu.
+
+## 10. Kritéria holdoutu (pro každého kandidáta)
+
+1. Sharpe > 0 a 90% interval průměrného čistého obchodu (týdenní blokový bootstrap, 2000, seed 0) celý nad 0.
+2. Sharpe > Sharpe B_HTF(H) na holdoutu.
+3. B_RND p ≤ Holmova hranice (α = 0,05 přes všechny kandidáty všech knih, nejvýš 6).
+4. Průměrný čistý obchod > B_NOHTF.
+5. Sharpe > 0 při nákladech ×2.
+6. Sharpe > 0 v obou podúsecích holdoutu.
+7. Průměrný čistý obchod > 0 alespoň na 60 % aktiv knihy (CRYPTO a STOCKS ≥ 3 z 5, ETF ≥ 5 ze 7).
+
+**Verdikt:** splní všech 7 → **kandidát na paper forward test** (samostatná pre-registrace; tam přibudou i
+varianty se zprávami z newslogu). Jinak zamítnuto. DSR s N podle registru knihy (a kumulativně za krypto
+s výzkumy 14–17, 23) se reportuje, verdikt nemění.
+
+## 11. Robustnost (popisně, verdikt nemění)
+
+Všechny konfigurace na holdoutu po otevření (heatmapy H × C × S), plnění o svíčku později, hrubé výsledky,
+rozpad podle roku, aktiva, hodiny vstupu, typu výstupu (stop / cíl / částečně / čas) a podle režimu volatility
+(tercily ATR/close).
+
+## 12. Dashboard
+
+Statická stránka `/mtf/` na portálu (denking.dev, generuje `scripts/r25_report.py`, instalace skriptem
+`portal/install_mtf.sh` se sudo vlastníkem):
+
+- **Backtest – vývoj:** tabulka všech variant podle knihy (Sharpe, CAGR, max. propad, obchody, win rate,
+  průměrný obchod v % a v R, B_HTF, B_RND p, B_NOHTF, DSR), heatmapy H × C × S, srovnání schémat výstupu
+  (strategie vs náhodné vstupy), equity křivky nejlepších variant proti B_HTF a B_HOLD, seznam obchodů.
+- **Backtest – holdout:** po jediném otevření, kritéria §10.
+- **Paper:** záložka připravená jako prázdná, plní se až po kladném verdiktu a nové pre-registraci.
+
+## 13. Implementace
+
+- `src/qlab/research25/`: `alpaca` (stahování 30min barů, stránkování, limit 200 volání/min), `bars`
+  (RTH 1h, převzorkování M/H, krypto 15m → 1h), `features` (H, C, S, ATR, swing low), `engine` (event-driven
+  1h simulátor s částečnými výstupy, breakeven a trailing stopem), `nulls` (B_HTF, B_RND, B_NOHTF), `layer2`
+  (EVT, ML), `evaluate`, `report`.
+- Skripty: `r25_download_alpaca.py`, `r25_build.py`, `r25_dev.py`, `r25_layer2.py`, `r25_final.py freeze|run`,
+  `r25_report.py`.
+- Testy `tests/test_research25.py`: point-in-time všech signálů (oříznutí budoucnosti nemění minulé signály,
+  rozestavěná M/H svíčka se nepoužívá), engine na ručních scénářích (stop před cílem ve stejné svíčce, gap přes
+  stop, částečný výběr, breakeven, trailing, náklady na každé plnění), nula zachovává počty, aktiva, měsíce
+  a riziko v ATR, RTH agregace na ručně spočítaném dni.
+- Registry `runs/registry/research25_{crypto,etf,stocks}.sqlite`. Klíč Alpaca v `~/.config/alpaca/env`
+  (mimo repozitář).
+- Audit dat `docs/research25/DATA_AUDIT.md` (mezery, duplicity, OHLC konzistence, porovnání denních close
+  z Alpaca s Sharadar SEP na vývoji).
+
+## 14. Změny po verzi 1.0
+
+| Datum | Změna | Důvod |
+|---|---|---|
+| 2026-12-23 | Pořadí prací: kniha CRYPTO se implementuje a počítá jako první, ETF a STOCKS po dodání klíče Alpaca. Pravidla beze změny. | Klíč Alpaca zatím neexistuje (vlastník zakládá účet). Knihy se vyhodnocují samostatně (§3), takže pořadí výběr neovlivní. Holmova hranice §10 se počítá až přes kandidáty všech knih, holdout se proto otevře najednou pro všechny knihy. |
