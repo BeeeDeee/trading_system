@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-23",
+ "regime": {
+  "label": "Risk-off, relief rally se zvýšenou volatilitou",
+  "summary": "BTC je dlouhodobě v sestupném trendu (−32 % pod SMA100, odliv z ETF 7,7 mld. USD za rok, Fed zvedl sazby 9. 12.), ale 22. 12. vyskočil o 6,6 % na ~48 tis. díky narativu kolem kvantově odolné kryptografie a likvidacím shortů. Funding je neutrální; svátky a nízká likvidita zvyšují riziko, že rally vyprchá."
+ },
+ "events_7d": [
+  {"date": "2026-12-25", "title": "Čtvrtletní expirace opcí na Deribitu (~10 mld. USD v BTC, 08:00 UTC)", "type": "jine"},
+  {"date": "2026-12-24", "title": "Vánoční svátky – nízká likvidita na trzích v USA a v Evropě", "type": "makro"},
+  {"date": "2026-12-29", "title": "Ethereum: cílový termín zmrazení specifikace upgradu Hegotá na hovoru vývojářů", "type": "upgrade"},
+  {"date": "2026-12-31", "title": "Konec roku – rebalancování a daňové prodeje, BTC hrozí druhý ztrátový rok v řadě", "type": "makro"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": true, "event_type": "jine", "risk_flag": false,
+   "note": "Skok o 6,6 % díky kvantovému narativu a short squeeze je už v ceně, trend pod SMA50/100 zůstává medvědí a ETF dál odtékají.",
+   "sources": [
+    "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades",
+    "https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows/",
+    "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/"
+   ]
+  },
+  "ETH": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.49, "expected_move_7d_pct": 0.5,
+   "event": true, "event_type": "upgrade", "risk_flag": false,
+   "note": "ETH vede nad BTC za 30 dní (+11 p. b.) a je nad SMA20, upgrade Hegotá jde podle plánu, ale jde o očekávanou zprávu.",
+   "sources": [
+    "https://coinstats.app/news/3f494caa363a100b4ee19401d73fe1d193db7f5b9f1e59d6dcfa4bd9c504b289_Hegot-becomes-a-quantum-upgrade-Ethereum-price-eases-to-1540/",
+    "https://coincentral.com/ethereum-eth-price-developers-reject-lido-delay-and-keep-january-26-target-for-glamsterdam/"
+   ]
+  },
+  "BNB": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Kopíruje BTC (beta 0,85) pod SMA50/100 a objem klesá o 40 %, bez nové zprávy.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/bnb-chain-news-sector-slides-but-builders-keep-shipping"
+   ]
+  },
+  "XRP": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Zaostává za BTC za 7 dní (−3,3 p. b.), SOL ho předstihl v kapitalizaci a chybí vlastní katalyzátor.",
+   "sources": [
+    "https://www.btc-echo.de/schlagzeilen/bitcoin-ethereum-stagnieren-solana-hebt-wegen-xrp-ab-221434/"
+   ]
+  },
+  "SOL": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.49, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Relativně silnější než BTC (rel30 +7) díky wXRP na Solaně, ale absolutně hluboko pod SMA100 a L/S 3,45 ukazuje přeplněné longy.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/solana-news-xrp-debuts-drift-recovers-as-solana-gains-speed",
+    "https://www.btc-echo.de/schlagzeilen/bitcoin-ethereum-stagnieren-solana-hebt-wegen-xrp-ab-221434/"
+   ]
+  },
+  "TRX": {
+   "trend": 1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.51, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nízká beta (0,33) a vol30 36 % z něj dělají defenzivu – v relief rally zaostává, při vyprchání odrazu BTC by vedl.",
+   "sources": [
+    "https://finance.yahoo.com/news/tron-network-hits-record-user-045335942.html"
+   ]
+  },
+  "HYPE": {
+   "trend": 2, "mr": 0, "news": 0, "conviction": 4,
+   "p_outperform_btc_7d": 0.56, "p_up_7d": 0.55, "expected_move_7d_pct": 2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejsilnější trend v universu (nad všemi SMA, rel30 +30, 5 % od 30d maxima) s rekordními poplatky a nízkou korelací s BTC.",
+   "sources": [
+    "https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline",
+    "https://coincentral.com/hyperliquid-hype-price-eyes-80-after-franklin-templeton-index-debut-and-fidelity-filing/"
+   ]
+  },
+  "ZEC": {
+   "trend": 0, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.47, "expected_move_7d_pct": -2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Skok o 28 % po pochvale kryptografie Zcashe od Anthropicu je už v ceně; L/S 0,65 ale nechává prostor pro další short squeeze, proto bez silného názoru.",
+   "sources": [
+    "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades",
+    "https://primexbt.com/news/zcash-jumps-past-900-as-bonsai-upgrade-and-futures-activity-drive-rally/"
+   ]
+  },
+  "DOGE": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta (0,91) táhla DOGE v odrazu nahoru (+16 % za týden), ale bez vlastní zprávy a s malým objemem jde jen o páku na BTC.",
+   "sources": []
+  },
+  "NEAR": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.42, "p_up_7d": 0.43, "expected_move_7d_pct": -2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejslabší trend (−41 % pod SMA100, −13 % pod SMA20), odraz BTC nesledoval; RSI 35 dává jen malou šanci na technický odraz.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/",
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/near-protocol-price-validators-begin-voting-on-protocol-version-89/70670791"
+   ]
+  },
+  "U": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.45, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Stablecoin navázaný na USD drží peg, výkon vůči BTC závisí čistě na směru BTC.",
+   "sources": [
+    "https://www.coingecko.com/en/coins/united-stables"
+   ]
+  },
+  "ENA": {
+   "trend": 2, "mr": 0, "news": 0, "conviction": 4,
+   "p_outperform_btc_7d": 0.54, "p_up_7d": 0.52, "expected_move_7d_pct": 1.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Silný trend po investici Tetheru (rel30 +42, nad SMA20/50), 3denní pullback −8,6 % ochladil přehřátí a funding je téměř nulový.",
+   "sources": [
+    "https://cryptobriefing.com/tether-strategic-investment-ethena-labs-defi/",
+    "https://coincentral.com/ethena-ena-price-jumps-27-as-tether-eyes-up-to-3-of-token-supply/"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "HYPE", "reason": "Nejlepší trend a relativní síla, rekordní poplatky, nízká korelace s BTC."},
+  {"coin": "ENA", "reason": "Trend po dohodě s Tetherem, pullback ochladil přehřátí, funding neutrální."},
+  {"coin": "ETH", "reason": "Vede nad BTC za 30 dní, nad SMA20, upgrade Hegotá podle plánu."},
+  {"coin": "SOL", "reason": "Relativní síla vůči BTC a nový DeFi tok z wXRP, ale přeplněné longy."},
+  {"coin": "TRX", "reason": "Defenzivní nízká beta pro případ, že relief rally vyprchá."},
+  {"coin": "ZEC", "reason": "Silný narativ a shorti ve ztrátě, ale po skoku o 28 % hrozí výprodej."},
+  {"coin": "BNB", "reason": "Kopíruje BTC bez vlastního katalyzátoru."},
+  {"coin": "DOGE", "reason": "Vysoká beta – vyplatí se jen při pokračování odrazu BTC."},
+  {"coin": "XRP", "reason": "Relativně slabý vůči BTC i SOL, bez zprávy."},
+  {"coin": "U", "reason": "Ekvivalent hotovosti; vyhraje nad BTC jen při jeho poklesu."}
+ ],
+ "claude_volne": {
+  "comment": "Zhruba 38 % v kryptu: držím relativně nejsilnější HYPE a ETH, TRX jako defenzivu a přidávám malou pozici ENA, zbytek nechávám v hotovosti, protože medvědí trh a svátková likvidita nepřejí agresivní expozici.",
+  "positions": [
+   {"coin": "HYPE", "weight_pct": 15, "reason": "Nejsilnější trend a fundamenty (rekordní poplatky), nízká korelace s BTC.", "invalidation": "Uzavření pod SMA50 (~66) nebo rel7 vůči BTC pod −5 p. b."},
+   {"coin": "ETH", "weight_pct": 10, "reason": "Relativní síla vůči BTC za 30 dní a pozice v zisku, Hegotá jde podle plánu.", "invalidation": "Návrat pod SMA20 a ztráta relativní síly vůči BTC (rel7 záporné), nebo odklad Hegotá."},
+   {"coin": "TRX", "weight_pct": 8, "reason": "Nízkovolatilní defenziva pro případ, že odraz BTC vyprchá.", "invalidation": "Pokles pod 30d minimum nebo negativní zpráva kolem Tronu či Justina Suna."},
+   {"coin": "ENA", "weight_pct": 5, "reason": "Trend po investici Tetheru, pullback a nulový funding dávají lepší vstup.", "invalidation": "Pokles pod SMA20 (cca −15 % od současné ceny) nebo zpráva o zrušení dohody s Tetherem."}
+  ]
+ }
+}
