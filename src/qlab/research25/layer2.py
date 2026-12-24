@@ -160,3 +160,38 @@ def ml_masks(assets: list[Asset], book: Book, v: Variant, events: np.ndarray) ->
         info["years"][Y] = {"train": int(len(ytr)), "base_rate": base, "model": model is not None,
                             "signals": scored, "kept": kept}
     return masks, info
+
+
+# ---------------------------------------------------------------------------------------------- frozen model
+
+def train_final(assets: list[Asset], book: Book, v: Variant, events: np.ndarray):
+    """The holdout model: trained once on every resolved rule trade of the dev stage (exit inside the data)."""
+    import lightgbm as lgb
+
+    rule, _ = run_trades(assets, v, book.cost, book.t_max)
+    Xs, ys = [], []
+    for a, tr in zip(assets, rule):
+        t, stop = features.signals(a.feats, a.bars, v.h, v.c, v.s, a.entry_ok)
+        stop_full = np.full(len(a.bars["c"]), np.nan)
+        stop_full[t] = stop
+        X = ml_matrix(a, book, v.h, events, stop_full)
+        m = tr["reason"] != engine.R_END
+        Xs.append(X[tr["entry"][m] - 1])
+        ys.append(tr["net"][m] > 0)
+    X, y = np.concatenate(Xs), np.concatenate(ys)
+    return lgb.LGBMClassifier(**LGB_PARAMS).fit(X, y), float(y.mean()), int(len(y))
+
+
+def masks_from_model(assets: list[Asset], book: Book, v: Variant, events: np.ndarray, booster, base: float):
+    """Signal bars kept by a frozen booster (lightgbm.Booster): p > base rate of its training set."""
+    out = []
+    for a in assets:
+        t, stop = features.signals(a.feats, a.bars, v.h, v.c, v.s, a.entry_ok)
+        stop_full = np.full(len(a.bars["c"]), np.nan)
+        stop_full[t] = stop
+        X = ml_matrix(a, book, v.h, events, stop_full)
+        m = np.zeros(len(a.bars["c"]), bool)
+        if len(t):
+            m[t[booster.predict(X[t]) > base]] = True
+        out.append(m)
+    return out

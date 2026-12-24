@@ -78,7 +78,7 @@ def metrics(r: np.ndarray, ppy: int) -> dict:
 
 
 def run_trades(assets: list[Asset], v: Variant, cost: float, t_max: int, use_h: bool = True,
-               sig_masks: list[np.ndarray] | None = None):
+               sig_masks: list[np.ndarray] | None = None, delay: int = 0):
     """All trades of a variant on all assets -> (per-asset trade dicts, per-asset per-bar P&L).
 
     `sig_masks` (layer 2 ML) drops signal bars before position blocking, so a skipped signal frees the slot."""
@@ -90,6 +90,9 @@ def run_trades(assets: list[Asset], v: Variant, cost: float, t_max: int, use_h: 
         if sig_masks is not None:
             keep = sig_masks[ai][t]
             t, stop = t[keep], stop[keep]
+        if delay:                                  # robustness: fill one bar later, same stop (prereg §11)
+            keep = t + delay + 1 < len(b["c"])
+            t, stop = t[keep] + delay, stop[keep]
         te, tx, net, gross, risk, rsn, k, pnl = engine.run_signals(
             b["o"], b["h"], b["l"], b["c"], b["fund"], t, stop, a.feats.atr, sch, v.R, t_max, cost)
         trades.append({"entry": te, "exit": tx, "net": net, "gross": gross, "risk": risk, "reason": rsn,

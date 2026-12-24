@@ -92,7 +92,21 @@ def book_payload(book) -> dict | None:
                       "random": float(np.median([r["rnd_median"] for r in g])),
                       "win": float(np.median([r["win_rate"] for r in g])),
                       "sharpe": float(np.median([r["sharpe"] for r in g]))})
+    l2, cands = [], []
+    lp = Path(f"docs/research25/results/layer2_{book.name.lower()}.json")
+    if lp.exists():
+        for x in json.loads(lp.read_text())["rows"]:
+            same = x.get("rule_same_period", {}).get("sharpe", x.get("base_sharpe"))
+            hs = x.get("htf_same_period", {k: v["sharpe"] for k, v in htf.items()})[x["h"]]
+            l2.append({"key": x["key"], "layer": x["layer"], "window": x["window"], "trades": x["trades"],
+                       "sharpe": x["sharpe"], "base": same, "htf": hs, "rnd_p": x.get("rnd_p"),
+                       "mean_trade": x["mean_trade"], "nohtf": x["nohtf"]["mean_trade"], "pass": x["pass"],
+                       "fail": [k for k, ok in x["gate"].items() if not ok]})
+    cp = Path("docs/research25/candidates.json")
+    if cp.exists():
+        cands = json.loads(cp.read_text())["books"].get(book.name, [])
     return {"book": book.name, "assets": list(book.assets), "window": res["window"], "days": res["days"],
+            "layer2": l2, "candidates": cands,
             "n_random": res["n_random"], "n_registered": res["n_registered"], "snapshot": res["snapshot"],
             "tz": "ET" if rth else "UTC", "cost_bps": book.cost * 1e4, "t_max": book.t_max, "htf": htf, "htf_cost2": res["htf_cost2"],
             "hold": res["hold"], "variants": rows, "top": top, "dates": [str(days[i]) for i in idx],
@@ -232,11 +246,11 @@ function render(name){
   k.appendChild(kpi(num(htfBest),"B_HTF Sharpe (long po celou dobu trendu, nejlepší H)"));
   k.appendChild(kpi(num(B.hold.sharpe),"B_HOLD Sharpe (rovné váhy, držení)"));
   root.appendChild(k);
-  var ok=passed.length>0;
+  var C=B.candidates||[], ok=C.length>0;
   root.appendChild(el("div",{cls:"card verdict"},[
-    el("span",{cls:"badge "+(ok?"ok":"no"),text:(ok?"✓ ":"✗ ")+(ok?"Kandidát pro holdout existuje":"Žádný kandidát")}),
-    el("span",{cls:"note",text: ok? "Kandidáti se zapíšou do CANDIDATES.md a zamknou před otevřením holdoutu." :
-      "Žádná varianta nesplnila všechny body brány. Kniha "+name+" holdout neotevře. Rozpad podle bodů brány je v tabulce níže."})]));
+    el("span",{cls:"badge "+(ok?"ok":"no"),text:(ok?"✓ ":"✗ ")+(ok?C.length+" kandidáti pro holdout":"Žádný kandidát")}),
+    el("span",{cls:"note",text: ok? "Kandidáti podle §9.5 (CANDIDATES.md): "+C.map(function(c){return c.id+" "+c.key+(c.layer?" + "+c.layer:"");}).join(", ")+". Holdout zatím není otevřený." :
+      "Žádná varianta pravidla ani druhé vrstvy nesplnila všechny body brány. Kniha "+name+" holdout neotevře. Rozpad podle bodů brány je v tabulce níže."})]));
   // gate breakdown
   var gk=Object.keys(V[0].gate), gt=el("table"), tr=el("tr");
   gt.appendChild(el("thead",null,[tr]));
@@ -247,6 +261,17 @@ function render(name){
   root.appendChild(el("h2",{text:"Vývojová brána"}));
   root.appendChild(el("div",{cls:"card"},[gt, el("p",{cls:"note",text:"B_HTF Sharpe podle H: "+Object.keys(B.htf).map(function(h){return h+" "+H[h]+" "+num(B.htf[h].sharpe)+" (náklady ×2 "+num(B.htf_cost2[h])+", expozice "+pct(B.htf[h].exposure,0)+")";}).join(" · ")+
      ". Náhodná nula B_RND: "+B.n_random+" běhů, vstup ve stejném aktivu a měsíci v režimu H, stejné riziko v ATR a stejný výstup. Náklady "+num(B.cost_bps,1)+" bps/stranu"+(name==="CRYPTO"?" + funding":"")+(name==="STOCKS"?". Earnings blackout: žádný vstup 5 obchodních dní před 8-K 2.02, v den výsledků a den po nich (platí i pro B_HTF a B_RND)":"")+", max. držení "+B.t_max+" svíček 1h. Registrováno pokusů: "+B.n_registered+"."})]));
+
+  // layer 2
+  if((B.layer2||[]).length){
+    root.appendChild(el("h2",{text:"Druhá vrstva: kalendář událostí (EVT) a meta-labeling (ML)"}));
+    var lt=el("table"), lh=el("tr");
+    ["Varianta","Období","Obchodů","Sharpe","Pravidlo (stejné období)","B_HTF(H)","B_RND p","Průměr","B_NOHTF","Brána"].forEach(function(x){lh.appendChild(el("th",{text:x}));});
+    lt.appendChild(el("thead",null,[lh])); var lb=el("tbody"); lt.appendChild(lb);
+    B.layer2.forEach(function(r){ var cells=[r.key, r.window[0].slice(0,4)+"–"+r.window[1].slice(0,4), String(r.trades), num(r.sharpe), num(r.base), num(r.htf), num(r.rnd_p,3), bp(r.mean_trade), bp(r.nohtf), r.pass?"✓ ano":"✗ ne"];
+      var row=el("tr"); cells.forEach(function(c,i){ var td=el("td",{text:c}); if(i===9){ td.className="badge "+(r.pass?"ok":"no"); if(!r.pass) td.title="Nesplněno: "+r.fail.join(", "); } row.appendChild(td); }); lb.appendChild(row); });
+    root.appendChild(el("div",{cls:"card"},[lt, el("p",{cls:"note",text:"5 nejlepších konfigurací podle vývojového Sharpe (≥ 100 obchodů), každá s EVT (bez vstupu v den FOMC, CPI, NFP a obchodní den před ním) a s ML (LightGBM, roční přetrénování, purge 35/120 svíček). ML se hodnotí od roku po prvním roce s obchody pravidla a srovnává se s pravidlem a B_HTF na stejném období."})]));
+  }
 
   // equity
   root.appendChild(el("h2",{text:"Equity: varianta vs B_HTF vs B_HOLD"}));

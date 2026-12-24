@@ -430,3 +430,26 @@ def test_ml_training_uses_only_resolved_trades(monkeypatch):
     assert seen == [d["train"] for d in info["years"].values() if d["model"]]
     t, _ = features.signals(f, b, "H1", "C3", "S1", ok)
     assert not masks[0][t[yrs[t] < info["first_year"]]].any() and masks[0][t[yrs[t] >= info["first_year"]]].all()
+
+
+def test_frozen_model_roundtrip_predicts_the_same(tmp_path):
+    import lightgbm as lgb
+    from qlab.research25 import layer2
+    from qlab.research25.data import CRYPTO
+    b = synthetic_crypto(n_hours=24 * 900)
+    f = features.compute(b, 240)
+    ok = np.r_[b["real"][:-1] & b["real"][1:], False]
+    a = evaluate.Asset("X", b, f, ok, ok)
+    v = evaluate.Variant("H1", "C1", "S4", "E5", 0.0)
+    ev = np.array(["2030-01-01"], "datetime64[D]")
+    model, base, n = layer2.train_final([a], CRYPTO, v, ev)
+    assert n > 30 and 0 < base < 1
+    p = tmp_path / "m.txt"
+    model.booster_.save_model(str(p))
+    t, stop = features.signals(f, b, "H1", "C1", "S4", ok)
+    sf = np.full(len(b["c"]), np.nan)
+    sf[t] = stop
+    X = layer2.ml_matrix(a, CRYPTO, "H1", ev, sf)[t]
+    assert np.allclose(model.predict_proba(X)[:, 1], lgb.Booster(model_file=str(p)).predict(X), atol=1e-12)
+    m = layer2.masks_from_model([a], CRYPTO, v, ev, lgb.Booster(model_file=str(p)), base)[0]
+    assert np.array_equal(np.flatnonzero(m), t[model.predict_proba(X)[:, 1] > base])
