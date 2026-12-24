@@ -42,7 +42,7 @@ def model_path(book: str, cid: str) -> Path:
 
 def methodology_hash() -> str:
     h = hashlib.sha256()
-    paths = FILES + [str(model_path(b, c["id"])) for b in books for c in cands["books"][b] if c["layer"] == "ML"]
+    paths = FILES + [str(model_path(b, c["id"])) for b in books for c in cands["books"][b] if has_model(c)]
     for f in paths:
         h.update(f.encode() + b"\0" + Path(f).read_bytes() + b"\0")
     return h.hexdigest()
@@ -58,20 +58,27 @@ def week_block_ci(net: np.ndarray, week: np.ndarray, n_boot: int = 2000, seed: i
     return float(net.mean()), float(np.quantile(means, 0.05)), float(np.quantile(means, 0.95))
 
 
+def has_model(c: dict) -> bool:
+    return c["layer"] in ("ML", "EVT+ML")
+
+
+def with_evt(assets: list, events: np.ndarray) -> list:
+    tdays = np.array([r["date"] for r in alpaca.load_calendar(cands["calendar_snapshot"])], "datetime64[D]")
+    bl = layer2.blocked_days(events, tdays)
+    return [EV.Asset(a.name, a.bars, a.feats, a.entry_ok & ~layer2.evt_block(a.bars, bl), a.in_window)
+            for a in assets]
+
+
 def candidate(book, b: str, assets: list, c: dict, events: np.ndarray):
     """Assets (EVT: entries blocked) and signal masks (ML: frozen model) of one candidate."""
     import lightgbm as lgb
     v = by_key[c["key"]]
-    if c["layer"] == "ML":
+    use = with_evt(assets, events) if c["layer"] in ("EVT", "EVT+ML") else assets
+    if has_model(c):
         p = model_path(b, c["id"])
         base = json.loads(p.with_suffix(".json").read_text())["base_rate"]
-        return assets, layer2.masks_from_model(assets, book, v, events, lgb.Booster(model_file=str(p)), base)
-    if c["layer"] == "EVT":
-        tdays = np.array([r["date"] for r in alpaca.load_calendar(cands["calendar_snapshot"])], "datetime64[D]")
-        bl = layer2.blocked_days(events, tdays)
-        return [EV.Asset(a.name, a.bars, a.feats, a.entry_ok & ~layer2.evt_block(a.bars, bl), a.in_window)
-                for a in assets], None
-    return assets, None
+        return use, layer2.masks_from_model(use, book, v, events, lgb.Booster(model_file=str(p)), base)
+    return use, None
 
 
 action = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -80,10 +87,11 @@ if action == "freeze":
     for b in books:
         book = BOOKS[b]
         for c in cands["books"][b]:
-            if c["layer"] != "ML":
+            if not has_model(c):
                 continue
             data = load_dev(book, cands["snapshots"][b])
             assets = EV.prepare(book, data, book.dev)
+            assets = with_evt(assets, events) if c["layer"] == "EVT+ML" else assets
             model, base, n = layer2.train_final(assets, book, by_key[c["key"]], events)
             p = model_path(b, c["id"])
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -116,7 +124,10 @@ for b in books:
     days = EV.calendar(assets, book, book.holdout)
     pools = EV.RandomPools(assets)
     htf = EV.htf_benchmarks(assets, book, days, book.cost)
-    dev = json.loads(Path(f"docs/research25/results/dev_{b.lower()}.json").read_text())
+    # per-period Sharpe variance over every dev rule variant of the book (grid v1.0 and grid X)
+    dev_sr = [r["sharpe"] for f in (f"dev_{b.lower()}.json", f"dev_x_{b.lower()}.json")
+              if Path(f"docs/research25/results/{f}").exists()
+              for r in json.loads(Path(f"docs/research25/results/{f}").read_text())["variants"]]
     n_reg = book.registry().total_configs()
     for c in cands["books"][b]:
         v = by_key[c["key"]]
@@ -148,7 +159,7 @@ for b in books:
                 "6_halves": {**halves, "pass": bool(all(x > 0 for x in halves.values()))},
                 "7_assets_positive": {"mean_trade": pa, "positive": n_pos, "need": need,
                                       "pass": bool(n_pos >= need)}}
-        sr_var = dev["sr_var"] / book.periods_per_year            # per-period Sharpe variance of the dev grid
+        sr_var = float(np.var(dev_sr, ddof=1)) / book.periods_per_year
         res[cid] = {"book": b, **c, "criteria": crit, "stats": row, "htf": htf,
                     "dsr": deflated_sharpe(r, n_reg, sr_var), "n_registered": n_reg}
         print(f"[{time.time() - t0:5.0f}s] {cid} {c['key']}+{c['layer']} sharpe={row['sharpe']:.2f} "
@@ -165,7 +176,7 @@ robust = {}
 for b in books:
     book = BOOKS[b]
     data = load_final(book, cands["snapshots"][b])
-    grid = EV.evaluate_grid(book, data, book.holdout, n_runs=100)
+    grid = EV.evaluate_grid(book, data, book.holdout, EV.GRID + EV.GRID_X, n_runs=100)
     assets = EV.prepare(book, data, book.holdout)
     days = EV.calendar(assets, book, book.holdout)
     rb = {"grid": [{k: r[k] for k in ("key", "trades", "sharpe", "mean_trade", "rnd_p")} for r in grid["variants"]],
@@ -192,7 +203,8 @@ for b in books:
             "by_hour": {float(h): float(net[hour == h].mean()) for h in np.unique(hour)},
             "by_exit": {name: float(net[rsn == code].mean()) if (rsn == code).any() else None for name, code in
                         (("stop", engine.R_STOP), ("target", engine.R_TARGET), ("time", engine.R_TIME),
-                         ("trail", engine.R_TRAIL), ("breakeven", engine.R_BE), ("end", engine.R_END))},
+                         ("trail", engine.R_TRAIL), ("breakeven", engine.R_BE), ("end", engine.R_END),
+                         ("regime", engine.R_REGIME), ("forced", engine.R_FORCED))},
             "by_vol_tercile": [float(net[m].mean()) if m.any() else None for m in
                                (vol <= terc[0], (vol > terc[0]) & (vol <= terc[1]), vol > terc[1])]}
     robust[b] = rb
