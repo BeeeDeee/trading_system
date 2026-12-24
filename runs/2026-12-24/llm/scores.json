@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-24",
+ "regime": {
+  "label": "Risk-off, medvědí trh s krátkým odrazem",
+  "summary": "BTC je 30 dní −23 % a výrazně pod SMA50/100. Fear & Greed je na 9 a z BTC ETF dál odtékají peníze, týdenní odraz (+7 %) narazil na 49,5k. Přes svátky bude tenká likvidita a 25. 12. vyprší opce, takže hrozí prudké výkyvy oběma směry."
+ },
+ "events_7d": [
+  {"date": "2026-12-25", "title": "Expirace čtvrtletních opcí na Deribitu v 08:00 UTC (~9,9 mld. USD BTC, ~1,3 mld. USD ETH, put/call BTC 0,73)", "type": "jine"},
+  {"date": "2026-12-25", "title": "Vánoce – tenká likvidita, zavřené tradiční trhy, žádné toky do ETF", "type": "makro"},
+  {"date": "2026-12-31", "title": "XRP Ledger: pravděpodobná aktivace amendmentu fixCleanup3_5_0", "type": "upgrade"},
+  {"date": "2026-12-31", "title": "Konec roku a čtvrtletí – rebalancování a daňové prodeje", "type": "makro"}
+ ],
+ "coins": {
+  "BTC": {"trend": -1, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.5, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5, "event": true, "event_type": "jine", "risk_flag": false,
+   "note": "Odraz od 30d minima vázne pod SMA50, ETF dál ztrácejí a 25. 12. vyprší velké opce kolem strike 45–50k.",
+   "sources": ["https://cryptoticker.io/en/crypto-events-this-week-christmas-bitcoin-options-expiry/", "https://en.cryptonomist.ch/2026/12/19/us-crypto-etf-flows/", "https://ukrmedia.news/en/economics/crypto-prices-december-23-2026/"]},
+  "ETH": {"trend": 0, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.52, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Relativně silnější než BTC (rel30 +12 %, nad SMA20) a 22. 12. měl ETF přítok, ale Glamsterdam přijde až koncem ledna.",
+   "sources": ["https://cryptoticker.io/en/crypto-events-this-week-christmas-bitcoin-options-expiry/", "https://crypto-economy.com/xrp-etfs-hit-record-solana-funds-edge-higher/"]},
+  "BNB": {"trend": -1, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -0.5, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Pod SMA50 a objem padá (−40 %); hard fork Hooke má na mainnetu přijít až v lednu.",
+   "sources": ["https://cryptoticker.io/en/crypto-events-this-week-christmas-bitcoin-options-expiry/"]},
+  "XRP": {"trend": -1, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.48, "p_up_7d": 0.46, "expected_move_7d_pct": -0.5, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Slabý trend pod SMA50. ETF mají smíšené toky (prosinec je zatím nejslabší měsíc) a menší amendment kolem 31. 12. cenu nepohne.",
+   "sources": ["https://crypto-economy.com/xrp-etfs-hit-record-solana-funds-edge-higher/"]},
+  "SOL": {"trend": -1, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.47, "p_up_7d": 0.45, "expected_move_7d_pct": -1.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta v medvědím trhu a přeplněné longy (L/S 3,5) zvyšují riziko výplachu přes svátky.",
+   "sources": ["https://crypto-economy.com/xrp-etfs-hit-record-solana-funds-edge-higher/"]},
+  "TRX": {"trend": 0, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.3, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Defenzivní, nízká beta (0,32) a ATR 1,8 % – při poklesu chrání, při růstu BTC zaostane.",
+   "sources": ["https://cryptobriefing.com/tron-adds-265941-new-accounts-daily-growth/"]},
+  "HYPE": {"trend": 1, "mr": 0, "news": 0, "conviction": 4, "p_outperform_btc_7d": 0.54, "p_up_7d": 0.52, "expected_move_7d_pct": 1.5, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejsilnější trend (nad všemi SMA, rel30 +30 %) s nízkou korelací k BTC a denními buybacky ~3 mil. USD; velký unlock je až začátkem ledna.",
+   "sources": ["https://cryptobriefing.com/hyperliquid-hype-leads-2026-token-gains/", "https://finance.yahoo.com/news/hyperliquid-unstaking-alert-1-2m-084715569.html"]},
+  "ZEC": {"trend": -1, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.47, "p_up_7d": 0.45, "expected_move_7d_pct": -1.5, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Skok o +25 % po kvantových poznámkách Anthropicu se už druhý den vracel (−8,9 %), zpráva je započtená a volatilita extrémní.",
+   "sources": ["https://primexbt.com/news/zcash-jumps-25-and-bitcoin-reclaims-47500-after-anthropic-publishes-claudes-post/", "https://www.bitpredict.io/crypto-news/2026-12-23"]},
+  "DOGE": {"trend": 0, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Vysoká beta (0,91) bojuje o 0,05 USD. Default půjčky House of Doge je drobný negativní šum a záporný funding ukazuje převahu shortů.",
+   "sources": ["https://cryptoticker.io/en/house-of-doge-default-dogecoin-price-0-05-dollar/", "https://ukrmedia.news/en/economics/crypto-prices-december-23-2026/"]},
+  "NEAR": {"trend": -2, "mr": 1, "news": 0, "conviction": 2, "p_outperform_btc_7d": 0.43, "p_up_7d": 0.42, "expected_move_7d_pct": -2.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejslabší trend v univerzu (−12 % pod SMA20, RSI 34, −38 % od maxima) a objem se propadá; odraz je možný, ale chybí katalyzátor.",
+   "sources": ["https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/"]},
+  "U": {"trend": 0, "mr": 0, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.52, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Stablecoin držící peg 1,00 USD – překoná BTC jen tehdy, když BTC klesne.",
+   "sources": ["https://defillama.com/stablecoin/united-stables"]},
+  "ENA": {"trend": 2, "mr": -1, "news": 0, "conviction": 3, "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0, "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Silné momentum (dohoda s Tetherem, Ethena Pay, Spiko) je už v ceně (+63 % od 30d minima). Nabídka USDe zůstává pod prahem pro buybacky, takže hrozí výprodej.",
+   "sources": ["https://coinpedia.org/price-analysis/ethena-ena-price-jumps-37-in-a-week-can-the-rally-continue-without-buybacks/amp/", "https://cryptobriefing.com/tether-strategic-investment-ethena-labs-defi/"]}
+ },
+ "top10": [
+  {"coin": "HYPE", "reason": "Nejkvalitnější trend, buybacky a nízká korelace k BTC."},
+  {"coin": "ETH", "reason": "Relativní síla vůči BTC a přítok do ETF 22. 12."},
+  {"coin": "U", "reason": "Stablecoin – v risk-off prostředí ochrana proti poklesu BTC."},
+  {"coin": "TRX", "reason": "Nízká beta, defenzivní volba přes svátky."},
+  {"coin": "ENA", "reason": "Silné momentum, ale je natažené a volatilní."},
+  {"coin": "XRP", "reason": "Neutrální, nižší beta než většina altů."},
+  {"coin": "BNB", "reason": "Neutrální, bez katalyzátoru."},
+  {"coin": "DOGE", "reason": "Záporný funding může vyvolat short squeeze, jinak slabá."},
+  {"coin": "ZEC", "reason": "Kvantový narativ je spotřebovaný a riziko vysoké."},
+  {"coin": "SOL", "reason": "Vysoká beta a přeplněné longy."}
+ ],
+ "claude_volne": {
+  "comment": "Držím zhruba 38 % v rizikových aktivech (silné relativní trendy a defenzivní TRX) a zbytek v hotovosti kvůli medvědímu režimu, tenké sváteční likviditě a expiraci opcí.",
+  "positions": [
+   {"coin": "HYPE", "weight_pct": 15, "reason": "Nejsilnější trend v univerzu, buybacky a nízká korelace k BTC.", "invalidation": "Denní uzávěr pod SMA50 (~66 USD) nebo zpráva o předčasném velkém unlocku či prodeji týmu."},
+   {"coin": "ETH", "weight_pct": 10, "reason": "Překonává BTC na 7d i 30d horizontu a ETF zaznamenaly přítok.", "invalidation": "Pád pod 1 450 USD nebo obrat rel7 do záporu."},
+   {"coin": "TRX", "weight_pct": 8, "reason": "Nízká beta tlumí riziko portfolia přes svátky.", "invalidation": "Uzávěr pod 0,275 USD nebo prudký růst altů, při kterém TRX výrazně zaostane."},
+   {"coin": "ENA", "weight_pct": 5, "reason": "Malá pozice na silném momentu po dohodě s Tetherem.", "invalidation": "Pokles pod 0,115 USD (pod včerejší vstup) nebo pokles nabídky USDe."}
+  ]
+ }
+}
