@@ -77,13 +77,19 @@ def metrics(r: np.ndarray, ppy: int) -> dict:
             "total": float(eq[-1] - 1)}
 
 
-def run_trades(assets: list[Asset], v: Variant, cost: float, t_max: int, use_h: bool = True):
-    """All trades of a variant on all assets -> (per-asset trade dicts, per-asset per-bar P&L)."""
+def run_trades(assets: list[Asset], v: Variant, cost: float, t_max: int, use_h: bool = True,
+               sig_masks: list[np.ndarray] | None = None):
+    """All trades of a variant on all assets -> (per-asset trade dicts, per-asset per-bar P&L).
+
+    `sig_masks` (layer 2 ML) drops signal bars before position blocking, so a skipped signal frees the slot."""
     trades, pnls = [], []
     sch = engine.SCHEMES[v.e]
-    for a in assets:
+    for ai, a in enumerate(assets):
         b = a.bars
         t, stop = features.signals(a.feats, b, v.h if use_h else None, v.c, v.s, a.entry_ok)
+        if sig_masks is not None:
+            keep = sig_masks[ai][t]
+            t, stop = t[keep], stop[keep]
         te, tx, net, gross, risk, rsn, k, pnl = engine.run_signals(
             b["o"], b["h"], b["l"], b["c"], b["fund"], t, stop, a.feats.atr, sch, v.R, t_max, cost)
         trades.append({"entry": te, "exit": tx, "net": net, "gross": gross, "risk": risk, "reason": rsn,
@@ -163,19 +169,25 @@ def summarize(trades: list[dict], assets: list[Asset]) -> dict:
                           for a, t in zip(assets, trades)}}
 
 
+def htf_pnls(assets: list[Asset], hk: str, cost: float) -> tuple[list[np.ndarray], int]:
+    """B_HTF(H) per-bar P&L of every asset (flat over the STOCKS earnings blackout, prereg §8)."""
+    pnls, trips = [], 0
+    for a in assets:
+        b = a.bars
+        on = a.feats.regime[hk] & a.feats.avail
+        if "blackout_hold" in b:
+            on = on & ~b["blackout_hold"]
+        p, n = engine.regime_pnl(b["o"].astype(float), b["c"].astype(float), b["fund"].astype(float),
+                                 on, a.entry_ok, cost)
+        pnls.append(p)
+        trips += n
+    return pnls, trips
+
+
 def htf_benchmarks(assets: list[Asset], book: Book, days: np.ndarray, cost: float) -> dict:
     out = {}
     for hk in features.H_KINDS:
-        pnls, trips = [], 0
-        for a in assets:
-            b = a.bars
-            on = a.feats.regime[hk] & a.feats.avail
-            if "blackout_hold" in b:
-                on = on & ~b["blackout_hold"]
-            p, n = engine.regime_pnl(b["o"].astype(float), b["c"].astype(float), b["fund"].astype(float),
-                                     on, a.entry_ok, cost)
-            pnls.append(p)
-            trips += n
+        pnls, trips = htf_pnls(assets, hk, cost)
         r = daily(pnls, assets, days)
         out[hk] = {**metrics(r, book.periods_per_year), "round_trips": int(trips),
                    "exposure": float(np.mean([(a.feats.regime[hk] & a.feats.avail)[a.in_window].mean()
@@ -192,6 +204,40 @@ def hold_benchmark(assets: list[Asset], book: Book, days: np.ndarray) -> dict:
     return metrics(daily(pnls, assets, days), book.periods_per_year)
 
 
+def dev_gate(r: dict, htf: dict) -> dict:
+    """Dev gate of prereg §9.5 (layer-2 variants follow the same rule against B_HTF of their own period)."""
+    return {"sharpe>0": r["sharpe"] > 0, "obchodů>=100": r["trades"] >= 100, "průměr>0": r["mean_trade"] > 0,
+            "Sharpe>B_HTF": r["sharpe"] > htf[r["h"]]["sharpe"], "B_RND p<=0,10": r.get("rnd_p", 1.0) <= 0.10,
+            "průměr>B_NOHTF": r["mean_trade"] > r["nohtf"]["mean_trade"]}
+
+
+def evaluate_variant(assets: list[Asset], book: Book, days: np.ndarray, pools: "RandomPools", v: Variant,
+                     n_runs: int = N_RANDOM, noh: dict | None = None,
+                     sig_masks: list[np.ndarray] | None = None) -> dict:
+    """One variant with B_RND and B_NOHTF (B_NOHTF is cached per (C, S, E, R) in `noh`)."""
+    trades, pnls = run_trades(assets, v, book.cost, book.t_max, sig_masks=sig_masks)
+    r = daily(pnls, assets, days)
+    _, pnl2 = run_trades(assets, v, 2 * book.cost, book.t_max, sig_masks=sig_masks)
+    r2 = daily(pnl2, assets, days)
+    row = {"key": v.key, "h": v.h, "c": v.c, "s": v.s, "e": v.e, "R": v.R,
+           **summarize(trades, assets), **metrics(r, book.periods_per_year),
+           "sharpe_cost2": metrics(r2, book.periods_per_year)["sharpe"],
+           "halves": {}}
+    rnd = pools.null(v, trades, book.cost, book.t_max, n_runs)
+    if row["trades"]:
+        row["rnd_median"] = float(np.nanmedian(rnd))
+        row["rnd_p95"] = float(np.nanquantile(rnd, 0.95))
+        row["rnd_p"] = float((1 + np.sum(rnd >= row["mean_trade"])) / (1 + n_runs))
+    noh = {} if noh is None else noh
+    nk = (v.c, v.s, v.e, v.R)
+    if nk not in noh:
+        tn, _ = run_trades(assets, v, book.cost, book.t_max, use_h=False)
+        s = summarize(tn, assets)
+        noh[nk] = {"trades": s["trades"], "mean_trade": s["mean_trade"]}
+    row["nohtf"] = noh[nk]
+    return row
+
+
 def evaluate_grid(book: Book, data: dict, window: tuple, variants=GRID, n_runs: int = N_RANDOM,
                   progress=None) -> dict:
     """Every variant with its controls. B_NOHTF is computed once per (C, S, E, R)."""
@@ -201,25 +247,7 @@ def evaluate_grid(book: Book, data: dict, window: tuple, variants=GRID, n_runs: 
     noh: dict[tuple, dict] = {}
     rows = []
     for i, v in enumerate(variants):
-        trades, pnls = run_trades(assets, v, book.cost, book.t_max)
-        r = daily(pnls, assets, days)
-        _, pnl2 = run_trades(assets, v, 2 * book.cost, book.t_max)
-        r2 = daily(pnl2, assets, days)
-        row = {"key": v.key, "h": v.h, "c": v.c, "s": v.s, "e": v.e, "R": v.R,
-               **summarize(trades, assets), **metrics(r, book.periods_per_year),
-               "sharpe_cost2": metrics(r2, book.periods_per_year)["sharpe"],
-               "halves": {}}
-        rnd = pools.null(v, trades, book.cost, book.t_max, n_runs)
-        if row["trades"]:
-            row["rnd_median"] = float(np.nanmedian(rnd))
-            row["rnd_p95"] = float(np.nanquantile(rnd, 0.95))
-            row["rnd_p"] = float((1 + np.sum(rnd >= row["mean_trade"])) / (1 + n_runs))
-        nk = (v.c, v.s, v.e, v.R)
-        if nk not in noh:
-            tn, _ = run_trades(assets, v, book.cost, book.t_max, use_h=False)
-            s = summarize(tn, assets)
-            noh[nk] = {"trades": s["trades"], "mean_trade": s["mean_trade"]}
-        row["nohtf"] = noh[nk]
+        row = evaluate_variant(assets, book, days, pools, v, n_runs, noh)
         rows.append(row)
         if progress:
             progress(i, v, row)

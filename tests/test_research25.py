@@ -135,8 +135,30 @@ def synthetic_crypto(n_hours=24 * 160, seed=0):
     return b
 
 
+def synthetic_rth(n_days=520, seed=0):
+    """RTH bars on a weekday calendar with an early close every 37th day (weekly groups, 4- and 7-bar days)."""
+    from qlab.research25 import data
+    days = np.arange(np.datetime64("2019-01-02"), np.datetime64("2019-01-02") + np.timedelta64(2 * n_days, "D"))
+    days = days[np.is_busday(days)][:n_days]
+    cal = [{"date": str(d), "open": "09:30", "close": "13:00" if i % 37 == 5 else "16:00"}
+           for i, d in enumerate(days)]
+    sl = data.rth_slots(cal)
+    n = len(sl["start"])
+    rng = np.random.default_rng(seed)
+    r = rng.normal(0.0002, 0.006, n) + 0.002 * np.sin(np.arange(n) / 150)
+    c = 100 * np.exp(np.cumsum(r))
+    o = np.r_[100, c[:-1]] * (1 + rng.normal(0, 0.002, n))
+    h = np.maximum(o, c) * (1 + np.abs(rng.normal(0, 0.002, n)))
+    l = np.minimum(o, c) * (1 - np.abs(rng.normal(0, 0.002, n)))
+    b = {"t_ms": sl["start"], "o": o, "h": h, "l": l, "c": c, "real": rng.random(n) > 0.01, "fund": np.zeros(n),
+         "date": sl["date"], "day_idx": sl["day_idx"], "week": sl["week"], "m_last": sl["m_last"],
+         "h_last": sl["h_last"]}
+    b.update(data.rth_calendar(b))
+    return b
+
+
 def _all_signals(b):
-    f = features.compute(b, 240)
+    f = features.compute(b, 240 if b["h_id"][0] > 10_000 else 140)
     ok = np.ones(len(b["c"]), bool)
     out = {}
     for hk in features.H_KINDS:
@@ -147,17 +169,26 @@ def _all_signals(b):
     return out
 
 
-def test_signals_are_point_in_time():
-    b = synthetic_crypto()
+@pytest.mark.parametrize("kind", ["crypto", "rth"])
+def test_signals_are_point_in_time(kind):
+    b = synthetic_crypto() if kind == "crypto" else synthetic_rth()
     full = _all_signals(b)
     n_sig = sum(len(t) for t, _ in full.values())
     assert n_sig > 200
     rng = np.random.default_rng(1)
     # cuts on signal bars of every S kind (a one-bar leak only shows at the cut bar itself) plus fixed ones
-    cuts = {24 * 70 + 5, 24 * 100 + 23}
+    last = np.flatnonzero(b["h_last"])
+    cuts = {24 * 70 + 5, int(last[len(last) // 2]), int(last[len(last) // 2]) - 1}
     for sk in features.S_KINDS:
         sig = np.unique(np.concatenate([t for (hk, ck, s), (t, _) in full.items() if s == sk]))
         cuts |= set(rng.choice(sig[sig < len(b["c"]) - 2], 6, replace=False).tolist())
+    # a group treated as complete one bar early would leak the group's last bar: cut just before group ends
+    allsig = np.unique(np.concatenate([t for t, _ in full.values()]))
+    n = len(b["c"])
+    for gid in ("m_id", "h_id"):                       # group ends from the ids, not from the flags under test
+        end = np.flatnonzero(np.r_[b[gid][1:] != b[gid][:-1], True])
+        pre = np.intersect1d(allsig, np.r_[end - 1, end - 2])
+        cuts |= set(pre[pre < n - 2].tolist())
     for cut in sorted(cuts):
         trunc = _all_signals({k: v[:cut + 1] for k, v in b.items()})
         pert = {k: v.copy() for k, v in b.items()}
@@ -172,6 +203,23 @@ def test_signals_are_point_in_time():
                 m, mo = t <= cut, other[0] <= cut
                 assert np.array_equal(t[m], other[0][mo]), (key, cut)
                 assert np.allclose(s[m], other[1][mo]), (key, cut)
+
+
+@pytest.mark.parametrize("kind", ["crypto", "rth"])
+def test_last_flags_mark_group_ends(kind):
+    b = synthetic_crypto() if kind == "crypto" else synthetic_rth()
+    for gid, last in (("m_id", "m_last"), ("h_id", "h_last")):
+        assert np.all(np.diff(b[gid]) >= 0)
+        assert np.array_equal(b[last], np.r_[b[gid][1:] != b[gid][:-1], True]), (kind, last)
+
+
+def test_htf_uses_only_complete_groups_rth():
+    b = synthetic_rth()
+    _, _, gc, gi, comp = features.groups(b["h_id"], b["h_last"], b["h"], b["l"], b["c"])
+    assert np.all(comp[b["h_last"]] == gi[b["h_last"]]) and np.all(comp[~b["h_last"]] == gi[~b["h_last"]] - 1)
+    wk = gi[-1] - 1                                                        # weekly close = last bar of the week
+    assert gc[wk] == b["c"][np.flatnonzero(gi == wk)[-1]]
+    assert features.compute(b, 140).avail.sum() > 1000
 
 
 def test_htf_uses_only_complete_groups():
@@ -227,3 +275,158 @@ def test_random_null_preserves_cells_and_runs_inside_asset():
     r = pools.null(v, trades, 0.0, CRYPTO.t_max, n_runs=20)
     r2 = pools.null(v, trades, 0.0, CRYPTO.t_max, n_runs=20)
     assert np.all(np.isfinite(r)) and np.array_equal(r, r2)
+
+
+# ------------------------------------------------------------------------------------------- RTH
+
+def _ms(s):
+    return int(np.datetime64(s, "ms").astype(np.int64))
+
+
+def _rth_fixture():
+    cal = [{"date": "2019-01-02", "open": "09:30", "close": "16:00"},      # EST (UTC-5)
+           {"date": "2019-07-02", "open": "09:30", "close": "16:00"},      # EDT (UTC-4)
+           {"date": "2019-07-03", "open": "09:30", "close": "13:00"},      # early close
+           {"date": "2019-07-05", "open": "09:30", "close": "16:00"}]
+    t, px = [], []
+
+    def day(utc_open, n30, skip=()):
+        a = _ms(utc_open)
+        for k in range(-2, n30 + 2):                                       # one hour of extended session each side
+            if k not in skip:
+                t.append(a + k * 1_800_000)
+                px.append(len(px) + 1.0)
+    day("2019-01-02T14:30", 13)
+    day("2019-07-02T13:30", 13, skip=(3,))                                 # 11:00 ET missing
+    day("2019-07-03T13:30", 7)
+    day("2019-07-05T13:30", 13, skip=(0, 1))                               # first hour missing
+    p = np.array(px)
+    raw = {"t_ms": np.array(t, np.int64), "o": p, "h": p + 0.5, "l": p - 0.5, "c": p + 0.25, "v": np.ones(len(p))}
+    return cal, raw
+
+
+def test_rth_aggregation_by_hand():
+    from qlab.research25 import data
+    cal, raw = _rth_fixture()
+    s = data.rth_slots(cal)
+    assert len(s["start"]) == 7 + 7 + 4 + 7
+    assert s["start"][0] == _ms("2019-01-02T14:30") and s["end"][6] == _ms("2019-01-02T21:00")
+    assert s["start"][7] == _ms("2019-07-02T13:30")
+    assert s["end"][17] - s["start"][17] == 1_800_000 and s["end"][17] == _ms("2019-07-03T17:00")
+    assert list(np.flatnonzero(s["m_last"])) == [6, 13, 17, 24]
+    assert list(np.flatnonzero(s["h_last"])) == [6, 24]                    # Wed 2 Jan; Fri 5 Jul ends that week
+    b = data.aggregate_rth(raw, s)
+    # day 1: 30m prices 1..17 with 2 pre-market bars -> RTH 30m bars are px 3..15
+    assert b["o"][0] == 3 and b["c"][0] == 4.25 and b["h"][0] == 4.5 and b["l"][0] == 2.5
+    assert b["o"][6] == 15 and b["c"][6] == 15.25 and b["real"][:7].all()  # 15:30-16:00 is one 30m bar
+    # day 2 (px 18..33, 11:00 missing): slot 10:30 has only the 10:30 bar
+    assert not b["real"][8] and b["o"][8] == b["c"][8] - 0.25 and b["n30"][8] == 1
+    # early close: 4 slots, the 13:00 after-hours bar is dropped
+    assert b["n30"][14:18].tolist() == [2, 2, 2, 1]
+    assert b["c"][17] == raw["c"][np.searchsorted(raw["t_ms"], _ms("2019-07-03T16:30"))]
+    # day 4: empty first slot carries the previous close
+    assert not b["real"][18] and b["n30"][18] == 0
+    assert b["o"][18] == b["h"][18] == b["l"][18] == b["c"][18] == b["c"][17]
+
+
+def test_blackout_days_window_and_weekend_filing():
+    from qlab.research25 import data
+    days = np.arange(np.datetime64("2020-01-06"), np.datetime64("2020-02-01"))
+    days = days[np.is_busday(days)]
+    bad = data.blackout_days(days, np.array(["2020-01-17", "2020-01-25"], "datetime64[D]"))   # Fri, Sat
+    on = set(days[bad].astype(str))
+    assert on >= {"2020-01-10", "2020-01-16", "2020-01-17", "2020-01-20"}
+    assert "2020-01-09" not in on                                           # E-6 is allowed
+    assert {"2020-01-27", "2020-01-28"} <= on and "2020-01-29" not in on   # Sat filing -> Mon 27 = E
+
+
+def test_rth_load_shifts_blackout_to_fill_bar(tmp_path, monkeypatch):
+    from qlab.research25 import alpaca, data
+    monkeypatch.chdir(tmp_path)
+    cal, raw = _rth_fixture()
+    cal = cal + [{"date": f"2019-07-{d:02d}", "open": "09:30", "close": "16:00"} for d in range(8, 13)]
+    monkeypatch.setattr(alpaca, "load_calendar", lambda snap: cal)
+    monkeypatch.setattr(alpaca, "load_raw", lambda snap, sym: raw)
+    data.build_rth("snap", "XX")
+    earn = {"XX": np.array(["2019-07-11"], "datetime64[D]")}
+    d = data._load_rth(data.STOCKS, "snap", "XX", None, earn)
+    # days 2 Jan, 2 Jul, 3 Jul, 5 Jul, 8..12 Jul (no bars, carried); E = 11 Jul, E-5 = 3 Jul
+    assert len(d["c"]) == 25 + 35 and not d["real"][25:].any()
+    assert not d["blackout"][:13].any()
+    assert d["blackout"][13]                                                # last bar of 2 Jul fills on 3 Jul
+    assert d["blackout"][14:59].all() and not d["blackout"][59]            # last bar has no fill bar
+    assert (d["m_id"] == d["day_id"]).all() and d["h_id"][0] != d["h_id"][7]
+
+
+# ------------------------------------------------------------------------------------------- layer 2
+
+def test_evt_blocks_event_day_and_trading_day_before():
+    from qlab.research25 import layer2
+    days = np.array(["2019-07-01", "2019-07-02", "2019-07-03", "2019-07-05", "2019-07-08"], "datetime64[D]")
+    bl = layer2.blocked_days(np.array(["2019-07-05"], "datetime64[D]"), days)   # NFP after the 4 Jul holiday
+    assert set(bl.astype(str)) == {"2019-07-03", "2019-07-05"}
+    t = np.array([_ms("2019-07-02T19:30"), _ms("2019-07-02T20:30"), _ms("2019-07-03T13:30"),
+                  _ms("2019-07-08T13:30")], np.int64)
+    blk = layer2.evt_block({"t_ms": t}, bl)
+    assert blk.tolist() == [False, True, False, False]       # signal at 15:30 ET on 2 Jul fills on 3 Jul
+
+
+@pytest.mark.parametrize("kind", ["crypto", "rth"])
+def test_ml_features_are_point_in_time(kind):
+    from qlab.research25 import layer2
+    from qlab.research25.data import CRYPTO, ETF
+    b = synthetic_crypto() if kind == "crypto" else synthetic_rth()
+    book = CRYPTO if kind == "crypto" else ETF
+    ev = np.arange(b["date"][0], b["date"][-1] + np.timedelta64(30, "D"), np.timedelta64(9, "D"))
+
+    def mat(bb):
+        f = features.compute(bb, book.sigma_window)
+        ok = np.ones(len(bb["c"]), bool)
+        a = evaluate.Asset("X", bb, f, ok, ok)
+        stop = bb["c"] - 2 * f.atr
+        return layer2.ml_matrix(a, book, "H1", ev, stop)
+
+    full = mat(b)
+    assert np.isfinite(full[-500:]).mean() > 0.9
+    rng = np.random.default_rng(3)
+    for cut in rng.choice(np.arange(1500, len(b["c"]) - 2), 6, replace=False):
+        tr = mat({k: v[:cut + 1] for k, v in b.items()})
+        assert np.allclose(full[:cut + 1], tr, equal_nan=True), cut
+
+
+def test_ml_training_uses_only_resolved_trades(monkeypatch):
+    import lightgbm
+    from qlab.research25 import layer2
+    from qlab.research25.data import CRYPTO
+    b = synthetic_crypto(n_hours=24 * 900)
+    b["t_ms"] = b["t_ms"] - b["t_ms"][0] + _ms("2019-01-01T00:00")
+    b.update(crypto_calendar(b["t_ms"]))
+    f = features.compute(b, 240)
+    ok = np.r_[b["real"][:-1] & b["real"][1:], False]
+    a = evaluate.Asset("X", b, f, ok, ok)
+    v = evaluate.Variant("H1", "C3", "S1", "E5", 0.0)
+    seen = []
+
+    class Fake:
+        def __init__(self, **kw):
+            pass
+
+        def fit(self, X, y):
+            seen.append(len(y))
+            return self
+
+        def predict_proba(self, X):
+            return np.column_stack([np.zeros(len(X)), np.ones(len(X))])
+
+    monkeypatch.setattr(lightgbm, "LGBMClassifier", Fake)
+    monkeypatch.setattr(layer2, "MIN_TRAIN", 5)
+    masks, info = layer2.ml_masks([a], CRYPTO, v, np.array(["2030-01-01"], "datetime64[D]"))
+    rule, _ = evaluate.run_trades([a], v, CRYPTO.cost, CRYPTO.t_max)
+    yrs = b["date"].astype("datetime64[Y]").astype(int) + 1970
+    sig, ex = rule[0]["entry"] - 1, rule[0]["exit"]
+    for Y, d in info["years"].items():
+        first = np.searchsorted(yrs, Y)
+        assert d["train"] == int(((sig <= first - 1 - CRYPTO.t_max) & (ex < first)).sum())
+    assert seen == [d["train"] for d in info["years"].values() if d["model"]]
+    t, _ = features.signals(f, b, "H1", "C3", "S1", ok)
+    assert not masks[0][t[yrs[t] < info["first_year"]]].any() and masks[0][t[yrs[t] >= info["first_year"]]].all()

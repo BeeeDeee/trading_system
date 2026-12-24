@@ -1,13 +1,14 @@
 """Research 25: static dashboard page /mtf/ from the dev results (prereg §12).
 
-    uv run python scripts/r25_report.py binance_2026-10-03 [--out runs/r25/site]
+    uv run python scripts/r25_report.py [--out runs/r25/site]
 
-Reads docs/research25/results/dev_<book>.json, recomputes equity curves and trade lists of the top variants on
+Reads docs/research25/results/dev_<book>.json (and the snapshot recorded in it), recomputes equity curves and trade lists of the top variants on
 the dev data (dev stage only: the holdout is never read here) and writes one self-contained index.html
 (no external scripts) plus status.json.
 """
 
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,21 +16,31 @@ from pathlib import Path
 import numpy as np
 
 from qlab.research25 import engine, evaluate as EV, features
-from qlab.research25.data import BOOKS, load_dev
+from qlab.research25.data import BOOKS, CRYPTO, ET, load_dev
 
 N_TOP = 8
 REASONS = {engine.R_STOP: "stop", engine.R_TARGET: "cíl", engine.R_TIME: "čas", engine.R_TRAIL: "trailing",
            engine.R_BE: "breakeven", engine.R_END: "konec dat"}
 
 
-def gate(r: dict, htf: dict) -> dict:
-    """Dev gate of prereg §9.5 (layer-2 variants follow the same rule)."""
-    return {"sharpe>0": r["sharpe"] > 0, "obchodů>=100": r["trades"] >= 100, "průměr>0": r["mean_trade"] > 0,
-            "Sharpe>B_HTF": r["sharpe"] > htf[r["h"]]["sharpe"], "B_RND p<=0,10": r.get("rnd_p", 1.0) <= 0.10,
-            "průměr>B_NOHTF": r["mean_trade"] > r["nohtf"]["mean_trade"]}
+gate = EV.dev_gate
 
 
-def book_payload(book, snapshot: str) -> dict | None:
+def local_ms(ms: int, rth: bool) -> int:
+    """Timestamps for display: UTC for crypto, New York wall clock for the RTH books."""
+    if not rth:
+        return ms
+    off = datetime.fromtimestamp(ms / 1000, ET).utcoffset()
+    return ms + int(off.total_seconds() * 1000)
+
+
+def write_atomic(p: Path, text: str) -> None:
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(text)
+    os.replace(tmp, p)                      # works over files of another owner in a directory we own
+
+
+def book_payload(book) -> dict | None:
     p = Path(f"docs/research25/results/dev_{book.name.lower()}.json")
     if not p.exists():
         return None
@@ -45,7 +56,8 @@ def book_payload(book, snapshot: str) -> dict | None:
                        "per_asset": r["per_asset"], "reasons": r["reasons"]})
     top = [r["key"] for r in sorted(rows, key=lambda r: -r["sharpe"])[:N_TOP]]
 
-    data = load_dev(book, snapshot)
+    data = load_dev(book, res["snapshot"])
+    rth = book is not CRYPTO
     assets = EV.prepare(book, data, book.dev)
     days = EV.calendar(assets, book, book.dev)
     step = 7 if book.periods_per_year == 365 else 5
@@ -62,17 +74,12 @@ def book_payload(book, snapshot: str) -> dict | None:
         for a, t in zip(assets, tr):
             tms = a.bars["t_ms"]
             for e, x, net, rk, rs in zip(t["entry"], t["exit"], t["net"], t["risk"], t["reason"]):
-                lst.append([a.name, int(tms[e]), int(tms[x]), round(float(net), 6), round(float(net / rk), 3),
+                lst.append([a.name, local_ms(int(tms[e]), rth), local_ms(int(tms[x]), rth), round(float(net), 6), round(float(net / rk), 3),
                             REASONS[int(rs)]])
         lst.sort(key=lambda z: z[1])
         trades[k] = lst
     for hk in features.H_KINDS:
-        pnls = []
-        for a in assets:
-            b = a.bars
-            p, _ = engine.regime_pnl(b["o"].astype(float), b["c"].astype(float), b["fund"].astype(float),
-                                     a.feats.regime[hk] & a.feats.avail, a.entry_ok, book.cost)
-            pnls.append(p)
+        pnls, _ = EV.htf_pnls(assets, hk, book.cost)
         series[f"B_HTF_{hk}"] = eq(EV.daily(pnls, assets, days))
     pnls = [np.r_[0.0, a.bars["c"][1:] / a.bars["c"][:-1] - 1] for a in assets]
     series["B_HOLD"] = eq(EV.daily(pnls, assets, days))
@@ -87,29 +94,28 @@ def book_payload(book, snapshot: str) -> dict | None:
                       "sharpe": float(np.median([r["sharpe"] for r in g]))})
     return {"book": book.name, "assets": list(book.assets), "window": res["window"], "days": res["days"],
             "n_random": res["n_random"], "n_registered": res["n_registered"], "snapshot": res["snapshot"],
-            "cost_bps": book.cost * 1e4, "t_max": book.t_max, "htf": htf, "htf_cost2": res["htf_cost2"],
+            "tz": "ET" if rth else "UTC", "cost_bps": book.cost * 1e4, "t_max": book.t_max, "htf": htf, "htf_cost2": res["htf_cost2"],
             "hold": res["hold"], "variants": rows, "top": top, "dates": [str(days[i]) for i in idx],
             "series": series, "trades": trades, "exits": exits}
 
 
 def main():
-    snapshot = sys.argv[1]
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("runs/r25/site")
     payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "books": {}}
     for name, book in BOOKS.items():
-        b = book_payload(book, snapshot)
+        b = book_payload(book)
         payload["books"][name] = b
         if b:
             print(name, "variants", len(b["variants"]), "passed", sum(r["pass"] for r in b["variants"]))
     out.mkdir(parents=True, exist_ok=True)
     blob = json.dumps(payload, separators=(",", ":"), default=float).replace("</", "<\\/")
     html = TEMPLATE.replace("__DATA__", blob)
-    (out / "index.html").write_text(html)
+    write_atomic(out / "index.html", html)
     status = {"generated": payload["generated"],
               "books": {k: (None if v is None else {"variants": len(v["variants"]),
                                                     "passed": sum(r["pass"] for r in v["variants"])})
                         for k, v in payload["books"].items()}}
-    (out / "status.json").write_text(json.dumps(status))
+    write_atomic(out / "status.json", json.dumps(status))
     print("written", out / "index.html", f"{len(html) / 1e6:.1f} MB")
 
 
@@ -240,7 +246,7 @@ function render(name){
     tb.appendChild(el("tr",null,[el("td",{text:g}),el("td",{text:n+" z "+V.length})])); });
   root.appendChild(el("h2",{text:"Vývojová brána"}));
   root.appendChild(el("div",{cls:"card"},[gt, el("p",{cls:"note",text:"B_HTF Sharpe podle H: "+Object.keys(B.htf).map(function(h){return h+" "+H[h]+" "+num(B.htf[h].sharpe)+" (náklady ×2 "+num(B.htf_cost2[h])+", expozice "+pct(B.htf[h].exposure,0)+")";}).join(" · ")+
-     ". Náhodná nula B_RND: "+B.n_random+" běhů, vstup ve stejném aktivu a měsíci v režimu H, stejné riziko v ATR a stejný výstup. Náklady "+num(B.cost_bps,1)+" bps/stranu"+(name==="CRYPTO"?" + funding":"")+", max. držení "+B.t_max+" svíček 1h. Registrováno pokusů: "+B.n_registered+"."})]));
+     ". Náhodná nula B_RND: "+B.n_random+" běhů, vstup ve stejném aktivu a měsíci v režimu H, stejné riziko v ATR a stejný výstup. Náklady "+num(B.cost_bps,1)+" bps/stranu"+(name==="CRYPTO"?" + funding":"")+(name==="STOCKS"?". Earnings blackout: žádný vstup 5 obchodních dní před 8-K 2.02, v den výsledků a den po nich (platí i pro B_HTF a B_RND)":"")+", max. držení "+B.t_max+" svíček 1h. Registrováno pokusů: "+B.n_registered+"."})]));
 
   // equity
   root.appendChild(el("h2",{text:"Equity: varianta vs B_HTF vs B_HOLD"}));
@@ -307,7 +313,7 @@ function render(name){
     var pa=Object.keys(r.per_asset).map(function(a){ var q=r.per_asset[a]; return a.replace("USDT","")+" "+q.trades+" / "+bp(q.mean_trade); }).join(" · ");
     tdiv.appendChild(el("p",{cls:"note",text:kk+": "+L.length+" obchodů. Podle aktiva (počet / průměr): "+pa+". Výstupy: "+Object.keys(r.reasons).filter(function(x){return r.reasons[x];}).map(function(x){return x+" "+r.reasons[x];}).join(", ")+"."}));
     var d=el("details"); d.appendChild(el("summary",{text:"Seznam obchodů ("+L.length+")"}));
-    var t=el("table"), hr=el("tr"); ["Aktivum","Vstup (UTC)","Výstup (UTC)","Čistě","R","Důvod výstupu"].forEach(function(x){hr.appendChild(el("th",{text:x}));});
+    var t=el("table"), hr=el("tr"); ["Aktivum","Vstup ("+B.tz+")","Výstup ("+B.tz+")","Čistě","R","Důvod výstupu"].forEach(function(x){hr.appendChild(el("th",{text:x}));});
     t.appendChild(el("thead",null,[hr])); var b=el("tbody"); t.appendChild(b);
     L.forEach(function(z){ var iso=function(ms){return new Date(ms).toISOString().slice(0,16).replace("T"," ");};
       var td=el("td",{text:pct(z[3],2)}); if(z[3]<0) td.className="neg";
