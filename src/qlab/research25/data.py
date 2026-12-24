@@ -39,6 +39,7 @@ class Book:
     cost: float                # per side, fraction of notional
     sigma_window: int          # C2 window in 1h bars
     t_max: int                 # max holding period in 1h bars
+    t_long: int                # max holding period of the long exit schemes E6-E9 (prereg §14, extension X)
     earnings_blackout: bool = False
 
     @property
@@ -56,14 +57,15 @@ class Book:
 CRYPTO = Book("CRYPTO", ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT"),
               dev=(date(2020, 1, 1), date(2023, 12, 31)), holdout=(date(2024, 1, 1), date(2026, 9, 30)),
               halves=((date(2024, 1, 1), date(2025, 4, 30)), (date(2025, 5, 1), date(2026, 9, 30))),
-              periods_per_year=365, cost=7.5e-4, sigma_window=240, t_max=120)
+              periods_per_year=365, cost=7.5e-4, sigma_window=240, t_max=120, t_long=720)
 ETF = Book("ETF", ("SPY", "QQQ", "IWM", "SMH", "GLD", "TLT", "XLE"),
            dev=(date(2016, 1, 4), date(2022, 12, 31)), holdout=(date(2023, 1, 3), date(2026, 9, 25)),
            halves=((date(2023, 1, 3), date(2024, 10, 31)), (date(2024, 11, 1), date(2026, 9, 25))),
-           periods_per_year=252, cost=2e-4, sigma_window=140, t_max=35)
+           periods_per_year=252, cost=2e-4, sigma_window=140, t_max=35, t_long=140)
 STOCKS = Book("STOCKS", ("NVDA", "TSLA", "AAPL", "MSFT", "META"),
               dev=ETF.dev, holdout=ETF.holdout, halves=ETF.halves,
-              periods_per_year=252, cost=3e-4, sigma_window=140, t_max=35, earnings_blackout=True)
+              periods_per_year=252, cost=3e-4, sigma_window=140, t_max=35, t_long=140,
+              earnings_blackout=True)
 BOOKS = {b.name: b for b in (CRYPTO, ETF, STOCKS)}
 
 
@@ -249,6 +251,15 @@ def blackout_days(trading_days: np.ndarray, earn: np.ndarray, before: int = 5, a
     return bad
 
 
+def eve_days(trading_days: np.ndarray, earn: np.ndarray) -> np.ndarray:
+    """The trading day before each release day E: every position is closed at its last bar (prereg §14, X)."""
+    bad = np.zeros(len(trading_days), bool)
+    k = np.searchsorted(trading_days, earn, side="left")
+    k = k[(k >= 1) & (k <= len(trading_days))] - 1
+    bad[k] = True
+    return bad
+
+
 def rth_calendar(d: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
     return {"m_id": d["day_idx"], "day_id": d["day_idx"], "h_id": d["week"],
             "m_last": d["m_last"], "h_last": d["h_last"]}
@@ -265,6 +276,7 @@ def _load_rth(book: Book, snapshot: str, sym: str, end: date | None,
         bad_day = blackout_days(days, earn[sym])[np.searchsorted(days, d["date"])]
         d["blackout"] = np.r_[bad_day[1:], False]               # signal at t fills at t+1
         d["blackout_hold"] = d["blackout"]                      # B_HTF is flat over the same days
+        d["fclose"] = eve_days(days, earn[sym])[np.searchsorted(days, d["date"])] & d["m_last"]
     if end is not None:
         n = int((d["date"] <= to_date(end)).sum())
         d = {k: v[:n].copy() for k, v in d.items()}

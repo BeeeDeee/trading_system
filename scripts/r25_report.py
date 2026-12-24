@@ -20,7 +20,8 @@ from qlab.research25.data import BOOKS, CRYPTO, ET, load_dev
 
 N_TOP = 8
 REASONS = {engine.R_STOP: "stop", engine.R_TARGET: "cíl", engine.R_TIME: "čas", engine.R_TRAIL: "trailing",
-           engine.R_BE: "breakeven", engine.R_END: "konec dat"}
+           engine.R_BE: "breakeven", engine.R_END: "konec dat", engine.R_REGIME: "konec režimu",
+           engine.R_FORCED: "před earnings"}
 
 
 gate = EV.dev_gate
@@ -45,15 +46,19 @@ def book_payload(book) -> dict | None:
     if not p.exists():
         return None
     res = json.loads(p.read_text())
-    htf = res["htf"]
+    px = Path(f"docs/research25/results/dev_x_{book.name.lower()}.json")
+    resx = json.loads(px.read_text()) if px.exists() else None
+    htf = resx["htf"] if resx else res["htf"]                      # grid X adds B_HTF(H4), B_HTF(H5)
+    htf_cost2 = resx["htf_cost2"] if resx else res["htf_cost2"]
     rows = []
-    for r in res["variants"]:
-        g = gate(r, htf)
-        rows.append({k: r.get(k) for k in ("key", "h", "c", "s", "e", "R", "trades", "sharpe", "sharpe_cost2",
-                                           "cagr", "max_dd", "mean_trade", "median_trade", "win_rate", "mean_R",
-                                           "mean_hold_bars", "rnd_p", "rnd_p95", "rnd_median")}
-                    | {"nohtf": r["nohtf"]["mean_trade"], "gate": g, "pass": all(g.values()),
-                       "per_asset": r["per_asset"], "reasons": r["reasons"]})
+    for grid, src in (("v1.0", res), ("X", resx)):
+        for r in (src or {}).get("variants", []):
+            g = gate(r, htf)
+            rows.append({k: r.get(k) for k in ("key", "h", "c", "s", "e", "R", "trades", "sharpe", "sharpe_cost2",
+                                               "cagr", "max_dd", "mean_trade", "median_trade", "win_rate", "mean_R",
+                                               "mean_hold_bars", "rnd_p", "rnd_p95", "rnd_median")}
+                        | {"nohtf": r["nohtf"]["mean_trade"], "gate": g, "pass": all(g.values()), "grid": grid,
+                           "per_asset": r["per_asset"], "reasons": r["reasons"]})
     top = [r["key"] for r in sorted(rows, key=lambda r: -r["sharpe"])[:N_TOP]]
 
     data = load_dev(book, res["snapshot"])
@@ -65,10 +70,10 @@ def book_payload(book) -> dict | None:
     idx = np.unique(idx)
     eq = lambda r: np.round(np.cumprod(1 + r)[idx], 5).tolist()  # noqa: E731
     series, trades = {}, {}
-    by_key = {v.key: v for v in EV.GRID}
+    by_key = EV.BY_KEY
     for k in top:
         v = by_key[k]
-        tr, pnls = EV.run_trades(assets, v, book.cost, book.t_max)
+        tr, pnls = EV.run_trades(assets, v, book.cost, EV.hold(book, v))
         series[k] = eq(EV.daily(pnls, assets, days))
         lst = []
         for a, t in zip(assets, tr):
@@ -86,29 +91,32 @@ def book_payload(book) -> dict | None:
 
     exits = []
     for e, R in engine.EXIT_SCHEMES:
-        g = [r for r in rows if r["e"] == e and r["R"] == R]
+        g = [r for r in rows if r["e"] == e and r["R"] == R and r["trades"]]
+        if not g:
+            continue
         exits.append({"e": e, "R": R, "n": len(g),
                       "strategy": float(np.median([r["mean_trade"] for r in g])),
                       "random": float(np.median([r["rnd_median"] for r in g])),
                       "win": float(np.median([r["win_rate"] for r in g])),
                       "sharpe": float(np.median([r["sharpe"] for r in g]))})
     l2, cands = [], []
-    lp = Path(f"docs/research25/results/layer2_{book.name.lower()}.json")
-    if lp.exists():
-        for x in json.loads(lp.read_text())["rows"]:
-            same = x.get("rule_same_period", {}).get("sharpe", x.get("base_sharpe"))
-            hs = x.get("htf_same_period", {k: v["sharpe"] for k, v in htf.items()})[x["h"]]
-            l2.append({"key": x["key"], "layer": x["layer"], "window": x["window"], "trades": x["trades"],
-                       "sharpe": x["sharpe"], "base": same, "htf": hs, "rnd_p": x.get("rnd_p"),
-                       "mean_trade": x["mean_trade"], "nohtf": x["nohtf"]["mean_trade"], "pass": x["pass"],
-                       "fail": [k for k, ok in x["gate"].items() if not ok]})
+    lps = [Path(f"docs/research25/results/layer2_{sfx}{book.name.lower()}.json") for sfx in ("", "x_")]
+    for x in (x for lp in lps if lp.exists() for x in json.loads(lp.read_text())["rows"]):
+        same = x.get("rule_same_period", {}).get("sharpe", x.get("base_sharpe"))
+        hs = x.get("htf_same_period", {k: v["sharpe"] for k, v in htf.items()})[x["h"]]
+        l2.append({"key": x["key"], "layer": x["layer"], "window": x["window"], "trades": x["trades"],
+                   "sharpe": x["sharpe"], "base": same, "htf": hs, "rnd_p": x.get("rnd_p"),
+                   "mean_trade": x["mean_trade"], "nohtf": x["nohtf"]["mean_trade"], "pass": x["pass"],
+                   "fail": [k for k, ok in x["gate"].items() if not ok]})
     cp = Path("docs/research25/candidates.json")
     if cp.exists():
         cands = json.loads(cp.read_text())["books"].get(book.name, [])
     return {"book": book.name, "assets": list(book.assets), "window": res["window"], "days": res["days"],
             "layer2": l2, "candidates": cands,
-            "n_random": res["n_random"], "n_registered": res["n_registered"], "snapshot": res["snapshot"],
-            "tz": "ET" if rth else "UTC", "cost_bps": book.cost * 1e4, "t_max": book.t_max, "htf": htf, "htf_cost2": res["htf_cost2"],
+            "n_random": res["n_random"], "snapshot": res["snapshot"],
+            "n_registered": book.registry().total_configs(),
+            "tz": "ET" if rth else "UTC", "cost_bps": book.cost * 1e4, "t_max": book.t_max, "t_long": book.t_long,
+            "htf": htf, "htf_cost2": htf_cost2,
             "hold": res["hold"], "variants": rows, "top": top, "dates": [str(days[i]) for i in idx],
             "series": series, "trades": trades, "exits": exits}
 
@@ -215,8 +223,12 @@ function sv(tag, attrs){var e=document.createElementNS(SVGNS,tag); for(var k in 
 function pct(x,d){ if(x==null||isNaN(x)) return "–"; return (x*100).toFixed(d==null?1:d).replace(".",",")+" %"; }
 function bp(x){ if(x==null||isNaN(x)) return "–"; return (x*1e4).toFixed(1).replace(".",",")+" bp"; }
 function num(x,d){ if(x==null||isNaN(x)) return "–"; return x.toFixed(d==null?2:d).replace(".",","); }
-var H={H1:"SMA50",H2:"EMA20>50",H3:"MOM20"}, C={C1:"1h EMA20<50",C2:"šok z≤−1,5",C3:"RSI14<30"},
-    S={S1:"NOW",S2:"PIVOT",S3:"PDL",S4:"REV"}, E={E0:"FULL",E1:"THIRD",E2:"THIRD_BE",E3:"HALF_TRAIL",E4:"LADDER",E5:"TIME"};
+var H={H1:"SMA50",H2:"EMA20>50",H3:"MOM20",H4:"STRICT",H5:"jen H (SMA50)"},
+    C={C1:"1h EMA20<50",C2:"šok z≤−1,5",C3:"RSI14<30",C4:"RSI2<10",C5:"propad 3 ATR",C6:"3 nižší close"},
+    S={S1:"NOW",S2:"PIVOT",S3:"PDL",S4:"REV",S5:"HAMMER",S6:"RECLAIM EMA20"},
+    E={E0:"FULL",E1:"THIRD",E2:"THIRD_BE",E3:"HALF_TRAIL",E4:"LADDER",E5:"TIME",E6:"REGIME",E7:"TRAIL3",E8:"HALF_REGIME",E9:"HALF_TRAIL_LONG",E10:"HALF_BE"};
+function hasR(e){ return e==="E0"||e==="E1"||e==="E2"||e==="E10"; }
+function sk(r){ return r.e+(hasR(r.e)?"_R"+r.R:""); }
 var css=getComputedStyle(document.querySelector(".viz-root"));
 function cv(n){return css.getPropertyValue(n).trim();}
 
@@ -260,7 +272,7 @@ function render(name){
     tb.appendChild(el("tr",null,[el("td",{text:g}),el("td",{text:n+" z "+V.length})])); });
   root.appendChild(el("h2",{text:"Vývojová brána"}));
   root.appendChild(el("div",{cls:"card"},[gt, el("p",{cls:"note",text:"B_HTF Sharpe podle H: "+Object.keys(B.htf).map(function(h){return h+" "+H[h]+" "+num(B.htf[h].sharpe)+" (náklady ×2 "+num(B.htf_cost2[h])+", expozice "+pct(B.htf[h].exposure,0)+")";}).join(" · ")+
-     ". Náhodná nula B_RND: "+B.n_random+" běhů, vstup ve stejném aktivu a měsíci v režimu H, stejné riziko v ATR a stejný výstup. Náklady "+num(B.cost_bps,1)+" bps/stranu"+(name==="CRYPTO"?" + funding":"")+(name==="STOCKS"?". Earnings blackout: žádný vstup 5 obchodních dní před 8-K 2.02, v den výsledků a den po nich (platí i pro B_HTF a B_RND)":"")+", max. držení "+B.t_max+" svíček 1h. Registrováno pokusů: "+B.n_registered+"."})]));
+     ". Náhodná nula B_RND: "+B.n_random+" běhů, vstup ve stejném aktivu a měsíci v režimu H, stejné riziko v ATR a stejný výstup. Náklady "+num(B.cost_bps,1)+" bps/stranu"+(name==="CRYPTO"?" + funding":"")+(name==="STOCKS"?". Earnings blackout: žádný vstup 5 obchodních dní před 8-K 2.02, v den výsledků a den po nich (platí i pro B_HTF a B_RND)":"")+", max. držení "+B.t_max+" svíček 1h ("+B.t_long+" u E6–E9"+(name==="STOCKS"?", výstup nejpozději za close dne před earnings":"")+"). Registrováno pokusů: "+B.n_registered+"."})]));
 
   // layer 2
   if((B.layer2||[]).length){
@@ -288,8 +300,9 @@ function render(name){
   // heatmap
   root.appendChild(el("h2",{text:"Sharpe podle režimu, protipohybu a spouště"}));
   var hc=el("div",{cls:"card"}); root.appendChild(hc);
-  var es=el("select"); var schemes=[]; V.forEach(function(r){var s=r.e+(r.e<"E3"?"_R"+r.R:""); if(schemes.indexOf(s)<0) schemes.push(s);});
-  schemes.forEach(function(s){ es.appendChild(el("option",{value:s,text:s.replace(/^E\d/,function(m){return m+" "+E[m];})})); });
+  var es=el("select"); var schemes=[]; V.forEach(function(r){var s=sk(r); if(schemes.indexOf(s)<0) schemes.push(s);});
+  schemes.sort(function(a,b){ var x=parseInt(a.slice(1)), y=parseInt(b.slice(1)); return x-y || (a<b?-1:a>b?1:0); });
+  schemes.forEach(function(s){ es.appendChild(el("option",{value:s,text:s.replace(/^E\d+/,function(m){return m+" "+E[m];})})); });
   hc.appendChild(el("div",{cls:"controls"},[el("label",null,["Výstup ",es])]));
   var hm=el("div",{cls:"chart"}); hc.appendChild(hm);
   hc.appendChild(el("p",{cls:"note",text:"Barva: modrá = záporný Sharpe, červená = kladný, šedá ≈ 0 (divergentní škála, ±1,5). Hodnota je v buňce; hover ukáže počet obchodů, průměrný obchod a B_RND p."}));
@@ -302,7 +315,7 @@ function render(name){
   ["Výstup","Variant","Medián průměrného obchodu","Medián B_RND","Rozdíl","Medián win rate","Medián Sharpe"].forEach(function(t){eh.appendChild(el("th",{text:t}));});
   et.appendChild(el("thead",null,[eh])); var eb=el("tbody"); et.appendChild(eb);
   B.exits.forEach(function(x){ var d=x.strategy-x.random;
-    eb.appendChild(el("tr",null,[el("td",{text:x.e+" "+E[x.e]+(x.e<"E3"?" R="+String(x.R).replace(".",","):"")}),el("td",{text:String(x.n)}),
+    eb.appendChild(el("tr",null,[el("td",{text:x.e+" "+E[x.e]+(hasR(x.e)?" R="+String(x.R).replace(".",","):"")}),el("td",{text:String(x.n)}),
       el("td",{text:bp(x.strategy)}),el("td",{text:bp(x.random)}),el("td",{text:(d>=0?"+":"")+bp(d)}),el("td",{text:pct(x.win,0)}),el("td",{text:num(x.sharpe)})])); });
   root.appendChild(el("div",{cls:"card"},[et, el("p",{cls:"note",text:"Rozdíl strategie − B_RND ukazuje, co přidává vstup. Hodnota B_RND sama ukazuje, co dělá schéma výstupu na náhodných vstupech ve stejném režimu: částečný výběr zisku edge nevytváří, jen mění rozdělení (vyšší win rate, menší průměrná výhra)."})]));
 
@@ -320,16 +333,19 @@ function render(name){
   var sortK="sharpe", sortD=-1, wrap=el("div",{cls:"scroll"}); tc.appendChild(wrap);
   function fmt(k,r){ var x=r[k]; if(k==="key") return x; if(k==="trades") return String(x); if(k==="cagr"||k==="max_dd"||k==="win_rate") return pct(x);
     if(k==="mean_trade"||k==="nohtf") return bp(x); if(k==="rnd_p") return num(x,3); if(k==="pass") return x?"✓ ano":"✗ ne"; return num(x); }
-  function drawTable(){ wrap.textContent=""; var t=el("table"), hr=el("tr");
+  var LIMIT=300, shown={n:0};
+  function drawTable(){ wrap.textContent=""; shown.n=0; var t=el("table"), hr=el("tr");
     cols.forEach(function(c){ var th=el("th",{text:c[1]+(sortK===c[0]?(sortD<0?" ↓":" ↑"):"")}); th.addEventListener("click",function(){ if(sortK===c[0]) sortD=-sortD; else {sortK=c[0]; sortD=-1;} drawTable(); }); hr.appendChild(th); });
     t.appendChild(el("thead",null,[hr])); var b=el("tbody"); t.appendChild(b);
     V.filter(function(r){ return (!f.h.value||r.h===f.h.value)&&(!f.c.value||r.c===f.c.value)&&(!f.s.value||r.s===f.s.value)&&(!f.e.value||r.e===f.e.value)&&(!onlyPass.checked||r.pass); })
      .sort(function(a,b){ var x=a[sortK], y=b[sortK]; if(typeof x==="string") return sortD*(x<y?-1:x>y?1:0); return sortD*((x==null?-1e9:x)-(y==null?-1e9:y)); })
+     .filter(function(r,i,arr){ if(i===0) shown.n=arr.length; return i<LIMIT; })
      .forEach(function(r){ var row=el("tr"); cols.forEach(function(c){ var td=el("td",{text:fmt(c[0],r)});
         if(c[0]==="pass") td.className="badge "+(r.pass?"ok":"no");
         if(c[0]==="pass"&&!r.pass){ td.title="Nesplněno: "+Object.keys(r.gate).filter(function(g){return !r.gate[g];}).join(", "); }
         row.appendChild(td); }); b.appendChild(row); });
-    wrap.appendChild(t); }
+    wrap.appendChild(t);
+    if(shown.n>LIMIT) wrap.appendChild(el("p",{cls:"note",text:"Zobrazeno prvních "+LIMIT+" z "+shown.n+" podle zvoleného řazení; zúžit jde filtry nahoře."})); }
 
   // trades
   root.appendChild(el("h2",{text:"Obchody vybrané varianty"}));
@@ -391,7 +407,7 @@ function heat(box, V, scheme){
   Object.keys(S).forEach(function(s){ hr.appendChild(el("th",{text:s+" "+S[s]})); }); t.appendChild(el("thead",null,[hr]));
   var b=el("tbody"); t.appendChild(b); var tip=el("div",{cls:"tip"});
   Object.keys(H).forEach(function(h){ Object.keys(C).forEach(function(c){ var row=el("tr"); row.appendChild(el("td",{text:h+" "+H[h]+" · "+c+" "+C[c]}));
-    Object.keys(S).forEach(function(s){ var r=V.filter(function(q){ return q.h===h&&q.c===c&&q.s===s&&(q.e+(q.e<"E3"?"_R"+q.R:""))===scheme; })[0];
+    Object.keys(S).forEach(function(s){ var r=V.filter(function(q){ return q.h===h&&q.c===c&&q.s===s&&sk(q)===scheme; })[0];
       var v=r?r.sharpe:NaN, tt=Math.max(-1,Math.min(1,v/1.5)); var col=tt<0?mix(cv("--mid"),cv("--neg"),-tt):mix(cv("--mid"),cv("--pos"),tt);
       var dv=el("div",{text:num(v),tabindex:"0"}); dv.style.background=col; dv.style.color=lum(col)<.25?"#ffffff":cv("--text-primary");
       if(r&&r.pass) dv.textContent+=" ✓";

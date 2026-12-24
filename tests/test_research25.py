@@ -12,11 +12,13 @@ def bars_from(o, h, l, c, fund=None):
     return o, h, l, c, (np.zeros(len(c)) if fund is None else np.asarray(fund, float))
 
 
-def one(o, h, l, c, stop, atr, scheme, R=2.0, t_max=50, cost=COST, fund=None, e=1):
+def one(o, h, l, c, stop, atr, scheme, R=2.0, t_max=50, cost=COST, fund=None, e=1, xoff=None, fclose=None):
     o, h, l, c, f = bars_from(o, h, l, c, fund)
     pnl = np.zeros(len(c))
-    net, gross, x, rsn, rk = engine.sim_trade(o, h, l, c, f, e, len(c), stop, atr, scheme, R, t_max, cost,
-                                              pnl, True)
+    xo = np.zeros(len(c), bool) if xoff is None else np.asarray(xoff, bool)
+    fc = np.zeros(len(c), bool) if fclose is None else np.asarray(fclose, bool)
+    net, gross, x, rsn, rk = engine.sim_trade(o, h, l, c, f, xo, fc, e, len(c), stop, atr, scheme, R, t_max,
+                                              cost, pnl, True)
     assert net == pytest.approx(pnl.sum())
     return net, gross, x, rsn
 
@@ -98,13 +100,75 @@ def test_funding_on_held_fraction_from_second_bar():
     assert net == pytest.approx(-0.003)
 
 
+def test_regime_exit_at_next_open():
+    # E6: regime off at close of bar 2 -> out at open of bar 3 (101), cost on entry and exit
+    o, h, l, c = [99, 100, 100, 101, 104], [99, 100.5, 102, 101.5, 105], [99, 99.5, 99.5, 100.5, 103], \
+        [99, 100, 101, 101, 104]
+    net, gross, x, rsn = one(o, h, l, c, 95, 1.0, 6, xoff=[0, 0, 1, 0, 0])
+    assert rsn == engine.R_REGIME and x == 3
+    assert gross == pytest.approx(0.01)
+    assert net == pytest.approx(0.01 - COST - COST * 1.01)
+    # schemes without a regime exit ignore xoff
+    net5, _, x5, rsn5 = one(o, h, l, c, 95, 1.0, 5, t_max=4, xoff=[0, 0, 1, 0, 0])
+    assert rsn5 == engine.R_TIME and x5 == 4
+
+
+def test_half_regime_takes_half_at_1r_then_regime_exit():
+    # E8: risk 2 (stop 98), +1R = 102 hit in bar 1, rest out at open of bar 3 after regime off at close 2
+    o, h, l, c = [99, 100, 101, 103, 103], [99, 102.5, 103, 103.5, 104], [99, 99.5, 100.5, 102.5, 102], \
+        [99, 101, 103, 103, 103]
+    net, gross, x, rsn = one(o, h, l, c, 98, 1.0, 8, cost=0.0, xoff=[0, 0, 1, 0, 0])
+    assert rsn == engine.R_REGIME and x == 3
+    assert gross == pytest.approx(0.5 * 0.02 + 0.5 * 0.03)
+
+
+def test_trail3_uses_three_atr():
+    # E7: atr 1, max close 106 at bar 2 -> stop 103 from bar 3; bar 3 low 102.9 -> out at 103
+    o, h, l, c = [99, 100, 103, 105, 105], [99, 103.5, 106.5, 105.5, 106], [99, 99.5, 102.5, 102.9, 104], \
+        [99, 103, 106, 105, 105]
+    net, gross, x, rsn = one(o, h, l, c, 97, 1.0, 7, cost=0.0)
+    assert rsn == engine.R_TRAIL and x == 3
+    assert gross == pytest.approx(0.03)
+
+
+def test_half_be_moves_stop_to_entry():
+    # E10 R=3: risk 2, half at 102 in bar 1, stop of the rest -> 100 from bar 2, bar 2 low 99.8 -> out at 100
+    o, h, l, c = [99, 100, 101, 100.5], [99, 102.2, 101.5, 101], [99, 99.5, 99.8, 100], [99, 101, 100.5, 100.5]
+    net, gross, x, rsn = one(o, h, l, c, 98, 1.0, 10, R=3.0, cost=0.0)
+    assert rsn == engine.R_BE and x == 2
+    assert gross == pytest.approx(0.5 * 0.02)
+
+
+def test_forced_close_at_bar_close():
+    o, h, l, c = [99, 100, 100, 101, 104], [99, 100.5, 102, 101.5, 105], [99, 99.5, 99.5, 100.5, 103], \
+        [99, 100, 101, 101, 104]
+    net, gross, x, rsn = one(o, h, l, c, 95, 1.0, 7, fclose=[0, 0, 1, 0, 0])
+    assert rsn == engine.R_FORCED and x == 2
+    assert net == pytest.approx(0.01 - COST - COST * 1.01)
+
+
+def test_eve_days_is_trading_day_before_release():
+    from qlab.research25 import data
+    days = np.array(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-08"], "datetime64[D]")
+    earn = np.array(["2024-01-04", "2024-01-06", "2024-01-02"], "datetime64[D]")   # Sat -> Mon 8th
+    assert data.eve_days(days, earn).tolist() == [False, True, False, True, False]
+
+
+def test_grid_x_is_the_extension_only():
+    assert len(evaluate.GRID) == 432
+    assert len(evaluate.GRID_X) == 5 * 6 * 6 * 18 - 432
+    assert not set(evaluate.GRID) & set(evaluate.GRID_X)
+    assert len(evaluate.BY_KEY) == 5 * 6 * 6 * 18
+
+
 def test_run_signals_blocks_while_in_position():
     n = 40
     c = np.full(n, 100.0)
     o, h, l = c.copy(), c + 0.1, c - 0.1
     sig = np.array([2, 5, 20])
-    te, tx, net, *_ = engine.run_signals(o, h, l, c, np.zeros(n), sig, np.full(3, 90.0), np.ones(n), 5, 0.0,
-                                         10, 0.0)
+    z = np.zeros(n, bool)
+    te, tx, net, *_ = engine.run_signals(o, h, l, c, np.zeros(n), z, z, sig, np.full(3, 90.0), np.ones(n), 5,
+                                         0.0, 10, 0.0)
     assert list(te) == [3, 21]
     assert list(tx) == [12, 30]
 
@@ -277,6 +341,33 @@ def test_random_null_preserves_cells_and_runs_inside_asset():
     assert np.all(np.isfinite(r)) and np.array_equal(r, r2)
 
 
+def test_regime_exit_variants_leave_after_regime_off():
+    from qlab.research25.data import CRYPTO
+    bs = {s: synthetic_crypto(seed=i) for i, s in enumerate(CRYPTO.assets)}
+    window = (np.datetime64(bs["BTCUSDT"]["date"][24 * 60], "D").astype(object),
+              np.datetime64(bs["BTCUSDT"]["date"][-1], "D").astype(object))
+    assets = evaluate.prepare(CRYPTO, bs, window)
+    pools = evaluate.RandomPools(assets)
+    n_regime = 0
+    for hk in ("H4", "H5"):
+        v = evaluate.Variant(hk, "C5", "S6", "E6", 0.0)
+        assert evaluate.hold(CRYPTO, v) == CRYPTO.t_long
+        trades, _ = evaluate.run_trades(assets, v, 0.0, evaluate.hold(CRYPTO, v))
+        for a, tr in zip(assets, trades):
+            on = a.feats.regime[hk] & a.feats.avail
+            assert on[tr["entry"] - 1].all()
+            rg = tr["reason"] == engine.R_REGIME
+            n_regime += int(rg.sum())
+            assert (~on[tr["exit"][rg] - 1]).all()                      # regime off at the close before exit
+            held = np.concatenate([np.arange(e, x - 1) for e, x in zip(tr["entry"][rg], tr["exit"][rg])]
+                                  + [np.zeros(0, int)])
+            assert on[held].all()                                        # and on at every earlier close
+        r = pools.null(v, trades, 0.0, evaluate.hold(CRYPTO, v), n_runs=10)
+        assert np.all(np.isfinite(r))
+    assert n_regime > 5
+    assert (features.compute(bs["BTCUSDT"], 240).regime["H4"] <= features.compute(bs["BTCUSDT"], 240).regime["H2"]).all()
+
+
 # ------------------------------------------------------------------------------------------- RTH
 
 def _ms(s):
@@ -356,6 +447,7 @@ def test_rth_load_shifts_blackout_to_fill_bar(tmp_path, monkeypatch):
     assert d["blackout"][13]                                                # last bar of 2 Jul fills on 3 Jul
     assert d["blackout"][14:59].all() and not d["blackout"][59]            # last bar has no fill bar
     assert (d["m_id"] == d["day_id"]).all() and d["h_id"][0] != d["h_id"][7]
+    assert np.flatnonzero(d["fclose"]).tolist() == [45]                    # last bar of 10 Jul, the day before E
 
 
 # ------------------------------------------------------------------------------------------- layer 2

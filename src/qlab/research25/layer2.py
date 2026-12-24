@@ -13,7 +13,7 @@ import numpy as np
 
 from qlab.research25 import engine, features
 from qlab.research25.data import CRYPTO, ET, HOUR_MS, Book
-from qlab.research25.evaluate import Asset, Variant, run_trades
+from qlab.research25.evaluate import Asset, Variant, hold, run_trades
 
 EVENTS = Path("docs/research25/data/events.json")
 LGB_PARAMS = dict(n_estimators=200, max_depth=3, learning_rate=0.05, min_child_samples=20, random_state=0,
@@ -117,7 +117,7 @@ def ml_masks(assets: list[Asset], book: Book, v: Variant, events: np.ndarray) ->
     rule trades is training only, so the ML variant is evaluated from the next year on."""
     import lightgbm as lgb
 
-    rule, _ = run_trades(assets, v, book.cost, book.t_max)
+    rule, _ = run_trades(assets, v, book.cost, hold(book, v))
     X, years, sig_t = [], [], []
     for a in assets:
         t, stop = features.signals(a.feats, a.bars, v.h, v.c, v.s, a.entry_ok)
@@ -139,7 +139,7 @@ def ml_masks(assets: list[Asset], book: Book, v: Variant, events: np.ndarray) ->
         for ai, a in enumerate(assets):
             first = np.searchsorted(years[ai], Y)                              # first bar of year Y
             s, x = tr_sig[ai], rule[ai]["exit"]
-            m = (s <= first - 1 - book.t_max) & (x < first)
+            m = (s <= first - 1 - hold(book, v)) & (x < first)
             Xs.append(X[ai][s[m]])
             ys.append(rule[ai]["net"][m] > 0)
         Xtr, ytr = np.concatenate(Xs), np.concatenate(ys)
@@ -168,7 +168,7 @@ def train_final(assets: list[Asset], book: Book, v: Variant, events: np.ndarray)
     """The holdout model: trained once on every resolved rule trade of the dev stage (exit inside the data)."""
     import lightgbm as lgb
 
-    rule, _ = run_trades(assets, v, book.cost, book.t_max)
+    rule, _ = run_trades(assets, v, book.cost, hold(book, v))
     Xs, ys = [], []
     for a, tr in zip(assets, rule):
         t, stop = features.signals(a.feats, a.bars, v.h, v.c, v.s, a.entry_ok)

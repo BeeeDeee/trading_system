@@ -33,7 +33,7 @@ cands = json.loads(CAND.read_text())
 books = [b for b in BOOKS if cands["books"].get(b)]
 if not books:
     raise SystemExit("no book has a candidate: the holdout is not opened (prereg §9.5)")
-by_key = {v.key: v for v in EV.GRID}
+by_key = EV.BY_KEY
 
 
 def model_path(book: str, cid: str) -> Path:
@@ -123,7 +123,7 @@ for b in books:
         use, masks = candidate(book, b, assets, c, events)
         pools_c = pools if use is assets else EV.RandomPools(use)
         row = EV.evaluate_variant(use, book, days, pools_c, v, sig_masks=masks)
-        trades, pnls = EV.run_trades(use, v, book.cost, book.t_max, sig_masks=masks)
+        trades, pnls = EV.run_trades(use, v, book.cost, EV.hold(book, v), sig_masks=masks)
         r = EV.daily(pnls, use, days)
         net = np.concatenate([t["net"] for t in trades])
         week = np.concatenate([(a.bars["date"][t["entry"]].astype(np.int64) + 3) // 7 for a, t in zip(use, trades)])
@@ -173,9 +173,9 @@ for b in books:
     for c in cands["books"][b]:
         v = by_key[c["key"]]
         use, masks = candidate(book, b, assets, c, events)
-        tr, pn = EV.run_trades(use, v, book.cost, book.t_max, sig_masks=masks)
-        _, pd1 = EV.run_trades(use, v, book.cost, book.t_max, sig_masks=masks, delay=1)
-        _, pg = EV.run_trades(use, v, 0.0, book.t_max, sig_masks=masks)
+        tr, pn = EV.run_trades(use, v, book.cost, EV.hold(book, v), sig_masks=masks)
+        _, pd1 = EV.run_trades(use, v, book.cost, EV.hold(book, v), sig_masks=masks, delay=1)
+        _, pg = EV.run_trades(use, v, 0.0, EV.hold(book, v), sig_masks=masks)
         r = EV.daily(pn, use, days)
         yrs = days.astype("datetime64[Y]").astype(int) + 1970
         entries = list(zip(use, tr))

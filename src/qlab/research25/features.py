@@ -10,9 +10,17 @@ from dataclasses import dataclass
 import numpy as np
 from numba import njit
 
-H_KINDS = ("H1", "H2", "H3")          # SMA, EMA, MOM on both M and H
-C_KINDS = ("C1", "C2", "C3")          # 1h EMA trend down, 6h shock, RSI(14) < 30
-S_KINDS = ("S1", "S2", "S3", "S4")    # NOW, PIVOT, PDL, REV
+H_KINDS_V1 = ("H1", "H2", "H3")       # SMA, EMA, MOM on both M and H (prereg v1.0 grid)
+C_KINDS_V1 = ("C1", "C2", "C3")       # 1h EMA trend down, 6h shock, RSI(14) < 30
+S_KINDS_V1 = ("S1", "S2", "S3", "S4") # NOW, PIVOT, PDL, REV
+# grid extension X (prereg §14, 2026-12-24): H4 STRICT (H1 & H2 & H3), H5 HONLY (H1 on the H timeframe only);
+# C4 RSI(2) < 10, C5 drawdown 3 ATR from the 24-bar max close, C6 three lower closes; S5 HAMMER, S6 RECLAIM
+H_KINDS = H_KINDS_V1 + ("H4", "H5")
+C_KINDS = C_KINDS_V1 + ("C4", "C5", "C6")
+S_KINDS = S_KINDS_V1 + ("S5", "S6")
+HAMMER = 0.6
+DD_ATR = 3.0
+DD_WINDOW = 24
 ARM_WINDOW = 6
 ATR_N = 14
 BUF = 0.25
@@ -164,6 +172,7 @@ class Features:
     support_pdl: np.ndarray
     low6: np.ndarray                  # min low of bars t-5..t
     prev_high: np.ndarray
+    ema20: np.ndarray                 # 1h EMA(20) (S6)
 
 
 def compute(bars: dict[str, np.ndarray], sigma_window: int) -> Features:
@@ -175,10 +184,13 @@ def compute(bars: dict[str, np.ndarray], sigma_window: int) -> Features:
     _, _, gch, _, comph = groups(bars["h_id"], bars["h_last"], h, l, c)
     _, gld, _, gid_d, _ = groups(bars["day_id"], np.zeros(n, bool), h, l, c)
     regime, avail = {}, np.ones(n, bool)
-    for k in H_KINDS:
+    for k in H_KINDS_V1:
         rm, rh = _at(regime_groups(k, gcm), compm), _at(regime_groups(k, gch), comph)
         avail &= np.isfinite(rm) & np.isfinite(rh)
         regime[k] = (np.nan_to_num(rm) > 0) & (np.nan_to_num(rh) > 0)
+        if k == "H1":
+            regime["H5"] = np.nan_to_num(rh) > 0                # H timeframe only; same `avail` as the others
+    regime["H4"] = regime["H1"] & regime["H2"] & regime["H3"]
     with np.errstate(invalid="ignore", divide="ignore"):
         e20, e50 = ema(c, 20), ema(c, 50)
         lr = np.r_[0.0, np.log(c[1:] / c[:-1])]
@@ -190,15 +202,22 @@ def compute(bars: dict[str, np.ndarray], sigma_window: int) -> Features:
         real6 = np.zeros(n, bool)
         real6[6:] = real[6:] & real[:-6]
         rsi = rsi_wilder(c, 14)
-        counter = {"C1": e20 < e50, "C2": real6 & (z <= -1.5), "C3": rsi < 30}
+        a14 = atr(h, l, c)
+        maxc = np.full(n, np.nan)
+        if n >= DD_WINDOW:
+            maxc[DD_WINDOW - 1:] = np.lib.stride_tricks.sliding_window_view(c, DD_WINDOW).max(1)
+        down3 = np.zeros(n, bool)
+        down3[3:] = (c[3:] < c[2:-1]) & (c[2:-1] < c[1:-2]) & (c[1:-2] < c[:-3])
+        counter = {"C1": e20 < e50, "C2": real6 & (z <= -1.5), "C3": rsi < 30,
+                   "C4": rsi_wilder(c, 2) < 10, "C5": c <= maxc - DD_ATR * a14, "C6": down3}
     pdl = np.full(n, np.nan)
     ok = gid_d >= 1
     pdl[ok] = gld[gid_d[ok] - 1]
     low6 = np.minimum.reduce([np.r_[np.full(i, np.inf), l[:n - i]] for i in range(6)])
     low6[:5] = np.nan
-    return Features(n=n, atr=atr(h, l, c), regime=regime, avail=avail, counter=counter,
+    return Features(n=n, atr=a14, regime=regime, avail=avail, counter=counter,
                     support_pivot=pivot_support(l, c, PIVOT_K), support_pdl=pdl, low6=low6,
-                    prev_high=np.r_[np.nan, h[:-1]])
+                    prev_high=np.r_[np.nan, h[:-1]], ema20=e20)
 
 
 def _rolling_any(x: np.ndarray, w: int) -> np.ndarray:
@@ -229,6 +248,15 @@ def signals(f: Features, bars: dict[str, np.ndarray], h_kind: str | None, c_kind
             stop = np.minimum(l, sup) - BUF * a
         elif s_kind == "S4":
             trig = c > f.prev_high
+            stop = f.low6 - BUF * a
+        elif s_kind == "S5":
+            h = bars["h"]
+            rng = h - l
+            trig = (rng > 0) & ((c - l) >= HAMMER * rng)
+            stop = l - BUF * a
+        elif s_kind == "S6":
+            e = f.ema20
+            trig = (c > e) & np.r_[False, c[:-1] <= e[:-1]]
             stop = f.low6 - BUF * a
         else:
             raise ValueError(s_kind)

@@ -20,12 +20,28 @@ class Variant:
 
     @property
     def key(self) -> str:
-        r = f"_R{self.R:g}" if self.e in ("E0", "E1", "E2") else ""
+        r = f"_R{self.R:g}" if self.e in ("E0", "E1", "E2", "E10") else ""
         return f"{self.h}_{self.c}_{self.s}_{self.e}{r}"
 
 
-GRID = tuple(Variant(h, c, s, e, R) for h in features.H_KINDS for c in features.C_KINDS
-             for s in features.S_KINDS for e, R in engine.EXIT_SCHEMES)
+GRID = tuple(Variant(h, c, s, e, R) for h in features.H_KINDS_V1 for c in features.C_KINDS_V1
+             for s in features.S_KINDS_V1 for e, R in engine.EXIT_SCHEMES_V1)
+_V1 = set(GRID)
+GRID_X = tuple(v for v in (Variant(h, c, s, e, R) for h in features.H_KINDS for c in features.C_KINDS
+                           for s in features.S_KINDS for e, R in engine.EXIT_SCHEMES) if v not in _V1)
+BY_KEY = {v.key: v for v in GRID + GRID_X}
+
+
+def hold(book: Book, v: Variant) -> int:
+    """Holding period of a variant in 1h bars: t_long for E6-E9, else t_max."""
+    return book.t_long if v.e in engine.LONG_SCHEMES else book.t_max
+
+
+def exit_arrays(a: "Asset", h_kind: str | None) -> tuple[np.ndarray, np.ndarray]:
+    """(xoff, fclose) of an asset: regime off at close t (used by E6/E8; none without H), forced close bars."""
+    n = len(a.bars["c"])
+    xoff = ~(a.feats.regime[h_kind] & a.feats.avail) if h_kind else np.zeros(n, bool)
+    return xoff, a.bars.get("fclose", np.zeros(n, bool))
 
 
 @dataclass
@@ -93,8 +109,9 @@ def run_trades(assets: list[Asset], v: Variant, cost: float, t_max: int, use_h: 
         if delay:                                  # robustness: fill one bar later, same stop (prereg §11)
             keep = t + delay + 1 < len(b["c"])
             t, stop = t[keep] + delay, stop[keep]
+        xoff, fclose = exit_arrays(a, v.h if use_h else None)
         te, tx, net, gross, risk, rsn, k, pnl = engine.run_signals(
-            b["o"], b["h"], b["l"], b["c"], b["fund"], t, stop, a.feats.atr, sch, v.R, t_max, cost)
+            b["o"], b["h"], b["l"], b["c"], b["fund"], xoff, fclose, t, stop, a.feats.atr, sch, v.R, t_max, cost)
         trades.append({"entry": te, "exit": tx, "net": net, "gross": gross, "risk": risk, "reason": rsn,
                        "k_atr": k})
         pnls.append(pnl)
@@ -113,7 +130,14 @@ class RandomPools:
         self.asset_end = np.concatenate([np.full(n, off + n, np.int64) for off, n in zip(self.offset, lens)])
         self.month = [a.bars["date"].astype("datetime64[M]").astype(np.int64) for a in assets]
         self.assets = assets
+        self.fclose = np.concatenate([exit_arrays(a, None)[1] for a in assets])
         self._pools: dict[str, tuple] = {}
+        self._xoff: dict[str, np.ndarray] = {}
+
+    def xoff(self, h_kind: str) -> np.ndarray:
+        if h_kind not in self._xoff:
+            self._xoff[h_kind] = np.concatenate([exit_arrays(a, h_kind)[0] for a in self.assets])
+        return self._xoff[h_kind]
 
     def cell(self, ai: int, t: np.ndarray) -> np.ndarray:
         return ai * 100_000 + self.month[ai][t]
@@ -147,9 +171,9 @@ class RandomPools:
         if not np.all(ucell[ci] == cells):
             raise RuntimeError("a trade's own signal bar is missing from its random pool")
         u = np.stack([np.random.default_rng(r).random(len(cells)) for r in range(n_runs)])
-        return engine.random_means(self.o, self.h, self.l, self.c, self.fund, self.atr, self.asset_end, pool,
-                                   start, count, ci.astype(np.int64), ks, u, engine.SCHEMES[v.e], v.R,
-                                   t_max, cost)
+        return engine.random_means(self.o, self.h, self.l, self.c, self.fund, self.xoff(v.h), self.fclose,
+                                   self.atr, self.asset_end, pool, start, count, ci.astype(np.int64), ks, u,
+                                   engine.SCHEMES[v.e], v.R, t_max, cost)
 
 
 def summarize(trades: list[dict], assets: list[Asset]) -> dict:
@@ -166,7 +190,8 @@ def summarize(trades: list[dict], assets: list[Asset]) -> dict:
             "mean_hold_bars": float(hold.mean()) if n else float("nan"),
             "reasons": {name: int((rsn == code).sum()) for name, code in
                         (("stop", engine.R_STOP), ("target", engine.R_TARGET), ("time", engine.R_TIME),
-                         ("trail", engine.R_TRAIL), ("breakeven", engine.R_BE), ("end", engine.R_END))},
+                         ("trail", engine.R_TRAIL), ("breakeven", engine.R_BE), ("end", engine.R_END),
+                         ("regime", engine.R_REGIME), ("forced", engine.R_FORCED))},
             "per_asset": {a.name: {"trades": len(t["net"]),
                                    "mean_trade": float(t["net"].mean()) if len(t["net"]) else None}
                           for a, t in zip(assets, trades)}}
@@ -218,15 +243,16 @@ def evaluate_variant(assets: list[Asset], book: Book, days: np.ndarray, pools: "
                      n_runs: int = N_RANDOM, noh: dict | None = None,
                      sig_masks: list[np.ndarray] | None = None) -> dict:
     """One variant with B_RND and B_NOHTF (B_NOHTF is cached per (C, S, E, R) in `noh`)."""
-    trades, pnls = run_trades(assets, v, book.cost, book.t_max, sig_masks=sig_masks)
+    tm = hold(book, v)
+    trades, pnls = run_trades(assets, v, book.cost, tm, sig_masks=sig_masks)
     r = daily(pnls, assets, days)
-    _, pnl2 = run_trades(assets, v, 2 * book.cost, book.t_max, sig_masks=sig_masks)
+    _, pnl2 = run_trades(assets, v, 2 * book.cost, tm, sig_masks=sig_masks)
     r2 = daily(pnl2, assets, days)
     row = {"key": v.key, "h": v.h, "c": v.c, "s": v.s, "e": v.e, "R": v.R,
            **summarize(trades, assets), **metrics(r, book.periods_per_year),
            "sharpe_cost2": metrics(r2, book.periods_per_year)["sharpe"],
            "halves": {}}
-    rnd = pools.null(v, trades, book.cost, book.t_max, n_runs)
+    rnd = pools.null(v, trades, book.cost, tm, n_runs)
     if row["trades"]:
         row["rnd_median"] = float(np.nanmedian(rnd))
         row["rnd_p95"] = float(np.nanquantile(rnd, 0.95))
@@ -234,7 +260,7 @@ def evaluate_variant(assets: list[Asset], book: Book, days: np.ndarray, pools: "
     noh = {} if noh is None else noh
     nk = (v.c, v.s, v.e, v.R)
     if nk not in noh:
-        tn, _ = run_trades(assets, v, book.cost, book.t_max, use_h=False)
+        tn, _ = run_trades(assets, v, book.cost, tm, use_h=False)
         s = summarize(tn, assets)
         noh[nk] = {"trades": s["trades"], "mean_trade": s["mean_trade"]}
     row["nohtf"] = noh[nk]
