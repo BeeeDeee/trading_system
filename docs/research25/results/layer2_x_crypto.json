@@ -1,0 +1,1590 @@
+{
+ "book": "CRYPTO",
+ "snapshot": "binance_2026-10-03",
+ "stage": "dev",
+ "top": [
+  "H4_C4_S1_E6",
+  "H4_C2_S1_E6",
+  "H3_C2_S1_E6",
+  "H4_C2_S1_E8",
+  "H4_C4_S4_E6"
+ ],
+ "events_sha256": "658e0b9fd95aea825610e0bb1ec6076617991c73fa4e042bb429d7eaacaf04d4",
+ "calendar_snapshot": "alpaca_2026-12-24",
+ "htf": {
+  "H1": {
+   "sharpe": 1.5646384457345992,
+   "cagr": 0.6688305058929878,
+   "max_dd": 0.3244856552578914,
+   "total": 6.767088765250185,
+   "round_trips": 821,
+   "exposure": 0.3467887618300449
+  },
+  "H2": {
+   "sharpe": 1.5247197320127934,
+   "cagr": 0.6558530322082079,
+   "max_dd": 0.4061622343285902,
+   "total": 6.528131738531406,
+   "round_trips": 226,
+   "exposure": 0.33084353799584926
+  },
+  "H3": {
+   "sharpe": 1.452343321870458,
+   "cagr": 0.5658759201252903,
+   "max_dd": 0.42298495945370806,
+   "total": 5.019535281632046,
+   "round_trips": 1199,
+   "exposure": 0.3217899371075984
+  },
+  "H4": {
+   "sharpe": 1.7275875840513084,
+   "cagr": 0.5825549418906644,
+   "max_dd": 0.27792995139422827,
+   "total": 5.280314236272274,
+   "round_trips": 720,
+   "exposure": 0.20441819168864725
+  },
+  "H5": {
+   "sharpe": 1.684567172068493,
+   "cagr": 0.981840451419769,
+   "max_dd": 0.47045752800221186,
+   "total": 14.455698637803627,
+   "round_trips": 200,
+   "exposure": 0.5113644936372231
+  }
+ },
+ "rows": [
+  {
+   "key": "H4_C4_S1_E6+EVT",
+   "h": "H4",
+   "c": "C4",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 597,
+   "mean_trade": 0.01504890560288626,
+   "median_trade": -0.008379170463242967,
+   "win_rate": 0.32998324958123953,
+   "mean_R": 0.41977475902186173,
+   "mean_hold_bars": 36.644891122278054,
+   "reasons": {
+    "stop": 240,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 357,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 141,
+     "mean_trade": 0.006680569079862298
+    },
+    "ETHUSDT": {
+     "trades": 155,
+     "mean_trade": -2.2062236323773566e-05
+    },
+    "SOLUSDT": {
+     "trades": 97,
+     "mean_trade": 0.03792726470125521
+    },
+    "XRPUSDT": {
+     "trades": 84,
+     "mean_trade": 0.02803207643443087
+    },
+    "BNBUSDT": {
+     "trades": 120,
+     "mean_trade": 0.016766807956489573
+    }
+   },
+   "sharpe": 1.4521380336622693,
+   "cagr": 0.49460416211558567,
+   "max_dd": 0.23290335006696938,
+   "total": 3.9955453196556423,
+   "sharpe_cost2": 1.3015807343091772,
+   "halves": {},
+   "rnd_median": 0.009260533439339212,
+   "rnd_p95": 0.01925069739154747,
+   "rnd_p": 0.14570858283433133,
+   "nohtf": {
+    "trades": 1074,
+    "mean_trade": 0.01920914445489394
+   },
+   "base": "H4_C4_S1_E6",
+   "layer": "EVT",
+   "window": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "base_sharpe": 1.638234736414619,
+   "base_trades": 656,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C2_S1_E6+EVT",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 261,
+   "mean_trade": 0.03135891927377315,
+   "median_trade": -0.005371186440678077,
+   "win_rate": 0.421455938697318,
+   "mean_R": 0.9234771328257826,
+   "mean_hold_bars": 45.065134099616856,
+   "reasons": {
+    "stop": 91,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 170,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 52,
+     "mean_trade": 0.013815936574687824
+    },
+    "ETHUSDT": {
+     "trades": 64,
+     "mean_trade": -0.0009168059349997084
+    },
+    "SOLUSDT": {
+     "trades": 44,
+     "mean_trade": 0.05918193841281931
+    },
+    "XRPUSDT": {
+     "trades": 44,
+     "mean_trade": 0.05420546396087216
+    },
+    "BNBUSDT": {
+     "trades": 57,
+     "mean_trade": 0.04448910708716807
+    }
+   },
+   "sharpe": 1.5425677676660499,
+   "cagr": 0.4543067283483502,
+   "max_dd": 0.2190399804066825,
+   "total": 3.4778514957314624,
+   "sharpe_cost2": 1.463698308567237,
+   "halves": {},
+   "rnd_median": 0.011557313239281577,
+   "rnd_p95": 0.02636638483234247,
+   "rnd_p": 0.015968063872255488,
+   "nohtf": {
+    "trades": 782,
+    "mean_trade": 0.029481624482328758
+   },
+   "base": "H4_C2_S1_E6",
+   "layer": "EVT",
+   "window": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "base_sharpe": 1.56381564658052,
+   "base_trades": 294,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H3_C2_S1_E6+EVT",
+   "h": "H3",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 436,
+   "mean_trade": 0.02028498482784769,
+   "median_trade": -0.006368275886231211,
+   "win_rate": 0.3922018348623853,
+   "mean_R": 0.6363147360429634,
+   "mean_hold_bars": 39.27522935779817,
+   "reasons": {
+    "stop": 155,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 281,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 95,
+     "mean_trade": 0.009238053683573624
+    },
+    "ETHUSDT": {
+     "trades": 91,
+     "mean_trade": 0.0004860500228495225
+    },
+    "SOLUSDT": {
+     "trades": 71,
+     "mean_trade": 0.038766934346797836
+    },
+    "XRPUSDT": {
+     "trades": 83,
+     "mean_trade": 0.02980803863838751
+    },
+    "BNBUSDT": {
+     "trades": 96,
+     "mean_trade": 0.028082168617853943
+    }
+   },
+   "sharpe": 1.5401550926131367,
+   "cagr": 0.4939231156374828,
+   "max_dd": 0.23543951478721548,
+   "total": 3.986440031511732,
+   "sharpe_cost2": 1.4197838379369225,
+   "halves": {},
+   "rnd_median": 0.006595708894419738,
+   "rnd_p95": 0.01692222536742935,
+   "rnd_p": 0.013972055888223553,
+   "nohtf": {
+    "trades": 782,
+    "mean_trade": 0.029481624482328758
+   },
+   "base": "H3_C2_S1_E6",
+   "layer": "EVT",
+   "window": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "base_sharpe": 1.5579483555758358,
+   "base_trades": 493,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C2_S1_E8+EVT",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E8",
+   "R": 0.0,
+   "trades": 261,
+   "mean_trade": 0.01735807201709719,
+   "median_trade": -0.0015351618218938344,
+   "win_rate": 0.47126436781609193,
+   "mean_R": 0.475347265189198,
+   "mean_hold_bars": 45.065134099616856,
+   "reasons": {
+    "stop": 91,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 170,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 52,
+     "mean_trade": 0.009055748218978612
+    },
+    "ETHUSDT": {
+     "trades": 64,
+     "mean_trade": 0.0013944674352787138
+    },
+    "SOLUSDT": {
+     "trades": 44,
+     "mean_trade": 0.03519422211336298
+    },
+    "XRPUSDT": {
+     "trades": 44,
+     "mean_trade": 0.025375477084358247
+    },
+    "BNBUSDT": {
+     "trades": 57,
+     "mean_trade": 0.02289903874592819
+    }
+   },
+   "sharpe": 1.531294957844625,
+   "cagr": 0.24047354463393544,
+   "max_dd": 0.11562765734076941,
+   "total": 1.3692256753904202,
+   "sharpe_cost2": 1.3925029577020558,
+   "halves": {},
+   "rnd_median": 0.004793733025331627,
+   "rnd_p95": 0.013243090786694757,
+   "rnd_p": 0.003992015968063872,
+   "nohtf": {
+    "trades": 782,
+    "mean_trade": 0.013653616964104925
+   },
+   "base": "H4_C2_S1_E8",
+   "layer": "EVT",
+   "window": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "base_sharpe": 1.5496246705886791,
+   "base_trades": 294,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C4_S4_E6+EVT",
+   "h": "H4",
+   "c": "C4",
+   "s": "S4",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 500,
+   "mean_trade": 0.016867139939649247,
+   "median_trade": -0.012863266748669413,
+   "win_rate": 0.27,
+   "mean_R": 0.6655707598053368,
+   "mean_hold_bars": 41.502,
+   "reasons": {
+    "stop": 261,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 239,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 116,
+     "mean_trade": 0.0037409028621571663
+    },
+    "ETHUSDT": {
+     "trades": 130,
+     "mean_trade": 0.00043673184160156794
+    },
+    "SOLUSDT": {
+     "trades": 80,
+     "mean_trade": 0.04392645989632045
+    },
+    "XRPUSDT": {
+     "trades": 71,
+     "mean_trade": 0.034379260840449434
+    },
+    "BNBUSDT": {
+     "trades": 103,
+     "mean_trade": 0.019299085310957705
+    }
+   },
+   "sharpe": 1.3782715469771822,
+   "cagr": 0.4558490052763773,
+   "max_dd": 0.28989785672041335,
+   "total": 3.4968896483171825,
+   "sharpe_cost2": 1.2504574579839913,
+   "halves": {},
+   "rnd_median": 0.012758936007777104,
+   "rnd_p95": 0.02409318407185435,
+   "rnd_p": 0.2694610778443114,
+   "nohtf": {
+    "trades": 941,
+    "mean_trade": 0.019860446495759607
+   },
+   "base": "H4_C4_S4_E6",
+   "layer": "EVT",
+   "window": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "base_sharpe": 1.5136201383046979,
+   "base_trades": 550,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C4_S1_E6+ML",
+   "h": "H4",
+   "c": "C4",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 349,
+   "mean_trade": 0.024657442947541786,
+   "median_trade": -0.009241170125751548,
+   "win_rate": 0.335243553008596,
+   "mean_R": 0.6221352502846077,
+   "mean_hold_bars": 40.75358166189112,
+   "reasons": {
+    "stop": 129,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 220,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 55,
+     "mean_trade": 0.018213620378633603
+    },
+    "ETHUSDT": {
+     "trades": 93,
+     "mean_trade": -0.0017343502016954446
+    },
+    "SOLUSDT": {
+     "trades": 75,
+     "mean_trade": 0.04733982102447798
+    },
+    "XRPUSDT": {
+     "trades": 56,
+     "mean_trade": 0.02812293241620125
+    },
+    "BNBUSDT": {
+     "trades": 70,
+     "mean_trade": 0.037708889206882756
+    }
+   },
+   "sharpe": 1.890922143040213,
+   "cagr": 0.6969423778263277,
+   "max_dd": 0.18018568316824468,
+   "total": 3.88653806734051,
+   "sharpe_cost2": 1.7714277318734726,
+   "halves": {},
+   "rnd_median": 0.012050133886159237,
+   "rnd_p95": 0.025167866527302615,
+   "rnd_p": 0.0658682634730539,
+   "nohtf": {
+    "trades": 864,
+    "mean_trade": 0.01857683981395653
+   },
+   "base": "H4_C4_S1_E6",
+   "layer": "ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 128,
+      "base_rate": 0.3828125,
+      "model": true,
+      "signals": 764,
+      "kept": 505
+     },
+     "2022": {
+      "train": 384,
+      "base_rate": 0.3567708333333333,
+      "model": true,
+      "signals": 148,
+      "kept": 68
+     },
+     "2023": {
+      "train": 441,
+      "base_rate": 0.35600907029478457,
+      "model": true,
+      "signals": 533,
+      "kept": 190
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 514,
+    "sharpe": 1.7108732211496338,
+    "mean_trade": 0.015741545496118278,
+    "cagr": 0.6337083196747373,
+    "max_dd": 0.21334735431199336,
+    "rnd_p": 0.1157684630738523
+   },
+   "htf_same_period": {
+    "H1": 1.6587144152874196,
+    "H2": 1.5687902590419578,
+    "H3": 1.4203607815109123,
+    "H4": 1.7063784725913542,
+    "H5": 1.7707167964578636
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H4_C4_S1_E6+EVT+ML",
+   "h": "H4",
+   "c": "C4",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 287,
+   "mean_trade": 0.0265696328894724,
+   "median_trade": -0.00894558570639948,
+   "win_rate": 0.34146341463414637,
+   "mean_R": 0.6313177909026455,
+   "mean_hold_bars": 36.494773519163765,
+   "reasons": {
+    "stop": 108,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 179,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 46,
+     "mean_trade": 0.014011658421091422
+    },
+    "ETHUSDT": {
+     "trades": 75,
+     "mean_trade": -0.002898023687591998
+    },
+    "SOLUSDT": {
+     "trades": 68,
+     "mean_trade": 0.049032294202693144
+    },
+    "XRPUSDT": {
+     "trades": 47,
+     "mean_trade": 0.024387015856763006
+    },
+    "BNBUSDT": {
+     "trades": 51,
+     "mean_trade": 0.053292438773074075
+    }
+   },
+   "sharpe": 1.8455838317690427,
+   "cagr": 0.6022339813027775,
+   "max_dd": 0.17253564274683608,
+   "total": 3.113180942782214,
+   "sharpe_cost2": 1.7364823511721195,
+   "halves": {},
+   "rnd_median": 0.01667701191540903,
+   "rnd_p95": 0.031185677353521013,
+   "rnd_p": 0.12974051896207583,
+   "nohtf": {
+    "trades": 873,
+    "mean_trade": 0.01660310870701831
+   },
+   "base": "H4_C4_S1_E6",
+   "layer": "EVT+ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 113,
+      "base_rate": 0.35398230088495575,
+      "model": true,
+      "signals": 595,
+      "kept": 297
+     },
+     "2022": {
+      "train": 349,
+      "base_rate": 0.33810888252148996,
+      "model": true,
+      "signals": 126,
+      "kept": 48
+     },
+     "2023": {
+      "train": 401,
+      "base_rate": 0.33915211970074816,
+      "model": true,
+      "signals": 447,
+      "kept": 156
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 472,
+    "sharpe": 1.5443518728573216,
+    "mean_trade": 0.014751486539364665,
+    "cagr": 0.5219534900140583,
+    "max_dd": 0.23034652284495416,
+    "rnd_p": 0.24750499001996007
+   },
+   "htf_same_period": {
+    "H1": 1.77063489349084,
+    "H2": 1.5096983116756224,
+    "H3": 1.435685479683805,
+    "H4": 1.7169984608818074,
+    "H5": 1.8542765497860194
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C2_S1_E6+ML",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 124,
+   "mean_trade": 0.03418736692091981,
+   "median_trade": -0.00387054987266907,
+   "win_rate": 0.4596774193548387,
+   "mean_R": 0.9882138361307861,
+   "mean_hold_bars": 47.11290322580645,
+   "reasons": {
+    "stop": 43,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 81,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 17,
+     "mean_trade": 0.0036246187961729657
+    },
+    "ETHUSDT": {
+     "trades": 21,
+     "mean_trade": 0.003733792462657195
+    },
+    "SOLUSDT": {
+     "trades": 36,
+     "mean_trade": 0.032970957091656254
+    },
+    "XRPUSDT": {
+     "trades": 21,
+     "mean_trade": 0.006272421024144865
+    },
+    "BNBUSDT": {
+     "trades": 29,
+     "mean_trade": 0.09588034621160854
+    }
+   },
+   "sharpe": 1.4413315252893706,
+   "cagr": 0.30203346896791206,
+   "max_dd": 0.11058219130137703,
+   "total": 1.2073258225602697,
+   "sharpe_cost2": 1.3740297055681623,
+   "halves": {},
+   "rnd_median": 0.026591470670425898,
+   "rnd_p95": 0.05182650931917123,
+   "rnd_p": 0.3213572854291417,
+   "nohtf": {
+    "trades": 670,
+    "mean_trade": 0.020475843312194725
+   },
+   "base": "H4_C2_S1_E6",
+   "layer": "ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 64,
+      "base_rate": 0.40625,
+      "model": true,
+      "signals": 206,
+      "kept": 107
+     },
+     "2022": {
+      "train": 174,
+      "base_rate": 0.45977011494252873,
+      "model": true,
+      "signals": 43,
+      "kept": 19
+     },
+     "2023": {
+      "train": 201,
+      "base_rate": 0.43781094527363185,
+      "model": true,
+      "signals": 151,
+      "kept": 62
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 224,
+    "sharpe": 1.850109078742102,
+    "mean_trade": 0.03223888214471711,
+    "cagr": 0.5658317102574502,
+    "max_dd": 0.13926469735175706,
+    "rnd_p": 0.017964071856287425
+   },
+   "htf_same_period": {
+    "H1": 1.6587144152874196,
+    "H2": 1.5687902590419578,
+    "H3": 1.4203607815109123,
+    "H4": 1.7063784725913542,
+    "H5": 1.7707167964578636
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C2_S1_E6+EVT+ML",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 128,
+   "mean_trade": 0.03710864644653538,
+   "median_trade": -0.00387054987266907,
+   "win_rate": 0.4453125,
+   "mean_R": 1.067278620953771,
+   "mean_hold_bars": 47.4453125,
+   "reasons": {
+    "stop": 45,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 83,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 21,
+     "mean_trade": 0.010856348713129722
+    },
+    "ETHUSDT": {
+     "trades": 27,
+     "mean_trade": -0.006084734810001902
+    },
+    "SOLUSDT": {
+     "trades": 32,
+     "mean_trade": 0.06601020375283388
+    },
+    "XRPUSDT": {
+     "trades": 23,
+     "mean_trade": -0.0017278256265217688
+    },
+    "BNBUSDT": {
+     "trades": 25,
+     "mean_trade": 0.1045449892548069
+    }
+   },
+   "sharpe": 1.5478814023228546,
+   "cagr": 0.34478619605678995,
+   "max_dd": 0.13239995469301602,
+   "total": 1.431978479403559,
+   "sharpe_cost2": 1.480053704905227,
+   "halves": {},
+   "rnd_median": 0.023290166182352728,
+   "rnd_p95": 0.05082771205551988,
+   "rnd_p": 0.19560878243512975,
+   "nohtf": {
+    "trades": 653,
+    "mean_trade": 0.026628351729223648
+   },
+   "base": "H4_C2_S1_E6",
+   "layer": "EVT+ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 57,
+      "base_rate": 0.43859649122807015,
+      "model": true,
+      "signals": 169,
+      "kept": 105
+     },
+     "2022": {
+      "train": 154,
+      "base_rate": 0.4805194805194805,
+      "model": true,
+      "signals": 32,
+      "kept": 17
+     },
+     "2023": {
+      "train": 178,
+      "base_rate": 0.4606741573033708,
+      "model": true,
+      "signals": 125,
+      "kept": 59
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 198,
+    "sharpe": 1.7793443933837472,
+    "mean_trade": 0.03424492489606425,
+    "cagr": 0.5229343975414102,
+    "max_dd": 0.13292440844301934,
+    "rnd_p": 0.03992015968063872
+   },
+   "htf_same_period": {
+    "H1": 1.77063489349084,
+    "H2": 1.5096983116756224,
+    "H3": 1.435685479683805,
+    "H4": 1.7169984608818074,
+    "H5": 1.8542765497860194
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H3_C2_S1_E6+ML",
+   "h": "H3",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 193,
+   "mean_trade": 0.017405124968713544,
+   "median_trade": -0.004009552665431937,
+   "win_rate": 0.42487046632124353,
+   "mean_R": 0.5046292841738756,
+   "mean_hold_bars": 41.73056994818653,
+   "reasons": {
+    "stop": 75,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 118,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 41,
+     "mean_trade": 0.008405631165740078
+    },
+    "ETHUSDT": {
+     "trades": 34,
+     "mean_trade": 0.005122063415917803
+    },
+    "SOLUSDT": {
+     "trades": 44,
+     "mean_trade": 0.04309796334890688
+    },
+    "XRPUSDT": {
+     "trades": 30,
+     "mean_trade": 0.007425881860694949
+    },
+    "BNBUSDT": {
+     "trades": 44,
+     "mean_trade": 0.016393664587554882
+    }
+   },
+   "sharpe": 1.3998392331041731,
+   "cagr": 0.23510786117389193,
+   "max_dd": 0.13438815087774858,
+   "total": 0.8841464557821943,
+   "sharpe_cost2": 1.2716070254525602,
+   "halves": {},
+   "rnd_median": 0.01596847049774561,
+   "rnd_p95": 0.03320292018376549,
+   "rnd_p": 0.4590818363273453,
+   "nohtf": {
+    "trades": 670,
+    "mean_trade": 0.020475843312194725
+   },
+   "base": "H3_C2_S1_E6",
+   "layer": "ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 103,
+      "base_rate": 0.3883495145631068,
+      "model": true,
+      "signals": 264,
+      "kept": 152
+     },
+     "2022": {
+      "train": 250,
+      "base_rate": 0.416,
+      "model": true,
+      "signals": 157,
+      "kept": 51
+     },
+     "2023": {
+      "train": 346,
+      "base_rate": 0.3872832369942196,
+      "model": true,
+      "signals": 234,
+      "kept": 87
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 383,
+    "sharpe": 1.9286249518974115,
+    "mean_trade": 0.021354658993611393,
+    "cagr": 0.6588965722000901,
+    "max_dd": 0.1457455065473071,
+    "rnd_p": 0.007984031936127744
+   },
+   "htf_same_period": {
+    "H1": 1.6587144152874196,
+    "H2": 1.5687902590419578,
+    "H3": 1.4203607815109123,
+    "H4": 1.7063784725913542,
+    "H5": 1.7707167964578636
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H3_C2_S1_E6+EVT+ML",
+   "h": "H3",
+   "c": "C2",
+   "s": "S1",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 174,
+   "mean_trade": 0.04238921298994371,
+   "median_trade": -0.0063835071480725794,
+   "win_rate": 0.41954022988505746,
+   "mean_R": 1.119458724661293,
+   "mean_hold_bars": 41.798850574712645,
+   "reasons": {
+    "stop": 65,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 109,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 26,
+     "mean_trade": 0.016567147048760326
+    },
+    "ETHUSDT": {
+     "trades": 37,
+     "mean_trade": -0.002798610010795048
+    },
+    "SOLUSDT": {
+     "trades": 41,
+     "mean_trade": 0.06271304953419629
+    },
+    "XRPUSDT": {
+     "trades": 31,
+     "mean_trade": 0.0639999594623772
+    },
+    "BNBUSDT": {
+     "trades": 39,
+     "mean_trade": 0.06393056495246449
+    }
+   },
+   "sharpe": 2.0637000713580362,
+   "cagr": 0.5906272094681715,
+   "max_dd": 0.09533593262835927,
+   "total": 3.024437821494682,
+   "sharpe_cost2": 1.9848665367982912,
+   "halves": {},
+   "rnd_median": 0.014037765571005995,
+   "rnd_p95": 0.031741285752786515,
+   "rnd_p": 0.00998003992015968,
+   "nohtf": {
+    "trades": 653,
+    "mean_trade": 0.026628351729223648
+   },
+   "base": "H3_C2_S1_E6",
+   "layer": "EVT+ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 93,
+      "base_rate": 0.3763440860215054,
+      "model": true,
+      "signals": 219,
+      "kept": 127
+     },
+     "2022": {
+      "train": 223,
+      "base_rate": 0.4170403587443946,
+      "model": true,
+      "signals": 130,
+      "kept": 42
+     },
+     "2023": {
+      "train": 305,
+      "base_rate": 0.4,
+      "model": true,
+      "signals": 199,
+      "kept": 74
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 336,
+    "sharpe": 1.9117917413749859,
+    "mean_trade": 0.023389708642855545,
+    "cagr": 0.6278588096655127,
+    "max_dd": 0.12864544844745973,
+    "rnd_p": 0.021956087824351298
+   },
+   "htf_same_period": {
+    "H1": 1.77063489349084,
+    "H2": 1.5096983116756224,
+    "H3": 1.435685479683805,
+    "H4": 1.7169984608818074,
+    "H5": 1.8542765497860194
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H4_C2_S1_E8+ML",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E8",
+   "R": 0.0,
+   "trades": 130,
+   "mean_trade": 0.017169222468099276,
+   "median_trade": 0.0003261543716357671,
+   "win_rate": 0.5,
+   "mean_R": 0.5375936811048498,
+   "mean_hold_bars": 49.4,
+   "reasons": {
+    "stop": 48,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 82,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 23,
+     "mean_trade": 0.0033954566045140103
+    },
+    "ETHUSDT": {
+     "trades": 24,
+     "mean_trade": 0.00018416694791373195
+    },
+    "SOLUSDT": {
+     "trades": 32,
+     "mean_trade": 0.015826369802198165
+    },
+    "XRPUSDT": {
+     "trades": 21,
+     "mean_trade": 0.0070874413797941405
+    },
+    "BNBUSDT": {
+     "trades": 30,
+     "mean_trade": 0.04980677698510454
+    }
+   },
+   "sharpe": 1.255785696781608,
+   "cagr": 0.15239925891597328,
+   "max_dd": 0.08228676193598383,
+   "total": 0.530413933289865,
+   "sharpe_cost2": 1.1414268599858193,
+   "halves": {},
+   "rnd_median": 0.013131142321731163,
+   "rnd_p95": 0.028700326644597332,
+   "rnd_p": 0.3393213572854291,
+   "nohtf": {
+    "trades": 670,
+    "mean_trade": 0.009203258030091182
+   },
+   "base": "H4_C2_S1_E8",
+   "layer": "ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 64,
+      "base_rate": 0.421875,
+      "model": true,
+      "signals": 206,
+      "kept": 108
+     },
+     "2022": {
+      "train": 174,
+      "base_rate": 0.5057471264367817,
+      "model": true,
+      "signals": 43,
+      "kept": 21
+     },
+     "2023": {
+      "train": 201,
+      "base_rate": 0.48756218905472637,
+      "model": true,
+      "signals": 151,
+      "kept": 70
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 224,
+    "sharpe": 1.8322404236407102,
+    "mean_trade": 0.0180992333706155,
+    "cagr": 0.2962112598212925,
+    "max_dd": 0.08794097594900119,
+    "rnd_p": 0.00998003992015968
+   },
+   "htf_same_period": {
+    "H1": 1.6587144152874196,
+    "H2": 1.5687902590419578,
+    "H3": 1.4203607815109123,
+    "H4": 1.7063784725913542,
+    "H5": 1.7707167964578636
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C2_S1_E8+EVT+ML",
+   "h": "H4",
+   "c": "C2",
+   "s": "S1",
+   "e": "E8",
+   "R": 0.0,
+   "trades": 124,
+   "mean_trade": 0.021418440133645134,
+   "median_trade": -0.0011200157281363154,
+   "win_rate": 0.4838709677419355,
+   "mean_R": 0.5356226519283175,
+   "mean_hold_bars": 45.435483870967744,
+   "reasons": {
+    "stop": 43,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 81,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 18,
+     "mean_trade": 0.009223094135981151
+    },
+    "ETHUSDT": {
+     "trades": 27,
+     "mean_trade": -0.006087591321988043
+    },
+    "SOLUSDT": {
+     "trades": 29,
+     "mean_trade": 0.040727502322145934
+    },
+    "XRPUSDT": {
+     "trades": 23,
+     "mean_trade": 0.002817788719370423
+    },
+    "BNBUSDT": {
+     "trades": 27,
+     "mean_trade": 0.052160338515935635
+    }
+   },
+   "sharpe": 1.5946001702068695,
+   "cagr": 0.186437377802668,
+   "max_dd": 0.071148694624805,
+   "total": 0.6700691783298944,
+   "sharpe_cost2": 1.477960539069272,
+   "halves": {},
+   "rnd_median": 0.012139610788945097,
+   "rnd_p95": 0.02521245669408314,
+   "rnd_p": 0.1277445109780439,
+   "nohtf": {
+    "trades": 653,
+    "mean_trade": 0.0122875114095313
+   },
+   "base": "H4_C2_S1_E8",
+   "layer": "EVT+ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 57,
+      "base_rate": 0.45614035087719296,
+      "model": true,
+      "signals": 169,
+      "kept": 98
+     },
+     "2022": {
+      "train": 154,
+      "base_rate": 0.525974025974026,
+      "model": true,
+      "signals": 32,
+      "kept": 14
+     },
+     "2023": {
+      "train": 178,
+      "base_rate": 0.5112359550561798,
+      "model": true,
+      "signals": 125,
+      "kept": 56
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 198,
+    "sharpe": 1.7418344344917005,
+    "mean_trade": 0.018940977159896427,
+    "cagr": 0.27096553234534326,
+    "max_dd": 0.0843923987621723,
+    "rnd_p": 0.027944111776447105
+   },
+   "htf_same_period": {
+    "H1": 1.77063489349084,
+    "H2": 1.5096983116756224,
+    "H3": 1.435685479683805,
+    "H4": 1.7169984608818074,
+    "H5": 1.8542765497860194
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C4_S4_E6+ML",
+   "h": "H4",
+   "c": "C4",
+   "s": "S4",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 258,
+   "mean_trade": 0.02126263161988744,
+   "median_trade": -0.014991938178568717,
+   "win_rate": 0.26744186046511625,
+   "mean_R": 0.7522923740165309,
+   "mean_hold_bars": 41.72868217054263,
+   "reasons": {
+    "stop": 134,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 124,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 50,
+     "mean_trade": 0.0034813004513414075
+    },
+    "ETHUSDT": {
+     "trades": 63,
+     "mean_trade": -0.008132843195885447
+    },
+    "SOLUSDT": {
+     "trades": 49,
+     "mean_trade": 0.03090986356012397
+    },
+    "XRPUSDT": {
+     "trades": 45,
+     "mean_trade": 0.04346746961164246
+    },
+    "BNBUSDT": {
+     "trades": 51,
+     "mean_trade": 0.046145953132052726
+    }
+   },
+   "sharpe": 1.4308627073461382,
+   "cagr": 0.3966869557383981,
+   "max_dd": 0.19399266986877506,
+   "total": 1.7245653636785119,
+   "sharpe_cost2": 1.3259780674567543,
+   "halves": {},
+   "rnd_median": 0.010940456801041743,
+   "rnd_p95": 0.02808704381307441,
+   "rnd_p": 0.1277445109780439,
+   "nohtf": {
+    "trades": 755,
+    "mean_trade": 0.021599141773154373
+   },
+   "base": "H4_C4_S4_E6",
+   "layer": "ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 107,
+      "base_rate": 0.2897196261682243,
+      "model": true,
+      "signals": 891,
+      "kept": 380
+     },
+     "2022": {
+      "train": 336,
+      "base_rate": 0.2857142857142857,
+      "model": true,
+      "signals": 150,
+      "kept": 47
+     },
+     "2023": {
+      "train": 384,
+      "base_rate": 0.2786458333333333,
+      "model": true,
+      "signals": 554,
+      "kept": 211
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 432,
+    "sharpe": 1.5933575544213672,
+    "mean_trade": 0.01655056657406776,
+    "cagr": 0.542091406515139,
+    "max_dd": 0.2241645902138638,
+    "rnd_p": 0.15768463073852296
+   },
+   "htf_same_period": {
+    "H1": 1.6587144152874196,
+    "H2": 1.5687902590419578,
+    "H3": 1.4203607815109123,
+    "H4": 1.7063784725913542,
+    "H5": 1.7707167964578636
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H4_C4_S4_E6+EVT+ML",
+   "h": "H4",
+   "c": "C4",
+   "s": "S4",
+   "e": "E6",
+   "R": 0.0,
+   "trades": 213,
+   "mean_trade": 0.026690857582867166,
+   "median_trade": -0.012627910241448924,
+   "win_rate": 0.29577464788732394,
+   "mean_R": 0.8646888386140403,
+   "mean_hold_bars": 41.78403755868545,
+   "reasons": {
+    "stop": 108,
+    "target": 0,
+    "time": 0,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 105,
+    "forced": 0
+   },
+   "per_asset": {
+    "BTCUSDT": {
+     "trades": 33,
+     "mean_trade": 0.012408886864107436
+    },
+    "ETHUSDT": {
+     "trades": 43,
+     "mean_trade": 0.0016266987238345554
+    },
+    "SOLUSDT": {
+     "trades": 48,
+     "mean_trade": 0.029310950811350035
+    },
+    "XRPUSDT": {
+     "trades": 39,
+     "mean_trade": 0.04131249224148021
+    },
+    "BNBUSDT": {
+     "trades": 50,
+     "mean_trade": 0.043751970342954916
+    }
+   },
+   "sharpe": 1.6414195108190717,
+   "cagr": 0.4235201976410643,
+   "max_dd": 0.12113962315331628,
+   "total": 1.8846352122233818,
+   "sharpe_cost2": 1.5447416407872046,
+   "halves": {},
+   "rnd_median": 0.014182942468374886,
+   "rnd_p95": 0.03210480289360519,
+   "rnd_p": 0.13373253493013973,
+   "nohtf": {
+    "trades": 794,
+    "mean_trade": 0.018902992257878556
+   },
+   "base": "H4_C4_S4_E6",
+   "layer": "EVT+ML",
+   "window": [
+    "2021-01-01",
+    "2023-12-31"
+   ],
+   "ml": {
+    "first_year": 2021,
+    "years": {
+     "2021": {
+      "train": 101,
+      "base_rate": 0.2376237623762376,
+      "model": true,
+      "signals": 661,
+      "kept": 184
+     },
+     "2022": {
+      "train": 310,
+      "base_rate": 0.267741935483871,
+      "model": true,
+      "signals": 130,
+      "kept": 44
+     },
+     "2023": {
+      "train": 352,
+      "base_rate": 0.26420454545454547,
+      "model": true,
+      "signals": 472,
+      "kept": 162
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 390,
+    "sharpe": 1.574282242270735,
+    "mean_trade": 0.01771613896129964,
+    "cagr": 0.5205009160677523,
+    "max_dd": 0.20729882458466642,
+    "rnd_p": 0.35528942115768464
+   },
+   "htf_same_period": {
+    "H1": 1.77063489349084,
+    "H2": 1.5096983116756224,
+    "H3": 1.435685479683805,
+    "H4": 1.7169984608818074,
+    "H5": 1.8542765497860194
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  }
+ ],
+ "seconds": 10,
+ "n_registered": 3265
+}

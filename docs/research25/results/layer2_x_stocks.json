@@ -1,0 +1,1800 @@
+{
+ "book": "STOCKS",
+ "snapshot": "alpaca_2026-12-24",
+ "stage": "dev",
+ "top": [
+  "H2_C6_S4_E7",
+  "H5_C6_S4_E7",
+  "H1_C6_S4_E7",
+  "H5_C4_S6_E5",
+  "H5_C4_S6_E0_R3"
+ ],
+ "events_sha256": "658e0b9fd95aea825610e0bb1ec6076617991c73fa4e042bb429d7eaacaf04d4",
+ "calendar_snapshot": "alpaca_2026-12-24",
+ "htf": {
+  "H1": {
+   "sharpe": 0.6888582249632993,
+   "cagr": 0.09668523762433212,
+   "max_dd": 0.22231203385526777,
+   "total": 0.9065836812019867,
+   "round_trips": 277,
+   "exposure": 0.5092313948759658
+  },
+  "H2": {
+   "sharpe": 0.7533451564959801,
+   "cagr": 0.12313969555136506,
+   "max_dd": 0.33687705283592073,
+   "total": 1.2523515181471767,
+   "round_trips": 135,
+   "exposure": 0.5511183407889386
+  },
+  "H3": {
+   "sharpe": 0.8698502503932765,
+   "cagr": 0.11622516523779769,
+   "max_dd": 0.18209657324281658,
+   "total": 1.1571665805225537,
+   "round_trips": 324,
+   "exposure": 0.4503782025213502
+  },
+  "H4": {
+   "sharpe": 0.6495406393375331,
+   "cagr": 0.07752547336882465,
+   "max_dd": 0.19204233110370872,
+   "total": 0.6855260156701457,
+   "round_trips": 272,
+   "exposure": 0.3959007726718178
+  },
+  "H5": {
+   "sharpe": 0.9948499611370683,
+   "cagr": 0.20716914144829968,
+   "max_dd": 0.3476053437710852,
+   "total": 2.730163968367444,
+   "round_trips": 138,
+   "exposure": 0.6593899959333063
+  }
+ },
+ "rows": [
+  {
+   "key": "H2_C6_S4_E7+EVT",
+   "h": "H2",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 646,
+   "mean_trade": 0.006211540862852515,
+   "median_trade": -0.007952458952847283,
+   "win_rate": 0.3637770897832817,
+   "mean_R": 0.33462639260709803,
+   "mean_hold_bars": 28.422600619195048,
+   "reasons": {
+    "stop": 253,
+    "target": 0,
+    "time": 10,
+    "trail": 368,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 15
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 108,
+     "mean_trade": 0.013225577831097258
+    },
+    "TSLA": {
+     "trades": 100,
+     "mean_trade": 0.015191072042710214
+    },
+    "AAPL": {
+     "trades": 161,
+     "mean_trade": 0.0032117898215312433
+    },
+    "MSFT": {
+     "trades": 162,
+     "mean_trade": 0.0012922827317768725
+    },
+    "META": {
+     "trades": 115,
+     "mean_trade": 0.00294554629181579
+    }
+   },
+   "sharpe": 1.025918205216589,
+   "cagr": 0.11463033085837138,
+   "max_dd": 0.14485368966158418,
+   "total": 1.1357083353084954,
+   "sharpe_cost2": 0.9232293058504812,
+   "halves": {},
+   "rnd_median": 0.0022972948060635753,
+   "rnd_p95": 0.004586482641035413,
+   "rnd_p": 0.001996007984031936,
+   "nohtf": {
+    "trades": 1024,
+    "mean_trade": 0.005366836572063226
+   },
+   "base": "H2_C6_S4_E7",
+   "layer": "EVT",
+   "window": [
+    "2016-01-04",
+    "2022-12-31"
+   ],
+   "base_sharpe": 1.0870534565297407,
+   "base_trades": 720,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H5_C6_S4_E7+EVT",
+   "h": "H5",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 764,
+   "mean_trade": 0.0061506317440845806,
+   "median_trade": -0.008296902109170933,
+   "win_rate": 0.36387434554973824,
+   "mean_R": 0.3153307987952948,
+   "mean_hold_bars": 28.348167539267017,
+   "reasons": {
+    "stop": 305,
+    "target": 0,
+    "time": 11,
+    "trail": 429,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 19
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 138,
+     "mean_trade": 0.014245015158847747
+    },
+    "TSLA": {
+     "trades": 113,
+     "mean_trade": 0.0128504526738552
+    },
+    "AAPL": {
+     "trades": 182,
+     "mean_trade": 0.0038268067131119695
+    },
+    "MSFT": {
+     "trades": 178,
+     "mean_trade": 0.001318684833042073
+    },
+    "META": {
+     "trades": 153,
+     "mean_trade": 0.0022873508911511378
+    }
+   },
+   "sharpe": 0.9892723620532115,
+   "cagr": 0.13333360726468024,
+   "max_dd": 0.18826608869103334,
+   "total": 1.3992359497822884,
+   "sharpe_cost2": 0.8895936895748859,
+   "halves": {},
+   "rnd_median": 0.0027546590998862768,
+   "rnd_p95": 0.0050129702368200335,
+   "rnd_p": 0.007984031936127744,
+   "nohtf": {
+    "trades": 1024,
+    "mean_trade": 0.005366836572063226
+   },
+   "base": "H5_C6_S4_E7",
+   "layer": "EVT",
+   "window": [
+    "2016-01-04",
+    "2022-12-31"
+   ],
+   "base_sharpe": 1.0610605570735185,
+   "base_trades": 862,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H1_C6_S4_E7+EVT",
+   "h": "H1",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 566,
+   "mean_trade": 0.005138820787071583,
+   "median_trade": -0.007901312392093714,
+   "win_rate": 0.3462897526501767,
+   "mean_R": 0.26913735556463686,
+   "mean_hold_bars": 26.519434628975265,
+   "reasons": {
+    "stop": 225,
+    "target": 0,
+    "time": 8,
+    "trail": 322,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 11
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 101,
+     "mean_trade": 0.013326059724221724
+    },
+    "TSLA": {
+     "trades": 79,
+     "mean_trade": 0.015567569629259032
+    },
+    "AAPL": {
+     "trades": 132,
+     "mean_trade": 0.003239038856832201
+    },
+    "MSFT": {
+     "trades": 144,
+     "mean_trade": -0.000330874793506007
+    },
+    "META": {
+     "trades": 110,
+     "mean_trade": -0.00042822387465751816
+    }
+   },
+   "sharpe": 0.9111409226968897,
+   "cagr": 0.08223728565079846,
+   "max_dd": 0.1164437729308595,
+   "total": 0.7377409907255643,
+   "sharpe_cost2": 0.8015310508558807,
+   "halves": {},
+   "rnd_median": 0.0027988681619094814,
+   "rnd_p95": 0.005522734685661707,
+   "rnd_p": 0.07984031936127745,
+   "nohtf": {
+    "trades": 1024,
+    "mean_trade": 0.005366836572063226
+   },
+   "base": "H1_C6_S4_E7",
+   "layer": "EVT",
+   "window": [
+    "2016-01-04",
+    "2022-12-31"
+   ],
+   "base_sharpe": 1.0457530872376806,
+   "base_trades": 646,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E5+EVT",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E5",
+   "R": 0.0,
+   "trades": 458,
+   "mean_trade": 0.005142905347409874,
+   "median_trade": -0.006445443661655261,
+   "win_rate": 0.425764192139738,
+   "mean_R": 0.30921157174172686,
+   "mean_hold_bars": 23.775109170305676,
+   "reasons": {
+    "stop": 231,
+    "target": 0,
+    "time": 227,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 75,
+     "mean_trade": 0.008671277343419149
+    },
+    "TSLA": {
+     "trades": 65,
+     "mean_trade": 0.012741501001798597
+    },
+    "AAPL": {
+     "trades": 108,
+     "mean_trade": 0.002164071270037764
+    },
+    "MSFT": {
+     "trades": 118,
+     "mean_trade": 0.004271689354151165
+    },
+    "META": {
+     "trades": 92,
+     "mean_trade": 0.0015122635031137135
+    }
+   },
+   "sharpe": 0.8777501529967646,
+   "cagr": 0.06655558499767666,
+   "max_dd": 0.13314319115205042,
+   "total": 0.5691424384929089,
+   "sharpe_cost2": 0.7742132569947767,
+   "halves": {},
+   "rnd_median": 0.00357583854650198,
+   "rnd_p95": 0.006553543779163547,
+   "rnd_p": 0.17764471057884232,
+   "nohtf": {
+    "trades": 564,
+    "mean_trade": 0.006214930004134047
+   },
+   "base": "H5_C4_S6_E5",
+   "layer": "EVT",
+   "window": [
+    "2016-01-04",
+    "2022-12-31"
+   ],
+   "base_sharpe": 1.029601462336793,
+   "base_trades": 570,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E0_R3+EVT",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E0",
+   "R": 3.0,
+   "trades": 466,
+   "mean_trade": 0.004825813625440204,
+   "median_trade": -0.005542540510178748,
+   "win_rate": 0.44420600858369097,
+   "mean_R": 0.2368886523134536,
+   "mean_hold_bars": 21.13304721030043,
+   "reasons": {
+    "stop": 228,
+    "target": 75,
+    "time": 163,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 75,
+     "mean_trade": 0.008030087613542344
+    },
+    "TSLA": {
+     "trades": 65,
+     "mean_trade": 0.011867762553192178
+    },
+    "AAPL": {
+     "trades": 109,
+     "mean_trade": 0.002549298718133861
+    },
+    "MSFT": {
+     "trades": 120,
+     "mean_trade": 0.0038609258499040593
+    },
+    "META": {
+     "trades": 97,
+     "mean_trade": 0.00138127165172051
+    }
+   },
+   "sharpe": 0.9048008379263353,
+   "cagr": 0.06375883662439641,
+   "max_dd": 0.14272928817954655,
+   "total": 0.5405976262586689,
+   "sharpe_cost2": 0.7916832512859029,
+   "halves": {},
+   "rnd_median": 0.0029697891756239802,
+   "rnd_p95": 0.005501392917605322,
+   "rnd_p": 0.1157684630738523,
+   "nohtf": {
+    "trades": 575,
+    "mean_trade": 0.005918416601388389
+   },
+   "base": "H5_C4_S6_E0_R3",
+   "layer": "EVT",
+   "window": [
+    "2016-01-04",
+    "2022-12-31"
+   ],
+   "base_sharpe": 1.0137914334343494,
+   "base_trades": 583,
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H2_C6_S4_E7+ML",
+   "h": "H2",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 529,
+   "mean_trade": 0.005756677418140704,
+   "median_trade": -0.007176461658232765,
+   "win_rate": 0.3610586011342155,
+   "mean_R": 0.28121465403671836,
+   "mean_hold_bars": 28.920604914933836,
+   "reasons": {
+    "stop": 190,
+    "target": 0,
+    "time": 9,
+    "trail": 312,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 18
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 87,
+     "mean_trade": 0.015628774933472072
+    },
+    "TSLA": {
+     "trades": 80,
+     "mean_trade": 0.010401946932401044
+    },
+    "AAPL": {
+     "trades": 128,
+     "mean_trade": 0.0016566580817486444
+    },
+    "MSFT": {
+     "trades": 139,
+     "mean_trade": 0.003776519659290535
+    },
+    "META": {
+     "trades": 95,
+     "mean_trade": 0.0012256285609165076
+    }
+   },
+   "sharpe": 1.0923289124513351,
+   "cagr": 0.10219823913596793,
+   "max_dd": 0.10470552704104308,
+   "total": 0.791525039982141,
+   "sharpe_cost2": 0.9741707505537938,
+   "halves": {},
+   "rnd_median": 0.0030360217627974006,
+   "rnd_p95": 0.0056145961111106505,
+   "rnd_p": 0.03592814371257485,
+   "nohtf": {
+    "trades": 1174,
+    "mean_trade": 0.005080018268659081
+   },
+   "base": "H2_C6_S4_E7",
+   "layer": "ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 448,
+      "kept": 448
+     },
+     "2018": {
+      "train": 149,
+      "base_rate": 0.348993288590604,
+      "model": true,
+      "signals": 352,
+      "kept": 136
+     },
+     "2019": {
+      "train": 278,
+      "base_rate": 0.35611510791366907,
+      "model": true,
+      "signals": 276,
+      "kept": 159
+     },
+     "2020": {
+      "train": 362,
+      "base_rate": 0.35082872928176795,
+      "model": true,
+      "signals": 529,
+      "kept": 251
+     },
+     "2021": {
+      "train": 510,
+      "base_rate": 0.3803921568627451,
+      "model": true,
+      "signals": 488,
+      "kept": 230
+     },
+     "2022": {
+      "train": 670,
+      "base_rate": 0.373134328358209,
+      "model": true,
+      "signals": 73,
+      "kept": 35
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 714,
+    "sharpe": 1.175644567897409,
+    "mean_trade": 0.006470392706512152,
+    "cagr": 0.15672141753955104,
+    "max_dd": 0.16993328793146023,
+    "rnd_p": 0.001996007984031936
+   },
+   "htf_same_period": {
+    "H1": 0.7350999080739078,
+    "H2": 0.8059549316573098,
+    "H3": 0.9306142696878448,
+    "H4": 0.6912158883895703,
+    "H5": 1.0721018301266918
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H2_C6_S4_E7+EVT+ML",
+   "h": "H2",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 461,
+   "mean_trade": 0.008525976301697049,
+   "median_trade": -0.006968539253240453,
+   "win_rate": 0.3774403470715835,
+   "mean_R": 0.38727369428502756,
+   "mean_hold_bars": 29.678958785249456,
+   "reasons": {
+    "stop": 162,
+    "target": 0,
+    "time": 8,
+    "trail": 279,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 12
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 78,
+     "mean_trade": 0.018381591751595816
+    },
+    "TSLA": {
+     "trades": 76,
+     "mean_trade": 0.012803998179396385
+    },
+    "AAPL": {
+     "trades": 113,
+     "mean_trade": 0.004766611416533774
+    },
+    "MSFT": {
+     "trades": 111,
+     "mean_trade": 0.0039760234797459855
+    },
+    "META": {
+     "trades": 83,
+     "mean_trade": 0.006549895909682167
+    }
+   },
+   "sharpe": 1.3476162048373586,
+   "cagr": 0.13478491168665374,
+   "max_dd": 0.11156900330904329,
+   "total": 1.1332683711937395,
+   "sharpe_cost2": 1.2478518402891525,
+   "halves": {},
+   "rnd_median": 0.004313230303120391,
+   "rnd_p95": 0.007123334003911034,
+   "rnd_p": 0.00998003992015968,
+   "nohtf": {
+    "trades": 1014,
+    "mean_trade": 0.005381074871402833
+   },
+   "base": "H2_C6_S4_E7",
+   "layer": "EVT+ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 369,
+      "kept": 369
+     },
+     "2018": {
+      "train": 135,
+      "base_rate": 0.35555555555555557,
+      "model": true,
+      "signals": 263,
+      "kept": 115
+     },
+     "2019": {
+      "train": 255,
+      "base_rate": 0.34901960784313724,
+      "model": true,
+      "signals": 213,
+      "kept": 93
+     },
+     "2020": {
+      "train": 321,
+      "base_rate": 0.35514018691588783,
+      "model": true,
+      "signals": 407,
+      "kept": 203
+     },
+     "2021": {
+      "train": 463,
+      "base_rate": 0.3801295896328294,
+      "model": true,
+      "signals": 362,
+      "kept": 159
+     },
+     "2022": {
+      "train": 605,
+      "base_rate": 0.3669421487603306,
+      "model": true,
+      "signals": 58,
+      "kept": 27
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 640,
+    "sharpe": 1.1097075125943598,
+    "mean_trade": 0.006258229966837728,
+    "cagr": 0.13476909674117277,
+    "max_dd": 0.1448536896615843,
+    "rnd_p": 0.001996007984031936
+   },
+   "htf_same_period": {
+    "H1": 0.7360432973886817,
+    "H2": 0.7964187145380955,
+    "H3": 0.9290392250178499,
+    "H4": 0.7281308520968045,
+    "H5": 1.0475400334970002
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H5_C6_S4_E7+ML",
+   "h": "H5",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 645,
+   "mean_trade": 0.005783211162285437,
+   "median_trade": -0.0073536167408141725,
+   "win_rate": 0.37209302325581395,
+   "mean_R": 0.26423281999138765,
+   "mean_hold_bars": 29.088372093023256,
+   "reasons": {
+    "stop": 225,
+    "target": 0,
+    "time": 9,
+    "trail": 391,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 20
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 110,
+     "mean_trade": 0.015709587326543834
+    },
+    "TSLA": {
+     "trades": 101,
+     "mean_trade": 0.0033474027850153676
+    },
+    "AAPL": {
+     "trades": 147,
+     "mean_trade": 0.005389569403974294
+    },
+    "MSFT": {
+     "trades": 154,
+     "mean_trade": 0.004009165548833824
+    },
+    "META": {
+     "trades": 133,
+     "mean_trade": 0.0019124113952112979
+    }
+   },
+   "sharpe": 1.0245803157353703,
+   "cagr": 0.12424881831874601,
+   "max_dd": 0.12190592569735192,
+   "total": 1.0173022290383513,
+   "sharpe_cost2": 0.9149233001278597,
+   "halves": {},
+   "rnd_median": 0.003330000891467011,
+   "rnd_p95": 0.005641294122227171,
+   "rnd_p": 0.03792415169660679,
+   "nohtf": {
+    "trades": 1174,
+    "mean_trade": 0.005080018268659081
+   },
+   "base": "H5_C6_S4_E7",
+   "layer": "ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 484,
+      "kept": 484
+     },
+     "2018": {
+      "train": 156,
+      "base_rate": 0.33974358974358976,
+      "model": true,
+      "signals": 416,
+      "kept": 156
+     },
+     "2019": {
+      "train": 299,
+      "base_rate": 0.35785953177257523,
+      "model": true,
+      "signals": 383,
+      "kept": 244
+     },
+     "2020": {
+      "train": 416,
+      "base_rate": 0.3581730769230769,
+      "model": true,
+      "signals": 570,
+      "kept": 273
+     },
+     "2021": {
+      "train": 574,
+      "base_rate": 0.3832752613240418,
+      "model": true,
+      "signals": 634,
+      "kept": 340
+     },
+     "2022": {
+      "train": 782,
+      "base_rate": 0.38107416879795397,
+      "model": true,
+      "signals": 168,
+      "kept": 116
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 854,
+    "sharpe": 1.1486825647073113,
+    "mean_trade": 0.006463741881451789,
+    "cagr": 0.1868916823959077,
+    "max_dd": 0.21113113293519425,
+    "rnd_p": 0.001996007984031936
+   },
+   "htf_same_period": {
+    "H1": 0.7350999080739078,
+    "H2": 0.8059549316573098,
+    "H3": 0.9306142696878448,
+    "H4": 0.6912158883895703,
+    "H5": 1.0721018301266918
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C6_S4_E7+EVT+ML",
+   "h": "H5",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 529,
+   "mean_trade": 0.007409425558039135,
+   "median_trade": -0.007585912808702828,
+   "win_rate": 0.3648393194706994,
+   "mean_R": 0.27979168729798154,
+   "mean_hold_bars": 29.591682419659737,
+   "reasons": {
+    "stop": 190,
+    "target": 0,
+    "time": 10,
+    "trail": 315,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 14
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 96,
+     "mean_trade": 0.021009221696364783
+    },
+    "TSLA": {
+     "trades": 79,
+     "mean_trade": 0.010591935353985485
+    },
+    "AAPL": {
+     "trades": 121,
+     "mean_trade": 0.003151964716866228
+    },
+    "MSFT": {
+     "trades": 122,
+     "mean_trade": 0.003482037259131679
+    },
+    "META": {
+     "trades": 111,
+     "mean_trade": 0.0023400150273148726
+    }
+   },
+   "sharpe": 1.16239272670979,
+   "cagr": 0.13257534016174688,
+   "max_dd": 0.1320409615619722,
+   "total": 1.1084995098121397,
+   "sharpe_cost2": 1.064607759116035,
+   "halves": {},
+   "rnd_median": 0.0040708118389921905,
+   "rnd_p95": 0.006653436178664995,
+   "rnd_p": 0.017964071856287425,
+   "nohtf": {
+    "trades": 1014,
+    "mean_trade": 0.005381074871402833
+   },
+   "base": "H5_C6_S4_E7",
+   "layer": "EVT+ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 398,
+      "kept": 398
+     },
+     "2018": {
+      "train": 142,
+      "base_rate": 0.34507042253521125,
+      "model": true,
+      "signals": 297,
+      "kept": 131
+     },
+     "2019": {
+      "train": 273,
+      "base_rate": 0.3516483516483517,
+      "model": true,
+      "signals": 294,
+      "kept": 135
+     },
+     "2020": {
+      "train": 370,
+      "base_rate": 0.3567567567567568,
+      "model": true,
+      "signals": 439,
+      "kept": 205
+     },
+     "2021": {
+      "train": 521,
+      "base_rate": 0.3800383877159309,
+      "model": true,
+      "signals": 452,
+      "kept": 159
+     },
+     "2022": {
+      "train": 700,
+      "base_rate": 0.37285714285714283,
+      "model": true,
+      "signals": 120,
+      "kept": 74
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 756,
+    "sharpe": 1.0713029442385738,
+    "mean_trade": 0.0062173087141438425,
+    "cagr": 0.15735082747417217,
+    "max_dd": 0.188266088691033,
+    "rnd_p": 0.005988023952095809
+   },
+   "htf_same_period": {
+    "H1": 0.7360432973886817,
+    "H2": 0.7964187145380955,
+    "H3": 0.9290392250178499,
+    "H4": 0.7281308520968045,
+    "H5": 1.0475400334970002
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": true
+  },
+  {
+   "key": "H1_C6_S4_E7+ML",
+   "h": "H1",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 489,
+   "mean_trade": 0.005760404122412463,
+   "median_trade": -0.006857514300257239,
+   "win_rate": 0.37627811860940696,
+   "mean_R": 0.3148912223745818,
+   "mean_hold_bars": 26.883435582822084,
+   "reasons": {
+    "stop": 164,
+    "target": 0,
+    "time": 5,
+    "trail": 305,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 15
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 83,
+     "mean_trade": 0.010856331165510854
+    },
+    "TSLA": {
+     "trades": 69,
+     "mean_trade": 0.018494605867615314
+    },
+    "AAPL": {
+     "trades": 114,
+     "mean_trade": 0.003934194080494167
+    },
+    "MSFT": {
+     "trades": 123,
+     "mean_trade": 0.002032554312166906
+    },
+    "META": {
+     "trades": 100,
+     "mean_trade": -0.0005886798131602731
+    }
+   },
+   "sharpe": 1.1427777017076426,
+   "cagr": 0.09486714685429987,
+   "max_dd": 0.1058354754517965,
+   "total": 0.7212983543627141,
+   "sharpe_cost2": 1.0192622063842183,
+   "halves": {},
+   "rnd_median": 0.004152304439671402,
+   "rnd_p95": 0.0066964268956378,
+   "rnd_p": 0.1497005988023952,
+   "nohtf": {
+    "trades": 1174,
+    "mean_trade": 0.005080018268659081
+   },
+   "base": "H1_C6_S4_E7",
+   "layer": "ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 385,
+      "kept": 385
+     },
+     "2018": {
+      "train": 138,
+      "base_rate": 0.3333333333333333,
+      "model": true,
+      "signals": 279,
+      "kept": 110
+     },
+     "2019": {
+      "train": 244,
+      "base_rate": 0.3442622950819672,
+      "model": true,
+      "signals": 320,
+      "kept": 171
+     },
+     "2020": {
+      "train": 347,
+      "base_rate": 0.3314121037463977,
+      "model": true,
+      "signals": 429,
+      "kept": 226
+     },
+     "2021": {
+      "train": 470,
+      "base_rate": 0.3574468085106383,
+      "model": true,
+      "signals": 431,
+      "kept": 218
+     },
+     "2022": {
+      "train": 612,
+      "base_rate": 0.35784313725490197,
+      "model": true,
+      "signals": 45,
+      "kept": 15
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 640,
+    "sharpe": 1.1316810200720948,
+    "mean_trade": 0.005818280120308317,
+    "cagr": 0.1255280080872827,
+    "max_dd": 0.12008258954350826,
+    "rnd_p": 0.003992015968063872
+   },
+   "htf_same_period": {
+    "H1": 0.7350999080739078,
+    "H2": 0.8059549316573098,
+    "H3": 0.9306142696878448,
+    "H4": 0.6912158883895703,
+    "H5": 1.0721018301266918
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": true
+   },
+   "pass": false
+  },
+  {
+   "key": "H1_C6_S4_E7+EVT+ML",
+   "h": "H1",
+   "c": "C6",
+   "s": "S4",
+   "e": "E7",
+   "R": 0.0,
+   "trades": 392,
+   "mean_trade": 0.005262461040394735,
+   "median_trade": -0.0073266051863564545,
+   "win_rate": 0.35714285714285715,
+   "mean_R": 0.2470616825733008,
+   "mean_hold_bars": 26.964285714285715,
+   "reasons": {
+    "stop": 137,
+    "target": 0,
+    "time": 5,
+    "trail": 240,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 10
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 70,
+     "mean_trade": 0.013548835159862683
+    },
+    "TSLA": {
+     "trades": 62,
+     "mean_trade": 0.010988702962418063
+    },
+    "AAPL": {
+     "trades": 92,
+     "mean_trade": 0.004141720092324413
+    },
+    "MSFT": {
+     "trades": 94,
+     "mean_trade": 0.0006154457416706925
+    },
+    "META": {
+     "trades": 74,
+     "mean_trade": -7.73441248170645e-05
+    }
+   },
+   "sharpe": 0.9343898558756033,
+   "cagr": 0.06837323334139334,
+   "max_dd": 0.07885517600066205,
+   "total": 0.48631216581880143,
+   "sharpe_cost2": 0.8242720726482978,
+   "halves": {},
+   "rnd_median": 0.004943271715225565,
+   "rnd_p95": 0.008014182188936587,
+   "rnd_p": 0.4431137724550898,
+   "nohtf": {
+    "trades": 1014,
+    "mean_trade": 0.005381074871402833
+   },
+   "base": "H1_C6_S4_E7",
+   "layer": "EVT+ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 0,
+      "base_rate": NaN,
+      "model": false,
+      "signals": 314,
+      "kept": 314
+     },
+     "2018": {
+      "train": 124,
+      "base_rate": 0.3387096774193548,
+      "model": true,
+      "signals": 196,
+      "kept": 65
+     },
+     "2019": {
+      "train": 222,
+      "base_rate": 0.31981981981981983,
+      "model": true,
+      "signals": 245,
+      "kept": 107
+     },
+     "2020": {
+      "train": 298,
+      "base_rate": 0.32550335570469796,
+      "model": true,
+      "signals": 317,
+      "kept": 168
+     },
+     "2021": {
+      "train": 413,
+      "base_rate": 0.35108958837772397,
+      "model": true,
+      "signals": 319,
+      "kept": 112
+     },
+     "2022": {
+      "train": 537,
+      "base_rate": 0.3500931098696462,
+      "model": true,
+      "signals": 37,
+      "kept": 16
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 560,
+    "sharpe": 0.9862252727319308,
+    "mean_trade": 0.005180686333671317,
+    "cagr": 0.096381202328786,
+    "max_dd": 0.11644377293086061,
+    "rnd_p": 0.05389221556886228
+   },
+   "htf_same_period": {
+    "H1": 0.7360432973886817,
+    "H2": 0.7964187145380955,
+    "H3": 0.9290392250178499,
+    "H4": 0.7281308520968045,
+    "H5": 1.0475400334970002
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": true,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E5+ML",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E5",
+   "R": 0.0,
+   "trades": 391,
+   "mean_trade": 0.004437669805735619,
+   "median_trade": -0.004816526073619677,
+   "win_rate": 0.4398976982097187,
+   "mean_R": 0.25105643357784774,
+   "mean_hold_bars": 24.245524296675192,
+   "reasons": {
+    "stop": 187,
+    "target": 0,
+    "time": 204,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 68,
+     "mean_trade": 0.012868992232818809
+    },
+    "TSLA": {
+     "trades": 61,
+     "mean_trade": 0.007778922760068439
+    },
+    "AAPL": {
+     "trades": 89,
+     "mean_trade": 0.0014466053321417452
+    },
+    "MSFT": {
+     "trades": 94,
+     "mean_trade": 0.0018548479876392082
+    },
+    "META": {
+     "trades": 79,
+     "mean_trade": 0.0010432854233933242
+    }
+   },
+   "sharpe": 0.8070372933248945,
+   "cagr": 0.05689218046096656,
+   "max_dd": 0.08815015247589242,
+   "total": 0.3931355949325446,
+   "sharpe_cost2": 0.6970929735828219,
+   "halves": {},
+   "rnd_median": 0.0025904208908241327,
+   "rnd_p95": 0.005245884911030611,
+   "rnd_p": 0.1377245508982036,
+   "nohtf": {
+    "trades": 702,
+    "mean_trade": 0.0067943181754634655
+   },
+   "base": "H5_C4_S6_E5",
+   "layer": "ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 1,
+      "base_rate": 1.0,
+      "model": false,
+      "signals": 186,
+      "kept": 186
+     },
+     "2018": {
+      "train": 130,
+      "base_rate": 0.4307692307692308,
+      "model": true,
+      "signals": 121,
+      "kept": 68
+     },
+     "2019": {
+      "train": 212,
+      "base_rate": 0.4528301886792453,
+      "model": true,
+      "signals": 117,
+      "kept": 57
+     },
+     "2020": {
+      "train": 288,
+      "base_rate": 0.4479166666666667,
+      "model": true,
+      "signals": 191,
+      "kept": 67
+     },
+     "2021": {
+      "train": 410,
+      "base_rate": 0.4585365853658537,
+      "model": true,
+      "signals": 203,
+      "kept": 117
+     },
+     "2022": {
+      "train": 534,
+      "base_rate": 0.4550561797752809,
+      "model": true,
+      "signals": 47,
+      "kept": 38
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 566,
+    "sharpe": 1.1561252943165157,
+    "mean_trade": 0.006045633291455055,
+    "cagr": 0.11552548670018448,
+    "max_dd": 0.14043116802110422,
+    "rnd_p": 0.033932135728542916
+   },
+   "htf_same_period": {
+    "H1": 0.7350999080739078,
+    "H2": 0.8059549316573098,
+    "H3": 0.9306142696878448,
+    "H4": 0.6912158883895703,
+    "H5": 1.0721018301266918
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E5+EVT+ML",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E5",
+   "R": 0.0,
+   "trades": 297,
+   "mean_trade": 0.005569872885241794,
+   "median_trade": -0.006068915673367604,
+   "win_rate": 0.4377104377104377,
+   "mean_R": 0.24046318437673342,
+   "mean_hold_bars": 24.124579124579125,
+   "reasons": {
+    "stop": 148,
+    "target": 0,
+    "time": 149,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 54,
+     "mean_trade": 0.00790504863924856
+    },
+    "TSLA": {
+     "trades": 40,
+     "mean_trade": 0.017352547479707353
+    },
+    "AAPL": {
+     "trades": 70,
+     "mean_trade": 0.0033846136243764237
+    },
+    "MSFT": {
+     "trades": 64,
+     "mean_trade": 0.001656761679963813
+    },
+    "META": {
+     "trades": 69,
+     "mean_trade": 0.0027582901447110566
+    }
+   },
+   "sharpe": 0.8188751732230709,
+   "cagr": 0.0543816059726574,
+   "max_dd": 0.09031203358107232,
+   "total": 0.3734232752605957,
+   "sharpe_cost2": 0.7295904715772114,
+   "halves": {},
+   "rnd_median": 0.0029189857779052765,
+   "rnd_p95": 0.006148221675748957,
+   "rnd_p": 0.09181636726546906,
+   "nohtf": {
+    "trades": 560,
+    "mean_trade": 0.006476257976748177
+   },
+   "base": "H5_C4_S6_E5",
+   "layer": "EVT+ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 1,
+      "base_rate": 1.0,
+      "model": false,
+      "signals": 146,
+      "kept": 146
+     },
+     "2018": {
+      "train": 113,
+      "base_rate": 0.415929203539823,
+      "model": true,
+      "signals": 88,
+      "kept": 40
+     },
+     "2019": {
+      "train": 176,
+      "base_rate": 0.4318181818181818,
+      "model": true,
+      "signals": 78,
+      "kept": 39
+     },
+     "2020": {
+      "train": 231,
+      "base_rate": 0.4329004329004329,
+      "model": true,
+      "signals": 155,
+      "kept": 60
+     },
+     "2021": {
+      "train": 333,
+      "base_rate": 0.4444444444444444,
+      "model": true,
+      "signals": 148,
+      "kept": 73
+     },
+     "2022": {
+      "train": 433,
+      "base_rate": 0.4387990762124711,
+      "model": true,
+      "signals": 29,
+      "kept": 22
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 454,
+    "sharpe": 1.0004561253546418,
+    "mean_trade": 0.005455803069958368,
+    "cagr": 0.08248908295535595,
+    "max_dd": 0.1331431911520501,
+    "rnd_p": 0.1536926147704591
+   },
+   "htf_same_period": {
+    "H1": 0.7360432973886817,
+    "H2": 0.7964187145380955,
+    "H3": 0.9290392250178499,
+    "H4": 0.7281308520968045,
+    "H5": 1.0475400334970002
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": true,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E0_R3+ML",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E0",
+   "R": 3.0,
+   "trades": 405,
+   "mean_trade": 0.005038953652735948,
+   "median_trade": -0.0048106441807250645,
+   "win_rate": 0.45185185185185184,
+   "mean_R": 0.20226738744525213,
+   "mean_hold_bars": 21.155555555555555,
+   "reasons": {
+    "stop": 195,
+    "target": 61,
+    "time": 149,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 71,
+     "mean_trade": 0.009110121105050056
+    },
+    "TSLA": {
+     "trades": 66,
+     "mean_trade": 0.011122078523232923
+    },
+    "AAPL": {
+     "trades": 86,
+     "mean_trade": 0.003361308472691139
+    },
+    "MSFT": {
+     "trades": 95,
+     "mean_trade": 0.0015992974353815055
+    },
+    "META": {
+     "trades": 87,
+     "mean_trade": 0.0025160306132580605
+    }
+   },
+   "sharpe": 1.0014221752078012,
+   "cagr": 0.06801241621303067,
+   "max_dd": 0.10119045888037359,
+   "total": 0.48330688889037754,
+   "sharpe_cost2": 0.8812541524931525,
+   "halves": {},
+   "rnd_median": 0.002890498600501911,
+   "rnd_p95": 0.00570808120594177,
+   "rnd_p": 0.10179640718562874,
+   "nohtf": {
+    "trades": 720,
+    "mean_trade": 0.005869416127164275
+   },
+   "base": "H5_C4_S6_E0_R3",
+   "layer": "ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 1,
+      "base_rate": 1.0,
+      "model": false,
+      "signals": 186,
+      "kept": 186
+     },
+     "2018": {
+      "train": 132,
+      "base_rate": 0.4393939393939394,
+      "model": true,
+      "signals": 121,
+      "kept": 61
+     },
+     "2019": {
+      "train": 215,
+      "base_rate": 0.4604651162790698,
+      "model": true,
+      "signals": 117,
+      "kept": 65
+     },
+     "2020": {
+      "train": 292,
+      "base_rate": 0.4589041095890411,
+      "model": true,
+      "signals": 191,
+      "kept": 72
+     },
+     "2021": {
+      "train": 418,
+      "base_rate": 0.47368421052631576,
+      "model": true,
+      "signals": 203,
+      "kept": 117
+     },
+     "2022": {
+      "train": 546,
+      "base_rate": 0.46886446886446886,
+      "model": true,
+      "signals": 47,
+      "kept": 33
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 579,
+    "sharpe": 1.144413204136068,
+    "mean_trade": 0.005234168038591028,
+    "cagr": 0.10213964728647396,
+    "max_dd": 0.13719603024791127,
+    "rnd_p": 0.029940119760479042
+   },
+   "htf_same_period": {
+    "H1": 0.7350999080739078,
+    "H2": 0.8059549316573098,
+    "H3": 0.9306142696878448,
+    "H4": 0.6912158883895703,
+    "H5": 1.0721018301266918
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  },
+  {
+   "key": "H5_C4_S6_E0_R3+EVT+ML",
+   "h": "H5",
+   "c": "C4",
+   "s": "S6",
+   "e": "E0",
+   "R": 3.0,
+   "trades": 305,
+   "mean_trade": 0.004358029156734978,
+   "median_trade": -0.005889417989417927,
+   "win_rate": 0.43934426229508194,
+   "mean_R": 0.17133241837510887,
+   "mean_hold_bars": 21.521311475409835,
+   "reasons": {
+    "stop": 150,
+    "target": 48,
+    "time": 107,
+    "trail": 0,
+    "breakeven": 0,
+    "end": 0,
+    "regime": 0,
+    "forced": 0
+   },
+   "per_asset": {
+    "NVDA": {
+     "trades": 56,
+     "mean_trade": 0.0077948502876260956
+    },
+    "TSLA": {
+     "trades": 42,
+     "mean_trade": 0.00832886641993957
+    },
+    "AAPL": {
+     "trades": 73,
+     "mean_trade": 0.004497279237598819
+    },
+    "MSFT": {
+     "trades": 64,
+     "mean_trade": 0.0025320721278196427
+    },
+    "META": {
+     "trades": 70,
+     "mean_trade": 0.0007502983790639164
+    }
+   },
+   "sharpe": 0.7175388278457027,
+   "cagr": 0.04338407547798795,
+   "max_dd": 0.10387121770899255,
+   "total": 0.289789514157345,
+   "sharpe_cost2": 0.6182421140355264,
+   "halves": {},
+   "rnd_median": 0.002735693727204838,
+   "rnd_p95": 0.005921969493577802,
+   "rnd_p": 0.2055888223552894,
+   "nohtf": {
+    "trades": 571,
+    "mean_trade": 0.006172633083092294
+   },
+   "base": "H5_C4_S6_E0_R3",
+   "layer": "EVT+ML",
+   "window": [
+    "2017-01-01",
+    "2022-12-31"
+   ],
+   "ml": {
+    "first_year": 2017,
+    "years": {
+     "2017": {
+      "train": 1,
+      "base_rate": 1.0,
+      "model": false,
+      "signals": 146,
+      "kept": 146
+     },
+     "2018": {
+      "train": 115,
+      "base_rate": 0.43478260869565216,
+      "model": true,
+      "signals": 88,
+      "kept": 43
+     },
+     "2019": {
+      "train": 178,
+      "base_rate": 0.449438202247191,
+      "model": true,
+      "signals": 78,
+      "kept": 40
+     },
+     "2020": {
+      "train": 233,
+      "base_rate": 0.45493562231759654,
+      "model": true,
+      "signals": 155,
+      "kept": 65
+     },
+     "2021": {
+      "train": 337,
+      "base_rate": 0.4658753709198813,
+      "model": true,
+      "signals": 148,
+      "kept": 71
+     },
+     "2022": {
+      "train": 440,
+      "base_rate": 0.4590909090909091,
+      "model": true,
+      "signals": 29,
+      "kept": 20
+     }
+    }
+   },
+   "rule_same_period": {
+    "trades": 462,
+    "sharpe": 1.0342403051985658,
+    "mean_trade": 0.005130547822732708,
+    "cagr": 0.07917756377393648,
+    "max_dd": 0.1427292881795469,
+    "rnd_p": 0.10179640718562874
+   },
+   "htf_same_period": {
+    "H1": 0.7360432973886817,
+    "H2": 0.7964187145380955,
+    "H3": 0.9290392250178499,
+    "H4": 0.7281308520968045,
+    "H5": 1.0475400334970002
+   },
+   "gate": {
+    "sharpe>0": true,
+    "obchod\u016f>=100": true,
+    "pr\u016fm\u011br>0": true,
+    "Sharpe>B_HTF": false,
+    "B_RND p<=0,10": false,
+    "pr\u016fm\u011br>B_NOHTF": false
+   },
+   "pass": false
+  }
+ ],
+ "seconds": 11,
+ "n_registered": 3265
+}

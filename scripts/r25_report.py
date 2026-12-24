@@ -60,6 +60,13 @@ def book_payload(book) -> dict | None:
                         | {"nohtf": r["nohtf"]["mean_trade"], "gate": g, "pass": all(g.values()), "grid": grid,
                            "per_asset": r["per_asset"], "reasons": r["reasons"]})
     top = [r["key"] for r in sorted(rows, key=lambda r: -r["sharpe"])[:N_TOP]]
+    cp = Path("docs/research25/candidates.json")
+    cands = json.loads(cp.read_text())["books"].get(book.name, []) if cp.exists() else []
+    top += [c["key"] for c in cands if c["key"] not in top]          # candidates' rules are always selectable
+    for r in rows:                                                    # keep the page small: details only for top
+        if r["key"] not in top:
+            del r["per_asset"], r["reasons"]
+        r["gate"] = [k for k, ok in r["gate"].items() if not ok]      # failed gate points only
 
     data = load_dev(book, res["snapshot"])
     rth = book is not CRYPTO
@@ -99,7 +106,10 @@ def book_payload(book) -> dict | None:
                       "random": float(np.median([r["rnd_median"] for r in g])),
                       "win": float(np.median([r["win_rate"] for r in g])),
                       "sharpe": float(np.median([r["sharpe"] for r in g]))})
-    l2, cands = [], []
+    for r in rows:                                                    # fields the page does not show
+        for k in ("median_trade", "mean_hold_bars", "rnd_p95", "rnd_median"):
+            r.pop(k, None)
+    l2 = []
     lps = [Path(f"docs/research25/results/layer2_{sfx}{book.name.lower()}.json") for sfx in ("", "x_")]
     for x in (x for lp in lps if lp.exists() for x in json.loads(lp.read_text())["rows"]):
         same = x.get("rule_same_period", {}).get("sharpe", x.get("base_sharpe"))
@@ -108,9 +118,6 @@ def book_payload(book) -> dict | None:
                    "sharpe": x["sharpe"], "base": same, "htf": hs, "rnd_p": x.get("rnd_p"),
                    "mean_trade": x["mean_trade"], "nohtf": x["nohtf"]["mean_trade"], "pass": x["pass"],
                    "fail": [k for k, ok in x["gate"].items() if not ok]})
-    cp = Path("docs/research25/candidates.json")
-    if cp.exists():
-        cands = json.loads(cp.read_text())["books"].get(book.name, [])
     return {"book": book.name, "assets": list(book.assets), "window": res["window"], "days": res["days"],
             "layer2": l2, "candidates": cands,
             "n_random": res["n_random"], "snapshot": res["snapshot"],
@@ -121,16 +128,30 @@ def book_payload(book) -> dict | None:
             "series": series, "trades": trades, "exits": exits}
 
 
+def _round(x):
+    if isinstance(x, float):
+        return float(f"{x:.5g}") if np.isfinite(x) else None
+    if isinstance(x, dict):
+        return {k: _round(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v) for v in x]
+    return x
+
+
+GATE_KEYS = ["sharpe>0", "obchodů>=100", "průměr>0", "Sharpe>B_HTF", "B_RND p<=0,10", "průměr>B_NOHTF"]
+
+
 def main():
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("runs/r25/site")
-    payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "books": {}}
+    payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "books": {},
+               "gate_keys": GATE_KEYS}
     for name, book in BOOKS.items():
         b = book_payload(book)
         payload["books"][name] = b
         if b:
             print(name, "variants", len(b["variants"]), "passed", sum(r["pass"] for r in b["variants"]))
     out.mkdir(parents=True, exist_ok=True)
-    blob = json.dumps(payload, separators=(",", ":"), default=float).replace("</", "<\\/")
+    blob = json.dumps(_round(payload), separators=(",", ":"), default=float).replace("</", "<\\/")
     html = TEMPLATE.replace("__DATA__", blob)
     write_atomic(out / "index.html", html)
     status = {"generated": payload["generated"],
@@ -260,15 +281,15 @@ function render(name){
   root.appendChild(k);
   var C=B.candidates||[], ok=C.length>0;
   root.appendChild(el("div",{cls:"card verdict"},[
-    el("span",{cls:"badge "+(ok?"ok":"no"),text:(ok?"✓ ":"✗ ")+(ok?C.length+" kandidáti pro holdout":"Žádný kandidát")}),
+    el("span",{cls:"badge "+(ok?"ok":"no"),text:(ok?"✓ ":"✗ ")+(ok?C.length+(C.length===1?" kandidát":" kandidáti")+" pro holdout":"Žádný kandidát")}),
     el("span",{cls:"note",text: ok? "Kandidáti podle §9.5 (CANDIDATES.md): "+C.map(function(c){return c.id+" "+c.key+(c.layer?" + "+c.layer:"");}).join(", ")+". Holdout zatím není otevřený." :
       "Žádná varianta pravidla ani druhé vrstvy nesplnila všechny body brány. Kniha "+name+" holdout neotevře. Rozpad podle bodů brány je v tabulce níže."})]));
   // gate breakdown
-  var gk=Object.keys(V[0].gate), gt=el("table"), tr=el("tr");
+  var gk=D.gate_keys, gt=el("table"), tr=el("tr");
   gt.appendChild(el("thead",null,[tr]));
   tr.appendChild(el("th",{text:"Bod brány"})); tr.appendChild(el("th",{text:"Variant splňuje"}));
   var tb=el("tbody"); gt.appendChild(tb);
-  gk.forEach(function(g){ var n=V.filter(function(r){return r.gate[g];}).length;
+  gk.forEach(function(g){ var n=V.filter(function(r){return r.gate.indexOf(g)<0;}).length;
     tb.appendChild(el("tr",null,[el("td",{text:g}),el("td",{text:n+" z "+V.length})])); });
   root.appendChild(el("h2",{text:"Vývojová brána"}));
   root.appendChild(el("div",{cls:"card"},[gt, el("p",{cls:"note",text:"B_HTF Sharpe podle H: "+Object.keys(B.htf).map(function(h){return h+" "+H[h]+" "+num(B.htf[h].sharpe)+" (náklady ×2 "+num(B.htf_cost2[h])+", expozice "+pct(B.htf[h].exposure,0)+")";}).join(" · ")+
@@ -282,14 +303,14 @@ function render(name){
     lt.appendChild(el("thead",null,[lh])); var lb=el("tbody"); lt.appendChild(lb);
     B.layer2.forEach(function(r){ var cells=[r.key, r.window[0].slice(0,4)+"–"+r.window[1].slice(0,4), String(r.trades), num(r.sharpe), num(r.base), num(r.htf), num(r.rnd_p,3), bp(r.mean_trade), bp(r.nohtf), r.pass?"✓ ano":"✗ ne"];
       var row=el("tr"); cells.forEach(function(c,i){ var td=el("td",{text:c}); if(i===9){ td.className="badge "+(r.pass?"ok":"no"); if(!r.pass) td.title="Nesplněno: "+r.fail.join(", "); } row.appendChild(td); }); lb.appendChild(row); });
-    root.appendChild(el("div",{cls:"card"},[lt, el("p",{cls:"note",text:"5 nejlepších konfigurací podle vývojového Sharpe (≥ 100 obchodů), každá s EVT (bez vstupu v den FOMC, CPI, NFP a obchodní den před ním) a s ML (LightGBM, roční přetrénování, purge 35/120 svíček). ML se hodnotí od roku po prvním roce s obchody pravidla a srovnává se s pravidlem a B_HTF na stejném období."})]));
+    root.appendChild(el("div",{cls:"card"},[lt, el("p",{cls:"note",text:"Mřížka v1.0: 5 nejlepších konfigurací podle vývojového Sharpe (≥ 100 obchodů), každá s EVT (bez vstupu v den FOMC, CPI, NFP a obchodní den před ním) a s ML (LightGBM, roční přetrénování, purge = držení varianty). Rozšíření X: 5 nejlepších nových konfigurací, každá s EVT, ML a EVT+ML (ML trénované na obchodech pravidla s EVT). ML se hodnotí od roku po prvním roce s obchody pravidla a srovnává se s pravidlem (u EVT+ML s pravidlem s EVT) a B_HTF na stejném období."})]));
   }
 
   // equity
   root.appendChild(el("h2",{text:"Equity: varianta vs B_HTF vs B_HOLD"}));
   var card=el("div",{cls:"card"}); root.appendChild(card);
   var vs=el("select"); B.top.forEach(function(kk){ vs.appendChild(el("option",{value:kk,text:kk})); });
-  card.appendChild(el("div",{cls:"controls"},[el("label",null,["Varianta (8 nejlepších podle Sharpe) ",vs])]));
+  card.appendChild(el("div",{cls:"controls"},[el("label",null,["Varianta (8 nejlepších podle Sharpe a pravidla kandidátů) ",vs])]));
   var chart=el("div",{cls:"chart"}); card.appendChild(chart);
   var legend=el("div",{cls:"legend"}); card.appendChild(legend);
   function drawEq(){ var kk=vs.value, h=kk.split("_")[0];
@@ -328,10 +349,10 @@ function render(name){
   var onlyPass=el("input",{type:"checkbox"}); onlyPass.addEventListener("change", drawTable);
   ctl.appendChild(el("label",null,[onlyPass," jen prošlé bránou"]));
   tc.appendChild(ctl);
-  var cols=[["key","Varianta"],["trades","Obchodů"],["sharpe","Sharpe"],["sharpe_cost2","Sharpe ×2"],["cagr","CAGR"],["max_dd","Max. propad"],
+  var cols=[["key","Varianta"],["grid","Mřížka"],["trades","Obchodů"],["sharpe","Sharpe"],["sharpe_cost2","Sharpe ×2"],["cagr","CAGR"],["max_dd","Max. propad"],
     ["mean_trade","Průměr obchodu"],["mean_R","Průměr R"],["win_rate","Win rate"],["rnd_p","B_RND p"],["nohtf","B_NOHTF"],["pass","Brána"]];
   var sortK="sharpe", sortD=-1, wrap=el("div",{cls:"scroll"}); tc.appendChild(wrap);
-  function fmt(k,r){ var x=r[k]; if(k==="key") return x; if(k==="trades") return String(x); if(k==="cagr"||k==="max_dd"||k==="win_rate") return pct(x);
+  function fmt(k,r){ var x=r[k]; if(k==="key"||k==="grid") return x; if(k==="trades") return String(x); if(k==="cagr"||k==="max_dd"||k==="win_rate") return pct(x);
     if(k==="mean_trade"||k==="nohtf") return bp(x); if(k==="rnd_p") return num(x,3); if(k==="pass") return x?"✓ ano":"✗ ne"; return num(x); }
   var LIMIT=300, shown={n:0};
   function drawTable(){ wrap.textContent=""; shown.n=0; var t=el("table"), hr=el("tr");
@@ -342,7 +363,7 @@ function render(name){
      .filter(function(r,i,arr){ if(i===0) shown.n=arr.length; return i<LIMIT; })
      .forEach(function(r){ var row=el("tr"); cols.forEach(function(c){ var td=el("td",{text:fmt(c[0],r)});
         if(c[0]==="pass") td.className="badge "+(r.pass?"ok":"no");
-        if(c[0]==="pass"&&!r.pass){ td.title="Nesplněno: "+Object.keys(r.gate).filter(function(g){return !r.gate[g];}).join(", "); }
+        if(c[0]==="pass"&&!r.pass){ td.title="Nesplněno: "+r.gate.join(", "); }
         row.appendChild(td); }); b.appendChild(row); });
     wrap.appendChild(t);
     if(shown.n>LIMIT) wrap.appendChild(el("p",{cls:"note",text:"Zobrazeno prvních "+LIMIT+" z "+shown.n+" podle zvoleného řazení; zúžit jde filtry nahoře."})); }

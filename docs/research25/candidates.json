@@ -1,13 +1,42 @@
 {
- "prereg": "v1.0, §9.5",
- "snapshots": {"CRYPTO": "binance_2026-10-03", "ETF": "alpaca_2026-12-24", "STOCKS": "alpaca_2026-12-24"},
+ "prereg": "v1.0, \u00a79.5 + \u00a714 2026-12-24 (roz\u0161\u00ed\u0159en\u00ed X)",
+ "snapshots": {
+  "CRYPTO": "binance_2026-10-03",
+  "ETF": "alpaca_2026-12-24",
+  "STOCKS": "alpaca_2026-12-24"
+ },
  "calendar_snapshot": "alpaca_2026-12-24",
  "books": {
-  "CRYPTO": [],
-  "ETF": [
-   {"id": "ETF-R", "key": "H3_C1_S4_E3", "layer": null},
-   {"id": "ETF-ML", "key": "H2_C1_S4_E3", "layer": "ML"}
+  "CRYPTO": [
+   {
+    "id": "CRYPTO-EVTML",
+    "key": "H3_C2_S1_E6",
+    "layer": "EVT+ML"
+   }
   ],
-  "STOCKS": []
+  "ETF": [
+   {
+    "id": "ETF-R",
+    "key": "H5_C1_S6_E6",
+    "layer": null
+   },
+   {
+    "id": "ETF-EVT",
+    "key": "H5_C3_S2_E6",
+    "layer": "EVT"
+   }
+  ],
+  "STOCKS": [
+   {
+    "id": "STOCKS-R",
+    "key": "H2_C6_S4_E7",
+    "layer": null
+   },
+   {
+    "id": "STOCKS-EVTML",
+    "key": "H2_C6_S4_E7",
+    "layer": "EVT+ML"
+   }
+  ]
  }
 }
