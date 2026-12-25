@@ -3,8 +3,12 @@
     uv run python scripts/r25_report.py [--out runs/r25/site]
 
 Reads docs/research25/results/dev_<book>.json (and the snapshot recorded in it), recomputes equity curves and trade lists of the top variants on
-the dev data (dev stage only: the holdout is never read here) and writes one self-contained index.html
-(no external scripts) plus status.json.
+the dev data and writes one self-contained index.html (no external scripts) plus status.json.
+
+The holdout tab reads docs/research25/results/final.json and holdout_series.json (equity curves and trades of the
+candidates on the holdout). holdout_series.json is written once, inside the logged final session:
+
+    QLAB_R25_METHODOLOGY=<hash> uv run python scripts/r25_report.py --holdout-series
 """
 
 import json
@@ -15,8 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
-from qlab.research25 import engine, evaluate as EV, features
-from qlab.research25.data import BOOKS, CRYPTO, ET, load_dev
+from qlab.research25 import alpaca, engine, evaluate as EV, features, layer2
+from qlab.research25.data import BOOKS, CRYPTO, ET, load_dev, load_final
+
+FINAL = Path("docs/research25/results/final.json")
+SERIES = Path("docs/research25/results/holdout_series.json")
 
 N_TOP = 8
 REASONS = {engine.R_STOP: "stop", engine.R_TARGET: "cíl", engine.R_TIME: "čas", engine.R_TRAIL: "trailing",
@@ -119,6 +126,7 @@ def book_payload(book) -> dict | None:
                    "mean_trade": x["mean_trade"], "nohtf": x["nohtf"]["mean_trade"], "pass": x["pass"],
                    "fail": [k for k, ok in x["gate"].items() if not ok]})
     return {"book": book.name, "assets": list(book.assets), "window": res["window"], "days": res["days"],
+            "holdout": holdout_payload(book.name, rows),
             "layer2": l2, "candidates": cands,
             "n_random": res["n_random"], "snapshot": res["snapshot"],
             "n_registered": book.registry().total_configs(),
@@ -126,6 +134,90 @@ def book_payload(book) -> dict | None:
             "htf": htf, "htf_cost2": htf_cost2,
             "hold": res["hold"], "variants": rows, "top": top, "dates": [str(days[i]) for i in idx],
             "series": series, "trades": trades, "exits": exits}
+
+
+def holdout_series() -> None:
+    """Equity curves and trades of the candidates, B_HTF and B_HOLD on the holdout (needs the open final session)."""
+    import lightgbm as lgb
+    fin = json.loads(FINAL.read_text())
+    cands = json.loads(Path("docs/research25/candidates.json").read_text())
+    events = layer2.load_events()
+    tdays = np.array([r["date"] for r in alpaca.load_calendar(cands["calendar_snapshot"])], "datetime64[D]")
+    bl = layer2.blocked_days(events, tdays)
+    out = {"methodology_hash": fin["methodology_hash"], "books": {}}
+    for b, cl in cands["books"].items():
+        if not cl:
+            continue
+        book = BOOKS[b]
+        rth = book is not CRYPTO
+        assets = EV.prepare(book, load_final(book, cands["snapshots"][b]), book.holdout)
+        days = EV.calendar(assets, book, book.holdout)
+        step = 7 if book.periods_per_year == 365 else 5
+        idx = np.unique(np.r_[np.arange(0, len(days), step), len(days) - 1])
+        eq = lambda r: np.round(np.cumprod(1 + r)[idx], 5).tolist()  # noqa: E731
+        series, trades = {}, {}
+        for c in cl:
+            v = EV.BY_KEY[c["key"]]
+            use = ([EV.Asset(a.name, a.bars, a.feats, a.entry_ok & ~layer2.evt_block(a.bars, bl), a.in_window)
+                    for a in assets] if c["layer"] in ("EVT", "EVT+ML") else assets)
+            masks = None
+            if c["layer"] in ("ML", "EVT+ML"):
+                mp = Path(f"runs/vault_r25/{b.lower()}/{c['id']}.lgb.txt")
+                base = json.loads(mp.with_suffix(".json").read_text())["base_rate"]
+                masks = layer2.masks_from_model(use, book, v, events, lgb.Booster(model_file=str(mp)), base)
+            tr, pnls = EV.run_trades(use, v, book.cost, EV.hold(book, v), sig_masks=masks)
+            series[c["id"]] = eq(EV.daily(pnls, use, days))
+            lst = []
+            for a, t in zip(use, tr):
+                tms = a.bars["t_ms"]
+                for e, x, net, rk, rs in zip(t["entry"], t["exit"], t["net"], t["risk"], t["reason"]):
+                    lst.append([a.name, local_ms(int(tms[e]), rth), local_ms(int(tms[x]), rth), round(float(net), 6),
+                                round(float(net / rk), 3), REASONS[int(rs)]])
+            lst.sort(key=lambda z: z[1])
+            trades[c["id"]] = lst
+        for hk in sorted({EV.BY_KEY[c["key"]].h for c in cl}):
+            pnls, _ = EV.htf_pnls(assets, hk, book.cost)
+            series[f"B_HTF_{hk}"] = eq(EV.daily(pnls, assets, days))
+        pnls = [np.r_[0.0, a.bars["c"][1:] / a.bars["c"][:-1] - 1] for a in assets]
+        series["B_HOLD"] = eq(EV.daily(pnls, assets, days))
+        out["books"][b] = {"dates": [str(days[i]) for i in idx], "series": series, "trades": trades}
+        print(b, "holdout series", list(series))
+    SERIES.write_text(json.dumps(_round(out), separators=(",", ":")))
+
+
+def holdout_payload(name: str, dev_rows: list) -> dict | None:
+    """Verdict, criteria and robustness of the one holdout evaluation (prereg §10, §11)."""
+    if not FINAL.exists():
+        return None
+    fin = json.loads(FINAL.read_text())
+    cs = [x for x in fin["candidates"].values() if x["book"] == name]
+    if not cs:
+        return None
+    rb = fin["robust"][name]
+    ser = json.loads(SERIES.read_text())["books"].get(name) if SERIES.exists() else None
+    dev = {r["key"]: r["sharpe"] for r in dev_rows}
+    grid = []
+    for r in rb["grid"]:
+        v = EV.BY_KEY[r["key"]]
+        grid.append({"key": r["key"], "h": v.h, "c": v.c, "s": v.s, "e": v.e, "R": v.R, "trades": r["trades"],
+                     "sharpe": r["sharpe"], "mean_trade": r["mean_trade"], "rnd_p": r["rnd_p"], "nohtf": None,
+                     "pass": False, "dev": dev.get(r["key"])})
+    cand = []
+    for x in cs:
+        st = x["stats"]
+        cand.append({"id": x["id"], "key": x["key"], "layer": x["layer"], "verdict": x["verdict"], "n_pass": x["n_pass"],
+                     "criteria": x["criteria"], "dsr": x["dsr"], "n_registered": x["n_registered"],
+                     "stats": {k: st.get(k) for k in ("trades", "sharpe", "sharpe_cost2", "cagr", "max_dd",
+                                                       "mean_trade", "win_rate", "mean_R")},
+                     "robust": rb["candidates"][x["id"]]})
+    ok = [g for g in grid if g["dev"] is not None and g["trades"] >= 100 and np.isfinite(g["sharpe"])]
+    rk = lambda a: np.argsort(np.argsort(np.asarray(a, float)))  # noqa: E731
+    rho = float(np.corrcoef(rk([g["dev"] for g in ok]), rk([g["sharpe"] for g in ok]))[0, 1]) if len(ok) > 2 else None
+    grid = [[g["key"], g["trades"], g["sharpe"], g["mean_trade"], g["rnd_p"]] for g in grid]   # compact rows
+    return {"window": [str(d) for d in BOOKS[name].holdout], "rank_corr": rho, "n_rank": len(ok), "halves": [list(map(str, h)) for h in BOOKS[name].halves],
+            "methodology_hash": fin["methodology_hash"], "commit": fin["commit"],
+            "candidates": cand, "htf": {k: v["sharpe"] for k, v in rb["htf"].items()}, "hold": rb["hold"]["sharpe"],
+            "grid": grid, "series": ser}
 
 
 def _round(x):
@@ -142,6 +234,9 @@ GATE_KEYS = ["sharpe>0", "obchodů>=100", "průměr>0", "Sharpe>B_HTF", "B_RND p
 
 
 def main():
+    if "--holdout-series" in sys.argv:
+        holdout_series()
+        return
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("runs/r25/site")
     payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "books": {},
                "gate_keys": GATE_KEYS}
@@ -170,11 +265,11 @@ TEMPLATE = r"""<!DOCTYPE html>
 <title>Výzkum 25 – MTF counter-trend</title>
 <style>
 .viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666666;
- --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;
+ --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;
  --good:#0aac23;--good-text:#006c10;--critical:#dc3c3d;--mid:#efefef;--neg:#1757ac;--pos:#c8302f;--wash:rgba(37,125,224,.08)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;
  --page:#0b0b0b;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
- --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--good-text:#53c556;--mid:#383838;--wash:rgba(51,140,237,.14)}}
+ --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--good-text:#53c556;--mid:#383838;--wash:rgba(51,140,237,.14)}}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .viz-root{background:var(--page);color:var(--text-primary);min-height:100vh;padding:16px 20px 40px}
@@ -225,10 +320,10 @@ vygenerováno <span id="gen"></span> UTC</div>
 </div>
 <div class="controls" id="bookCtl"><label>Kniha <select id="book"></select></label></div>
 <div id="stage-dev"></div>
-<div id="stage-holdout" hidden><div class="card empty">Holdout je zamčený v trezoru. Otevře se jednou, až budou vybraní
-kandidáti všech knih (§9–10 pre-registrace). Pokud žádná kniha nemá kandidáta, holdout se neotevře vůbec.</div></div>
-<div id="stage-paper" hidden><div class="card empty">Paper test se spustí jen po kladném verdiktu na holdoutu a nové
-pre-registraci (rozhodnutí vlastníka 2026-12-23). Teprve tam přibudou varianty se zprávami (newslog).</div></div>
+<div id="stage-holdout" hidden></div>
+<div id="stage-paper" hidden><div class="card empty">Paper test se nespouští: holdout (otevřený jednou 2026-12-25) zamítl
+všech 5 kandidátů, nejbližší STOCKS-R splnil 6 ze 7 kritérií. Paper by vyžadoval kladný verdikt a novou pre-registraci
+(rozhodnutí vlastníka 2026-12-23).</div></div>
 </div>
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -261,7 +356,7 @@ document.querySelectorAll("#stageTabs button").forEach(function(b){ b.addEventLi
 
 var sel=$("book");
 Object.keys(D.books).forEach(function(k){ var o=el("option",{value:k,text:k+(D.books[k]?"":" (čeká na data)")}); sel.appendChild(o); });
-sel.addEventListener("change", function(){ render(sel.value); });
+sel.addEventListener("change", function(){ render(sel.value); renderHoldout(sel.value); });
 
 function render(name){
   var root=$("stage-dev"); root.textContent="";
@@ -282,7 +377,7 @@ function render(name){
   var C=B.candidates||[], ok=C.length>0;
   root.appendChild(el("div",{cls:"card verdict"},[
     el("span",{cls:"badge "+(ok?"ok":"no"),text:(ok?"✓ ":"✗ ")+(ok?C.length+(C.length===1?" kandidát":" kandidáti")+" pro holdout":"Žádný kandidát")}),
-    el("span",{cls:"note",text: ok? "Kandidáti podle §9.5 (CANDIDATES.md): "+C.map(function(c){return c.id+" "+c.key+(c.layer?" + "+c.layer:"");}).join(", ")+". Holdout zatím není otevřený." :
+    el("span",{cls:"note",text: ok? "Kandidáti podle §9.5 (CANDIDATES.md): "+C.map(function(c){return c.id+" "+c.key+(c.layer?" + "+c.layer:"");}).join(", ")+". Výsledek holdoutu je v záložce Backtest – holdout (verdikt podle §10)." :
       "Žádná varianta pravidla ani druhé vrstvy nesplnila všechny body brány. Kniha "+name+" holdout neotevře. Rozpad podle bodů brány je v tabulce níže."})]));
   // gate breakdown
   var gk=D.gate_keys, gt=el("table"), tr=el("tr");
@@ -385,6 +480,101 @@ function render(name){
   drawEq(); drawHm(); drawTable();
 }
 
+
+var CRIT=[["1_sharpe_and_ci","1. Sharpe > 0 a 90% CI průměru > 0"],["2_sharpe_gt_htf","2. Sharpe > B_HTF(H)"],["3_rnd_holm","3. B_RND p ≤ Holm"],
+  ["4_mean_gt_nohtf","4. průměr > B_NOHTF"],["5_cost_x2","5. Sharpe > 0 při nákladech ×2"],["6_halves","6. Sharpe > 0 v obou podúsecích"],["7_assets_positive","7. průměr > 0 na ≥ 60 % aktiv"]];
+function critText(k,c){
+  if(k==="1_sharpe_and_ci") return num(c.sharpe)+" · "+bp(c.mean_trade_ci90[0])+" ["+bp(c.mean_trade_ci90[1])+", "+bp(c.mean_trade_ci90[2])+"]";
+  if(k==="2_sharpe_gt_htf") return num(c.sharpe)+" vs "+num(c.htf);
+  if(k==="3_rnd_holm") return "p "+num(c.p,3)+" vs "+num(c.threshold,4);
+  if(k==="4_mean_gt_nohtf") return bp(c.mean)+" vs "+bp(c.nohtf);
+  if(k==="5_cost_x2") return num(c.sharpe);
+  if(k==="6_halves") return num(c.half1)+" / "+num(c.half2);
+  if(k==="7_assets_positive") return c.positive+" z "+Object.keys(c.mean_trade).length+" (potřeba "+c.need+")";
+  return ""; }
+function renderHoldout(name){
+  var root=$("stage-holdout"); root.textContent="";
+  var B=D.books[name], O=B&&B.holdout;
+  if(!O){ root.appendChild(el("div",{cls:"card empty",text:"Kniha "+name+" nemá výsledek holdoutu."})); return; }
+  var C=O.candidates, np_=C.filter(function(c){return c.verdict==="paper_candidate";}).length;
+  var bestN=Math.max.apply(null,C.map(function(c){return c.n_pass;}));
+  root.appendChild(el("div",{cls:"card verdict"},[
+    el("span",{cls:"badge "+(np_?"ok":"no"),text:np_?"✓ "+np_+" kandidát na paper":"✗ Zamítnuto"}),
+    el("span",{cls:"note",text:"Holdout "+O.window[0]+" → "+O.window[1]+" otevřen jednou (metodika "+O.methodology_hash.slice(0,12)+"…, commit "+O.commit.slice(0,9)+"). "+
+      (np_?"":"Žádný kandidát knihy nesplnil všech 7 kritérií §10 (nejvíc "+bestN+" ze 7). ")+"Verdikt pre-registrace: kandidát na paper jen při 7 ze 7."})]));
+  var k=el("div",{cls:"kpis"});
+  function kpi(v,l){ return el("div",{cls:"card kpi"},[el("div",{cls:"v",text:v}),el("div",{cls:"l",text:l})]); }
+  C.forEach(function(c){ k.appendChild(kpi(num(c.stats.sharpe),c.id+" Sharpe na holdoutu ("+c.n_pass+" ze 7)")); });
+  var hs=Object.keys(O.htf).map(function(h){return O.htf[h];});
+  k.appendChild(kpi(num(Math.max.apply(null,hs)),"nejlepší B_HTF Sharpe na holdoutu"));
+  k.appendChild(kpi(num(O.hold),"B_HOLD Sharpe na holdoutu"));
+  root.appendChild(k);
+
+  root.appendChild(el("h2",{text:"Kritéria holdoutu (§10)"}));
+  var t=el("table"), hr=el("tr"); hr.appendChild(el("th",{text:"Kritérium"}));
+  C.forEach(function(c){ hr.appendChild(el("th",{text:c.id+" · "+c.key+(c.layer?" + "+c.layer:"")})); });
+  t.appendChild(el("thead",null,[hr])); var tb=el("tbody"); t.appendChild(tb);
+  CRIT.forEach(function(ck){ var row=el("tr"); row.appendChild(el("td",{text:ck[1]}));
+    C.forEach(function(c){ var x=c.criteria[ck[0]]; row.appendChild(el("td",null,[el("span",{cls:"badge "+(x.pass?"ok":"no"),text:(x.pass?"✓ ":"✗ ")}),critText(ck[0],x)])); });
+    tb.appendChild(row); });
+  var vr=el("tr"); vr.appendChild(el("td",{text:"Verdikt"}));
+  C.forEach(function(c){ vr.appendChild(el("td",null,[el("span",{cls:"badge "+(c.verdict==="paper_candidate"?"ok":"no"),text:(c.verdict==="paper_candidate"?"✓ paper":"✗ zamítnuto")+" ("+c.n_pass+"/7)"})])); });
+  tb.appendChild(vr);
+  root.appendChild(el("div",{cls:"card"},[el("div",{cls:"scroll"},[t]),el("p",{cls:"note",text:"Holmova korekce přes všech "+Object.keys(D.books).reduce(function(n,b){return n+((D.books[b]&&D.books[b].holdout)?D.books[b].holdout.candidates.length:0);},0)+
+    " kandidátů všech knih (α = 0,05). CI: týdenní blokový bootstrap průměrného čistého obchodu (2000, seed 0). B_HTF podle H na holdoutu: "+Object.keys(O.htf).map(function(h){return h+" "+num(O.htf[h]);}).join(" · ")+"."})]));
+
+  root.appendChild(el("h2",{text:"Statistiky a robustnost kandidátů (popisně, §11)"}));
+  var st=el("table"), sh=el("tr");
+  ["Kandidát","Obchodů","Sharpe","Sharpe ×2","CAGR","Max. propad","Průměr","Win rate","DSR","Plnění o svíčku později","Hrubě","Sharpe po letech"].forEach(function(x){sh.appendChild(el("th",{text:x}));});
+  st.appendChild(el("thead",null,[sh])); var sb=el("tbody"); st.appendChild(sb);
+  C.forEach(function(c){ var s=c.stats, r=c.robust;
+    var yrs=Object.keys(r.by_year).map(function(y){return y+" "+num(r.by_year[y]);}).join(" · ");
+    sb.appendChild(el("tr",null,[c.id,String(s.trades),num(s.sharpe),num(s.sharpe_cost2),pct(s.cagr),pct(s.max_dd),bp(s.mean_trade),pct(s.win_rate,0),num(c.dsr,3),num(r.delay1_sharpe),num(r.gross_sharpe),yrs].map(function(x){return el("td",{text:x});}))); });
+  var ex=C.map(function(c){ var r=c.robust; return c.id+": výstupy "+Object.keys(r.by_exit).filter(function(x){return r.by_exit[x]!=null;}).map(function(x){return x+" "+bp(r.by_exit[x]);}).join(", ")+
+    "; tercily volatility "+r.by_vol_tercile.map(bp).join(" / ")+"; aktiva "+Object.keys(c.criteria["7_assets_positive"].mean_trade).map(function(a){return a.replace("USDT","")+" "+bp(c.criteria["7_assets_positive"].mean_trade[a]);}).join(", "); }).join(". ");
+  root.appendChild(el("div",{cls:"card"},[el("div",{cls:"scroll"},[st]),el("p",{cls:"note",text:"DSR s N = "+C[0].n_registered+" pokusů registru knihy. "+ex+"."})]));
+
+  if(O.series){
+    root.appendChild(el("h2",{text:"Equity na holdoutu: kandidáti vs B_HTF vs B_HOLD"}));
+    var card=el("div",{cls:"card"}); root.appendChild(card);
+    var ch=el("div",{cls:"chart"}), lg=el("div",{cls:"legend"}); card.appendChild(ch); card.appendChild(lg);
+    var cols=["--series-1","--series-4"], S=[];
+    C.forEach(function(c,i){ S.push({name:c.id,v:O.series.series[c.id],c:cols[i]}); });
+    Object.keys(O.series.series).filter(function(x){return x.indexOf("B_HTF_")===0;}).forEach(function(x){ S.push({name:x.replace("B_HTF_","B_HTF "),v:O.series.series[x],c:"--series-2"}); });
+    S.push({name:"B_HOLD",v:O.series.series.B_HOLD,c:"--series-3"});
+    equity(ch, lg, O.series.dates, S);
+    card.appendChild(el("p",{cls:"note",text:"Logaritmická osa, denní čisté výnosy knihy (rovné riziko na obchod podle §6). B_HOLD = rovné váhy aktiv knihy po celý holdout."}));
+  }
+
+  root.appendChild(el("h2",{text:"Celá mřížka na holdoutu (popisně)"}));
+  var hc=el("div",{cls:"card"}); root.appendChild(hc);
+  var G=O.grid.map(function(z){ var p=z[0].split("_"); return {key:z[0],h:p[0],c:p[1],s:p[2],e:p[3],R:p[4]?parseFloat(p[4].slice(1)):null,trades:z[1],sharpe:z[2],mean_trade:z[3],rnd_p:z[4],nohtf:null,pass:false}; });
+  var es=el("select"), schemes=[]; G.forEach(function(r){var s=sk(r); if(schemes.indexOf(s)<0) schemes.push(s);});
+  schemes.sort(function(a,b){ var x=parseInt(a.slice(1)), y=parseInt(b.slice(1)); return x-y || (a<b?-1:a>b?1:0); });
+  schemes.forEach(function(s){ es.appendChild(el("option",{value:s,text:s.replace(/^E\d+/,function(m){return m+" "+E[m];})})); });
+  var cs=C.map(function(c){return c.key;});
+  es.value=sk(G.filter(function(r){return r.key===cs[0];})[0]||G[0]);
+  hc.appendChild(el("div",{cls:"controls"},[el("label",null,["Výstup ",es])]));
+  var hm=el("div",{cls:"chart"}); hc.appendChild(hm);
+  var n100=G.filter(function(r){return r.trades>=100;});
+  var beatH=n100.filter(function(r){return r.sharpe>O.htf[r.h];}).length, beatHold=n100.filter(function(r){return r.sharpe>O.hold;}).length;
+  hc.appendChild(el("p",{cls:"note",text:G.length+" konfigurací, 100 náhodných běhů B_RND. S ≥ 100 obchody: "+n100.length+"; Sharpe nad vlastním B_HTF(H) má "+beatH+", nad B_HOLD "+beatHold+
+    ". Pořadová korelace Sharpe vývoj → holdout (Spearman, "+O.n_rank+" variant): "+num(O.rank_corr)+". Barvy jako na vývoji (±1,5). Mřížka slouží jen k popisu, verdikt nemění (§11)."}));
+  function drawHm(){ heat(hm, G, es.value); } es.addEventListener("change", drawHm); drawHm();
+
+  if(O.series){
+    root.appendChild(el("h2",{text:"Obchody kandidátů na holdoutu"}));
+    C.forEach(function(c){ var L=O.series.trades[c.id]||[];
+      var d=el("details"); d.appendChild(el("summary",{text:c.id+" – "+L.length+" obchodů"}));
+      var t=el("table"), hr=el("tr"); ["Aktivum","Vstup ("+B.tz+")","Výstup ("+B.tz+")","Čistě","R","Důvod výstupu"].forEach(function(x){hr.appendChild(el("th",{text:x}));});
+      t.appendChild(el("thead",null,[hr])); var b=el("tbody"); t.appendChild(b);
+      L.forEach(function(z){ var iso=function(ms){return new Date(ms).toISOString().slice(0,16).replace("T"," ");};
+        var td=el("td",{text:pct(z[3],2)}); if(z[3]<0) td.className="neg";
+        b.appendChild(el("tr",null,[el("td",{text:z[0]}),el("td",{text:iso(z[1])}),el("td",{text:iso(z[2])}),td,el("td",{text:num(z[4])}),el("td",{text:z[5]})])); });
+      d.appendChild(el("div",{cls:"scroll"},[t])); root.appendChild(el("div",{cls:"card"},[d])); });
+  }
+}
+
 // ---- equity line chart (log scale, one axis, crosshair tooltip, end labels)
 function equity(box, legend, dates, S){
   box.textContent=""; legend.textContent="";
@@ -442,8 +632,8 @@ function heat(box, V, scheme){
 }
 
 sel.value = Object.keys(D.books).filter(function(k){return D.books[k];})[0] || "CRYPTO";
-render(sel.value);
-window.addEventListener("resize", function(){ clearTimeout(window.__r); window.__r=setTimeout(function(){ render(sel.value); }, 200); });
+render(sel.value); renderHoldout(sel.value);
+window.addEventListener("resize", function(){ clearTimeout(window.__r); window.__r=setTimeout(function(){ render(sel.value); renderHoldout(sel.value); }, 200); });
 })();
 </script>
 </body>

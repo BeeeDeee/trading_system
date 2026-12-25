@@ -1,5 +1,8 @@
 # Výzkum 25 – kandidáti pro holdout (§9.5 přes mřížku v1.0 i rozšíření X)
 
+> **Výsledek holdoutu (2026-12-25): všech 5 kandidátů zamítnuto** (nejvíc STOCKS-R 6 ze 7, neprošlo B_NOHTF).
+> Viz [REPORT.md](REPORT.md).
+
 Strojově čitelně v `candidates.json`, vybráno skriptem `scripts/r25_candidates.py` podle §9.5 a §14
 (2026-12-24, rozšíření X). V každé knize nejlepší čistě pravidlová konfigurace, která splnila vývojovou
 bránu, a nejlepší varianta druhé vrstvy, která splnila bránu a je lepší než svůj základ na stejném období.
