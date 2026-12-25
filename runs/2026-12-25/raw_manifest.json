@@ -1,0 +1,361 @@
+{
+ "entries": [
+  {
+   "bytes": 153,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:14.776Z",
+   "file": "0014_okx_check_BTC.json",
+   "gzip": false,
+   "kind": "crosscheck_close",
+   "meta": {
+    "coin": "BTC",
+    "date": "2026-12-24"
+   },
+   "seq": 14,
+   "sha256": "ee1908dcba53a2cd45e99a33d2f94cd972f290a6ef0be3132281f2b387087b64",
+   "status": 200,
+   "url": "https://www.okx.com/api/v5/market/candles?instId=BTC-USDT&bar=1Dutc&after=1798156800000&limit=1"
+  },
+  {
+   "bytes": 141,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:15.067Z",
+   "file": "0015_okx_check_ZEC.json",
+   "gzip": false,
+   "kind": "crosscheck_close",
+   "meta": {
+    "coin": "ZEC",
+    "date": "2026-12-24"
+   },
+   "seq": 15,
+   "sha256": "adb831fd32dea6748043ecfcca13ad4a4e7f7d57a3ca137e06f3a34b802bb43b",
+   "status": 200,
+   "url": "https://www.okx.com/api/v5/market/candles?instId=ZEC-USDT&bar=1Dutc&after=1798156800000&limit=1"
+  },
+  {
+   "bytes": 25,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:17.111Z",
+   "file": "0020_coingecko_price_BTC.json",
+   "gzip": false,
+   "kind": "crosscheck_price",
+   "meta": {
+    "coin": "BTC"
+   },
+   "seq": 20,
+   "sha256": "b360076a20b063f10273dad27192ba1bf911dd25142f7b00e0fcd87cc5c78457",
+   "status": 200,
+   "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
+  },
+  {
+   "bytes": 24,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:17.151Z",
+   "file": "0021_coingecko_price_SOL.json",
+   "gzip": false,
+   "kind": "crosscheck_price",
+   "meta": {
+    "coin": "SOL"
+   },
+   "seq": 21,
+   "sha256": "9fb0448ea6339ec268b9d7c8fe85cd85d3050849182a28f024705af8b40cbd97",
+   "status": 200,
+   "url": "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd"
+  },
+  {
+   "bytes": 1932,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:11.647Z",
+   "file": "0002_binance_1d_BNB.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "BNB",
+    "pair": "BNBUSDT"
+   },
+   "seq": 2,
+   "sha256": "1d8791c41df17012f3b004bd679487e169b67f439185497925ba9c665580f70a",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 2052,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:11.901Z",
+   "file": "0003_binance_1d_BTC.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "BTC",
+    "pair": "BTCUSDT"
+   },
+   "seq": 3,
+   "sha256": "faca75d9523563ee05ecf4b603bbfeacac557d3556b5e015cf49fe58b7206c8c",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1926,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:12.173Z",
+   "file": "0004_binance_1d_DOGE.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "DOGE",
+    "pair": "DOGEUSDT"
+   },
+   "seq": 4,
+   "sha256": "2c2f83f7c66aee200d94b977ef397c4169f1bd2b1390917056fe055c682ebb8e",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1918,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:12.426Z",
+   "file": "0005_binance_1d_ENA.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "ENA",
+    "pair": "ENAUSDT"
+   },
+   "seq": 5,
+   "sha256": "78df385704e4df9681191dfec2c52e6127398106904debb06519a65cda235b7b",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 2025,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:12.680Z",
+   "file": "0006_binance_1d_ETH.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "ETH",
+    "pair": "ETHUSDT"
+   },
+   "seq": 6,
+   "sha256": "beee0df5db28dfd9261cf82ead1ce3be43a00fbc758266ef642fc0ecf9cf1509",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1900,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:12.939Z",
+   "file": "0007_binance_1d_HYPE.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "HYPE",
+    "pair": "HYPEUSDT"
+   },
+   "seq": 7,
+   "sha256": "572ebd976e23629409a0ce344e0a7871c60a2bf89a511a5d07bd8cc87d0d629c",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1892,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:13.220Z",
+   "file": "0008_binance_1d_NEAR.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "NEAR",
+    "pair": "NEARUSDT"
+   },
+   "seq": 8,
+   "sha256": "1fe73b5b442d8c6f0a54e6c205aeb767b6cf3f024cebb810b5144c34bf9c6f4e",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=NEARUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1940,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:13.486Z",
+   "file": "0009_binance_1d_SOL.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "SOL",
+    "pair": "SOLUSDT"
+   },
+   "seq": 9,
+   "sha256": "a1a8f5cf715197f6702d8aa0fc448a1054be13f7ab263d8c5beaeeeeaafcc3c9",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1893,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:13.745Z",
+   "file": "0010_binance_1d_TRX.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "TRX",
+    "pair": "TRXUSDT"
+   },
+   "seq": 10,
+   "sha256": "34150185769d985059e35cca225ce075ce49954018eadcbfc3239058ba5d578a",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=TRXUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1896,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:14.009Z",
+   "file": "0011_binance_1d_U.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "U",
+    "pair": "UUSDT"
+   },
+   "seq": 11,
+   "sha256": "893c2a1d0d7ca59d4f830294660a058211726c3c30c1c43868b3c154b5c34184",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=UUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1912,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:14.261Z",
+   "file": "0012_binance_1d_XRP.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "XRP",
+    "pair": "XRPUSDT"
+   },
+   "seq": 12,
+   "sha256": "96a83b67a1c0234077d4fb05d22bc1923f5baba257bc22f3ce20b50b9a58f96a",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 1944,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:14.525Z",
+   "file": "0013_binance_1d_ZEC.json",
+   "gzip": false,
+   "kind": "daily",
+   "meta": {
+    "coin": "ZEC",
+    "pair": "ZECUSDT"
+   },
+   "seq": 13,
+   "sha256": "9b3cb04058ab24a4153816906b04be36b48d7525888c06460862bcee81e84c29",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=ZECUSDT&interval=1d&startTime=1797206400000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 60317,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:11.309Z",
+   "file": "0001_binance_exchangeinfo.json.gz",
+   "gzip": true,
+   "kind": "exchange_info",
+   "meta": {},
+   "seq": 1,
+   "sha256": "955468907475279ec37ed0400d1912d03ef1950895513f9c46933c8887753e2d",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/exchangeInfo?symbols=%5B%22BNBUSDT%22%2C%22BTCUSDT%22%2C%22DOGEUSDT%22%2C%22ENAUSDT%22%2C%22ETHUSDT%22%2C%22HYPEUSDT%22%2C%22NEARUSDT%22%2C%22SOLUSDT%22%2C%22TRXUSDT%22%2C%22UUSDT%22%2C%22XRPUSDT%22%2C%22ZECUSDT%22%5D"
+  },
+  {
+   "bytes": 36838,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:15.314Z",
+   "file": "0016_binance_5m_ENA.json.gz",
+   "gzip": true,
+   "kind": "intraday",
+   "meta": {
+    "coin": "ENA",
+    "pair": "ENAUSDT"
+   },
+   "seq": 16,
+   "sha256": "1299b2268c9d17a206d6bb2c3783f9749b661f7d6e983ce087be8ff67e6ef9ef",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=5m&startTime=1798088100000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 9579,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:17.202Z",
+   "file": "0022_binance_5m_ENA.json.gz",
+   "gzip": true,
+   "kind": "intraday",
+   "meta": {
+    "coin": "ENA",
+    "pair": "ENAUSDT"
+   },
+   "seq": 22,
+   "sha256": "18176deeebf6e5a6f2e1095b39813ccb299ceff07e0e792cc69d50125364a65a",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=ENAUSDT&interval=5m&startTime=1798156800000&endTime=1798174799999&limit=1000"
+  },
+  {
+   "bytes": 36381,
+   "error": null,
+   "fetched_at": "2026-12-25T05:00:15.579Z",
+   "file": "0017_binance_5m_HYPE.json.gz",
+   "gzip": true,
+   "kind": "intraday",
+   "meta": {
+    "coin": "HYPE",
+    "pair": "HYPEUSDT"
+   },
+   "seq": 17,
+   "sha256": "1376bd4ce03ec49740d7d019ec51c79cee5b0ab625a0f8c30afb57b6781c4dd0",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=5m&startTime=1798088100000&endTime=1798156799999&limit=1000"
+  },
+  {
+   "bytes": 9478,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:17.459Z",
+   "file": "0023_binance_5m_HYPE.json.gz",
+   "gzip": true,
+   "kind": "intraday",
+   "meta": {
+    "coin": "HYPE",
+    "pair": "HYPEUSDT"
+   },
+   "seq": 23,
+   "sha256": "8a31efa45cd2a69db201e717c68dcb231bf105b0284507401aca7dbf86307c22",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/klines?symbol=HYPEUSDT&interval=5m&startTime=1798156800000&endTime=1798174799999&limit=1000"
+  },
+  {
+   "bytes": 28,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:16.862Z",
+   "file": "0019_binance_time.json",
+   "gzip": false,
+   "kind": "server_time",
+   "meta": {},
+   "seq": 19,
+   "sha256": "ed3f044233e7c10ab2a5c5fd43f8ac1e2e6c0afc9b1c1d2901af71d969759bbe",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/time"
+  },
+  {
+   "bytes": 1444,
+   "error": null,
+   "fetched_at": "2026-12-25T05:02:16.606Z",
+   "file": "0018_binance_snapshot.json",
+   "gzip": false,
+   "kind": "snapshot",
+   "meta": {},
+   "seq": 18,
+   "sha256": "48631a39cb1a222121a0b929ceff42d3d4f115b9b6d3e41c34c562846e92901d",
+   "status": 200,
+   "url": "https://api.binance.com/api/v3/ticker/bookTicker?symbols=%5B%22BNBUSDT%22%2C%22BTCUSDT%22%2C%22DOGEUSDT%22%2C%22ENAUSDT%22%2C%22ETHUSDT%22%2C%22HYPEUSDT%22%2C%22NEARUSDT%22%2C%22SOLUSDT%22%2C%22TRXUSDT%22%2C%22UUSDT%22%2C%22XRPUSDT%22%2C%22ZECUSDT%22%5D"
+  }
+ ]
+}
