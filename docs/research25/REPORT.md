@@ -128,3 +128,51 @@ Sharpe nad vlastním B_HTF(H) má na holdoutu:
 - Equity a obchody kandidátů na holdoutu pro dashboard (`holdout_series.json`) jsem spočítal v téže
   zalogované relaci (stejný commit a hash) skriptem `r25_report.py --holdout-series`. Výběr ani verdikt
   to nemění.
+
+## Post-hoc P1: bez filtru vyšších TF (2026-12-25, na spotřebovaném holdoutu)
+
+Vlastník chtěl po verdiktu ověřit stopu „hodinový pokles na akciích bez filtru vyšších TF“ přímo na holdoutu.
+Protokol byl zapsán do §14 před výpočtem (commit 8767e48bb), skript `scripts/r25_posthoc.py` (commit
+bd6051017), výsledky v `results/posthoc_h0.json`. Holdout už nebyl čistý: agregáty B_NOHTF pěti kandidátů
+byly známé z verdiktu. Je to proto jen popis, ne test. Každé čtení holdoutu je zapsané v
+`runs/vault_r25/<kniha>/posthoc.log`.
+
+**H0** = stejná pravidla bez podmínky vyšších TF (648 variant na knihu). Hlavní benchmark je B_HOLD, protože
+B_HTF bez režimu nemá smysl. B_RND je náhodný vstup kdykoli ve stejném aktivu a měsíci (500 běhů).
+
+**Krok A (pravidla kandidátů bez filtru, bez výběru):**
+
+| Pravidlo | Vývoj Sharpe | Holdout Sharpe | B_HOLD | Průměr / B_RND medián | p | CAGR / max. propad | Splněno |
+|---|---|---|---|---|---|---|---|
+| `H0_C6_S4_E7` (STOCKS) | 0,89 | **1,58** | 1,72 | 69,1 / 20,4 bp | 0,002 | 31 % / 16 % | 5/6, neprošlo jen B_HOLD |
+| `H0_C1_S6_E6` (ETF) | 0,59 | 1,13 | 1,62 | 65,9 / 1,3 bp | 0,002 | 12 % / 15 % | 5/6, neprošlo jen B_HOLD |
+| `H0_C3_S2_E6` (ETF) | 0,78 | 0,65 | 1,62 | 26,2 / −18,6 bp | 0,002 | 4,6 % / 7,7 % | 4/6 |
+| `H0_C2_S1_E6` (CRYPTO) | 1,22 | 0,24 | 0,77 | 25,7 / −43,8 bp | 0,056 | −1,3 % / 74 % | 2/6 |
+
+**Krok B (nejlepší H0 podle vývoje, po vývojové bráně se Sharpe > B_HOLD):**
+- CRYPTO: bránou neprošla žádná varianta.
+- ETF `H0_C6_S6_E0_R3` (3 nižší close, návrat nad EMA20, stop a cíl 3R): Sharpe 1,34 na holdoutu, 4/6. Neprošel
+  B_HOLD (1,62) a Holmem (p 0,032 při hranici 0,025).
+- STOCKS `H0_C6_S6_E2_R3`: 1,34, 4/6. Neprošel B_HOLD (1,72) a Holmem (p 0,054). V roce 2026 má −0,62.
+
+**Krok C (párově H0 proti H1–H5 se stejnými C, S, E):**
+- Na vývoji bylo vypnutí filtru zhruba neutrální: H0 měl vyšší Sharpe v 37–76 % párů u ETF a v 44–62 % u akcií.
+- Na holdoutu vyhrál H0 v 82–91 % párů u ETF a v 76–96 % u akcií, s mediánem rozdílu Sharpe +0,2 až +0,5.
+- U krypta filtr na Sharpe spíš pomáhal na obou úsecích (H0 lepší ve 13–35 % párů na vývoji a 19–49 % na holdoutu).
+- V celé H0 mřížce holdoutu překonalo B_HOLD 0 ze 648 variant ETF a 16 ze 630 akciových.
+
+**Co z toho plyne:**
+1. **Načasování vstupu tam něco je.** Nákup po 3 nižších hodinových close na akciích a ETF vydělává
+   na obchod výrazně víc než náhodný vstup ve stejném měsíci se stejným výstupem, a to na vývoji
+   i na holdoutu (p 0,002 v obou). STOCKS: 69 proti 20 bp, ETF: 66 proti 1 bp.
+2. **Strategie se z toho neudělá, protože prohrává s držením.** Ani jedno pravidlo nepřekonalo B_HOLD,
+   na vývoji ani na holdoutu. Na holdoutu je to blízko (1,58 proti 1,72), na vývoji ne (0,89 proti
+   1,01). Strategie vydělává částí času v trhu a v býčím trhu 2023–2026 tak prohraje s pouhým
+   držením stejného koše.
+3. **Filtr vyšších TF na holdoutu škodí, protože ubírá čas v trhu.** Na vývoji (2016–2022, víc
+   medvědích úseků) byl neutrální. Je to spíš vlastnost býčího holdoutu než důkaz, že filtr je
+   obecně škodlivý.
+4. **Co by mělo smysl testovat dál:** jestli načasování přidá hodnotu *k držení*, například jako
+   overlay (držet koš a přikupovat na hodinových poklesech). To je otázka „překoná B_HOLD při stejné
+   expozici“, ne „vydělá samostatně“. Byla by to nová hypotéza a bez čistých dat ji lze ověřit jen
+   forward testem. U NVDA a TSLA navíc zůstává výrazný survivorship bias.
