@@ -1,0 +1,370 @@
+{
+ "date": "2026-12-27",
+ "llm_ok": true,
+ "locked_at": "2026-12-27T05:03:42.544Z",
+ "locked_ms": 1798347822544,
+ "portfolios": {
+  "b_btc": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_btc_eth": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_cash": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_ew20": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_mcap10": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "bez_brany": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ETH",
+     "ENA",
+     "ZEC",
+     "BNB",
+     "U",
+     "XRP",
+     "NEAR",
+     "SOL"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.0746268657,
+    "ENA": 0.1343283582,
+    "ETH": 0.1044776119,
+    "HYPE": 0.1791044776,
+    "NEAR": 0.0298507463,
+    "SOL": 0.0447761194,
+    "TRX": 0.1343283582,
+    "U": 0.1044776119,
+    "XRP": 0.0746268657,
+    "ZEC": 0.1194029851
+   }
+  },
+  "btc_filtr": {
+   "exits": {},
+   "info": {
+    "overlay": "BTC pod SMA50 → hotovost",
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "claude_volne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ENA",
+     "ETH",
+     "HYPE",
+     "TRX"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.05,
+    "ETH": 0.1,
+    "HYPE": 0.15,
+    "TRX": 0.08
+   }
+  },
+  "inv_vol": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "jen_mr": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "NEAR"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "NEAR": 0.25
+   }
+  },
+  "jen_trend": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "ZEC",
+     "ENA",
+     "TRX"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "jen_zpravy": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "kontrarian": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "NEAR",
+     "SOL",
+     "DOGE",
+     "BTC",
+     "BNB",
+     "XRP",
+     "ETH",
+     "U",
+     "ZEC",
+     "ENA"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1,
+    "BTC": 0.1,
+    "DOGE": 0.1,
+    "ENA": 0.1,
+    "ETH": 0.1,
+    "NEAR": 0.1,
+    "SOL": 0.1,
+    "U": 0.1,
+    "XRP": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "mech_momentum": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ENA",
+     "ZEC",
+     "HYPE",
+     "U",
+     "TRX",
+     "ETH",
+     "DOGE",
+     "XRP",
+     "SOL",
+     "BNB"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "DOGE": 0.0310372877,
+    "ENA": 0.25,
+    "ETH": 0.0723142942,
+    "HYPE": 0.1818626584,
+    "TRX": 0.0757879677,
+    "U": 0.1117351353,
+    "XRP": 0.0228916633,
+    "ZEC": 0.2193041163
+   }
+  },
+  "nahodny": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BNB",
+     "BTC",
+     "DOGE",
+     "ENA",
+     "ETH",
+     "NEAR",
+     "SOL",
+     "TRX",
+     "U",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1,
+    "BTC": 0.1,
+    "DOGE": 0.1,
+    "ENA": 0.1,
+    "ETH": 0.1,
+    "NEAR": 0.1,
+    "SOL": 0.1,
+    "TRX": 0.1,
+    "U": 0.1,
+    "ZEC": 0.1
+   }
+  },
+  "pravdepodobnost": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "HYPE": 0.25
+   }
+  },
+  "rovne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "skore_vol": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "stop": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "top3": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "HYPE": 0.4,
+    "TRX": 0.4
+   }
+  },
+  "tydenni": {
+   "exits": {},
+   "info": {
+    "hold": "rebalanc jen v pondělí"
+   },
+   "kind": "variant",
+   "targets": null
+  },
+  "vol_target": {
+   "exits": {},
+   "info": {
+    "overlay": "vol portfolia 73 % → expozice ×0.68",
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.1703546385,
+    "HYPE": 0.1703546385,
+    "TRX": 0.1703546385,
+    "ZEC": 0.1703546385
+   }
+  },
+  "zaklad": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "HYPE",
+     "TRX",
+     "ENA",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ENA": 0.25,
+    "HYPE": 0.25,
+    "TRX": 0.25,
+    "ZEC": 0.25
+   }
+  }
+ },
+ "scores_sha256": "639130e4e9215cb104fa5d31f4691a77f4d25a7c28b96b27720eb393add8c566"
+}
