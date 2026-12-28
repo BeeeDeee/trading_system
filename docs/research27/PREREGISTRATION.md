@@ -65,3 +65,4 @@ výsledky `docs/research27/results/holdout.json`, report `docs/research27/REPORT
 | Datum | Změna | Důvod |
 |---|---|---|
 | 2026-12-28 | v1.0 | zadání vlastníka; commit před výpočtem |
+| 2026-12-28 | běh `run` | C\* = S4/EW, holdout 0,84, 3 z 6, **brána k paperu neprošla** (kritérium 4: MR_E samotný 1,10). Paper (část B) se nespouští. REPORT_A.md |
