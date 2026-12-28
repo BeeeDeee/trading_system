@@ -1,0 +1,55 @@
+{
+ "download": {
+  "last_month": "2026-11",
+  "created_at": "2026-12-28T12:41:32.876158+00:00",
+  "files": 27529,
+  "errors": 0,
+  "symbols": 722
+ },
+ "1_panel": {
+  "equal": {
+   "symbols": true,
+   "dates": true,
+   "ret_co": true,
+   "ret_oc": true,
+   "tradable": true,
+   "listed": true,
+   "delisting": true,
+   "close_u": true,
+   "dollar_volume": true,
+   "extra_open": true,
+   "extra_qv": true
+  },
+  "extra_symbols": [],
+  "extra_in_top20": [],
+  "pass": true
+ },
+ "2_replay": {
+  "TF_E": {
+   "dates": true,
+   "max_abs_diff": 0.0
+  },
+  "MR_E": {
+   "dates": true,
+   "max_abs_diff": 0.0
+  },
+  "TF_C": {
+   "dates": true,
+   "max_abs_diff": 0.0
+  },
+  "no_EV_C/EW": {
+   "dates": true,
+   "max_abs_diff": 4.440892098500626e-16,
+   "holdout_sharpe": 1.2264684003946014
+  },
+  "pass": true
+ },
+ "3_etf_forward": {
+  "last_day": "2026-12-24",
+  "busdays_old": 2,
+  "pass": true
+ },
+ "pass": true,
+ "commit": "bc3c8c466",
+ "created_at": "2026-12-28T12:42:30.381304+00:00"
+}
