@@ -93,6 +93,8 @@ skluz a rozhodnout o velikosti pozic (nový dokument).
 | 2026-10-16 | Verze 1.1: §10, 30 popisných variant (nemění pravidlo, zámek ani rozhodnutí §4). Seznam byl určen před zobrazením jakéhokoli výsledku variant; první běh jen ověřil shodu `V01_base` s primárním portfoliem (2 události k 2026-10-14). |
 | 2026-10-16 | Provozní změna (nemění pravidlo ani rozhodnutí): běh `r17_forward_weekly.sh` denně v 6:30 místo týdně; upozornění na neběžící cron po 3 dnech místo 9. |
 | 2026-10-19 | Na žádost vlastníka post hoc backtest 30 variant na historii 2020-05..2026-09 (`scripts/r17_variants_backtest.py`, panely načtené mimo spotřebovaný vault, nic do registru). Jen popisně: nemění pravidlo, zámek, seznam variant ani rozhodnutí §4 a nic se podle něj nevybírá. Výsledek je stránka `/lead/backtest.html` (`scripts/r17_variants_report.py`). Věta §10 „k historii nemají žádné číslo“ tím přestává platit. |
+| 2026-10-31 | Provozní změna (nemění pravidlo ani rozhodnutí): Binance nezveřejnil denní perp ZIPy za 2026-10-28, `download` se zastavil na 10-27. Chybějící den (404 při publikovaném pozdějším dni) se doplní z REST `klines` (96 svíček, soubor `.zip.rest`) a nahradí ho checksum-ověřený ZIP, jakmile vyjde. Nic se neinterpoluje. |
+| 2026-11-07 | Provozní změna (nemění pravidlo ani rozhodnutí): měsíční 1d ZIP Binance za 2026-10 nemá den 2026-10-28, takže 30denní okno členství pro 2026-11 mělo 29 dnů a členství zůstalo prázdné (alert „chybí členství“). Chybějící den objemu se doplní z REST `klines` 1d (`perp_1d_rest`), publikovaný ZIP má vždy přednost. Členství 2026-11: ZEC, SOL, NEAR, XRP, HYPE, BNB, DOGE, 1000PEPE, WLD, ENA. |
 
 ## 10. Varianty parametrů (popisně)
 

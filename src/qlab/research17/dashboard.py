@@ -13,7 +13,7 @@ CSS = """
 :root{--bg:#f4f5f4;--card:#fbfcfb;--ink:#18211d;--muted:#5a6760;--rule:#d5dbd7;--ok:#2d7a4b;--warn:#b86e00;--bad:#b3392f;--accent:#2f6ba8}
 @media (prefers-color-scheme:dark){:root{--bg:#101513;--card:#161d1a;--ink:#e3e9e5;--muted:#9aa8a1;--rule:#2a3430;--ok:#5fbf85;--warn:#e0a040;--bad:#e5766c;--accent:#4f8ad0}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px}h3{font-size:13px;margin:14px 0 6px}
 .sub{color:var(--muted);margin-bottom:12px}.pill{display:inline-block;padding:2px 10px;border-radius:10px;font-weight:600;font-size:12px;border:1px solid currentColor}
 .ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.muted{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -85,7 +85,59 @@ def variants_table(vs: dict | None) -> str:
             "<th>Výnos / propad</th></tr>" + "".join(rows) + "</table>")
 
 
-def render(forward: dict | None, state: dict, now: datetime, start: date, end: date, min_events: int) -> str:
+def _bps(x):
+    return "–" if x is None else f"{x:+.1f}"
+
+
+def _slip_cell(c: dict | None) -> str:
+    if not c or c.get("median") is None:
+        return "–"
+    cens = f"<br><small class='muted'>censored {c['censored'] * 100:.0f} %</small>" if c.get("censored") else ""
+    return f"{_bps(c['median'])}<br><small class='muted'>p75 {_bps(c['p75'])}</small>{cens}"
+
+
+def slippage_section(hist: dict | None, book: dict | None) -> str:
+    """Execution-cost study (docs/research17/SLIPPAGE_PLAN.md): phase A (history 2024+, tape walk) and phase B
+    (own recorded book). Descriptive; the paper test itself keeps its 10 bps per side."""
+    if not hist and not book:
+        return ""
+    kinds = (("entry", "vstup po skoku BTC"), ("exit", "výstup po 4 h"), ("control", "kontrola, bez signálu"))
+    sizes = ((1_000, "1 k"), (10_000, "10 k"), (100_000, "100 k"))
+    out = ["<h2>Skluz plnění (popisně)</h2><div class='sub'>Medián a p75 v bps na stranu, objednávka odeslaná 3 s po "
+           "close signální svíčky, bez poplatků (taker ≈ 5 bps). Paper předpokládá 10 bps na stranu včetně poplatku. "
+           "Velikost = USDT na jeden obchod. Plán: docs/research17/SLIPPAGE_PLAN.md.</div>"]
+    if hist:
+        rows = "".join(f"<tr><td>{title}</td><td>{hist['by_kind'][k]['L3']['n']}</td>"
+                       + "".join(f"<td>{_slip_cell(hist['by_kind'][k]['L3'].get(f'Q{q}'))}</td>" for q, _ in sizes) + "</tr>"
+                       for k, title in kinds if k in hist.get("by_kind", {}))
+        rt = hist.get("round_trip", {}).get("L3_Q10000")
+        rts = (f" Obchod (vstup + výstup, 10 k): skluz medián {_bps(rt['slippage_bps_median'])} bps, s poplatky "
+               f"{_num(rt['total_with_fees_bps_median'], 1)} bps proti {_num(rt['paper_assumption_bps'], 0)} bps v paper."
+               if rt else "")
+        out.append("<h3>A · historie 2024+ z veřejných obchodů (tape walk)</h3>"
+                   f"<table><tr><th>Okamžik</th><th>n</th>{''.join(f'<th>{t}</th>' for _, t in sizes)}</tr>{rows}</table>"
+                   "<div class='sub'>Vidí jen provedený tok, ne knihu, takže je optimistický; velikost 100 k je z větší části "
+                   f"censored a nelze ji brát jako odhad.{rts}</div>")
+    if book:
+        ev = book.get("events_measured", {})
+        n_ev = max(ev.get("entry", 0), ev.get("exit", 0))
+        rows = "".join(f"<tr><td>{title}</td><td>{book['by_kind'][k]['L3']['n']}</td>"
+                       + "".join(f"<td>{_slip_cell(book['by_kind'][k]['L3'].get(f'vs_ref_Q{q}'))}</td>" for q, _ in sizes)
+                       + f"<td>{_num(book['by_kind'][k]['L3'].get('spread_bps_median'), 2)}</td></tr>"
+                       for k, title in kinds if k in book.get("by_kind", {}))
+        rng = book.get("measured_range") or [None, None]
+        out.append("<h3>B · vlastní záznam knihy (depth20)</h3>"
+                   f"<table><tr><th>Okamžik</th><th>n</th>{''.join(f'<th>{t}</th>' for _, t in sizes)}<th>spread</th></tr>{rows}</table>"
+                   f"<div class='sub'>Změřeno {book.get('measured', 0)} okamžiků "
+                   f"({escape(str(rng[0] or '–')[:16])} … {escape(str(rng[1] or '–')[:16])} UTC), z toho událostí z forwardu: "
+                   f"{ev.get('entry', 0)} vstupů a {ev.get('exit', 0)} výstupů. "
+                   + ("<span class='warn'>Událostí je zatím málo na závěr; kontrola je spolehlivější.</span> " if n_ev < 10 else "")
+                   + "Cena vůči paper (poslední obchod do close svíčky), co se do 20 úrovní nevejde, je censored.</div>")
+    return "".join(out)
+
+
+def render(forward: dict | None, state: dict, now: datetime, start: date, end: date, min_events: int,
+           slippage: tuple[dict | None, dict | None] = (None, None)) -> str:
     probs = state.get("alerts", [])
     pill = ('<span class="pill bad">PROBLÉM</span>' if probs else '<span class="pill ok">OK</span>')
     parts = [f'<h1>LEAD forward test {pill}</h1>',
@@ -156,6 +208,7 @@ def render(forward: dict | None, state: dict, now: datetime, start: date, end: d
                          f"<th>Příspěvek</th></tr>{ps}</table>")
         parts.append(f'<div class="sub">ETH referenčně (váha 1): Sharpe {_num(eth["sharpe"])}, '
                      f'{eth.get("n_trades", 0)} obchodů.</div>')
+    parts.append(slippage_section(*slippage))
     dl, st = state.get("download", {}), state.get("status", {})
     age = ops.run_age_days(state, now)
     stale = age is not None and age > ops.STALE_RUN_DAYS

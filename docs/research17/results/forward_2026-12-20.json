@@ -1,0 +1,1401 @@
+{
+ "asof": "2026-12-20",
+ "days": 81,
+ "period": [
+  "2026-10-01",
+  "2026-12-20"
+ ],
+ "members_used": {
+  "2026-10": [
+   "ZECUSDT",
+   "SOLUSDT",
+   "XRPUSDT",
+   "HYPEUSDT",
+   "NEARUSDT",
+   "DOGEUSDT",
+   "UNIUSDT",
+   "BNBUSDT",
+   "SUIUSDT",
+   "LSKUSDT"
+  ],
+  "2026-11": [
+   "ZECUSDT",
+   "SOLUSDT",
+   "NEARUSDT",
+   "XRPUSDT",
+   "HYPEUSDT",
+   "BNBUSDT",
+   "DOGEUSDT",
+   "1000PEPEUSDT",
+   "WLDUSDT",
+   "ENAUSDT"
+  ],
+  "2026-12": [
+   "ZECUSDT",
+   "SOLUSDT",
+   "XRPUSDT",
+   "HYPEUSDT",
+   "NEARUSDT",
+   "BNBUSDT",
+   "1000PEPEUSDT",
+   "DOGEUSDT",
+   "ENAUSDT",
+   "UNIUSDT"
+  ]
+ },
+ "pending_months": [],
+ "followers": [
+  "1000PEPEUSDT",
+  "BNBUSDT",
+  "DOGEUSDT",
+  "ENAUSDT",
+  "HYPEUSDT",
+  "LSKUSDT",
+  "NEARUSDT",
+  "SOLUSDT",
+  "SUIUSDT",
+  "UNIUSDT",
+  "WLDUSDT",
+  "XRPUSDT",
+  "ZECUSDT"
+ ],
+ "stale_symbols": {},
+ "n_events": 16,
+ "n_trades": 41,
+ "P_stats": {
+  "sharpe": 0.6479646684231486,
+  "cagr": 0.03308977348632047,
+  "max_dd": 0.024119420494611354,
+  "days": 81,
+  "n_trades": 41,
+  "mean_trade": 0.001691264466641847,
+  "median_trade": 0.004823310634393785,
+  "hit_rate": 0.6097560975609756
+ },
+ "mean_trade_ci90_events": [
+  0.001691264466641847,
+  -0.009705044327971138,
+  0.012264971016894501
+ ],
+ "primary_criterion": {
+  "sharpe_gt_0": true,
+  "mean_trade_gt_0": true,
+  "min_events": 30,
+  "enough_events": false,
+  "meets": true
+ },
+ "null_p": 0.26573426573426573,
+ "null_median": -1.1321478285642514,
+ "scenarios": {
+  "base": {
+   "sharpe": 0.6479646684231486,
+   "cagr": 0.03308977348632047,
+   "max_dd": 0.024119420494611354,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": 0.001691264466641847,
+   "median_trade": 0.004823310634393785,
+   "hit_rate": 0.6097560975609756
+  },
+  "cost75": {
+   "sharpe": 0.8302600475896197,
+   "cagr": 0.04269716418087377,
+   "max_dd": 0.023132541145733043,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": 0.0021923293570964156,
+   "median_trade": 0.005323392814538197,
+   "hit_rate": 0.6097560975609756
+  },
+  "x2": {
+   "sharpe": -0.05596959513533115,
+   "cagr": -0.004488977770594316,
+   "max_dd": 0.028060550686160424,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": -0.00031174219115733356,
+   "median_trade": 0.002824225997654306,
+   "hit_rate": 0.5609756097560976
+  },
+  "delay1": {
+   "sharpe": 0.3468917331262932,
+   "cagr": 0.009119185999539647,
+   "max_dd": 0.012458146862967201,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": 0.0004347820212650393,
+   "median_trade": -0.0010649164630986974,
+   "hit_rate": 0.4878048780487805
+  },
+  "nofund": {
+   "sharpe": 0.6181495509453987,
+   "cagr": 0.031465260479180746,
+   "max_dd": 0.024144432365288626,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": 0.0016025903631381455,
+   "median_trade": 0.004843763400451007,
+   "hit_rate": 0.6097560975609756
+  },
+  "nolag": {
+   "sharpe": 1.3555201045724246,
+   "cagr": 0.25040966838687506,
+   "max_dd": 0.043467502070891895,
+   "days": 81,
+   "n_trades": 250,
+   "mean_trade": 0.0020464689856132205,
+   "median_trade": 0.0009352231875638939,
+   "hit_rate": 0.536
+  },
+  "btc_perp_leader": {
+   "sharpe": 0.6479646684231486,
+   "cagr": 0.03308977348632047,
+   "max_dd": 0.024119420494611354,
+   "days": 81,
+   "n_trades": 41,
+   "mean_trade": 0.001691264466641847,
+   "median_trade": 0.004823310634393785,
+   "hit_rate": 0.6097560975609756
+  }
+ },
+ "eth_reference_weight1": {
+  "sharpe": 0.0,
+  "cagr": 0.0,
+  "max_dd": 0.0,
+  "days": 81
+ },
+ "per_symbol": {
+  "1000PEPEUSDT": {
+   "n": 5,
+   "mean": -0.006159096549573672,
+   "contribution": -0.0030417199684473453
+  },
+  "BNBUSDT": {
+   "n": 4,
+   "mean": -0.009215451038633526,
+   "contribution": -0.0037203435658395515
+  },
+  "DOGEUSDT": {
+   "n": 3,
+   "mean": 0.001490564419824573,
+   "contribution": 0.00045788753504332684
+  },
+  "ENAUSDT": {
+   "n": 5,
+   "mean": 0.0031972411119727483,
+   "contribution": 0.0016836692050856848
+  },
+  "HYPEUSDT": {
+   "n": 6,
+   "mean": 0.006734235518089289,
+   "contribution": 0.004209400827015547
+  },
+  "LSKUSDT": {
+   "n": 3,
+   "mean": 0.03126589359616664,
+   "contribution": 0.009384939605742257
+  },
+  "NEARUSDT": {
+   "n": 4,
+   "mean": 0.0014250683881685822,
+   "contribution": 0.0006682869753394177
+  },
+  "SOLUSDT": {
+   "n": 2,
+   "mean": -0.005363286367549902,
+   "contribution": -0.001001771858731178
+  },
+  "UNIUSDT": {
+   "n": 2,
+   "mean": 0.0066444510537220225,
+   "contribution": 0.0014196300950783407
+  },
+  "WLDUSDT": {
+   "n": 1,
+   "mean": 0.025386673084588196,
+   "contribution": 0.0025313003640269893
+  },
+  "XRPUSDT": {
+   "n": 3,
+   "mean": -0.02083168919121048,
+   "contribution": -0.006360360681015162
+  },
+  "ZECUSDT": {
+   "n": 3,
+   "mean": 0.0037279762941232475,
+   "contribution": 0.001295553003582878
+  }
+ },
+ "variants": {
+  "V01_base": {
+   "spec": {
+    "name": "V01_base",
+    "group": "base",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "prim\u00e1rn\u00ed pravidlo (kontrola shody)"
+   },
+   "sharpe": 0.6479646684231486,
+   "cagr": 0.03308977348632047,
+   "max_dd": 0.024119420494611354,
+   "mean_trade": 0.001691264466641847,
+   "hit_rate": 0.6097560975609756,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.007250491183218077,
+   "meets": true
+  },
+  "V02_K3.5": {
+   "spec": {
+    "name": "V02_K3.5",
+    "group": "cons",
+    "K": 3.5,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC \u2265 3,5\u03c3"
+   },
+   "sharpe": -1.5448779220037092,
+   "cagr": -0.0628111713458347,
+   "max_dd": 0.02126010934739553,
+   "mean_trade": -0.006957868176596218,
+   "hit_rate": 0.5238095238095238,
+   "n_events": 9,
+   "n_trades": 21,
+   "total_return": -0.014292791713751862,
+   "meets": false
+  },
+  "V03_K4": {
+   "spec": {
+    "name": "V03_K4",
+    "group": "cons",
+    "K": 4.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC \u2265 4\u03c3"
+   },
+   "sharpe": -1.954588776975292,
+   "cagr": -0.052327942392596305,
+   "max_dd": 0.014843755934143665,
+   "mean_trade": -0.00720670863252097,
+   "hit_rate": 0.5294117647058824,
+   "n_events": 4,
+   "n_trades": 17,
+   "total_return": -0.011856515758261632,
+   "meets": false
+  },
+  "V04_lag0.25": {
+   "spec": {
+    "name": "V04_lag0.25",
+    "group": "cons",
+    "K": 3.0,
+    "ratio": 0.25,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "altcoin ud\u011blal < 25 % pohybu BTC"
+   },
+   "sharpe": 0.14788801015843167,
+   "cagr": 0.004487553560046598,
+   "max_dd": 0.015705108469600493,
+   "mean_trade": 0.0005185338623030565,
+   "hit_rate": 0.6470588235294118,
+   "n_events": 11,
+   "n_trades": 17,
+   "total_return": 0.0009941340312396019,
+   "meets": true
+  },
+  "V05_lag0": {
+   "spec": {
+    "name": "V05_lag0",
+    "group": "cons",
+    "K": 3.0,
+    "ratio": 0.0,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "altcoin st\u00e1l nebo klesal"
+   },
+   "sharpe": 2.426116264928033,
+   "cagr": 0.048632310500009934,
+   "max_dd": 0.006399058221724929,
+   "mean_trade": 0.008574325499616267,
+   "hit_rate": 0.75,
+   "n_events": 10,
+   "n_trades": 12,
+   "total_return": 0.01059387822647051,
+   "meets": true
+  },
+  "V06_K3.5_lag0.25": {
+   "spec": {
+    "name": "V06_K3.5_lag0.25",
+    "group": "cons",
+    "K": 3.5,
+    "ratio": 0.25,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "3,5\u03c3 a < 25 %"
+   },
+   "sharpe": -1.4600901205082557,
+   "cagr": -0.04537252310502715,
+   "max_dd": 0.01604811567511033,
+   "mean_trade": -0.009472285606731827,
+   "hit_rate": 0.5454545454545454,
+   "n_events": 6,
+   "n_trades": 11,
+   "total_return": -0.010251641735506967,
+   "meets": false
+  },
+  "V07_top5": {
+   "spec": {
+    "name": "V07_top5",
+    "group": "cons",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 5,
+    "desc": "jen 5 nejv\u011bt\u0161\u00edch \u010dlen\u016f m\u011bs\u00edce"
+   },
+   "sharpe": -0.2541831100417473,
+   "cagr": -0.005561507147055722,
+   "max_dd": 0.011215844782887618,
+   "mean_trade": -0.0008851124869528573,
+   "hit_rate": 0.5555555555555556,
+   "n_events": 10,
+   "n_trades": 18,
+   "total_return": -0.0012368766902414174,
+   "meets": false
+  },
+  "V08_K2.5": {
+   "spec": {
+    "name": "V08_K2.5",
+    "group": "aggr",
+    "K": 2.5,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC \u2265 2,5\u03c3"
+   },
+   "sharpe": -0.36731641997706865,
+   "cagr": -0.023591614102317804,
+   "max_dd": 0.028905191256875296,
+   "mean_trade": -0.0009089155879664162,
+   "hit_rate": 0.5409836065573771,
+   "n_events": 28,
+   "n_trades": 61,
+   "total_return": -0.005284133438784866,
+   "meets": false
+  },
+  "V09_K2": {
+   "spec": {
+    "name": "V09_K2",
+    "group": "aggr",
+    "K": 2.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC \u2265 2\u03c3"
+   },
+   "sharpe": 0.3548043239254899,
+   "cagr": 0.029402201308296627,
+   "max_dd": 0.03201052722287945,
+   "mean_trade": 0.0005093365800343004,
+   "hit_rate": 0.5895522388059702,
+   "n_events": 59,
+   "n_trades": 134,
+   "total_return": 0.006451510906700042,
+   "meets": true
+  },
+  "V10_lag0.75": {
+   "spec": {
+    "name": "V10_lag0.75",
+    "group": "aggr",
+    "K": 3.0,
+    "ratio": 0.75,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "altcoin ud\u011blal < 75 % pohybu BTC"
+   },
+   "sharpe": 0.8110212319375155,
+   "cagr": 0.053569474884153534,
+   "max_dd": 0.03226278858075804,
+   "mean_trade": 0.0015166885328439668,
+   "hit_rate": 0.6133333333333333,
+   "n_events": 23,
+   "n_trades": 75,
+   "total_return": 0.011647850456209863,
+   "meets": true
+  },
+  "V11_lag1": {
+   "spec": {
+    "name": "V11_lag1",
+    "group": "aggr",
+    "K": 3.0,
+    "ratio": 1.0,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "altcoin zaostal za BTC (< 100 %)"
+   },
+   "sharpe": 0.8949991114970834,
+   "cagr": 0.07517457765941504,
+   "max_dd": 0.042181047475099764,
+   "mean_trade": 0.001143893289178254,
+   "hit_rate": 0.5851851851851851,
+   "n_events": 36,
+   "n_trades": 135,
+   "total_return": 0.016215343284782913,
+   "meets": true
+  },
+  "V12_nolag": {
+   "spec": {
+    "name": "V12_nolag",
+    "group": "aggr",
+    "K": 3.0,
+    "ratio": null,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "bez podm\u00ednky zaost\u00e1v\u00e1n\u00ed"
+   },
+   "sharpe": 1.3555201045724246,
+   "cagr": 0.25040966838687506,
+   "max_dd": 0.043467502070891895,
+   "mean_trade": 0.0020464689856132205,
+   "hit_rate": 0.536,
+   "n_events": 25,
+   "n_trades": 250,
+   "total_return": 0.05084252384624133,
+   "meets": true
+  },
+  "V13_K2.5_lag0.75": {
+   "spec": {
+    "name": "V13_K2.5_lag0.75",
+    "group": "aggr",
+    "K": 2.5,
+    "ratio": 0.75,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "2,5\u03c3 a < 75 %"
+   },
+   "sharpe": 0.7218314010079354,
+   "cagr": 0.0532166687610538,
+   "max_dd": 0.02886206156737503,
+   "mean_trade": 0.0009032104771691003,
+   "hit_rate": 0.584,
+   "n_events": 44,
+   "n_trades": 125,
+   "total_return": 0.011572662022430569,
+   "meets": true
+  },
+  "V14_K2_nolag": {
+   "spec": {
+    "name": "V14_K2_nolag",
+    "group": "aggr",
+    "K": 2.0,
+    "ratio": null,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "2\u03c3 bez podm\u00ednky zaost\u00e1v\u00e1n\u00ed"
+   },
+   "sharpe": -0.9368793532305668,
+   "cagr": -0.33535974528724466,
+   "max_dd": 0.1763486421862699,
+   "mean_trade": -0.0011007608945824482,
+   "hit_rate": 0.47205882352941175,
+   "n_events": 68,
+   "n_trades": 680,
+   "total_return": -0.08666770096482523,
+   "meets": false
+  },
+  "V15_hold2h": {
+   "spec": {
+    "name": "V15_hold2h",
+    "group": "hold",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 8,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "dr\u017een\u00ed 2 h"
+   },
+   "sharpe": 4.596732322241122,
+   "cagr": 0.146317532744352,
+   "max_dd": 0.0020039616736520216,
+   "mean_trade": 0.007127253325260351,
+   "hit_rate": 0.6666666666666666,
+   "n_events": 16,
+   "n_trades": 42,
+   "total_return": 0.03076774765163859,
+   "meets": true
+  },
+  "V16_hold6h": {
+   "spec": {
+    "name": "V16_hold6h",
+    "group": "hold",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 24,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "dr\u017een\u00ed 6 h"
+   },
+   "sharpe": 1.8623755194854954,
+   "cagr": 0.05806469846839124,
+   "max_dd": 0.008318359675342002,
+   "mean_trade": 0.0030211428651913366,
+   "hit_rate": 0.5555555555555556,
+   "n_events": 16,
+   "n_trades": 36,
+   "total_return": 0.01260414123779241,
+   "meets": true
+  },
+  "V17_hold12h": {
+   "spec": {
+    "name": "V17_hold12h",
+    "group": "hold",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 48,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "dr\u017een\u00ed 12 h"
+   },
+   "sharpe": 0.31249818913193866,
+   "cagr": 0.019406690042439667,
+   "max_dd": 0.03113700806924724,
+   "mean_trade": 0.0005093130370058377,
+   "hit_rate": 0.47058823529411764,
+   "n_events": 16,
+   "n_trades": 34,
+   "total_return": 0.004274543641533235,
+   "meets": true
+  },
+  "V18_hold24h": {
+   "spec": {
+    "name": "V18_hold24h",
+    "group": "hold",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 96,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "dr\u017een\u00ed 24 h"
+   },
+   "sharpe": 0.0017888885823652426,
+   "cagr": -0.012209675114060237,
+   "max_dd": 0.07559038873851753,
+   "mean_trade": 0.0018537118750167221,
+   "hit_rate": 0.4411764705882353,
+   "n_events": 16,
+   "n_trades": 34,
+   "total_return": -0.002722508789106848,
+   "meets": true
+  },
+  "V19_stop2": {
+   "spec": {
+    "name": "V19_stop2",
+    "group": "exit",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": 0.02,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "stop \u22122 %"
+   },
+   "sharpe": 0.37768229009875653,
+   "cagr": 0.01949699217465195,
+   "max_dd": 0.026983558153981013,
+   "mean_trade": 0.0010156381329137422,
+   "hit_rate": 0.5238095238095238,
+   "n_events": 16,
+   "n_trades": 42,
+   "total_return": 0.004294285142435239,
+   "meets": true
+  },
+  "V20_stop1.5_tgt3": {
+   "spec": {
+    "name": "V20_stop1.5_tgt3",
+    "group": "exit",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": 0.015,
+    "target": 0.03,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "stop \u22121,5 %, c\u00edl +3 %"
+   },
+   "sharpe": 0.19036097312163372,
+   "cagr": 0.010251551818398541,
+   "max_dd": 0.029722532813009628,
+   "mean_trade": 0.0006589914640414352,
+   "hit_rate": 0.42857142857142855,
+   "n_events": 16,
+   "n_trades": 42,
+   "total_return": 0.0022659833176206234,
+   "meets": true
+  },
+  "V21_tgt2": {
+   "spec": {
+    "name": "V21_tgt2",
+    "group": "exit",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": 0.02,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "c\u00edl +2 %"
+   },
+   "sharpe": 1.3800478617879826,
+   "cagr": 0.0468571742715449,
+   "max_dd": 0.013560869611188964,
+   "mean_trade": 0.002474659734083497,
+   "hit_rate": 0.6341463414634146,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.010213983313955177,
+   "meets": true
+  },
+  "V22_stop2_hold12h": {
+   "spec": {
+    "name": "V22_stop2_hold12h",
+    "group": "exit",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 48,
+    "stop": 0.02,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "stop \u22122 %, dr\u017een\u00ed 12 h"
+   },
+   "sharpe": 0.01466564327644515,
+   "cagr": -0.0008027756468306224,
+   "max_dd": 0.031988873779011384,
+   "mean_trade": -0.00041295201583608544,
+   "hit_rate": 0.39473684210526316,
+   "n_events": 16,
+   "n_trades": 38,
+   "total_return": -0.00017820587710082325,
+   "meets": false
+  },
+  "V23_stop3_tgt6_hold12h": {
+   "spec": {
+    "name": "V23_stop3_tgt6_hold12h",
+    "group": "exit",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 48,
+    "stop": 0.03,
+    "target": 0.06,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "stop \u22123 %, c\u00edl +6 %, 12 h"
+   },
+   "sharpe": -0.6304996753150984,
+   "cagr": -0.044664547277352584,
+   "max_dd": 0.04334089668827035,
+   "mean_trade": -0.0026568083649961918,
+   "hit_rate": 0.46153846153846156,
+   "n_events": 16,
+   "n_trades": 39,
+   "total_return": -0.010088796079853801,
+   "meets": false
+  },
+  "V24_win30m": {
+   "spec": {
+    "name": "V24_win30m",
+    "group": "window",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 2,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC za 30 min"
+   },
+   "sharpe": -0.603337583936292,
+   "cagr": -0.04171726357197214,
+   "max_dd": 0.037556691405351894,
+   "mean_trade": -0.0016121956543496743,
+   "hit_rate": 0.47368421052631576,
+   "n_events": 29,
+   "n_trades": 57,
+   "total_return": -0.00941188155704309,
+   "meets": false
+  },
+  "V25_win2h": {
+   "spec": {
+    "name": "V25_win2h",
+    "group": "window",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 8,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "skok BTC za 2 h"
+   },
+   "sharpe": 2.381853318208818,
+   "cagr": 0.04283847713590916,
+   "max_dd": 0.003820121021449352,
+   "mean_trade": 0.003988854019869814,
+   "hit_rate": 0.6086956521739131,
+   "n_events": 16,
+   "n_trades": 23,
+   "total_return": 0.009352091078248526,
+   "meets": true
+  },
+  "V26_delay1": {
+   "spec": {
+    "name": "V26_delay1",
+    "group": "exec",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 1,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "pln\u011bn\u00ed o sv\u00ed\u010dku pozd\u011bji (15 min)"
+   },
+   "sharpe": 0.3468917331262932,
+   "cagr": 0.009119185999539647,
+   "max_dd": 0.012458146862967201,
+   "mean_trade": 0.0004347820212650393,
+   "hit_rate": 0.4878048780487805,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.002016568738277158,
+   "meets": true
+  },
+  "V27_delay2": {
+   "spec": {
+    "name": "V27_delay2",
+    "group": "exec",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 2,
+    "cost": 0.001,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "pln\u011bn\u00ed o 2 sv\u00ed\u010dky pozd\u011bji (30 min)"
+   },
+   "sharpe": -1.1555292056407218,
+   "cagr": -0.02867207107001246,
+   "max_dd": 0.01420911741527775,
+   "mean_trade": -0.0016478498473484076,
+   "hit_rate": 0.5365853658536586,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": -0.006435048912385333,
+   "meets": false
+  },
+  "V28_cost5": {
+   "spec": {
+    "name": "V28_cost5",
+    "group": "exec",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.0005,
+    "weight": 0.1,
+    "top": 10,
+    "desc": "n\u00e1klady 5 bps/stranu (limitn\u00ed pln\u011bn\u00ed)"
+   },
+   "sharpe": 1.0142780898346984,
+   "cagr": 0.05239112543574631,
+   "max_dd": 0.022145022579346474,
+   "mean_trade": 0.002693519537953011,
+   "hit_rate": 0.6097560975609756,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.011396649380794432,
+   "meets": true
+  },
+  "V29_size0.5x": {
+   "spec": {
+    "name": "V29_size0.5x",
+    "group": "size",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.05,
+    "top": 10,
+    "desc": "polovi\u010dn\u00ed velikost ruk\u00e1vu (5 %)"
+   },
+   "sharpe": 0.6479646684231486,
+   "cagr": 0.0167571560789328,
+   "max_dd": 0.012087216837477932,
+   "mean_trade": 0.001691264466641847,
+   "hit_rate": 0.6097560975609756,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.0036947062549126386,
+   "meets": true
+  },
+  "V30_size2x": {
+   "spec": {
+    "name": "V30_size2x",
+    "group": "size",
+    "K": 3.0,
+    "ratio": 0.5,
+    "window": 4,
+    "hold": 16,
+    "stop": null,
+    "target": null,
+    "delay": 0,
+    "cost": 0.001,
+    "weight": 0.2,
+    "top": 10,
+    "desc": "dvojn\u00e1sobn\u00e1 velikost ruk\u00e1vu (20 %)"
+   },
+   "sharpe": 0.6479646684231486,
+   "cagr": 0.06434097077896728,
+   "max_dd": 0.04801933696859506,
+   "mean_trade": 0.001691264466641847,
+   "hit_rate": 0.6097560975609756,
+   "n_events": 16,
+   "n_trades": 41,
+   "total_return": 0.013934049033025309,
+   "meets": true
+  }
+ },
+ "daily": {
+  "dates": [
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-03",
+   "2026-10-04",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-10",
+   "2026-10-11",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-17",
+   "2026-10-18",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-24",
+   "2026-10-25",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-10-31",
+   "2026-11-01",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-07",
+   "2026-11-08",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-14",
+   "2026-11-15",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "ret": [
+   0.0,
+   0.00057402193408661,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.001812129451723698,
+   0.0,
+   0.005777370392080639,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.000288105433125052,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.003321312478441357,
+   0.004396678244152918,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.012192362206343368,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.0014509535120572846,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.018888212272216088,
+   -0.002069801631604977,
+   0.0,
+   -0.0018205709928189515,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0043015817055530575,
+   -0.00033134103367808546,
+   0.0
+  ]
+ },
+ "trades": [
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-10-02T04:45:00",
+   "ret": 0.005665230007520616
+  },
+  {
+   "sym": "LSKUSDT",
+   "entry": "2026-10-13T01:30:00",
+   "ret": 0.018202822078051017
+  },
+  {
+   "sym": "DOGEUSDT",
+   "entry": "2026-10-15T14:15:00",
+   "ret": 0.026194938825863545
+  },
+  {
+   "sym": "LSKUSDT",
+   "entry": "2026-10-15T14:15:00",
+   "ret": 0.03187050279389525
+  },
+  {
+   "sym": "BNBUSDT",
+   "entry": "2026-10-20T14:15:00",
+   "ret": -0.0029331848922857784
+  },
+  {
+   "sym": "BNBUSDT",
+   "entry": "2026-10-29T14:30:00",
+   "ret": -0.007510119778576851
+  },
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-10-29T14:30:00",
+   "ret": 0.04034704218522411
+  },
+  {
+   "sym": "LSKUSDT",
+   "entry": "2026-10-30T15:00:00",
+   "ret": 0.04372435591655366
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "entry": "2026-11-15T03:00:00",
+   "ret": -0.0037271044545916787
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.024128206994951995
+  },
+  {
+   "sym": "BNBUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.007868761019816262
+  },
+  {
+   "sym": "ENAUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.02091977508129017
+  },
+  {
+   "sym": "NEARUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.014877968761062288
+  },
+  {
+   "sym": "WLDUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.025386673084588196
+  },
+  {
+   "sym": "XRPUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.00980820549272754
+  },
+  {
+   "sym": "ZECUSDT",
+   "entry": "2026-11-15T08:45:00",
+   "ret": 0.02160768693889259
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "entry": "2026-11-22T09:45:00",
+   "ret": -0.0036185027360655653
+  },
+  {
+   "sym": "NEARUSDT",
+   "entry": "2026-11-22T09:45:00",
+   "ret": 0.022706000651969926
+  },
+  {
+   "sym": "XRPUSDT",
+   "entry": "2026-11-22T09:45:00",
+   "ret": -0.018853219670494137
+  },
+  {
+   "sym": "ZECUSDT",
+   "entry": "2026-11-22T09:45:00",
+   "ret": -0.014868580707048884
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.048558168687136916
+  },
+  {
+   "sym": "BNBUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.03428726050348774
+  },
+  {
+   "sym": "DOGEUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.03050274240507833
+  },
+  {
+   "sym": "ENAUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.0448764877452853
+  },
+  {
+   "sym": "SOLUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.016218669573049294
+  },
+  {
+   "sym": "XRPUSDT",
+   "entry": "2026-12-03T15:30:00",
+   "ret": -0.05345005339586484
+  },
+  {
+   "sym": "NEARUSDT",
+   "entry": "2026-12-03T16:00:00",
+   "ret": -0.03081695763864989
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.000980086134973801
+  },
+  {
+   "sym": "DOGEUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.008779496838688505
+  },
+  {
+   "sym": "ENAUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.012872104073494706
+  },
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.004793265725653306
+  },
+  {
+   "sym": "SOLUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.0054920968379494894
+  },
+  {
+   "sym": "UNIUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.00846559147305026
+  },
+  {
+   "sym": "ZECUSDT",
+   "entry": "2026-12-03T20:00:00",
+   "ret": 0.004444822650526037
+  },
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-12-06T12:30:00",
+   "ret": -0.017756519526048953
+  },
+  {
+   "sym": "NEARUSDT",
+   "entry": "2026-12-06T12:30:00",
+   "ret": -0.0010667382217079968
+  },
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-12-18T14:30:00",
+   "ret": 0.016722959360354173
+  },
+  {
+   "sym": "ENAUSDT",
+   "entry": "2026-12-18T15:15:00",
+   "ret": 0.02630288578838358
+  },
+  {
+   "sym": "ENAUSDT",
+   "entry": "2026-12-19T01:15:00",
+   "ret": 0.0007679283619805854
+  },
+  {
+   "sym": "HYPEUSDT",
+   "entry": "2026-12-19T01:15:00",
+   "ret": -0.009366564644167519
+  },
+  {
+   "sym": "UNIUSDT",
+   "entry": "2026-12-19T01:15:00",
+   "ret": 0.004823310634393785
+  }
+ ],
+ "by_month": {
+  "2026-10": 0.015681479335801107,
+  "2026-11": 0.010723718143522465,
+  "2026-12": -0.018822687973477636
+ },
+ "by_year": {
+  "2026": {
+   "sharpe": 0.6479646684231486,
+   "ret": 0.007250491183218077
+  }
+ },
+ "commit": "f473b31ba",
+ "rule_hash": "509267ac0f610c38d3b177f91a9bf226780a3869a7243a5e40c77a83ec598520",
+ "data_hash": "dd089c02141a1fb27c601482c37a777249e8c4e78c7d6b79c850055be851d585",
+ "created_at": "2026-12-21T14:31:54.227122+00:00"
+}

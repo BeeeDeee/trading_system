@@ -76,11 +76,23 @@ if r18_error:
     state["alerts"].append(f"research 18: status selhal (kód {r18.returncode}): {r18_error[:200]}")
 if mix_error:
     state["alerts"].append(f"research 18 BTC/H2 mix: status selhal (kód {mix.returncode}): {mix_error[:200]}")
+book_files = list(Path("data/book17/raw").glob("*/*.jsonl.gz"))
+state["alerts"] += ops.recorder_problems(
+    datetime.fromtimestamp(max(f.stat().st_mtime for f in book_files), timezone.utc) if book_files else None, now)
 if not state["alerts"]:
     state["last_ok"] = state["last_run"]
 STATE.write_text(json.dumps(state, indent=1))
 
-page = dashboard.render(forward, state, now, F.FORWARD_START, F.FORWARD_END, F.MIN_EVENTS)
+def _slippage(name: str):
+    f = Path("docs/research17/results") / name
+    try:
+        return json.loads(f.read_text()) if f.exists() else None
+    except (OSError, ValueError):                       # a half-written file must not block the dashboard
+        return None
+
+
+page = dashboard.render(forward, state, now, F.FORWARD_START, F.FORWARD_END, F.MIN_EVENTS,
+                        slippage=(_slippage("slippage_hist.json"), _slippage("slippage_book.json")))
 out = dash_dir()
 tmp = out / ".index.html.tmp"
 tmp.write_text(page)

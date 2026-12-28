@@ -82,13 +82,39 @@ def test_fetch_days_verifies_stops_at_unpublished_day_and_is_idempotent(tmp_path
     assert (tmp_path / "raw/perp_15m/AAAUSDT/AAAUSDT-15m-2026-10-02.zip.ok").exists()
     n = len(calls)
     r2 = F.fetch_days("perp", "AAAUSDT", date(2026, 10, 1), date(2026, 10, 9), out=tmp_path / "raw")
-    assert r2["new"] == 0 and len(calls) == n + 1                       # only the 404 probe of day 3
+    assert r2["new"] == 0 and len(calls) == n + 1 + F.GAP_PROBE_DAYS   # the 404 of day 3 plus gap probes of the days after it
     key = F.kline_key("perp", "BBBUSDT", days[0])
     _fake_net(monkeypatch, {key: files[F.kline_key("perp", "AAAUSDT", days[0])]}, bad_checksum={key})
     with pytest.raises(ValueError, match="checksum"):
         F.fetch_days("perp", "BBBUSDT", days[0], days[0], out=tmp_path / "raw")
     assert not list((tmp_path / "raw/perp_15m/BBBUSDT").glob("*.zip")) if (tmp_path / "raw/perp_15m/BBBUSDT").exists() else True
     assert F.kline_key("spot", "BTCUSDT", days[0]) == "data/spot/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-10-01.zip"
+
+
+def test_fetch_days_fills_archive_gap_from_rest_and_replaces_it_with_the_zip(tmp_path, monkeypatch):
+    d1, d2, d3 = (date(2026, 10, d) for d in (1, 2, 3))
+    files = {F.kline_key("perp", "AAAUSDT", d): _kline_zip(tmp_path / "src" / f"{d}.zip", [(epoch_15m(d), 1.0)]).read_bytes()
+             for d in (d1, d3)}
+    calls = _fake_net(monkeypatch, files)
+    base = dl._get
+
+    def get(url, tries=5):
+        if url.startswith(F.REST_KLINES["perp"]):
+            t0 = epoch_15m(d2) * 900_000
+            return json.dumps([[t0 + i * 900_000, "2", "3", "1", "2", "5", 0, "0", 0, "0", "0", "0"] for i in range(96)]).encode()
+        return base(url, tries)
+    monkeypatch.setattr(dl, "_get", get)
+    out = tmp_path / "raw"
+    r = F.fetch_days("perp", "AAAUSDT", d1, d3, out=out)
+    assert r["last_day"] == "2026-10-03" and r["rest_filled"] == ["2026-10-02"] and r["new"] == 3
+    z = out / "perp_15m/AAAUSDT/AAAUSDT-15m-2026-10-02.zip"
+    assert z.with_suffix(".zip.rest").exists() and not z.with_suffix(".zip.ok").exists()
+    assert len(F._read_klines([z])) == 96
+    r2 = F.fetch_days("perp", "AAAUSDT", d1, d3, out=out)                      # idempotent, no second REST call
+    assert r2["new"] == 0 and r2["rest_filled"] == ["2026-10-02"]
+    files[F.kline_key("perp", "AAAUSDT", d2)] = _kline_zip(tmp_path / "src" / "real.zip", [(epoch_15m(d2), 9.0)]).read_bytes()
+    r3 = F.fetch_days("perp", "AAAUSDT", d1, d3, out=out)                      # the real ZIP takes over
+    assert "rest_filled" not in r3 and z.with_suffix(".zip.ok").exists() and not z.with_suffix(".zip.rest").exists()
 
 
 def test_fetch_funding_appends_only_new_records(tmp_path, monkeypatch):
@@ -133,6 +159,32 @@ def test_volumes_merge_base_and_forward_months(tmp_path, monkeypatch):
     monkeypatch.setattr(F, "RAW", tmp_path / "fwd")
     d, q = F.volumes_of("AAA")
     assert len(d) == 61 and q[0] == 5.0 and q[-1] == 7.0
+
+
+def test_volume_gap_in_monthly_zip_is_filled_from_rest_and_zip_wins(tmp_path, monkeypatch):
+    d0 = (date(2026, 9, 1) - date(1970, 1, 1)).days
+    def day_zip(path, days, v):
+        rows = [f"{x * 86_400_000},1,1,1,1,1,0,{v},0,0,0,0" for x in days]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("x.csv", "open_time,o,h,l,c,v,ct,qv,n,tb,tq,i\n" + "\n".join(rows))
+    day_zip(tmp_path / "base/perp_1d/AAA/AAA-1d-2026-09.zip", range(d0, d0 + 30), 5.0)
+    gap = d0 + 30 + 27                                                   # 2026-10-28
+    day_zip(tmp_path / "fwd/perp_1d/AAA/AAA-1d-2026-10.zip", [d0 + 30 + i for i in range(31) if d0 + 30 + i != gap], 7.0)
+    monkeypatch.setattr(F, "BASE_RAW", tmp_path / "base")
+    monkeypatch.setattr(F, "RAW", tmp_path / "fwd")
+    calls = []
+
+    def get(url, tries=5):
+        calls.append(url)
+        return json.dumps([[gap * 86_400_000, "1", "1", "1", "1", "1", 0, "9.5", 0, "0", "0", "0"]]).encode()
+    assert F.fill_volume_gaps("AAA", get=get) == 1 and len(calls) == 1
+    d, q = F.volumes_of("AAA")
+    assert len(d) == 61 and q[list(d).index(gap)] == 9.5
+    assert F.fill_volume_gaps("AAA", get=get) == 0 and len(calls) == 1       # idempotent: the day is known now
+    day_zip(tmp_path / "fwd/perp_1d/AAA/AAA-1d-2026-10.zip", [d0 + 30 + i for i in range(31)], 7.0)
+    d, q = F.volumes_of("AAA")
+    assert len(d) == 61 and q[list(d).index(gap)] == 7.0                       # a published ZIP wins
 
 
 def test_lock_hash_changes_with_content(tmp_path):
@@ -252,7 +304,7 @@ def test_fetch_days_raises_on_server_errors_instead_of_ending_quietly(tmp_path, 
 
 # ---------------------------------------------------------------- operations: health, alerts, dashboard
 
-from datetime import datetime, timezone  # noqa: E402
+from datetime import datetime, timedelta, timezone  # noqa: E402
 
 from qlab.research17 import dashboard, ops  # noqa: E402
 
@@ -382,3 +434,28 @@ def test_variant_base_replicates_the_primary_rule_and_specs_are_unique():
     assert set(got) == {s.name for s in V.SPECS}
     assert got["V12_nolag"]["n_trades"] >= got["V01_base"]["n_trades"]       # a looser filter never has fewer signals
     assert got["V03_K4"]["n_trades"] <= got["V01_base"]["n_trades"]
+
+
+def test_dashboard_slippage_section_renders_and_is_optional():
+    blk = {f"Q{q}": {"median": 0.5, "p75": 3.0, "p90": 5.0, "censored": 0.1} for q in (1000, 10000, 100000)}
+    hist = {"by_kind": {k: {"L3": {"n": 5, **blk}} for k in ("entry", "exit", "control")},
+            "round_trip": {"L3_Q10000": {"slippage_bps_median": 0.2, "total_with_fees_bps_median": 10.2, "paper_assumption_bps": 20}}}
+    bk = {f"vs_ref_Q{q}": {"median": 1.0, "p75": 2.0, "p90": 3.0, "censored": 0.0} for q in (1000, 10000, 100000)}
+    book = {"measured": 7, "measured_range": ["2026-11-01T21:00:00+00:00", "2026-11-02T21:00:00+00:00"],
+            "events_measured": {"entry": 1, "exit": 1}, "by_kind": {k: {"L3": {"n": 3, "spread_bps_median": 0.9, **bk}} for k in ("entry", "exit", "control")}}
+    assert dashboard.slippage_section(None, None) == ""
+    html = dashboard.slippage_section(hist, book)
+    assert "Skluz plnění" in html and "A · historie" in html and "B · vlastní záznam" in html
+    assert "Událostí je zatím málo" in html and "10.2 bps proti 20 bps" in html
+    page = dashboard.render(None, {"download": {}, "status": {}, "alerts": []}, datetime(2026, 11, 2, tzinfo=timezone.utc),
+                            date(2026, 10, 1), date(2027, 3, 31), 30, slippage=(hist, book))
+    assert "Skluz plnění" in page
+
+
+def test_recorder_problems_flag_missing_and_stale_book_recorder():
+    now = datetime(2026, 11, 2, 12, 30, tzinfo=timezone.utc)
+    assert ops.recorder_problems(now - timedelta(minutes=30), now) == []
+    assert ops.recorder_problems(now - timedelta(hours=2), now) == []
+    stale = ops.recorder_problems(now - timedelta(hours=5), now)
+    assert len(stale) == 1 and "5.0 h" in stale[0] and "r17-book-recorder" in stale[0]
+    assert "žádná data" in ops.recorder_problems(None, now)[0]

@@ -1,0 +1,19 @@
+[Unit]
+Description=LEAD slippage study, phase B: raw Binance book recorder (docs/research17/SLIPPAGE_PLAN.md)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kapo
+WorkingDirectory=/home/kapo/ccode/strategy_backtester_2026_sep
+ExecStart=/home/kapo/.local/share/book17-venv/bin/python scripts/r17_book_recorder.py
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Nice=10
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 
 MAX_DATA_LAG_DAYS = 3          # the newest daily ZIP should be at most this many days old (weekly run + publication lag)
 MEMBERSHIP_GRACE_DAY = 6       # monthly 1d ZIPs of the previous month are normally published by then
+BOOK_MAX_AGE_H = 2             # the book recorder (SLIPPAGE_PLAN.md phase B) writes every hour; older = it is down
 STALE_RUN_DAYS = 3             # the dashboard flags a daily run that did not happen for this long
 
 
@@ -64,3 +65,14 @@ def notify(topic: str | None, title: str, body: str, server: str = "https://ntfy
 def run_age_days(state: dict, now: datetime) -> float | None:
     t = state.get("last_run")
     return (now - datetime.fromisoformat(t)).total_seconds() / 86400 if t else None
+
+
+def recorder_problems(last_write: datetime | None, now: datetime) -> list[str]:
+    """Alert when the newest hourly file of the book recorder was last written too long ago (or none exists).
+    Both datetimes must be timezone-aware."""
+    if last_write is None:
+        return ["záznamník knihy: žádná data (služba r17-book-recorder neběží?)"]
+    age = (now - last_write).total_seconds() / 3600
+    if age > BOOK_MAX_AGE_H:
+        return [f"záznamník knihy neukládá {age:.1f} h (naposledy {last_write:%Y-%m-%d %H:%M} UTC), zkontroluj r17-book-recorder"]
+    return []

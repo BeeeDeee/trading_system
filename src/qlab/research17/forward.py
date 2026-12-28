@@ -75,19 +75,60 @@ def fetch_file(key: str, dest: Path) -> bool:
     return True
 
 
+REST_KLINES = {"perp": "https://fapi.binance.com/fapi/v1/klines", "spot": "https://api.binance.com/api/v3/klines"}
+GAP_PROBE_DAYS = 3                      # a 404 followed by a published ZIP within this many days is an archive gap
+
+
+def fetch_rest_day(market: str, sym: str, day: date, dest: Path, get=None) -> None:
+    """Fill an archive gap: the 96 candles of `day` from the REST endpoint, written as a ZIP of the same CSV layout.
+    Marked `.rest` (not `.ok`) so that the real ZIP replaces it as soon as it is published."""
+    t0 = int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp() * 1000)
+    rows = json.loads((get or dl._get)(f"{REST_KLINES[market]}?symbol={sym}&interval=15m&startTime={t0}&endTime={t0 + 86_400_000 - 1}"
+                          f"&limit=1000"))
+    if len(rows) != 96:
+        raise ValueError(f"REST klines {sym} {day}: {len(rows)} candles, expected 96")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(dest.name.replace(".zip", ".csv"), "\n".join(",".join(str(v) for v in r) for r in rows) + "\n")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(buf.getvalue())
+    dest.with_suffix(".zip.ok").unlink(missing_ok=True)
+    dest.with_suffix(".zip.rest").write_text("REST fill: daily ZIP not published (404)\n")
+
+
+def _published(market: str, sym: str, day: date) -> bool:
+    try:
+        dl._get(f"{dl.HTTP}/{kline_key(market, sym, day)}.CHECKSUM")
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        return False
+
+
 def fetch_days(market: str, sym: str, first: date, last: date, out: Path = RAW) -> dict:
-    """Daily 15m ZIPs from `first` to `last`; the first day that is not published yet (404) ends the loop."""
+    """Daily 15m ZIPs from `first` to `last`; the first day that is not published yet (404) ends the loop, unless a
+    later day is published (an archive gap): that day is then filled from REST, and replaced by the ZIP once it appears."""
     d = out / f"{market}_15m" / sym
-    new, last_ok, day = 0, None, first
+    new, last_ok, day, rest = 0, None, first, []
     while day <= last:
+        dest = d / f"{sym}-15m-{day:%Y-%m-%d}.zip"
         try:
-            new += fetch_file(kline_key(market, sym, day), d / f"{sym}-15m-{day:%Y-%m-%d}.zip")
+            new += fetch_file(kline_key(market, sym, day), dest)
+            dest.with_suffix(".zip.rest").unlink(missing_ok=True)
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
-            break
+            if not any(_published(market, sym, day + timedelta(days=i))
+                       for i in range(1, GAP_PROBE_DAYS + 1) if day + timedelta(days=i) <= last):
+                break
+            if not dest.with_suffix(".zip.rest").exists():
+                fetch_rest_day(market, sym, day, dest)
+                new += 1
+            rest.append(str(day))
         last_ok, day = day, day + timedelta(days=1)
-    return {"market": market, "symbol": sym, "new": new, "last_day": str(last_ok) if last_ok else None}
+    return {"market": market, "symbol": sym, "new": new, "last_day": str(last_ok) if last_ok else None,
+            **({"rest_filled": rest} if rest else {})}
 
 
 def fetch_months(kind: str, sym: str, out: Path, first_month: str | None, last_month: str) -> dict:
@@ -127,12 +168,45 @@ def last_complete_month(today: date) -> str:
 
 # ---------------------------------------------------------------- membership
 
+FAPI_KLINES = "https://fapi.binance.com/fapi/v1/klines"
+VOL_REST = "perp_1d_rest"               # days that are missing in a published monthly 1d ZIP, from REST (like the 15m gap fill)
+
+
+def _rest_volumes(sym: str) -> tuple[np.ndarray, np.ndarray]:
+    f = RAW / VOL_REST / f"{sym}.json"
+    rows = json.loads(f.read_text()) if f.exists() else {}
+    return np.array([int(k) for k in rows], np.int64), np.array(list(rows.values()), float)
+
+
 def volumes_of(sym: str) -> tuple[np.ndarray, np.ndarray]:
-    """Daily quote volume of a perp from the base snapshot and the forward monthly 1d ZIPs."""
-    parts = [uni.daily_quote_volume(p / "perp_1d" / sym) for p in (BASE_RAW, RAW)]
+    """Daily quote volume of a perp from the base snapshot and the forward monthly 1d ZIPs; days that the archive
+    lacks come from REST (`fill_volume_gaps`), a published ZIP always wins."""
+    parts = [uni.daily_quote_volume(p / "perp_1d" / sym) for p in (BASE_RAW, RAW)] + [_rest_volumes(sym)]
     d, q = np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts])
     d, idx = np.unique(d, return_index=True)
     return d, q[idx]
+
+
+def fill_volume_gaps(sym: str, out: Path | None = None, get=None) -> int:
+    """Fetch from REST the days since the forward start that are absent from the monthly 1d ZIPs although later days
+    exist (an archive gap, e.g. 2026-10-28). Idempotent; returns the number of days fetched."""
+    out = out or RAW
+    d, _ = volumes_of(sym)
+    if len(d) == 0:
+        return 0
+    first = max(int(d[0]), (np.datetime64(FORWARD_START.replace(day=1), "D") - np.datetime64("1970-01-01", "D")).astype(np.int64))
+    have = set(d.tolist())
+    missing = [x for x in range(int(first), int(d.max()) + 1) if x not in have]
+    f = out / VOL_REST / f"{sym}.json"
+    rows = json.loads(f.read_text()) if f.exists() else {}
+    for x in missing:
+        r = json.loads((get or dl._get)(f"{FAPI_KLINES}?symbol={sym}&interval=1d&startTime={x * 86_400_000}&limit=1"))
+        if r and int(r[0][0]) // 86_400_000 == x:
+            rows[str(x)] = float(r[0][7])
+    if missing:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(rows))
+    return len(missing)
 
 
 def forward_months(end: date = FORWARD_END) -> list[date]:
@@ -159,7 +233,9 @@ def refresh_members(today: date, workers: int = 8, out: Path = RAW) -> dict:
     def one(sym: str) -> dict:
         known = (BASE_RAW / "perp_1d" / sym).exists()
         try:
-            return fetch_months("perp_1d", sym, out, "2026-10" if known else None, last)
+            r = fetch_months("perp_1d", sym, out, "2026-10" if known else None, last)
+            r["rest_filled_days"] = fill_volume_gaps(sym, out)
+            return r
         except Exception as e:
             return {"symbol": sym, "error": f"{type(e).__name__}: {e}"}
 
