@@ -39,6 +39,15 @@ every field is a float32 matrix of about 70 MB and this machine has 3.9 GB):
     prosp424_reaction_day         (dataset sec_424b_offerings) the same flag for form 424B4, 424B5 and 424B7
                                   prospectuses (debt takedowns and resales included).
 
+    conv_8k_reaction_day          (dataset sec_8k_convertible) the same flag for the primary 8-Ks whose item list has 3.02
+                                  and at least one of 2.03 or 1.01 and neither 2.01 nor 2.02 (a convertible-note or
+                                  other private placement; the filing is marked, not the instrument).
+    f425_reaction_day             (dataset sec_425_filings) the same flag for form 425 filings (business-combination
+                                  communications of the acquirer and of the target alike).
+    sic_code                      (dataset sec_sic_codes) the 4-digit SIC industry code of the stock as float, point in
+                                  time: Sharadar records each change (1998 onward), the new code counts from the row
+                                  after the change date; NaN where unknown.
+
     ea_reaction_day               (dataset sec_8k_item202, SEC EDGAR, from 2004-08) 1 on the reaction session of
                                   each primary form 8-K that lists Item 2.02 (earnings release): the first XNYS
                                   session whose 16:00 ET close is at or after the EDGAR acceptance time (a filing
@@ -72,10 +81,13 @@ SF1_COLUMNS = (
     "ncfdebt ncfdiv ncff ncfi ncfinv ncfo ncfx netinc netinccmn netincdis netincnci netmargin opex opinc payables "
     "payoutratio pb pe pe1 ppnenet prefdivis price ps ps1 receivables retearn revenue rnd roa roe roic ros sbcomp "
     "sgna sharesbas shareswa shareswadil sps tangibles taxassets taxexp taxliabilities tbvps workingcapital").split()
-EVENT_DATASETS = ("sec_8k_item202", "sec_8k_items", "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings")
+EVENT_DATASETS = ("sec_8k_item202", "sec_8k_items", "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings",
+                  "sec_8k_convertible", "sec_425_filings")
 FINRA = "finra_regsho_shvol_1d"
+SIC = "sec_sic_codes"
 DATASETS = ("sharadar_sf1", "sharadar_insiders", "sharadar_13f", "sec_8k_item202", "sec_8k_items",
-            "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings", "finra_regsho_shvol_1d")
+            "sec_accounting_flags", "sec_8k_preclosure", "sec_424b_offerings", "sec_8k_convertible", "sec_425_filings",
+            "finra_regsho_shvol_1d", "sec_sic_codes")
 GRAMMAR = {
     "sharadar_sf1": "sf1_<art|arq>_<column>, e.g. sf1_art_roe (columns: " + ", ".join(SF1_COLUMNS[:12]) + ", ...)",
     "sharadar_insiders": "ins_<buy|sell>_<value|n>_<91d|182d|365d>, e.g. ins_buy_value_91d",
@@ -86,6 +98,9 @@ GRAMMAR = {
     "sec_8k_preclosure": "preclosure_8k_day (a non-earnings 8-K accepted before a weekend or market closure)",
     "sec_424b_offerings": "prosp424_reaction_day (a 424B4, 424B5 or 424B7 prospectus)",
     "finra_regsho_shvol_1d": "finra_short_volume or finra_total_volume (FINRA off-exchange volumes of the previous session)",
+    "sec_8k_convertible": "conv_8k_reaction_day (a primary 8-K with Item 3.02 and 2.03 or 1.01, without 2.01 and 2.02)",
+    "sec_425_filings": "f425_reaction_day (a form 425 business-combination communication)",
+    "sec_sic_codes": "sic_code (4-digit SIC code of the stock, point in time)",
 }
 _PATTERN = {
     "sharadar_sf1": re.compile(r"^sf1_(art|arq)_(\w+)$"),
@@ -97,6 +112,9 @@ _PATTERN = {
     "sec_8k_preclosure": re.compile(r"^(preclosure_8k_day)$"),
     "sec_424b_offerings": re.compile(r"^(prosp424_reaction_day)$"),
     "finra_regsho_shvol_1d": re.compile(r"^finra_(short|total)_volume$"),
+    "sec_8k_convertible": re.compile(r"^(conv_8k_reaction_day)$"),
+    "sec_425_filings": re.compile(r"^(f425_reaction_day)$"),
+    "sec_sic_codes": re.compile(r"^(sic_code)$"),
 }
 # attached event flag -> (LAB_HOME/data directory, filter of that directory's filings.parquet)
 EVENT_FILES = {
@@ -106,6 +124,8 @@ EVENT_FILES = {
     "nonreliance_402_reaction_day": ("sec_accounting_flags", "nonreliance_402"),
     "nt_filing_reaction_day": ("sec_accounting_flags", "nt"),
     "prosp424_reaction_day": ("sec_424b_offerings", None),
+    "conv_8k_reaction_day": ("sec_8k_items", "convertible"),
+    "f425_reaction_day": ("sec_425_filings", None),
 }
 
 
@@ -263,6 +283,8 @@ def _attach_8k(view, home: Path, flag: str = "ea_reaction_day"):
         ev = ev.filter(pl.col("filed") >= date(2004, 8, 23))
     if kind in ("nonreliance_402", "nt"):
         ev = ev.filter(pl.col("kind") == kind)
+    if kind == "convertible":
+        ev = ev.filter(edgar.convertible_items(pl.col("items")))
     ev = (ev
           .with_columns(pl.col("accepted").str.to_datetime(time_zone="UTC").dt.convert_time_zone("America/New_York")
                         .alias("et")).join(cc, on="cik"))
@@ -276,6 +298,68 @@ def _attach_8k(view, home: Path, flag: str = "ea_reaction_day"):
                                                  ev["after"].to_numpy(), view.dates)))
     return reaction_matrix(ev["col"].to_numpy(), ev["day"].to_numpy().astype("datetime64[D]"),
                            ev["after"].to_numpy(), first, view.dates)
+
+
+def sic_matrix(view, src: Path) -> np.ndarray:
+    """(T, N) float32 SIC code per stock and row from the Sharadar tickers (current code) and actions (`sicchangefrom`
+    / `sicchangeto`, 1998 onward): before the first recorded change the old code, after each change (usable from the
+    row after its date) the new one; a stock with no recorded change keeps its current code on every row; NaN where
+    Sharadar has no code. An action row is assigned to the stock that held the ticker at that date."""
+    import polars as pl
+    col_of = {int(n[1:]): j for j, n in enumerate(view.instruments) if n.startswith("E")}
+    t = (pl.read_parquet(src / "tickers.parquet").filter(pl.col("table") == "SEP")
+         .select("ticker", pl.col("permaticker").cast(pl.Int64), pl.col("siccode").cast(pl.Float64),
+                 "firstpricedate", "lastpricedate")
+         .filter(pl.col("permaticker").is_in(list(col_of))))
+    T, N = len(view.dates), view.shape[1]
+    out = np.full((T, N), np.nan, dtype=np.float32)
+    cur = np.full(N, np.nan, dtype=np.float32)
+    perm_col = {p: col_of[p] for p in t["permaticker"].to_list()}
+    for p, v in zip(t["permaticker"].to_list(), t["siccode"].to_list()):
+        if v is not None:
+            cur[perm_col[p]] = v
+    out[:] = cur[None, :]
+    a = (pl.read_parquet(src / "actions.parquet").filter(pl.col("action").is_in(["sicchangefrom", "sicchangeto"]))
+         .select("date", "action", "ticker", pl.col("value").cast(pl.Float64)).join(t, on="ticker")
+         .filter((pl.col("date") >= pl.col("firstpricedate") - pl.duration(days=90))
+                 & (pl.col("date") <= pl.col("lastpricedate") + pl.duration(days=90))))
+    for p, g in a.group_by("permaticker"):
+        c = perm_col[p[0]]
+        to = g.filter(pl.col("action") == "sicchangeto").sort("date")
+        frm = g.filter(pl.col("action") == "sicchangefrom").sort("date")
+        if to.height == 0:
+            continue
+        days = to["date"].to_numpy().astype("datetime64[D]")
+        idx = np.searchsorted(view.dates, days, side="right")                # first row after the change date
+        first = idx[0]
+        out[:first, c] = frm["value"][0] if frm.height else np.nan             # before the first change: the old code
+        for k in range(len(idx)):
+            out[idx[k]:(idx[k + 1] if k + 1 < len(idx) else T), c] = to["value"][k]
+    return out
+
+
+def catalog_entry_sic(sep_range: list[str]) -> dict:
+    return {
+        "id": SIC, "loader": "sep_attached", "attaches_to": "sharadar_sep", "asset_class": "alt",
+        "instruments": "SIC industry code of each stock (Sharadar tickers.siccode and the sicchangefrom / sicchangeto "
+                       "actions), as the field sic_code on the stocks of sharadar_sep",
+        "frequency": "1d", "range": list(sep_range), "clock": "us_close",
+        "source": "Sharadar TICKERS and ACTIONS tables, already on disk (the SEC code as Sharadar records it)",
+        "location": "LAB_DATA_ROOT/parquet (derived on attach, nothing stored)",
+        "quality": "siccode known for 99.3 % of the SEP stocks (delisted ones included); 2,929 recorded code changes",
+        "holdout_from": "2021-01-01", "cost_model": None, "forward_source": None,
+        "known_biases": [
+            "Point in time only as far as Sharadar recorded the changes (sicchangeto / sicchangefrom, 1998 onward): "
+            "before a stock's first recorded change the old code, after each change the new one from the next row. A "
+            "change Sharadar never recorded is missing, so a stock can be grouped by a later code than the one it had.",
+            "A stock with no recorded change gets its current code on every row. For about 1.4 % of the stocks with a "
+            "change the last recorded code differs from the current one in the tickers table; the recorded chain wins.",
+            "Four-digit SIC codes (the EDGAR assignment, not an economic classification): many firms sit in broad or "
+            "odd codes (6770 blank check, 6199 finance NEC). NaN where Sharadar has no code (about 0.7 % of the stocks).",
+            "An action row is assigned to the stock that held the ticker on that date (price range of the SEP row plus "
+            "90 days); a reused ticker can in rare cases mix two companies.",
+        ],
+    }
 
 
 # ---------------------------------------------------------------------------- loaders from the Sharadar parquet files
@@ -298,6 +382,8 @@ def attach(view, dataset: str, fields: list[str], src: Path, home: Path | None =
     for f in fields:
         if (p := field_problem(dataset, f)):
             raise NotImplementedError(p)
+    if dataset == SIC:
+        return replace(view, extras={**view.extras, "sic_code": sic_matrix(view, src)})
     if dataset == FINRA:
         if home is None:
             raise ValueError(f"{dataset} lives in LAB_HOME: pass home")

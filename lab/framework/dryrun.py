@@ -30,7 +30,7 @@ TEST_EXTRA_IMPORTS = ("pytest", "strategy", "lab.framework.intraday")
 
 
 EVENT_FLAGS = ("ea_reaction_day", "nonearn_8k_reaction_day", "preclosure_8k_day", "nonreliance_402_reaction_day",
-               "nt_filing_reaction_day", "prosp424_reaction_day")   # attached 0/1 event flags (attached.py)
+               "nt_filing_reaction_day", "prosp424_reaction_day", "conv_8k_reaction_day", "f425_reaction_day")   # attached 0/1 event flags (attached.py)
 EVENT_FLAG_RATE = 0.012                                         # about 3 reaction sessions a year per stock
 
 def instruments(card: dict, cat: dict) -> tuple[list[str], list[str], int | None]:
@@ -137,6 +137,9 @@ def synthetic_view(card: dict, cat: dict, seed: int, sources: tuple[str, ...] = 
                         total = np.exp(rng.normal(12, 1, (T, N)))
                         finra = {"finra_total_volume": total, "finra_short_volume": total * rng.uniform(0.2, 0.7, (T, N))}
                     m = finra[f].astype(np.float32)
+                elif f == "sic_code":                                # constant per stock, four-digit codes in a few industries
+                    m = np.repeat((rng.integers(1, 9, N) * 1000 + rng.integers(0, 4, N) * 100 + 10).astype(np.float32)[None, :],
+                                  T, axis=0)
                 elif f in EVENT_FLAGS:                               # sparse 0/1 event flag, like the real one
                     m = (rng.random((T, N)) < EVENT_FLAG_RATE).astype(np.float32)
                 else:

@@ -29,6 +29,8 @@ DATASET = "sec_8k_item202"
 DATASET_ITEMS = "sec_8k_items"
 DATASET_ACCT = "sec_accounting_flags"        # 8-K item 4.02 (non-reliance) and NT 10-K / NT 10-Q (late filing notices)
 DATASET_PRECLOSURE = "sec_8k_preclosure"      # derived from sec_8k_items: news 8-Ks accepted before a market closure
+DATASET_CONV = "sec_8k_convertible"           # derived from sec_8k_items: 8-Ks of a convertible-note placement
+DATASET_425 = "sec_425_filings"               # form 425 (business-combination communications)
 DATASET_424B = "sec_424b_offerings"           # prospectuses 424B4 / 424B5 / 424B7
 FORMS_424B = frozenset({"424B4", "424B5", "424B7"})
 FORMS_NT = frozenset({"NT 10-K", "NT 10-Q"})
@@ -139,12 +141,29 @@ def parse_forms(block: dict) -> list[tuple[str, str, str]]:
     return out
 
 
+def parse_425(block: dict) -> list[tuple[str, str]]:
+    """[(filing date, acceptance time UTC ISO)] of the form 425 filings (prospectuses and communications about a
+    business combination, filed by the acquirer and by the target alike). EDGAR has no 425/A."""
+    forms, filed, accepted = block.get("form") or [], block.get("filingDate") or [], block.get("acceptanceDateTime") or []
+    return [(filed[i], accepted[i]) for i, form in enumerate(forms) if form == "425"]
+
+
+def convertible_items(items):
+    """Polars filter on the comma-joined item list of a filing: Item 3.02 (unregistered sale of equity) with Item 2.03
+    (new direct financial obligation) or 1.01 (material agreement), and neither 2.01 (completed acquisition) nor
+    2.02 (earnings release)."""
+    got = items.str.split(",")
+    return (got.list.contains("3.02") & (got.list.contains("2.03") | got.list.contains("1.01"))
+            & ~got.list.contains("2.01") & ~got.list.contains("2.02"))
+
+
 def fetch_cik(get, cik: int) -> dict:
     """{"first": earliest filing date EDGAR lists for the company | None, "e202": [[filed, accepted], ...],
-    "other": [[filed, accepted, items], ...], "forms": [[filed, accepted, kind], ...]}"""
+    "other": [[filed, accepted, items], ...], "forms": [[filed, accepted, kind], ...],
+    "f425": [[filed, accepted], ...]}"""
     body = get(f"{BASE}CIK{cik:010d}.json")
     if body is None:
-        return {"first": None, "e202": [], "other": [], "forms": []}
+        return {"first": None, "e202": [], "other": [], "forms": [], "f425": []}
     doc = json.loads(body)
     filings = doc.get("filings", {})
     blocks = [filings.get("recent", {})]
@@ -152,36 +171,39 @@ def fetch_cik(get, cik: int) -> dict:
         older = get(f"{BASE}{f['name']}")
         if older is not None:
             blocks.append(json.loads(older))
-    first, rows, other, forms = None, [], [], []
+    first, rows, other, forms, f425 = None, [], [], [], []
     for b in blocks:
         b_first, b_rows = parse_block(b)
         first = min(x for x in (first, b_first) if x) if (first or b_first) else None
         rows += b_rows
         other += parse_other(b)
         forms += parse_forms(b)
+        f425 += parse_425(b)
     return {"first": first, "e202": sorted({tuple(r) for r in rows}), "other": sorted({tuple(r) for r in other}),
-            "forms": sorted({tuple(r) for r in forms})}
+            "forms": sorted({tuple(r) for r in forms}), "f425": sorted({tuple(r) for r in f425})}
 
 
 def fetch_all(get, ciks: list[int], cache: Path, progress=None) -> dict[int, dict]:
-    """Every CIK, resumable: finished CIKs are read back from `cache/<cik>.json`. A cache file from before the
-    "other" or "forms" list existed is fetched again (a CIK EDGAR does not know, 404, has nothing to add and is
-    completed without a request); the item-2.02 list of such a file is kept as it was, so sec_8k_item202 does
-    not move."""
+    """Every CIK, resumable: finished CIKs are read back from `cache/<cik>.json`. A cache file from before a list
+    existed ("other"/"forms", later "f425") is fetched again; what it already holds (the first filing date, the
+    item-2.02 list and, when present, "other" and "forms") is kept as it was, so datasets already built and studied
+    do not move. A CIK EDGAR does not know (404) has nothing to add and is completed without a request."""
     cache.mkdir(parents=True, exist_ok=True)
     out = {}
     for i, cik in enumerate(sorted(ciks)):
         f = cache / f"{cik}.json"
         old = json.loads(f.read_text()) if f.exists() else None
-        if old is not None and "other" in old and "forms" in old:
+        if old is not None and "f425" in old and "other" in old and "forms" in old:
             out[cik] = old
         elif old is not None and old["first"] is None:
-            out[cik] = {**old, "other": [], "forms": []}
+            out[cik] = {**old, "other": old.get("other", []), "forms": old.get("forms", []), "f425": []}
             f.write_text(json.dumps(out[cik]))
         else:
             out[cik] = fetch_cik(get, cik)
             if old is not None:
                 out[cik]["e202"] = old["e202"]
+                if "other" in old and "forms" in old:
+                    out[cik] = {**out[cik], "first": old["first"], "other": old["other"], "forms": old["forms"]}
             f.write_text(json.dumps(out[cik]))
         if progress and (i + 1) % 500 == 0:
             progress(i + 1, len(ciks))
@@ -256,7 +278,12 @@ def build(home: Path, src: Path, client: Client | None = None, limit: int | None
     _write_first(data, out_o)
     offerings = {**_write_forms(data, frozenset({"424b"}), out_o), **extra}
     (out_o / "report.json").write_text(json.dumps(offerings, indent=2))
-    return {**report, "items": items, "acct": acct, "offerings": offerings}
+    out_4 = home / "data" / DATASET_425
+    out_4.mkdir(parents=True, exist_ok=True)
+    _write_first(data, out_4)
+    f425 = {**_write_filings(data, "f425", out_4, False), **extra}
+    (out_4 / "report.json").write_text(json.dumps(f425, indent=2))
+    return {**report, "items": items, "acct": acct, "offerings": offerings, "f425": f425}
 
 
 def catalog_entry(report: dict) -> dict:
@@ -375,3 +402,44 @@ def catalog_entry_items(report: dict) -> dict:
             "the news itself: several unrelated 8-Ks on one session count once.",
         ],
     }
+
+
+def convertible_report(home: Path) -> dict:
+    """Counts and dates of the sec_8k_convertible filings, read from the sec_8k_items files (no fetch): the report
+    of sec_8k_items with `n_filings` and `ciks_with_filings` of the filings that pass `convertible_items`."""
+    import polars as pl
+    d = home / "data" / DATASET_ITEMS
+    rep = json.loads((d / "report.json").read_text())
+    f = pl.read_parquet(d / "filings.parquet").filter(pl.col("filed") >= date(2004, 8, 23)
+                                                       ).filter(convertible_items(pl.col("items")))
+    return {**rep, "n_filings": f.height, "ciks_with_filings": f["cik"].n_unique(),
+            "first_filed": str(f["filed"].min()), "last_filed": str(f["filed"].max())}
+
+
+def catalog_entry_convertible(report: dict) -> dict:
+    """`report` = convertible_report(home)."""
+    e = _entry(DATASET_CONV, report,
+               "8-Ks of a convertible-note placement: a primary 8-K whose item list has Item 3.02 and Item 2.03 or 1.01 "
+               "and neither 2.01 nor 2.02", "conv_8k_reaction_day",
+               ["Derived from the sec_8k_items filings (no new fetch): the item list contains 3.02 and at least one of "
+                "2.03 or 1.01, and contains neither 2.01 nor 2.02. Items are as filed and never revised; no text is "
+                "read. Item 3.02 also covers private placements that are not convertible (the flag marks the filing, "
+                "not the instrument), and the pricing 8-K and the closing 8-K of one deal are two events on two "
+                "sessions: a card that wants the first one must de-duplicate itself.",
+                "Item numbers exist since the August 2004 8-K reform, so the range starts 2004-08-23 and a card's "
+                "period should too. Inherits every bias of sec_8k_items."])
+    e["location"] = f"LAB_HOME/data/{DATASET_ITEMS}"
+    return e
+
+
+def catalog_entry_425(report: dict) -> dict:
+    return _entry(DATASET_425, report["f425"],
+                  "form 425 filings (prospectuses and communications about a business combination)",
+                  "f425_reaction_day",
+                  ["A form 425 appears in the submissions of the filer (usually the acquirer) and of the subject "
+                   "company (the target) alike, and the flag cannot tell which side the stock is on: a card must "
+                   "separate acquirer and target itself (for example by the price jump). Several 425 filings of one "
+                   "deal (one per press release, call transcript or slide deck) are as many events on as many "
+                   "sessions; the first one is not marked. EDGAR has no 425/A, so no amendments exist.",
+                   "Acceptance times before 2002 are midnight placeholders (an after-close filing is possible and "
+                   "is mapped to the next session); the range starts 2004-08-23 like the other EDGAR datasets."])

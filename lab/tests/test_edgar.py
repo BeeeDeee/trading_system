@@ -43,7 +43,7 @@ def test_fetch_cik_follows_older_files_and_unknown_cik_is_empty():
         return None
     got = edgar.fetch_cik(get, 5)
     assert got["first"] == "2009-01-05" and len(got["e202"]) == 2 and len(calls) == 2
-    assert edgar.fetch_cik(get, 6) == {"first": None, "e202": [], "other": [], "forms": []}
+    assert edgar.fetch_cik(get, 6) == {"first": None, "e202": [], "other": [], "forms": [], "f425": []}
 
 
 def test_fetch_all_resumes_from_cache(tmp_path):
@@ -127,7 +127,7 @@ def test_fetch_cik_collects_other_news_from_older_files_too():
 def test_old_cache_is_refetched_but_keeps_its_item_202_list(tmp_path):
     (tmp_path / "1.json").write_text(json.dumps({"first": "2010-01-04", "e202": [["2010-02-01", "2010-02-01T21:00:00.000Z"]]}))
     (tmp_path / "2.json").write_text(json.dumps({"first": None, "e202": []}))     # a 404 CIK: nothing to fetch again
-    (tmp_path / "3.json").write_text(json.dumps({"first": "2010-01-04", "e202": [], "other": [["2011-01-03", "x", "1.01"]], "forms": []}))
+    (tmp_path / "3.json").write_text(json.dumps({"first": "2010-01-04", "e202": [], "other": [["2011-01-03", "x", "1.01"]], "forms": [], "f425": []}))
     calls = []
 
     def get(url):
@@ -242,3 +242,80 @@ def test_a_midnight_placeholder_time_counts_as_after_the_close(tmp_path, monkeyp
     view = SimpleNamespace(instruments=("E1", "E2"), dates=dates, shape=(2, 2))
     out = attached._attach_8k(view, tmp_path, "prosp424_reaction_day")
     assert out.tolist() == [[0.0, 1.0], [1.0, 0.0]]
+
+
+def test_parse_425_keeps_form_425_only():
+    block = {"form": ["425", "8-K", "425", "424B5"], "filingDate": ["2010-01-04", "2010-01-05", "2010-01-06", "2010-01-07"],
+             "acceptanceDateTime": [f"2010-01-0{4 + i}T12:00:00.000Z" for i in range(4)]}
+    assert edgar.parse_425(block) == [("2010-01-04", "2010-01-04T12:00:00.000Z"), ("2010-01-06", "2010-01-06T12:00:00.000Z")]
+    assert edgar.parse_425({}) == []
+
+
+def test_a_cache_without_425_is_refetched_and_keeps_what_the_other_datasets_were_built_on(tmp_path):
+    (tmp_path / "1.json").write_text(json.dumps({"first": "2010-01-04", "e202": [], "other": [["2011-01-03", "x", "1.01"]],
+                                                  "forms": [["2011-01-04", "y", "424b"]]}))
+    (tmp_path / "2.json").write_text(json.dumps({"first": None, "e202": [], "other": [], "forms": []}))
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        block = {"form": ["425", "8-K"], "filingDate": ["2012-03-01", "2012-03-02"],
+                 "acceptanceDateTime": ["2012-03-01T12:00:00.000Z", "2012-03-02T12:00:00.000Z"], "items": ["", "5.02"]}
+        return json.dumps({"filings": {"recent": block, "files": []}}).encode()
+    out = edgar.fetch_all(get, [1, 2], tmp_path)
+    assert len(calls) == 1                                                       # the 404 CIK costs nothing
+    assert out[1]["f425"] == [("2012-03-01", "2012-03-01T12:00:00.000Z")]
+    assert out[1]["other"] == [["2011-01-03", "x", "1.01"]] and out[1]["forms"] == [["2011-01-04", "y", "424b"]]
+    assert out[2]["f425"] == [] and json.loads((tmp_path / "2.json").read_text())["f425"] == []
+    assert edgar.fetch_all(get, [1, 2], tmp_path)[1]["f425"] and len(calls) == 1  # now complete
+
+
+def test_convertible_filter_needs_3_02_with_2_03_or_1_01_and_no_2_01_or_2_02():
+    import polars as pl
+    items = ["1.01,3.02,9.01", "2.03,3.02", "3.02", "3.02,9.01", "1.01,2.03", "1.01,2.01,3.02", "2.02,2.03,3.02", "3.02,5.02"]
+    got = pl.DataFrame({"i": items}).filter(edgar.convertible_items(pl.col("i")))["i"].to_list()
+    assert got == ["1.01,3.02,9.01", "2.03,3.02"]
+
+
+def test_convertible_and_425_flags_are_attached(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import polars as pl
+    monkeypatch.setattr(edgar, "cik_map", lambda src: {1: 10, 2: 11})
+    d = tmp_path / "data" / edgar.DATASET_ITEMS
+    d.mkdir(parents=True)
+    pl.DataFrame({"cik": [10, 11], "first": [date(2010, 1, 4)] * 2}).write_parquet(d / "first.parquet")
+    pl.DataFrame({"cik": [10, 10, 11], "filed": [date(2024, 3, 1)] * 3,
+                  "accepted": ["2024-03-01T15:00:00.000Z"] * 3,                        # 10:00 ET, intraday
+                  "items": ["1.01,3.02", "5.02", "3.02"]}).write_parquet(d / "filings.parquet")
+    d4 = tmp_path / "data" / edgar.DATASET_425
+    d4.mkdir(parents=True)
+    pl.DataFrame({"cik": [10, 11], "first": [date(2010, 1, 4)] * 2}).write_parquet(d4 / "first.parquet")
+    pl.DataFrame({"cik": [11], "filed": [date(2024, 3, 1)], "accepted": ["2024-03-01T22:00:00.000Z"]}
+                 ).write_parquet(d4 / "filings.parquet")                               # 17:00 ET: after the close
+    dates = np.array(["2024-03-01", "2024-03-04"], dtype="datetime64[D]")
+    view = SimpleNamespace(instruments=("E1", "E2"), dates=dates, shape=(2, 2))
+    assert attached._attach_8k(view, tmp_path, "conv_8k_reaction_day").tolist() == [[1.0, 0.0], [0.0, 0.0]]
+    assert attached._attach_8k(view, tmp_path, "f425_reaction_day").tolist() == [[0.0, 0.0], [0.0, 1.0]]
+    for ds, f in (("sec_8k_convertible", "conv_8k_reaction_day"), ("sec_425_filings", "f425_reaction_day"),
+                  ("sec_sic_codes", "sic_code")):
+        assert attached.field_problem(ds, f) is None
+    assert attached.field_problem("sec_425_filings", "sic_code")
+
+
+def test_the_convertible_report_and_entries(tmp_path):
+    import polars as pl
+    d = tmp_path / "data" / edgar.DATASET_ITEMS
+    d.mkdir(parents=True)
+    (d / "report.json").write_text(json.dumps({"ciks": 3, "ciks_with_filings": 3, "n_filings": 9, "first_filed": "2004-01-01",
+                                               "last_filed": "2026-09-24", "fetched": "2026-12-01"}))
+    pl.DataFrame({"cik": [1, 1, 2, 3], "filed": [date(2005, 1, 3), date(2010, 1, 4), date(2003, 5, 5), date(2020, 6, 1)],
+                  "accepted": ["x"] * 4, "items": ["1.01,3.02", "2.03,3.02", "1.01,3.02", "5.02"]}
+                 ).write_parquet(d / "filings.parquet")
+    rep = edgar.convertible_report(tmp_path)               # the 2003 row is before the reform and not counted
+    assert rep["n_filings"] == 2 and rep["ciks_with_filings"] == 1 and rep["last_filed"] == "2010-01-04"
+    e = edgar.catalog_entry_convertible(rep)
+    assert e["id"] == "sec_8k_convertible" and e["location"].endswith("sec_8k_items") and e["loader"] == "sep_attached"
+    e4 = edgar.catalog_entry_425({"f425": {"last_filed": "2026-09-24", "n_filings": 5, "ciks_with_filings": 2, "ciks": 3,
+                                           "fetched": "2026-12-01"}})
+    assert e4["id"] == "sec_425_filings" and e4["location"].endswith("sec_425_filings")

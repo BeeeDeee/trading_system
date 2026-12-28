@@ -98,10 +98,14 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--root", type=Path, help="scratch directory (default: LAB_HOME/calibration)")
     s = sub.add_parser("edgar-fetch", help="owner, network, long (resumable): fetch the SEC 8-K filings of all SEP "
                                            "stocks, add datasets sec_8k_item202 (Item 2.02, frozen once written) and "
-                                           "sec_8k_items (non-earnings news), sec_accounting_flags, sec_8k_preclosure and sec_424b_offerings, "
+                                           "sec_8k_items (non-earnings news), sec_accounting_flags, sec_8k_preclosure, sec_424b_offerings, "
+                                           "sec_425_filings and sec_8k_convertible, "
                                            "unblock waiting hypotheses")
     s.add_argument("--limit", type=int, help="only the first N CIKs (a trial run; the entry is not added)")
     s.add_argument("--contact", help="contact e-mail for the SEC User-Agent (default: $EDGAR_CONTACT); sent only to sec.gov")
+    sub.add_parser("derived-datasets", help="owner, no network, quick: add the datasets derived from data already on disk "
+                                            "(sec_8k_convertible from the sec_8k_items filings, sec_sic_codes from the "
+                                            "Sharadar tickers and actions) and unblock waiting hypotheses")
     s = sub.add_parser("finra-fetch", help="owner, network, long (resumable): fetch the FINRA Reg SHO daily short "
                                            "volume files from 2009-08, add dataset finra_regsho_shvol_1d, unblock "
                                            "waiting hypotheses")
@@ -336,10 +340,25 @@ def _direct(args) -> int:
             if edgar.DATASET_ITEMS not in known:
                 catalog.add(lab.paths.catalog, edgar.catalog_entry_items(rep))
             for name, entry in ((edgar.DATASET_ACCT, edgar.catalog_entry_acct), (edgar.DATASET_PRECLOSURE,
-                                edgar.catalog_entry_preclosure), (edgar.DATASET_424B, edgar.catalog_entry_offerings)):
+                                edgar.catalog_entry_preclosure), (edgar.DATASET_424B, edgar.catalog_entry_offerings),
+                                (edgar.DATASET_425, edgar.catalog_entry_425)):
                 if name not in known:
                     catalog.add(lab.paths.catalog, entry(rep))
+            if edgar.DATASET_CONV not in known:
+                catalog.add(lab.paths.catalog, edgar.catalog_entry_convertible(edgar.convertible_report(lab.paths.home)))
             print("unblocked:", tick.unblock(lab, "edgar datasets fetched") or "none")
+        case "derived-datasets":
+            from lab.framework import attached, data, edgar
+            known = catalog.load(lab.paths.catalog)
+            added = []
+            if edgar.DATASET_CONV not in known:
+                catalog.add(lab.paths.catalog, edgar.catalog_entry_convertible(edgar.convertible_report(lab.paths.home)))
+                added.append(edgar.DATASET_CONV)
+            if attached.SIC not in known:
+                catalog.add(lab.paths.catalog, attached.catalog_entry_sic(known["sharadar_sep"]["range"]))
+                added.append(attached.SIC)
+            print("added:", added or "none")
+            print("unblocked:", tick.unblock(lab, "derived datasets added") or "none")
         case "finra-fetch":
             from lab.framework import data, finra
             rep = finra.build(lab.paths.home, data.DATA_ROOT / "parquet" / data.SHARADAR, limit=args.limit,
