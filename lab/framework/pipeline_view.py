@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import yaml
 
 from lab.framework import agents as agents_mod
-from lab.framework import headless, icons
+from lab.framework import diagnostic, headless, icons
 from lab.framework.blackboard import Lab
 from lab.framework.states import S, TERMINAL
 
@@ -446,7 +446,12 @@ def mechanism_block(mech: dict) -> str:
             f"mean abnormal return {fmt((mech.get('mean_abnormal') or 0) * 1e4, 1)} bp · placebo percentile "
             f"{fmt(mech.get('placebo_percentile'), 2)} (placebo mean {fmt((pl.get('mean') or 0) * 1e4, 1)} bp, "
             f"p95 {fmt((pl.get('p95') or 0) * 1e4, 1)} bp) · sub-periods: {esc(bl)} · cost ratio {fmt(mech.get('cost_ratio'), 2)}"
-            "</div>")
+            + (f"<br><span class=muted>descriptive: mean over event dates {fmt((mech['date_weighted_mean_abnormal']) * 1e4, 1)} bp"
+               f" · uncrowded dates (up to {diagnostic.CROWDED} events) {fmt((mech.get('mean_abnormal_uncrowded') or 0) * 1e4, 1)} bp"
+               f" · top {diagnostic.TOP_DATES} dates carry {fmt(mech.get('top_dates_share'), 2)} of the sum"
+               f" · latest sub-period cost ratio {fmt(mech.get('latest_block_cost_ratio'), 2)}</span>"
+               if mech.get("date_weighted_mean_abnormal") is not None else "")
+            + "</div>")
 
 
 def message_html(m, md) -> str:

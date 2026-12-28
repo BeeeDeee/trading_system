@@ -23,6 +23,8 @@ from lab.framework.data import DataView
 
 MAX_HORIZON = 60
 MIN_CONTROLS = 3          # a date needs this many eligible, non-event instruments to form the control
+CROWDED = 10              # descriptive only: a date with more events than this is "crowded" (a crash or rebound day)
+TOP_DATES = 20            # descriptive only: the dates with the most events
 
 
 def forward_returns(view: DataView, h: int) -> tuple[np.ndarray, np.ndarray]:
@@ -70,6 +72,27 @@ def _stats(Fz: np.ndarray, valid: np.ndarray, S_all: np.ndarray, n_all: np.ndarr
     return np.where(ok, A - control * B, 0.0), np.where(ok, nE, 0), int(nE[~ok].sum())
 
 
+def concentration(sums: np.ndarray, counts: np.ndarray) -> dict:
+    """Descriptive only, never a gate. `sums`/`counts` = per-date sum of side-adjusted abnormal returns and number of
+    events. The study pools events (each marked name counts once) while a book sizes one cohort per event date, and
+    the placebo shifts the whole event set in time, so a few crowded crash or rebound days can carry the pass
+    (H-0341: 6 of 471 dates, 53 % of the sum): `date_weighted_mean_abnormal` = mean over event dates of the date's
+    mean (what a cohort book earns before hedge differences); `top_dates_share` = share of the pooled sum from the
+    TOP_DATES dates with the most events (None when the sum is not positive); `mean_abnormal_uncrowded` = pooled mean
+    over dates with at most CROWDED events and `n_events_uncrowded` their count."""
+    on = counts > 0
+    if not on.any():
+        return {}
+    dm = sums[on] / counts[on]
+    total = float(sums.sum())
+    top = np.argsort(-counts, kind="stable")[:TOP_DATES]
+    calm = on & (counts <= CROWDED)
+    return {"date_weighted_mean_abnormal": float(dm.mean()),
+            "top_dates_share": float(sums[top].sum() / total) if total > 0 else None,
+            "mean_abnormal_uncrowded": float(sums[calm].sum() / counts[calm].sum()) if calm.any() else None,
+            "n_events_uncrowded": int(counts[calm].sum())}
+
+
 def event_study(view: DataView, mask: np.ndarray, side: np.ndarray | None, horizon: int, *,
                 horizons: tuple[int, ...] = (), placebo_runs: int = 200, n_blocks: int = 3,
                 cost_rate: np.ndarray | None = None, seed: int = 0) -> dict:
@@ -108,6 +131,7 @@ def event_study(view: DataView, mask: np.ndarray, side: np.ndarray | None, horiz
                         "sd": float(placebo.std(ddof=1)) if len(placebo) > 1 else None,
                         "p95": float(np.quantile(placebo, 0.95)) if len(placebo) else None},
             "placebo_percentile": float((placebo < obs).mean()) if len(placebo) else None}
+    out |= concentration(sums, counts)
     if len(placebo) > 1 and placebo.std(ddof=1) > 0:
         out["z_vs_placebo"] = float((obs - placebo.mean()) / placebo.std(ddof=1))
     if cost_rate is not None:
@@ -115,6 +139,9 @@ def event_study(view: DataView, mask: np.ndarray, side: np.ndarray | None, horiz
         nxt = np.vstack([cost_rate[1:], cost_rate[-1:]])
         out["round_trip_cost"] = float(2.0 * nxt[e].mean()) if e.any() else None
         out["cost_ratio"] = obs / out["round_trip_cost"] if out["round_trip_cost"] else None
+        last = blocks[-1]["mean_abnormal"]
+        out["latest_block_cost_ratio"] = (last / out["round_trip_cost"]
+                                          if last is not None and out["round_trip_cost"] else None)
     by_h = {}
     for h in horizons:
         if h == horizon or not 1 <= h <= MAX_HORIZON:

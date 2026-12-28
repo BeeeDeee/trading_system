@@ -130,3 +130,28 @@ def test_events_without_enough_unmarked_peers_are_counted_and_fail_loudly(view):
     mask2[200:260, :4] = True                           # plenty of controls
     st2 = diagnostic.event_study(view, mask2, None, 1, placebo_runs=5)
     assert st2["n_events_no_controls"] == 0 and diagnostic.evaluate(st2, TH)["mechanism_controls"]["pass"]
+
+
+def test_concentration_shows_a_pass_carried_by_a_few_crowded_dates():
+    counts = np.array([2, 3, 30, 4, 25, 1, 0, 5], dtype=float)
+    sums = np.array([0.0, -0.001, 0.6, 0.0, 0.5, 0.0, 0.0, -0.002])       # two crowded days carry the sum
+    c = diagnostic.concentration(sums, counts)
+    assert np.isclose(c["top_dates_share"], 1.0 + 0.003 / 1.097, atol=0.01) or c["top_dates_share"] > 0.99
+    assert c["n_events_uncrowded"] == 15 and c["mean_abnormal_uncrowded"] < 0
+    dm = sums[counts > 0] / counts[counts > 0]
+    assert np.isclose(c["date_weighted_mean_abnormal"], dm.mean())
+    assert diagnostic.concentration(np.zeros(3), np.zeros(3)) == {}
+    assert diagnostic.concentration(-np.ones(3), np.ones(3))["top_dates_share"] is None
+
+
+def test_event_study_reports_the_descriptive_concentration_numbers(view):
+    mask, side = planted(view)
+    st = diagnostic.event_study(view, mask, side, 1, placebo_runs=20, cost_rate=np.full(view.shape, 0.0005))
+    for k in ("date_weighted_mean_abnormal", "top_dates_share", "mean_abnormal_uncrowded", "n_events_uncrowded",
+              "latest_block_cost_ratio"):
+        assert k in st
+    assert st["n_events_uncrowded"] == st["n_events"]            # five events a date: never crowded
+    assert np.isclose(st["date_weighted_mean_abnormal"], st["mean_abnormal"])   # same count on every date
+    assert set(diagnostic.evaluate(st, TH)) == {"mechanism_controls", "mechanism_events", "mechanism_event_dates",
+                                                 "mechanism_abnormal_return", "mechanism_placebo_percentile",
+                                                 "mechanism_blocks", "mechanism_costs"}   # no new gate
