@@ -1,8 +1,7 @@
 # Výzkum 27, část B – paper (forward) test kombinace P3 bez LEAD (pre-registrace)
 
-Verze 0.2 · 2026-12-28 · Stav: **návrh**. Verze 1.0 = commit tohoto souboru se stavem „platí“ a se zámkem
-`docs/research27/paper_lock.json`; tím se určí `T0` (§6).
-Po commitu verze 1.0 platí: změny = řádek v §12 s důvodem, **před** dalším vyhodnocením.
+Verze 1.0 · 2026-12-28 · Stav: **platí** (zámek `docs/research27/paper_lock.json`). **`T0` = 2026-12-29.**
+Změny = řádek v §12 s důvodem, **před** dalším vyhodnocením.
 Verze 0.1 (forward P1 se čtyřmi proudy vč. LEAD, váhy ERC) se **ruší**: část A (`REPORT_A.md`) nesplnila bránu
 pro paper. Tato verze testuje jinou, post hoc zvolenou kombinaci a říká to otevřeně (§2).
 
@@ -160,3 +159,5 @@ omylem ~13 %.
 |---|---|
 | 2026-12-28 | Verze 0.1 (P1 se 4 proudy, ERC) zrušena po nesplnění brány části A. |
 | 2026-12-28 | Verze 0.2: P3 = TF_E + MR_E + TF_C, EW, na pokyn vlastníka („připrav paper bez LEAD“). Spočteno jen §8 (normální aproximace). |
+| 2026-12-28 | Brána §3.3 splněna (`results/paper_gate.json`): nový panel k 2026-08-31 bitově = `panel_r9` (722 párů, 0 chyb, žádný nový symbol), replay TF_E/MR_E/TF_C rozdíl 0, `no_EV_C/EW` 4e-16 (holdout 1,2265), ETF data do 2026-12-24. Technická kontrola pipeline na datech 2026-10 → 2026-11 jen tvary a NaN, žádná statistika. Oprava před 1.0: `look_dates` vrací None, dokud kalendář nedosáhne dne rozhodnutí (jinak by šlo rozhodnout na neúplných datech). |
+| 2026-12-28 | Verze 1.0, zámek a registr (N = 1). `T0` = 2026-12-29. |
