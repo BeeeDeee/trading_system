@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-28",
+ "llm_ok": true,
+ "locked_at": "2026-12-28T05:01:59.060Z",
+ "locked_ms": 1798434119060,
+ "portfolios": {
+  "b_btc": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_btc_eth": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_cash": {
+   "exits": {},
+   "info": {},
+   "kind": "benchmark",
+   "targets": null
+  },
+  "b_ew20": {
+   "exits": {},
+   "info": {
+    "rebalance": true
+   },
+   "kind": "benchmark",
+   "targets": {
+    "BNB": 0.1428571429,
+    "BTC": 0.1428571429,
+    "ETH": 0.1428571429,
+    "NEAR": 0.1428571429,
+    "SOL": 0.1428571429,
+    "XRP": 0.1428571429,
+    "ZEC": 0.1428571429
+   }
+  },
+  "b_mcap10": {
+   "exits": {},
+   "info": {
+    "rebalance": true
+   },
+   "kind": "benchmark",
+   "targets": {
+    "BNB": 0.045568311,
+    "BTC": 0.7341056725,
+    "ETH": 0.1438051153,
+    "NEAR": 0.0021491344,
+    "SOL": 0.0266758634,
+    "XRP": 0.0375230173,
+    "ZEC": 0.0101728862
+   }
+  },
+  "bez_brany": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC",
+     "BTC",
+     "BNB",
+     "XRP",
+     "SOL",
+     "NEAR"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1458333333,
+    "BTC": 0.1458333333,
+    "ETH": 0.1875,
+    "NEAR": 0.0416666667,
+    "SOL": 0.1458333333,
+    "XRP": 0.1458333333,
+    "ZEC": 0.1875
+   }
+  },
+  "btc_filtr": {
+   "exits": {},
+   "info": {
+    "overlay": "BTC pod SMA50 → hotovost",
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "claude_volne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.2,
+    "ZEC": 0.08
+   }
+  },
+  "inv_vol": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "jen_mr": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "NEAR"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "NEAR": 0.25
+   }
+  },
+  "jen_trend": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "jen_zpravy": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "kontrarian": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "NEAR",
+     "BTC",
+     "BNB",
+     "XRP",
+     "SOL",
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1428571429,
+    "BTC": 0.1428571429,
+    "ETH": 0.1428571429,
+    "NEAR": 0.1428571429,
+    "SOL": 0.1428571429,
+    "XRP": 0.1428571429,
+    "ZEC": 0.1428571429
+   }
+  },
+  "mech_momentum": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ZEC",
+     "ETH",
+     "BNB",
+     "SOL",
+     "XRP"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.2018703671,
+    "ETH": 0.25,
+    "SOL": 0.1652746741,
+    "XRP": 0.1328549588,
+    "ZEC": 0.25
+   }
+  },
+  "nahodny": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "BNB",
+     "BTC",
+     "ETH",
+     "NEAR",
+     "SOL",
+     "XRP",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "BNB": 0.1428571429,
+    "BTC": 0.1428571429,
+    "ETH": 0.1428571429,
+    "NEAR": 0.1428571429,
+    "SOL": 0.1428571429,
+    "XRP": 0.1428571429,
+    "ZEC": 0.1428571429
+   }
+  },
+  "pravdepodobnost": {
+   "exits": {},
+   "info": {
+    "selected": []
+   },
+   "kind": "variant",
+   "targets": {}
+  },
+  "rovne": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "skore_vol": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "stop": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "top3": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.4,
+    "ZEC": 0.4
+   }
+  },
+  "tydenni": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  },
+  "vol_target": {
+   "exits": {},
+   "info": {
+    "overlay": "vol portfolia 51 % → expozice ×0.98",
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.2455013933,
+    "ZEC": 0.2455013933
+   }
+  },
+  "zaklad": {
+   "exits": {},
+   "info": {
+    "selected": [
+     "ETH",
+     "ZEC"
+    ]
+   },
+   "kind": "variant",
+   "targets": {
+    "ETH": 0.25,
+    "ZEC": 0.25
+   }
+  }
+ },
+ "scores_sha256": "e68138b7d74ce1118b62d7d67aea8bb042cb9616a2c9f500783155711ad27a1e"
+}

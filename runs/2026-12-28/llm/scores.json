@@ -1,0 +1,99 @@
+{
+ "date": "2026-12-28",
+ "regime": {
+  "label": "Risk-off, odraz v medvědím trendu",
+  "summary": "BTC se po kvantovém výprodeji a prosincovém zvýšení sazeb Fedu odrazil o ~20 % ode dna, ale zůstává pod SMA50/100 a sentiment je v extrémním strachu. Sváteční likvidita je tenká, objemy padají a ETF toky jsou slabé."
+ },
+ "events_7d": [
+  {"date": "2026-12-30", "title": "Zápis z prosincového FOMC (zvýšení o 25 bb) – očekáváno kolem 30.–31. 12.", "type": "makro"},
+  {"date": "2026-12-31", "title": "Konec roku, tenká likvidita a rebalancování portfolií", "type": "jine"},
+  {"date": "2027-01-02", "title": "Možný měsíční unlock ENA (mimo univerzum, nepotvrzeno)", "type": "unlock"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odraz nad SMA20, ale pod SMA50/100 a v extrémním strachu; exploit Coinbase se týkal firemních prostředků a cenu nehýbe.",
+   "sources": [
+    "https://cryptobriefing.com/bitcoin-back-to-back-christmas-declines-2013/",
+    "https://www.kucoin.com/news/flash/bitcoin-ethereum-xrp-and-dogecoin-dip-amid-extreme-fear-in-crypto-market",
+    "https://crypto.com/en/market-updates/bitcoin-quantum-sell-off-fed-hike-december",
+    "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
+   ]
+  },
+  "ETH": {
+   "trend": 1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 30 dní výrazně silnější než BTC (+12,7 p.b.) a blízko SMA50, za poslední týden ale ztrácí; bez nové zprávy.",
+   "sources": [
+    "https://www.kucoin.com/news/flash/bitcoin-ethereum-xrp-and-dogecoin-dip-amid-extreme-fear-in-crypto-market"
+   ]
+  },
+  "BNB": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Kopíruje BTC s nižší betou, objem padá o 44 % a chybí nový katalyzátor.",
+   "sources": []
+  },
+  "XRP": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Týden zaostává za BTC a za 3 dny ztratil 2,7 %; zprávy o ETF a tokenizaci jsou starší a v ceně.",
+   "sources": [
+    "https://pluang.com/en/news-feed/arus-masuk-etf-solana-xrp-catat-arus-keluar-desember"
+   ]
+  },
+  "SOL": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.46, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Týden slabší než BTC a L/S 3,09 ukazuje přeplněné longy; plán post-kvantových podpisů (únor 2027) je už známý.",
+   "sources": [
+    "https://coinmarketcap.com/academy/article/solana-news-xrp-debuts-drift-recovers-as-solana-gains-speed"
+   ]
+  },
+  "ZEC": {
+   "trend": 1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.5, "expected_move_7d_pct": 1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejsilnější relativní trend (rel30 +25,9) a nízká korelace s BTC; upgrade NU8 proběhl 17. 12. a je v ceně, regulace privacy coinů zůstává rizikem.",
+   "sources": [
+    "https://cryptobriefing.com/zcash-nu8-post-quantum-protections/",
+    "https://crypto.news/zcash-foundation-frost-wallets-post-quantum-upgrade/",
+    "https://grafa.com/en/news/crypto/zcash-faces-tighter-privacy-coin-rules-worldwide"
+   ]
+  },
+  "NEAR": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.44, "p_up_7d": 0.42, "expected_move_7d_pct": -2.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Hluboko pod všemi SMA a blízko 30denního minima (RSI 34,5), takže odraz je možný, trend je ale jasně slabý a objem mizí.",
+   "sources": [
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/near-protocol-price-validators-begin-voting-on-protocol-version-89/70670791"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "ETH", "reason": "Nejlepší 30denní relativní síla mezi velkými coiny, blízko SMA50."},
+  {"coin": "ZEC", "reason": "Silný relativní trend a nízká korelace s BTC, ale vysoká volatilita."},
+  {"coin": "BTC", "reason": "Benchmark; odraz ode dna, ale stále medvědí struktura."},
+  {"coin": "BNB", "reason": "Nižší beta, chová se neutrálně vůči BTC."},
+  {"coin": "XRP", "reason": "Krátkodobě slabší, bez nového katalyzátoru."},
+  {"coin": "SOL", "reason": "Přeplněné longy (L/S 3,09) a týdenní zaostávání."},
+  {"coin": "NEAR", "reason": "Nejslabší trend, jen šance na technický odraz."},
+  {"coin": "ENA", "reason": "Mimo univerzum, nehodnoceno; jen kvůli délce seznamu, možný unlock 2. 1."},
+  {"coin": "HYPE", "reason": "Mimo univerzum, nehodnoceno; jen kvůli délce seznamu."},
+  {"coin": "TRX", "reason": "Mimo univerzum, nehodnoceno; jen kvůli délce seznamu."}
+ ],
+ "claude_volne": {
+  "comment": "V režimu risk-off a extrémního strachu držím nízkou expozici (~28 %) a zbytek v hotovosti; ENA, HYPE a TRX prodávám, protože jsou mimo dnešní univerzum a nemám pro ně indikátory.",
+  "positions": [
+   {"coin": "ETH", "weight_pct": 20, "reason": "Pozice je v zisku a ETH má nejlepší 30denní relativní sílu vůči BTC.", "invalidation": "Pokles pod SMA20 nebo rel7 pod −6 p.b. vůči BTC."},
+   {"coin": "ZEC", "weight_pct": 8, "reason": "Malá diverzifikační pozice: silný relativní trend a nízká korelace s BTC.", "invalidation": "Pokles pod SMA20 nebo zpráva o delistingu či zákazu privacy coinů."}
+  ]
+ }
+}
