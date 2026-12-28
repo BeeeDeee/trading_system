@@ -135,3 +135,4 @@ v případě úspěchu sleduje paper bez nového ladění.
 |---|---|---|
 | 2026-12-28 | v1.0 | zadání vlastníka; commit před výpočtem |
 | 2026-12-28 | v1.0.1: §6 R4 „15 záměn“ → 16 (3 + 4 + 4 + 5) | početní chyba v textu, seznam variant beze změny; před během. Kontrola shody proudů (`r26_run.py parity`, jen čísla už publikovaná): TF_E 0,7651, MR_E 0,4909, TF_C/tbill 0,8644, EV_C 0,8022 = výzkumy 19 a 17 přesně |
+| 2026-12-28 | běh `full` (commit `f28edbbff`, 123 s) | `full.json` zapsán celý; závěrečný konzolový `json.dumps` spadl na np.int64 (mimo výsledky), proto bez rerunu. **Verdikt: P1 8/8 → kandidát na forward, P2 6/8 → neprojde** (REPORT.md) |
