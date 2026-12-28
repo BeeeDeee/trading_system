@@ -9,7 +9,7 @@ snapshots (`scripts/r20_download.py`, cron); this script only computes.
 import json
 import sys
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 
@@ -62,6 +62,12 @@ else:
     if look > len(S.LOOKS_MONTHS):
         raise SystemExit("all decisions were made")
     look_day = E.look_dates(S.T0, p.dates)[look - 1]
+    # look_dates returns the last day of the data when the data end before the anniversary; the decision day
+    # (PREREGISTRATION §6) is known only once the data reach the day before the anniversary (decision log 2026-12-28)
+    m_ = S.LOOKS_MONTHS[look - 1]
+    ann = np.datetime64(date(S.T0.year + m_ // 12, S.T0.month, S.T0.day) - timedelta(days=1), "D")
+    if p.dates[-1] < ann:
+        raise SystemExit(f"decision {look} needs data to {ann} (day before the anniversary); data end {p.dates[-1]}")
     if look_day is None or np.datetime64(look_day, "D") > p.dates[-1]:
         raise SystemExit(f"decision {look} is allowed from the close of {look_day}; data end {p.dates[-1]}")
     ld = np.datetime64(look_day, "D")
