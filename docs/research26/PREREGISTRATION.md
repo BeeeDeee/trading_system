@@ -91,7 +91,7 @@ jako testovaná kombinace (páka/hotovost se stejným financováním) – férov
 - **R4 parametry proudů:** záměna vždy jednoho proudu za jeho variantu, ostatní beze změny:
   TF_E: bez pásma, vol cíl 15 %, 9 ETF; MR_E: plnění na open, výstup RSI > 70, jen 4 indexová ETF, 2 sloty;
   TF_C: jen BTC, top 10, plnění o den později, bez pásma; EV_C: K = 3,5, lag 0 (V05), držení 6 h, plnění o svíčku
-  později (V26), filtr BTC > MA200 (výzkum 18 H2). Celkem 15 záměn na množinu (SE jen 7).
+  později (V26), filtr BTC > MA200 (výzkum 18 H2). Celkem 16 záměn pro S4 (SE jen 7).
 - **R5 haircut:** od přebytečného výnosu každého proudu se odečte 50 % jeho průměru (McLean–Pontiff) a kombinace se
   přepočítá (popisně: Sharpe a dolní mez CI).
 - **R6 podúseky:** třetiny období, kalendářní roky, krizová okna (2008, 2020-02-19 → 2020-04-30, 2022, květen 2021,
@@ -134,3 +134,4 @@ v případě úspěchu sleduje paper bez nového ladění.
 | Datum | Změna | Důvod |
 |---|---|---|
 | 2026-12-28 | v1.0 | zadání vlastníka; commit před výpočtem |
+| 2026-12-28 | v1.0.1: §6 R4 „15 záměn“ → 16 (3 + 4 + 4 + 5) | početní chyba v textu, seznam variant beze změny; před během. Kontrola shody proudů (`r26_run.py parity`, jen čísla už publikovaná): TF_E 0,7651, MR_E 0,4909, TF_C/tbill 0,8644, EV_C 0,8022 = výzkumy 19 a 17 přesně |
