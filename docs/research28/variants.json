@@ -1,0 +1,1005 @@
+{
+ "version": "1.0",
+ "n": 66,
+ "variants": [
+  {
+   "id": "FMOM_01",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 1,
+    "z": 2.5
+   },
+   "hold_h": 4,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 1 h, z ≥ 2,5",
+   "dev_events": 3701
+  },
+  {
+   "id": "FMOM_02",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 4 h, z ≥ 2",
+   "dev_events": 3630
+  },
+  {
+   "id": "FMOM_03",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "z": 3
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 4 h, z ≥ 3",
+   "dev_events": 768
+  },
+  {
+   "id": "FMOM_04",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "z": 2
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 4 h, z ≥ 2",
+   "dev_events": 1927
+  },
+  {
+   "id": "FMOM_05",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 24,
+    "z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 24 h, z ≥ 2",
+   "dev_events": 1636
+  },
+  {
+   "id": "FMOM_06",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 24,
+    "z": 2
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 24 h, z ≥ 2",
+   "dev_events": 1135
+  },
+  {
+   "id": "FMOM_07",
+   "family": "FMOM",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 4,
+    "z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 4 h, z ≥ 2",
+   "dev_events": 702
+  },
+  {
+   "id": "FMOM_08",
+   "family": "FMOM",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LONG",
+   "text": "L = 4 h, z ≥ 2",
+   "dev_events": 1964
+  },
+  {
+   "id": "ABS_01",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 1,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 24,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 1 h, reziduum ≥ 1,5; s pasivní stranou",
+   "dev_events": 1197
+  },
+  {
+   "id": "ABS_02",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 24,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 4 h, reziduum ≥ 1,5; s pasivní stranou",
+   "dev_events": 1135
+  },
+  {
+   "id": "ABS_03",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 4 h, reziduum ≥ 1,5; s pasivní stranou",
+   "dev_events": 819
+  },
+  {
+   "id": "ABS_04",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1,
+    "resid_z": 2
+   },
+   "hold_h": 24,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 4 h, reziduum ≥ 2; s pasivní stranou",
+   "dev_events": 364
+  },
+  {
+   "id": "ABS_05",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 24,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 24 h, reziduum ≥ 1,5; s pasivní stranou",
+   "dev_events": 460
+  },
+  {
+   "id": "ABS_06",
+   "family": "ABS",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 24,
+   "direction": "passive",
+   "sides": "LS",
+   "text": "L = 4 h, reziduum ≥ 1,5; s pasivní stranou",
+   "dev_events": 257
+  },
+  {
+   "id": "ABS_07",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 24,
+   "direction": "aggressor",
+   "sides": "LS",
+   "text": "L = 4 h, reziduum ≥ 1,5; **obráceně**, s agresorem",
+   "dev_events": 1135
+  },
+  {
+   "id": "ABS_08",
+   "family": "ABS",
+   "universe": "T10",
+   "params": {
+    "L_h": 24,
+    "flow_z": 1,
+    "resid_z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "aggressor",
+   "sides": "LS",
+   "text": "L = 24 h, reziduum ≥ 1,5; **obráceně**, s agresorem",
+   "dev_events": 460
+  },
+  {
+   "id": "DIV_01",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 24,
+    "gap_h": 4,
+    "exit": "time"
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "N = 24 h",
+   "dev_events": 1820
+  },
+  {
+   "id": "DIV_02",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "gap_h": 12,
+    "exit": "time"
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "N = 72 h",
+   "dev_events": 979
+  },
+  {
+   "id": "DIV_03",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "gap_h": 12,
+    "exit": "time"
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "N = 72 h",
+   "dev_events": 784
+  },
+  {
+   "id": "DIV_04",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 168,
+    "gap_h": 28,
+    "exit": "time"
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "N = 168 h",
+   "dev_events": 541
+  },
+  {
+   "id": "DIV_05",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "gap_h": 12,
+    "exit": "time"
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LONG",
+   "text": "N = 72 h",
+   "dev_events": 333
+  },
+  {
+   "id": "DIV_06",
+   "family": "DIV",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "gap_h": 12,
+    "exit": "stop_target_2R"
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "N = 72 h; stop za extrémem + 0,5 ATR, cíl 2R",
+   "dev_events": 784
+  },
+  {
+   "id": "STACK_01",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 3,
+    "z5": 1
+   },
+   "hold_h": 4,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "m = 3 svíčky v řadě, z ≥ 1",
+   "dev_events": 4915
+  },
+  {
+   "id": "STACK_02",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 3,
+    "z5": 1
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "m = 3 svíčky v řadě, z ≥ 1",
+   "dev_events": 3128
+  },
+  {
+   "id": "STACK_03",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 4,
+    "z5": 1
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "m = 4 svíčky v řadě, z ≥ 1",
+   "dev_events": 767
+  },
+  {
+   "id": "STACK_04",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 6,
+    "z5": 0.5
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "m = 6 svíček v řadě, z ≥ 0,5",
+   "dev_events": 522
+  },
+  {
+   "id": "STACK_05",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 3,
+    "z5": 1.5
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "m = 3 svíčky v řadě, z ≥ 1,5",
+   "dev_events": 572
+  },
+  {
+   "id": "STACK_06",
+   "family": "STACK",
+   "universe": "T10",
+   "params": {
+    "m": 3,
+    "z5": 1
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "m = 3 svíčky v řadě, z ≥ 1; **proti** (vyčerpání)",
+   "dev_events": 3128
+  },
+  {
+   "id": "BRK_01",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 24,
+    "flow_z": 1,
+    "exit": "time"
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "24 h, tok z ≥ 1",
+   "dev_events": 2767
+  },
+  {
+   "id": "BRK_02",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "flow_z": 1,
+    "exit": "time"
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "72 h, tok z ≥ 1",
+   "dev_events": 1158
+  },
+  {
+   "id": "BRK_03",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "flow_z": 2,
+    "exit": "time"
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "72 h, tok z ≥ 2",
+   "dev_events": 495
+  },
+  {
+   "id": "BRK_04",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 480,
+    "flow_z": 1,
+    "exit": "time"
+   },
+   "hold_h": 168,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "20 dní, tok z ≥ 1",
+   "dev_events": 287
+  },
+  {
+   "id": "BRK_05",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 480,
+    "flow_z": 1,
+    "exit": "channel_10d"
+   },
+   "hold_h": 720,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "20 dní, tok z ≥ 1; výstup opačný 10denní kanál (max 30 dní)",
+   "dev_events": null
+  },
+  {
+   "id": "BRK_06",
+   "family": "BRK",
+   "universe": "T10",
+   "params": {
+    "N_h": 72,
+    "flow_z": 0,
+    "exit": "time"
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "72 h **bez** potvrzení tokem (z ≤ 0) → proti průrazu",
+   "dev_events": 302
+  },
+  {
+   "id": "SLOW_01",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     3
+    ],
+    "enter": 0.5,
+    "exit": 0
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 3 dny",
+   "dev_events": null
+  },
+  {
+   "id": "SLOW_02",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     7
+    ],
+    "enter": 0.5,
+    "exit": 0
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 7 dní",
+   "dev_events": null
+  },
+  {
+   "id": "SLOW_03",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     14
+    ],
+    "enter": 0.5,
+    "exit": 0
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 14 dní",
+   "dev_events": null
+  },
+  {
+   "id": "SLOW_04",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     7
+    ],
+    "enter": 0.5,
+    "exit": 0
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LONG",
+   "text": "L = 7 dní",
+   "dev_events": null
+  },
+  {
+   "id": "SLOW_05",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     7
+    ],
+    "enter": 0.5,
+    "exit": 0,
+    "price_filter": "sma20d"
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 7 dní, jen když souhlasí cena vs. SMA 20 dní",
+   "dev_events": null
+  },
+  {
+   "id": "SLOW_06",
+   "family": "SLOW",
+   "universe": "T10",
+   "params": {
+    "L_d": [
+     3,
+     7,
+     14,
+     28
+    ],
+    "enter": 0.5,
+    "exit": 0
+   },
+   "hold_h": null,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "průměr signálů L = 3/7/14/28 dní",
+   "dev_events": null
+  },
+  {
+   "id": "XS_01",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 1,
+    "rebalance_d": 1,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 1 den",
+   "dev_events": null
+  },
+  {
+   "id": "XS_02",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 3,
+    "rebalance_d": 3,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 3 dny",
+   "dev_events": null
+  },
+  {
+   "id": "XS_03",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 7,
+    "rebalance_d": 7,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 168,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 7 dní",
+   "dev_events": null
+  },
+  {
+   "id": "XS_04",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 28,
+    "rebalance_d": 7,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 168,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 28 dní",
+   "dev_events": null
+  },
+  {
+   "id": "XS_05",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 1,
+    "rebalance_d": 1,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 1 den, **obráceně**",
+   "dev_events": null
+  },
+  {
+   "id": "XS_06",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 7,
+    "rebalance_d": 7,
+    "legs": 5,
+    "residual": false
+   },
+   "hold_h": 168,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 7 dní, **obráceně**",
+   "dev_events": null
+  },
+  {
+   "id": "XS_07",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 7,
+    "rebalance_d": 7,
+    "legs": 5,
+    "residual": true
+   },
+   "hold_h": 168,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 7 dní, tok očištěný o výnos",
+   "dev_events": null
+  },
+  {
+   "id": "XS_08",
+   "family": "XS",
+   "universe": "T20",
+   "params": {
+    "L_d": 7,
+    "rebalance_d": 7,
+    "legs": 5,
+    "residual": true
+   },
+   "hold_h": 168,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 7 dní, tok očištěný o výnos, **obráceně**",
+   "dev_events": null
+  },
+  {
+   "id": "SPOT_01",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 4,
+    "diff_z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow_spot",
+   "sides": "LS",
+   "text": "L = 4 h, rozdíl z ≥ 2",
+   "dev_events": 722
+  },
+  {
+   "id": "SPOT_02",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 24,
+    "diff_z": 1.5
+   },
+   "hold_h": 24,
+   "direction": "follow_spot",
+   "sides": "LS",
+   "text": "L = 24 h, rozdíl z ≥ 1,5",
+   "dev_events": 646
+  },
+  {
+   "id": "SPOT_03",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 24,
+    "diff_z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "follow_spot",
+   "sides": "LS",
+   "text": "L = 24 h, rozdíl z ≥ 1,5",
+   "dev_events": 366
+  },
+  {
+   "id": "SPOT_04",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 72,
+    "diff_z": 1
+   },
+   "hold_h": 72,
+   "direction": "follow_spot",
+   "sides": "LS",
+   "text": "L = 72 h, rozdíl z ≥ 1",
+   "dev_events": 416
+  },
+  {
+   "id": "SPOT_05",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 24,
+    "diff_z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "follow_spot",
+   "sides": "LONG",
+   "text": "L = 24 h, rozdíl z ≥ 1,5",
+   "dev_events": null
+  },
+  {
+   "id": "SPOT_06",
+   "family": "SPOT",
+   "universe": "MAJ",
+   "params": {
+    "L_h": 24,
+    "perp_z": 1,
+    "spot_z": 0
+   },
+   "hold_h": 72,
+   "direction": "fade_perp",
+   "sides": "LS",
+   "text": "L = 24 h, perp z ≥ 1 a spot z ≤ 0 → **proti** perpu",
+   "dev_events": 248
+  },
+  {
+   "id": "FLOI_01",
+   "family": "FLOI",
+   "universe": "M5",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1.5,
+    "doi_z": 1
+   },
+   "hold_h": 24,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 4 h, tok ≥ 1,5 a OI roste ≥ 1 (nové pozice)",
+   "dev_events": null
+  },
+  {
+   "id": "FLOI_02",
+   "family": "FLOI",
+   "universe": "M5",
+   "params": {
+    "L_h": 24,
+    "flow_z": 1.5,
+    "doi_z": 1
+   },
+   "hold_h": 72,
+   "direction": "follow",
+   "sides": "LS",
+   "text": "L = 24 h, tok ≥ 1,5 a OI roste ≥ 1 (nové pozice)",
+   "dev_events": null
+  },
+  {
+   "id": "FLOI_03",
+   "family": "FLOI",
+   "universe": "M5",
+   "params": {
+    "L_h": 4,
+    "flow_z": 1.5,
+    "doi_z": -1
+   },
+   "hold_h": 24,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 4 h, tok ≥ 1,5 a OI klesá ≤ −1 (zavírání, likvidace) → **proti**",
+   "dev_events": null
+  },
+  {
+   "id": "FLOI_04",
+   "family": "FLOI",
+   "universe": "M5",
+   "params": {
+    "L_h": 24,
+    "flow_z": 1.5,
+    "doi_z": -1
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 24 h, tok ≥ 1,5 a OI klesá ≤ −1 → **proti**",
+   "dev_events": null
+  },
+  {
+   "id": "FLOI_05",
+   "family": "FLOI",
+   "universe": "M5",
+   "params": {
+    "L_h": 24,
+    "flow_z": 1,
+    "doi_z": 1,
+    "price": "not_with_flow"
+   },
+   "hold_h": 72,
+   "direction": "fade",
+   "sides": "LS",
+   "text": "L = 24 h, tok ≥ 1, OI roste ≥ 1, ale cena se nepohnula ve směru toku → **proti** (uvěznění)",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_01",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 1,
+    "z": 2.5
+   },
+   "hold_h": 24,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±1 %, průměr 1 h, z ≥ 2,5",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_02",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 4,
+    "z": 2
+   },
+   "hold_h": 24,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±1 %, průměr 4 h, z ≥ 2",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_03",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 24,
+    "z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±1 %, průměr 24 h, z ≥ 1,5",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_04",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 2,
+    "L_h": 24,
+    "z": 1.5
+   },
+   "hold_h": 72,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±2 %, průměr 24 h, z ≥ 1,5",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_05",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 4,
+    "z": 2,
+    "flow": "agree"
+   },
+   "hold_h": 24,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±1 %, 4 h, z ≥ 2 a tok 4 h souhlasí (z ≥ 0)",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_06",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 4,
+    "z": 1.5,
+    "flow": "against"
+   },
+   "hold_h": 24,
+   "direction": "follow_book",
+   "sides": "LS",
+   "text": "pásmo ±1 %, 4 h, z ≥ 1,5 a tok 4 h jde proti (z ≤ −1): kniha absorbuje",
+   "dev_events": null
+  },
+  {
+   "id": "OBI_07",
+   "family": "OBI",
+   "universe": "M5",
+   "params": {
+    "band": 1,
+    "L_h": 4,
+    "depth_z": -2,
+    "flow_z": 1
+   },
+   "hold_h": 24,
+   "direction": "follow_flow",
+   "sides": "LS",
+   "text": "hloubka ±1 % vyschla (z ≤ −2) a tok 4 h má z ≥ 1 → s tokem",
+   "dev_events": null
+  }
+ ]
+}
