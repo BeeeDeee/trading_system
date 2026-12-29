@@ -76,6 +76,7 @@ def fetch_file(key: str, dest: Path) -> bool:
 
 
 REST_KLINES = {"perp": "https://fapi.binance.com/fapi/v1/klines", "spot": "https://api.binance.com/api/v3/klines"}
+REFERENCE = "BTCUSDT"                   # its published ZIP means Binance has already released that day
 GAP_PROBE_DAYS = 3                      # a 404 followed by a published ZIP within this many days is an archive gap
 
 
@@ -108,7 +109,8 @@ def _published(market: str, sym: str, day: date) -> bool:
 
 def fetch_days(market: str, sym: str, first: date, last: date, out: Path = RAW) -> dict:
     """Daily 15m ZIPs from `first` to `last`; the first day that is not published yet (404) ends the loop, unless a
-    later day is published (an archive gap): that day is then filled from REST, and replaced by the ZIP once it appears."""
+    later day is published (an archive gap) or BTCUSDT already has that day (a late single-symbol ZIP, e.g. UNIUSDT
+    2026-12-28): that day is then filled from REST, and replaced by the ZIP once it appears."""
     d = out / f"{market}_15m" / sym
     new, last_ok, day, rest = 0, None, first, []
     while day <= last:
@@ -119,11 +121,17 @@ def fetch_days(market: str, sym: str, first: date, last: date, out: Path = RAW) 
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
-            if not any(_published(market, sym, day + timedelta(days=i))
-                       for i in range(1, GAP_PROBE_DAYS + 1) if day + timedelta(days=i) <= last):
+            gap = any(_published(market, sym, day + timedelta(days=i))
+                      for i in range(1, GAP_PROBE_DAYS + 1) if day + timedelta(days=i) <= last)
+            if not gap and (sym == REFERENCE or not _published(market, REFERENCE, day)):
                 break
             if not dest.with_suffix(".zip.rest").exists():
-                fetch_rest_day(market, sym, day, dest)
+                try:
+                    fetch_rest_day(market, sym, day, dest)
+                except ValueError:
+                    if gap:
+                        raise
+                    break                       # no full day of candles (halted or delisted): stays visible as stale
                 new += 1
             rest.append(str(day))
         last_ok, day = day, day + timedelta(days=1)

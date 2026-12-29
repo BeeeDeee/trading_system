@@ -82,7 +82,7 @@ def test_fetch_days_verifies_stops_at_unpublished_day_and_is_idempotent(tmp_path
     assert (tmp_path / "raw/perp_15m/AAAUSDT/AAAUSDT-15m-2026-10-02.zip.ok").exists()
     n = len(calls)
     r2 = F.fetch_days("perp", "AAAUSDT", date(2026, 10, 1), date(2026, 10, 9), out=tmp_path / "raw")
-    assert r2["new"] == 0 and len(calls) == n + 1 + F.GAP_PROBE_DAYS   # the 404 of day 3 plus gap probes of the days after it
+    assert r2["new"] == 0 and len(calls) == n + 2 + F.GAP_PROBE_DAYS   # the 404 of day 3, gap probes of the days after it, BTC probe
     key = F.kline_key("perp", "BBBUSDT", days[0])
     _fake_net(monkeypatch, {key: files[F.kline_key("perp", "AAAUSDT", days[0])]}, bad_checksum={key})
     with pytest.raises(ValueError, match="checksum"):
@@ -115,6 +115,32 @@ def test_fetch_days_fills_archive_gap_from_rest_and_replaces_it_with_the_zip(tmp
     files[F.kline_key("perp", "AAAUSDT", d2)] = _kline_zip(tmp_path / "src" / "real.zip", [(epoch_15m(d2), 9.0)]).read_bytes()
     r3 = F.fetch_days("perp", "AAAUSDT", d1, d3, out=out)                      # the real ZIP takes over
     assert "rest_filled" not in r3 and z.with_suffix(".zip.ok").exists() and not z.with_suffix(".zip.rest").exists()
+
+
+@pytest.mark.parametrize("candles", [96, 40])
+def test_fetch_days_fills_late_last_day_when_btc_is_published(tmp_path, monkeypatch, candles):
+    d1, d2 = date(2026, 10, 1), date(2026, 10, 2)
+    blob = {d: _kline_zip(tmp_path / "src" / f"{d}.zip", [(epoch_15m(d), 1.0)]).read_bytes() for d in (d1, d2)}
+    files = {F.kline_key("perp", "AAAUSDT", d1): blob[d1], F.kline_key("perp", "BTCUSDT", d2): blob[d2]}
+    _fake_net(monkeypatch, files)
+    base = dl._get
+
+    def get(url, tries=5):
+        if url.startswith(F.REST_KLINES["perp"]):
+            t0 = epoch_15m(d2) * 900_000
+            return json.dumps([[t0 + i * 900_000, "2", "3", "1", "2", "5", 0, "0", 0, "0", "0", "0"]
+                               for i in range(candles)]).encode()
+        return base(url, tries)
+    monkeypatch.setattr(dl, "_get", get)
+    out = tmp_path / "raw"
+    r = F.fetch_days("perp", "AAAUSDT", d1, d2, out=out)
+    if candles < 96:                                                            # halted / delisted: not filled, stays stale
+        assert r["last_day"] == "2026-10-01" and "rest_filled" not in r
+        return
+    assert r["last_day"] == "2026-10-02" and r["rest_filled"] == ["2026-10-02"]
+    files[F.kline_key("perp", "AAAUSDT", d2)] = blob[d2]
+    r2 = F.fetch_days("perp", "AAAUSDT", d1, d2, out=out)                       # the real ZIP takes over
+    assert "rest_filled" not in r2 and (out / "perp_15m/AAAUSDT/AAAUSDT-15m-2026-10-02.zip.ok").exists()
 
 
 def test_fetch_funding_appends_only_new_records(tmp_path, monkeypatch):
