@@ -11,6 +11,7 @@ import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -121,9 +122,9 @@ def _book_days(fs: list[Path]) -> tuple[np.ndarray, np.ndarray]:
 
 
 def extra() -> None:
-    for s in S.M5:
-        _oi(s)
-    with ProcessPoolExecutor(3) as ex:
+    # spawn: polars threads started in this process would deadlock forked workers
+    with ProcessPoolExecutor(3, mp_context=get_context("spawn")) as ex:
+        list(ex.map(_oi, S.M5))
         for s in S.M5:
             fs = sorted((X / "bookDepth" / s).glob("*.zip"))
             out = np.full((N5, 3), np.nan)
