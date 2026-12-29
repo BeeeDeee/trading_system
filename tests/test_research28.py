@@ -7,7 +7,7 @@ from qlab.research28 import engine as G, evaluate as E, flow as F, setup as S, x
 
 VS = S.variants()
 EVENT = [v for v in VS if v["family"] not in ("SLOW", "XS")]
-DAYS = 75
+DAYS = 110                                             # ABS needs ~68 days of warm-up
 
 
 def market(days=DAYS, seed=0, lo=0):
@@ -73,7 +73,7 @@ def assert_features_pit(cut):
             np.testing.assert_allclose(np.asarray(a[:cut], float), np.asarray(b, float), rtol=1e-7, atol=1e-7, err_msg=str(k))
 
 
-@pytest.mark.parametrize("cut", [50 * 288 + 12, 66 * 288 + 132])
+@pytest.mark.parametrize("cut", [80 * 288 + 12, 100 * 288 + 132])
 def test_features_point_in_time(cut):
     assert cut % 12 == 0
     assert_features_pit(cut)
@@ -84,10 +84,10 @@ def test_point_in_time_check_catches_one_bar_look_ahead(monkeypatch, name):
     good, step = getattr(F.Feat, name), 12 if name == "atr" else 1
     monkeypatch.setattr(F.Feat, name, lambda self, *a: np.concatenate([good(self, *a)[step:], np.full(step, np.nan)]))
     with pytest.raises(AssertionError):
-        assert_features_pit(50 * 288 + 12)
+        assert_features_pit(90 * 288 + 12)
 
 
-@pytest.mark.parametrize("cut", [60 * 288 + 131, 70 * 288 + 12])
+@pytest.mark.parametrize("cut", [90 * 288 + 131, 100 * 288 + 12])
 def test_event_signals_point_in_time(full, cut):
     r = np.random.default_rng(1)
     pert = {k: x.copy() if isinstance(x, np.ndarray) else x for k, x in BASE.items()}
@@ -121,7 +121,7 @@ def test_event_variants_fire_both_sides(full):
         if v["sides"] == "LONG":
             assert not (s < 0).any()
         fired.setdefault(v["family"], 0)
-        fired[v["family"]] += int((s != 0).sum())
+        fired[v["family"]] += int((s != 0).sum()) if not tw else 0
     assert all(fired.values()), fired
 
 
