@@ -177,11 +177,19 @@ def daily_panel(block: str = "A") -> tuple[dict, int, int]:
     """Daily matrices of all eligible perps cut at the end of development, plus PIT T20 membership."""
     first, last = S.DEV[block]
     S.check_dev(block, S.GRID0, last)
+    return _panel(first, last)
+
+
+def daily_panel_final(methodology: str, commit: str) -> tuple[dict, int, int]:
+    S.vault("A").check_final_session(methodology, S.SNAP, commit)
+    return _panel(*S.HOLDOUT["A"])
+
+
+def _panel(first, last) -> tuple[dict, int, int]:
     z = np.load(S.R28 / "perp_1d.npz")
-    syms = [str(s) for s in z["symbols"]]
     end = (last - S.GRID0).days + 1
     p = {k: z[k][:end].astype(float) for k in ("o", "c", "qv", "tbq", "fund")}
-    return finish_panel(p, syms), (first - S.GRID0).days, end
+    return finish_panel(p, [str(s) for s in z["symbols"]]), (first - S.GRID0).days, end
 
 
 def finish_panel(p: dict, syms: list[str], mem: dict | None = None) -> dict:
@@ -193,9 +201,118 @@ def finish_panel(p: dict, syms: list[str], mem: dict | None = None) -> dict:
     with np.errstate(all="ignore"):
         p["ret_oo"] = np.nan_to_num(nxt / px - 1)
     p["fund"] = np.nan_to_num(p["fund"])
+    p["syms"] = syms
     p["days"] = np.datetime64(S.GRID0) + np.arange(T)
     mem = S.members(20) if mem is None else mem
     ix = {s: i for i, s in enumerate(syms)}
     p["member"] = [np.array([ix[s] for s in mem.get((S.GRID0 + timedelta(t)).strftime("%Y-%m"), []) if s in ix], int)
                    for t in range(T)]
     return p
+
+
+# ------------------------------------------------------------------------------------------- holdout (prereg §8)
+
+def week_ci(trades: np.ndarray, weeks: np.ndarray, n: int = 10_000, seed: int = 0) -> tuple[float, float, float]:
+    """Mean net trade and its 90 % interval; whole entry weeks are resampled together."""
+    u, inv = np.unique(weeks, return_inverse=True)
+    s, k = np.bincount(inv, trades), np.bincount(inv).astype(float)
+    rng = np.random.default_rng(seed)
+    b = np.empty(n)
+    for i in range(0, n, 500):
+        c = rng.integers(len(u), size=(min(500, n - i), len(u)))
+        b[i:i + len(c)] = s[c].sum(1) / k[c].sum(1)
+    return float(trades.mean()), float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
+
+
+def block_index(n: int, m: int, block: float, rng) -> np.ndarray:
+    """(m, n) stationary-bootstrap indices with mean block length `block`."""
+    st = rng.random((m, n)) < 1 / block
+    st[:, 0] = True
+    pos = np.where(st, np.arange(n), 0)
+    last = np.maximum.accumulate(pos, 1)
+    first = np.take_along_axis(rng.integers(n, size=(m, n)), last, 1)
+    return (first + np.arange(n) - last) % n
+
+
+def mean_ci(x: np.ndarray, n: int = 10_000, seed: int = 0) -> tuple[float, float, float]:
+    rng = np.random.default_rng(seed)
+    b = np.concatenate([x[block_index(len(x), 500, 21, rng)].mean(1) for _ in range(n // 500)])
+    return float(x.mean()), float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
+
+
+def alpha(y: np.ndarray, x: np.ndarray, n: int = 10_000, seed: int = 0) -> dict:
+    """Intercept of y on x (annualised) and the one-sided bootstrap p-value P(alpha* <= 0)."""
+    def fit(a, b):
+        ma, mb = a.mean(-1, keepdims=True), b.mean(-1, keepdims=True)
+        beta = ((a - ma) * (b - mb)).sum(-1) / np.maximum(((b - mb) ** 2).sum(-1), 1e-18)
+        return ma[..., 0] - beta * mb[..., 0], beta
+    rng = np.random.default_rng(seed)
+    bs = []
+    for _ in range(n // 500):
+        i = block_index(len(y), 500, 21, rng)
+        bs.append(fit(y[i], x[i])[0])
+    a, be = fit(y, x)
+    return {"alpha_ann": float(a * 365), "beta": float(be), "p": float((1 + (np.concatenate(bs) <= 0).sum()) / (1 + n))}
+
+
+def criteria(v: dict, m: dict, holm_p: float) -> dict:
+    """The seven holdout criteria of prereg §8 from the measurements `m` of one P_f."""
+    return {"1_mean_ci": m["sharpe"] > 0 and m["mean_ci90"][1] > 0, "2_random_holm": m["p_rnd"] <= holm_p,
+            "3_cost_x2": m["sharpe_x2"] > 0, "4_delay": m["sharpe_delay"] > 0, "5_halves": min(m["halves"]) > 0,
+            "6_alpha_vs_twin": m["alpha"]["alpha_ann"] > 0 and m["alpha"]["p"] < 0.10, "7_breadth": m["breadth"]["ok"]}
+
+
+def holm(p: dict[str, float], level: float = 0.05) -> dict[str, float]:
+    """Threshold per family; after the first failure every larger p fails (threshold 0)."""
+    out, alive = {}, True
+    for i, f in enumerate(sorted(p, key=p.get)):
+        t = level / (len(p) - i)
+        alive = alive and p[f] <= t
+        out[f] = t if alive else 0.0
+    return out
+
+
+def measure_event(st: Study, v: dict, thr: float | None, half: np.datetime64, n_rnd: int) -> dict:
+    b = st.books(v)
+    day, tr = st.daily(b)
+    t = np.concatenate([tr[s] for s in b])
+    ent = np.concatenate([x["e"] for s in b for x in b[s]])
+    side = np.concatenate([x["s"] for s in b for x in b[s]])
+    w = np.concatenate([x["w"] for s in b for x in b[s]])
+    gross = np.concatenate(list(st.daily(b, 0.0)[1].values()))
+    tday, ttr = st.daily(st.books(v, True, thr))
+    rnd = st.null(v, b, n_rnd)
+    day_of = ent // 288 + (st.days[0] - np.datetime64("1970-01-01")).astype(int) - st.s0 // 288
+    tot = {s: float(x.sum()) for s, x in tr.items()}
+    if st.uni == "MAJ":
+        per = {s: float(x.mean()) if len(x) else 0.0 for s, x in tr.items()}
+        breadth = {"mean_trade_bps": {s: x * 1e4 for s, x in per.items()}, "ok": min(per.values()) > 0}
+    else:
+        best = max(tot, key=tot.get)
+        sr = ann(st.daily(b, only=set(b) - {best})[0])
+        breadth = {"without": best, "sharpe": sr, "ok": sr > 0}
+    sr = ann(day)
+    return summary(day, st.days, t) | {
+        "mean_ci90": week_ci(t, (day_of + 3) // 7), "p_rnd": float((1 + (rnd >= sr).sum()) / (1 + n_rnd)),
+        "rnd_median": float(np.median(rnd)), "sharpe_x2": ann(st.daily(b, 2 * G.COST)[0]),
+        "sharpe_delay": ann(st.daily(st.books(v, delay=DELAY.get(v["family"], 3)))[0]), "sharpe_gross": ann(st.daily(b, 0.0)[0]),
+        "gross_bps_notional": float(gross.sum() / w.sum() * 1e4),
+        "halves": [ann(day[st.days < half]), ann(day[st.days >= half])], "alpha": alpha(day, tday), "breadth": breadth,
+        "twin": {"thr": thr, "n": int(sum(map(len, ttr.values()))), "sharpe": ann(tday)},
+        "long": {"n": int((side > 0).sum()), "net_bps": float(t[side > 0].mean() * 1e4) if (side > 0).any() else None},
+        "short": {"n": int((side < 0).sum()), "net_bps": float(t[side < 0].mean() * 1e4) if (side < 0).any() else None},
+        "_day": day, "_twin": tday}
+
+
+def measure_xs(p: dict, v: dict, start: int, end: int, half: np.datetime64, n_rnd: int) -> dict:
+    row, day, tday, sc, rl = run_xs(p, [v], start, end)[v["id"]]
+    days = p["days"][start:end]
+    con = np.zeros((end - start, p["c"].shape[1]))
+    X.run(p, v, sc, p["member"], start, end, ret_l=rl, contrib=con)
+    best = int(con.sum(0).argmax())
+    sr = ann(day - con[:, best])
+    rnd = null_xs(p, v, sc, rl, start, end, n_rnd)
+    return row | {"mean_ci90": mean_ci(day), "p_rnd": float((1 + (rnd >= row["sharpe"]).sum()) / (1 + n_rnd)),
+                  "rnd_median": float(np.median(rnd)), "halves": [ann(day[days < half]), ann(day[days >= half])],
+                  "alpha": alpha(day, tday), "breadth": {"without": p["syms"][best], "sharpe": sr, "ok": sr > 0},
+                  "_day": day, "_twin": tday}

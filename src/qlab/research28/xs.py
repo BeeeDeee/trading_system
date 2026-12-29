@@ -32,14 +32,15 @@ def scores(p: dict, v: dict, twin: bool = False) -> np.ndarray:
 
 
 def run(p: dict, v: dict, sc: np.ndarray, member: list[np.ndarray], start: int, end: int, delay: int = 0,
-        cost_mult: float = 1.0, key: np.ndarray | None = None, ret_l: np.ndarray | None = None) -> tuple[np.ndarray, int]:
+        cost_mult: float = 1.0, key: np.ndarray | None = None, ret_l: np.ndarray | None = None,
+        contrib: np.ndarray | None = None) -> tuple[np.ndarray, int]:
     """Daily returns of days start..end-1 and the number of rebalances. member[d] = ranked symbol ids tradable on day d.
-    `key` (one random number per symbol) reassigns the scores among the members (B_RND)."""
+    `key` (one random number per symbol) reassigns the scores among the members (B_RND). `contrib` (days, N) receives the net P&L per symbol."""
     R, sign = v["params"]["rebalance_d"], 1.0 if v["direction"] == "follow" else -1.0
     N = p["c"].shape[1]
     pos, out, n = np.zeros(N), np.zeros(end - start), 0
     for d in range(start, end):
-        cost = 0.0
+        cost, cv = 0.0, np.zeros(N)
         k = d - 1 - delay                                   # day whose close the decision uses
         if (d - start) % R == 0 and k >= 0:
             m = member[d]
@@ -60,9 +61,12 @@ def run(p: dict, v: dict, sc: np.ndarray, member: list[np.ndarray], start: int, 
             rank = np.full(N, TIER[1])
             rank[member[d][:10]] = TIER[0]
             cost = float((np.abs(tgt - pos) * rank).sum()) * cost_mult
+            cv = np.abs(tgt - pos) * rank * cost_mult
             pos = tgt
         r = p["ret_oo"][d]
         out[d - start] = float((pos * (r - p["fund"][d])).sum()) - cost
+        if contrib is not None:
+            contrib[d - start] = pos * (r - p["fund"][d]) - cv
         pos = pos * (1 + r)
         if d == end - 1:
             out[d - start] -= float((np.abs(pos) * TIER[0]).sum()) * cost_mult

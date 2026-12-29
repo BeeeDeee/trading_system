@@ -233,7 +233,7 @@ def _xs_panel(T=300, N=24, seed=0):
 
 def test_xs_point_in_time_neutral_and_null():
     p = _xs_panel()
-    q = {k: ([a.copy() for a in x] if isinstance(x, list) else x.copy()) for k, x in p.items()}
+    q = {k: p[k].copy() for k in ("o", "c", "qv", "tbq", "fund")}
     for k in ("c", "qv", "tbq"):
         q[k][250:] *= np.random.default_rng(1).uniform(0.5, 2, q[k][250:].shape)
     q = E.finish_panel({k: q[k] for k in ("o", "c", "qv", "tbq", "fund")}, [f"S{i}" for i in range(24)], {f"2020-{m:02d}": [f"S{i}" for i in range(20)] for m in range(1, 13)})
@@ -257,3 +257,30 @@ def test_block_boundaries():
         S.check_dev("A", date(2020, 1, 1), date(2023, 1, 1))
     with pytest.raises(S.VaultError):
         S.check_dev("C", date(2024, 12, 1), date(2025, 6, 1))
+
+
+def test_final_statistics():
+    r = np.random.default_rng(0)
+    m, lo, hi = E.week_ci(r.normal(0.5, 1, 400), np.repeat(np.arange(40), 10))
+    assert lo < m < hi and lo > 0.3
+    i = E.block_index(500, 200, 21, r)
+    assert i.shape == (200, 500) and 0.93 < ((np.diff(i, axis=1) % 500) == 1).mean() < 0.97
+    x = r.normal(0, 1, 1500)
+    good, none = E.alpha(0.5 * x + r.normal(0.15, 1, 1500), x), E.alpha(0.5 * x + r.normal(-0.02, 1, 1500), x)
+    assert good["p"] < 0.01 and abs(good["beta"] - 0.5) < 0.1 and none["p"] > 0.1
+    assert E.mean_ci(x + 1)[1] > 0.9
+    assert E.holm({"a": 0.001, "b": 0.03, "c": 0.02}) == pytest.approx({"a": 0.05 / 3, "c": 0.025, "b": 0.05})
+    assert E.holm({"a": 0.001, "b": 0.03, "c": 0.026})["b"] == 0            # step-down stops at the first failure
+
+
+def test_xs_contributions_sum_to_portfolio():
+    p = _xs_panel()
+    v = next(x for x in VS if x["id"] == "XS_02")
+    con = np.zeros((190, 24))
+    r, _ = X.run(p, v, X.scores(p, v), p["member"], 100, 290, contrib=con)
+    np.testing.assert_allclose(con.sum(1)[:-1], r[:-1], atol=1e-15)
+
+
+def test_final_loader_needs_open_vault():
+    with pytest.raises(S.VaultError):
+        S.load_final("A", "MAJ", "not-a-hash", "none")

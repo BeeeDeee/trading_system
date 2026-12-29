@@ -32,6 +32,10 @@ HOLDOUT = {"A": (date(2023, 1, 1), date(2026, 9, 30)), "B": (date(2024, 1, 1), d
            "C": (date(2023, 2, 1), date(2024, 12, 31))}
 WARM = {"A": GRID0, "B": date(2021, 11, 1), "C": date(2025, 1, 1)}     # first row read for features (dev)
 
+WARM_FINAL = {"A": date(2022, 1, 1), "B": date(2023, 7, 1), "C": date(2022, 10, 1)}
+HALF2 = {"A": date(2024, 11, 1), "B": date(2025, 5, 1), "C": date(2024, 1, 1)}      # start of the second half
+BOOK_GAPS = {"2023-01", "2023-02"}
+
 
 def row(d: date) -> int:
     return (d - GRID0).days * BARS
@@ -82,9 +86,18 @@ def member_rows(sym: str, uni: str, lo: int, end: int) -> np.ndarray:
 
 def load_5m(block: str, uni: str) -> dict[str, dict]:
     """{symbol: columns} for the development period of `block`; `s0` = first row where a signal may fire."""
-    first, last = WARM[block], DEV[block][1]
-    check_dev(block, first, last)
-    lo, end = row(first), row(last + timedelta(1))
+    check_dev(block, WARM[block], DEV[block][1])
+    return _load(uni, WARM[block], *DEV[block], set())
+
+
+def load_final(block: str, uni: str, methodology: str, commit: str) -> dict[str, dict]:
+    """Holdout of `block` with its warm-up; only inside the one logged final session."""
+    vault(block).check_final_session(methodology, SNAP, commit)
+    return _load(uni, WARM_FINAL[block], *HOLDOUT[block], BOOK_GAPS if block == "C" else set())
+
+
+def _load(uni: str, warm: date, first: date, last: date, skip: set[str]) -> dict[str, dict]:
+    lo, end = row(warm), row(last + timedelta(1))
     syms = json.loads((PANEL5 / "meta.json").read_text())["symbols"]
     mm = {k: np.load(PANEL5 / f"{k}.npy", mmap_mode="r") for k in ("o", "h", "l", "c", "qv", "tbq", "funding", "real")}
     want = {"MAJ": MAJ, "M5": M5}.get(uni) or tuple(sorted({s for m, v in members(10).items() for s in v
@@ -94,14 +107,17 @@ def load_5m(block: str, uni: str) -> dict[str, dict]:
         j = syms.index(s)
         d = {k: np.array(mm[k][lo:end, j], dtype=bool if k == "real" else np.float64) for k in mm}
         d["member"] = member_rows(s, uni, lo, end)
-        if not d["member"].any():
+        for m in skip:                                      # months without enough book data (prereg §3)
+            a = date(int(m[:4]), int(m[5:]), 1)
+            d["member"][max(row(a) - lo, 0):max(row((a + timedelta(32)).replace(day=1)) - lo, 0)] = False
+        if not d["member"].any() or not d["real"].any():
             continue
         f = np.flatnonzero(d["real"])[0]
         for k in ("o", "h", "l", "c"):
             d[k][:f] = np.nan
         for k in ("qv", "tbq", "funding"):
             d[k] = np.nan_to_num(d[k])
-        d |= {"lo": lo, "s0": row(DEV[block][0]) - lo}
+        d |= {"lo": lo, "s0": row(first) - lo}
         out[s] = d
     return out
 
