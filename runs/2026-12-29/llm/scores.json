@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-29",
+ "regime": {
+  "label": "Risk-off, medvědí trh s krátkodobým odrazem",
+  "summary": "BTC kolem 49 tis. USD je zhruba 65 % pod maximem, pod SMA50/SMA100, Fear & Greed 15 (extrémní strach) a ETF mají v prosinci čisté odtoky cca 1,7 mld. USD; týdenní odraz +8,8 % se po neúspěchu nad 50 tis. zastavil. Sváteční nízká likvidita, v týdnu hlavně zápis z FOMC (prosincové zvýšení sazeb)."
+ },
+ "events_7d": [
+  {"date": "2026-12-30", "title": "Zápis z jednání FOMC 8.–9. 12. (zvýšení sazeb), 14:00 ET", "type": "makro"},
+  {"date": "2026-12-31", "title": "Binance ruší účty zákazníků ve Francii, Španělsku, Itálii a Polsku (bez licence MiCA)", "type": "regulace"},
+  {"date": "2026-12-31", "title": "Roční uzavření svíčky, čínské PMI, nízká likvidita přes svátky", "type": "makro"},
+  {"date": "2027-01-01", "title": "Nový rok – zavřené tradiční trhy, ETF bez obchodování", "type": "jine"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.48, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odraz nad SMA20, ale stále hluboko pod SMA50/100, extrémní strach a slabé ETF toky bez jasného katalyzátoru.",
+   "sources": [
+    "https://financefeeds.com/bitcoin-price-48900-saturday-christmas-climb-above-50000-fades-bull-51000-bear-46100/",
+    "https://www.tftc.io/bitcoin-etf-flows/december-2026"
+   ]
+  },
+  "ETH": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.51, "p_up_7d": 0.49, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 30 dní výrazně silnější než BTC (+13 p. b.) a nad SMA20, ale týden zaostává; Glamsterdam až 26. 1., tedy mimo 7denní okno.",
+   "sources": [
+    "https://coinstats.app/news/e4eff596878401a353f1812628ad6881ec534291e91a05c8d38d4d151c9d05c2_Ethereum-News-Today-Devs-Refuse-to-Budge-ETH-Holds-Above-1450/"
+   ]
+  },
+  "BNB": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": true, "event_type": "regulace", "risk_flag": false,
+   "note": "Kopíruje BTC s nižší betou; uzavření účtů Binance ve čtyřech zemích EU k 31. 12. je známé a spíš mírně negativní pro poptávku.",
+   "sources": [
+    "https://www.binance.com/ar/square/post/402542749240884",
+    "https://www.binance.com/ar/square/post/401701841344830"
+   ]
+  },
+  "XRP": {
+   "trend": -1, "mr": 1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.49, "p_up_7d": 0.48, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 3 dny −5,6 % a pod SMA20 dává mírný prostor k odrazu; návrh EscrowBurn potřebuje dva týdny podpory přes 80 %, takže je spekulativní a v 7 dnech nerozhodne.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/xrp/latest-updates/"
+   ]
+  },
+  "SOL": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.47, "expected_move_7d_pct": -0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Slabší relativní síla za týden a přeplněné longy (L/S 3,1); doporučená aktualizace validátorů kvůli úniku paměti je jen drobná technická zpráva.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/solana/latest-updates/"
+   ]
+  },
+  "ZEC": {
+   "trend": 1, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Silné momentum (+34 % za 7 dní, přítoky do ETF, post-kvantové téma) je už v ceně a hrozí korekce, ale nízká korelace s BTC a převaha shortů (L/S 0,78) drží šanci na pokračování.",
+   "sources": [
+    "https://www.chaincatcher.com/en/article/2316028",
+    "https://bsc.news/news/zcash-zec-etf-inflow-20-million",
+    "https://coinmarketcap.com/cmc-ai/zcash/latest-updates/"
+   ]
+  },
+  "NEAR": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.43, "p_up_7d": 0.45, "expected_move_7d_pct": -1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Nejslabší trend v universu (−22 % pod SMA50, blízko 30denního minima, RSI 35) a objem padá; přeprodanost dává jen malý prostor k odrazu.",
+   "sources": [
+    "https://en.cryptonomist.ch/2026/12/26/near-protocol-price-down-days-bearish-trend-holds-december-26-2026/"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "ETH", "reason": "Nejlepší 30denní relativní síla mezi velkými mincemi, drží se nad SMA20."},
+  {"coin": "ZEC", "reason": "Idiosynkratické momentum a přítoky do ETF, nízká korelace s BTC; vysoká volatilita."},
+  {"coin": "BTC", "reason": "Referenční aktivum, v risk-off prostředí relativně defenzivní."},
+  {"coin": "XRP", "reason": "Krátkodobě přeprodané po −5,6 % za 3 dny, možný technický odraz."},
+  {"coin": "BNB", "reason": "Nižší beta, ale regulatorní tlak v EU k 31. 12."},
+  {"coin": "SOL", "reason": "Slabší relativní síla a přeplněné longy."},
+  {"coin": "NEAR", "reason": "Rozbitý trend blízko 30denních minim, bez katalyzátoru."}
+ ],
+ "claude_volne": {
+  "comment": "Kvůli risk-off režimu a extrémnímu strachu držím zhruba 72 % v hotovosti a ponechávám jen stávající ETH a menší ZEC.",
+  "positions": [
+   {
+    "coin": "ETH",
+    "weight_pct": 20,
+    "reason": "Držím stávající pozici v zisku; ETH je za 30 dní relativně silnější než BTC a drží se nad SMA20.",
+    "invalidation": "Denní uzavření pod SMA20 spolu se ztrátou více než 5 p. b. vůči BTC za týden, nebo pokles BTC pod 46 tis. USD."
+   },
+   {
+    "coin": "ZEC",
+    "weight_pct": 8,
+    "reason": "Malá pozice na idiosynkratické momentum (ETF přítoky, post-kvantové téma) s nízkou korelací k BTC.",
+    "invalidation": "Pokles pod 720 USD (cca −12 %) nebo odliv z ZEC ETF či obrat funding/OI naznačující konec squeeze."
+   }
+  ]
+ }
+}
