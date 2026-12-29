@@ -1,6 +1,6 @@
 # Výzkum 28 – Volume imbalance a order flow v kryptu (pre-registrace)
 
-Verze **1.0** · 2026-12-29 · Stav: vývoj hotový (5 rodin z 10 prošlo bránou), holdout **neotevřen**, čeká na souhlas vlastníka.
+Verze **1.0** · 2026-12-29 · Stav: **uzavřeno, zamítnuto** (`REPORT.md`).
 Po commitu verze 1.0 platí: každá změna = nový pokus v registru a řádek v §14.
 Strojově čitelný seznam variant: `variants.json` (tabulky v §5 jsou z něj generované).
 
@@ -320,3 +320,4 @@ a korelace se třemi proudy P3 (výzkum 27).
 | 2026-12-29 | Datová brána B a C (před výpočtem signálů): `metrics` chybí 0,1 % svíček, `bookDepth` ~1 %, 17 dní knihy v archivu chybí. Kniha má v 2023-01 a 2023-02 > 5 % mezer (14 a 12 %), takže podle §3 únor 2023 z holdoutu C vypadne; vývoje se to netýká. Razítko OI: změna OI koreluje nejsilněji s objemem **předchozí** svíčky, hodnota je tedy stav v čase `create_time`. Kód ji používá až na konci svíčky, která v tom čase začíná, tedy o 5 min později, než by musel (konzervativní, bez pohledu dopředu); nemění se. Blok C nemá data před 2025-01-01, první signály proto vznikají po rozběhu z-skóre koncem ledna 2025. |
 | 2026-12-29 | **Vývoj B a C** (`results/dev_B.json`, `dev_C.json`, commit `eab3908ba`). **FLOI** prošla (`FLOI_01`, Sharpe 1,19, ×2 náklady 0,56, dvojče −0,17, p = 0,007). **OBI** prošla (`OBI_04`, 1,16 / 0,79, dvojče −0,14, p = 0,026), kritérium 4 brány přesně na hraně (3 ze 6 variant). SPA 0,13 a 0,23, PBO 72 % (FLOI, jen 5 variant) a 30 %. **Do holdoutu postupuje *k* = 5:** `FMOM_07`, `ABS_08`, `XS_02`, `FLOI_01`, `OBI_04`; Holmovy hranice 0,010 / 0,0125 / 0,0167 / 0,025 / 0,05. Zámek a holdout čekají na souhlas vlastníka. |
 | 2026-12-29 | Vlastník schválil zámek a jednorázové otevření holdoutu. Upřesnění před zámkem (žádná holdoutová data nečtena): interval kritéria 1 převzorkovává celé týdny vstupů; alfa kritéria 6 = konstanta regrese, p = podíl bootstrapových alf ≤ 0 (blok 21, 10 000); „nejlepší symbol“ kritéria 7 = nejvyšší součet čistého P&L; Holm postupuje od nejmenšího p a po prvním neúspěchu končí; prahy dvojčat zůstávají z vývoje; únor 2023 v bloku C bez obchodů, dny se počítají jako nulové. `r28_final.py rehearse` na vývojových datech reprodukoval všech 66 variant (Sharpe, ×2 náklady, dvojčata, počty) s tolerancí 10⁻⁹. |
+| 2026-12-29 | **Holdout** (jednou, commit `13b90f2bc`, otisk `42ca8103…`, `results/final.json`, `final_all.json`): FMOM_07 0 ze 7, ABS_08 0, XS_02 2, FLOI_01 1, OBI_04 0. **Zamítnuto, všech 10 rodin.** Forward test se nespouští (§11). |
