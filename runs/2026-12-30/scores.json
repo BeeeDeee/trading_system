@@ -1,0 +1,205 @@
+{
+ "claude_volne": {
+  "comment": "Nízká expozice (~25 %), zbytek v hotovosti kvůli extrémnímu strachu, tenké sváteční likviditě a sestupnému trendu BTC.",
+  "positions": [
+   {
+    "coin": "ETH",
+    "invalidation": "Denní uzavření pod 1 450 USD nebo obrat rel7 vůči BTC pod −5 p. b.",
+    "reason": "Relativní síla vůči BTC za 30 dní a pozice v zisku; mírně snižuji kvůli risk-off režimu.",
+    "weight_pct": 15.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Pokles zpět pod SMA20 / pod ~780 USD nebo několik dní odlivů z ZEC ETF.",
+    "reason": "Silný idiosynkratický trend s nízkou korelací k BTC a pokračujícími ETF přílivy.",
+    "weight_pct": 10.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Kopíruje BTC (beta 0,84) při slábnoucí aktivitě BNB Chain a propadu objemu o 51 %; žádná nová zpráva.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/bnb-price-in-2027-and-what-it-would-take-for-binance-coin-to-reclaim-600"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Pod SMA50 i SMA100, odmítnutí u 50 000 USD a extrémní strach; geopolitika a odlivy z ETF jsou už z velké části v ceně.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://martyau79.substack.com/p/28dec2026-crypto-and-macro-liquidity",
+    "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-48k-trump-115216072.html",
+    "https://btc-pulse.com/bitcoin/bitcoin-etf-flows-december-2026/"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Relativně silnější než BTC za 30 dní (+12,7 p. b.) a mírné přílivy do ETH fondů, ale absolutní trend pod SMA50/100 a nízká aktivita sítě.",
+   "p_outperform_btc_7d": 0.52,
+   "p_up_7d": 0.48,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.newsbtc.com/news/ethereum/ethereum-price-50-day-average/",
+    "https://www.cryptotimes.io/2026/12/20/bitcoin-etfs-shed-902m-in-five-days-as-ether-funds-attract-new-money/"
+   ],
+   "trend": 0
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Hluboko pod klouzavými průměry (−36 % od 30d max) s nízkým RSI; rekordní objem NEAR Intents je pozitivní, ale včerejší +3,3 % ho už zčásti započítalo.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptonews.net/news/altcoins/33962328/",
+    "https://www.tokenpost.com/news/investing/83557"
+   ],
+   "trend": -2
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Trvalé odlivy ze SOL ETF a přeplněné longy (L/S 2,87) při trendu pod SMA50/100; nic nového, co by trh nečekal.",
+   "p_outperform_btc_7d": 0.47,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto-economy.com/xrp-etfs-recovery-solana-funds-outflows/",
+    "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market?amp=1"
+   ],
+   "trend": -1
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": -0.5,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejslabší z velkých za 3 dny (−6,8 %, RSI 38) dává prostor k odrazu, ale ETF má nejhorší měsíc a upgrade XRPL 31. 12. je jen technická drobnost.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://coingape.com/xrp-ledger-upgrade-secures-94-validator-support-ahead-of-december-31-activation/",
+    "https://crypto-economy.com/xrp-etfs-recovery-solana-funds-outflows/"
+   ],
+   "trend": -1
+  },
+  "ZEC": {
+   "conviction": 4,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.5,
+   "mr": -1,
+   "news": 0,
+   "note": "Silný relativní trend (rel30 +35 p. b., nad SMA20/50), nízká korelace s BTC, ETF přílivy (17,9 mil. USD 29. 12.) a shorty převažují (L/S 0,70), ale po +10,7 % za týden je krátkodobě natažený.",
+   "p_outperform_btc_7d": 0.56,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/83872",
+    "https://crypto.news/grayscales-zcash-etf-draws-20-5-million-after-two-days-of-zero-flows/",
+    "https://coinmarketcap.com/cmc-ai/zcash/latest-updates/"
+   ],
+   "trend": 2
+  }
+ },
+ "date": "2026-12-30",
+ "events_7d": [
+  {
+   "date": "2026-12-30",
+   "title": "Zápis z jednání FOMC (prosincové zasedání)",
+   "type": "makro"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Aktivace amendmentu fixCleanup3_5_0 na XRP Ledger (cca 20:28 UTC)",
+   "type": "upgrade"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Týdenní expirace BTC opcí (~1,56 mld. USD), svátek – nízká likvidita",
+   "type": "jine"
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Konec revize návrhu Etherea na pozastavení penalizace za konfliktní hlasy (aktivace 7. 1.)",
+   "type": "upgrade"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, zvýšená volatilita",
+  "summary": "BTC po neúspěchu nad 50 000 USD spadl pod 48 000 (−20 % za 30 dní, pod SMA50/100), Fear & Greed 13, tenká likvidita na konci roku a geopolitika (úder USA na Kubu). Dominance BTC ~55,5 %, ETF toky v prosinci výrazně záporné, jen 24. 12. krátký příliv."
+ },
+ "top10": [
+  {
+   "coin": "ZEC",
+   "reason": "Nejsilnější relativní trend, nízká korelace s BTC a ETF přílivy."
+  },
+  {
+   "coin": "ETH",
+   "reason": "Za 30 dní výrazně lepší než BTC, přílivy do ETH fondů."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Referenční aktivum, v risk-off obvykle drží lépe než altcoiny."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Přeprodaný po −6,8 % za 3 dny, možnost technického odrazu."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Nižší volatilita, ale bez katalyzátoru a s padajícím objemem."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Odlivy z ETF a přeplněné longy brzdí relativní výkon."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Nejslabší střednědobý trend, odraz zatím bez potvrzení."
+  }
+ ]
+}
