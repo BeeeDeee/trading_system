@@ -183,6 +183,7 @@ details summary{{cursor:pointer;color:var(--text-secondary)}}
 </head>
 <body>
 <div class="viz-root">
+<nav style="display:flex;gap:16px;margin:0 0 12px"><b style="border-bottom:2px solid var(--series-1)">Průběh testu</b><a href="backtest.html" style="color:var(--series-1)">O strategii a backtest</a></nav>
 <h1>Výzkum 27 B – paper test P3</h1>
 <div class="sub">P3 = ETF trend (TF_E) + RSI(2) na ETF (MR_E) + krypto trend (TF_C), rovné váhy 1/3, měsíční přepočet, bez páky.
 Start <b>{P.T0}</b>. Pravidla zamčená ({lock['rule_hash'][:12]}…), pre-registrace <code>docs/research27/PAPER.md</code>.

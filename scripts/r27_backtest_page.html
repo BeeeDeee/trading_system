@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper P3 – o strategii a backtest</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666666;
+ --grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;
+ --pos:#257de0;--neg:#dc3c3d;--wash:rgba(37,125,224,.08)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;
+ --page:#0b0b0b;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
+ --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--pos:#338ced;--neg:#dc3c3d;--wash:rgba(51,140,237,.14)}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz-root{background:var(--page);color:var(--text-primary);min-height:100vh;padding:16px 20px 40px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:16px;margin:28px 0 8px}h3{font-size:14px;margin:0 0 6px}
+p,ul,ol{max-width:820px;margin:8px 0}li{margin:3px 0}
+a{color:var(--series-1)}
+nav{display:flex;gap:16px;margin:0 0 12px}nav b{border-bottom:2px solid var(--series-1)}
+.sub,.note{color:var(--text-secondary);font-size:13px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.kpis .card{margin:0}
+.kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.kpi .l{color:var(--text-secondary);font-size:12px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}.three .card{margin:0}
+.three ul{padding-left:18px}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+tr.hl td{font-weight:600}
+.heat td{text-align:center;border:2px solid var(--surface-1);padding:4px 5px}.heat th{text-align:center}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:6px;
+ padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;z-index:5;white-space:nowrap}
+.key{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--text-secondary);font-size:12px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<nav><a href="./">Průběh testu</a><b>O strategii a backtest</b></nav>
+<h1>Paper P3: o co jde a jak vyšel backtest</h1>
+<div class="sub">Historie 2020-05-01 až 2026-08-31, po nákladech. Tato stránka se nemění, živý průběh je na stránce Průběh testu.</div>
+
+<div class="card"><b>Ve zkratce.</b> P3 skládá tři jednoduché strategie, které vydělávají z různých důvodů a málokdy ztrácejí současně.
+V historii to dalo {{ex}} ročně nad T-bill při největším propadu {{dd}}. Kombinaci jsme ale vybrali až po pohledu na celou historii,
+takže <b>backtest sám nic nedokazuje</b>. Proto běží paper test na nových datech. Reálně čekáme zhruba polovinu, tedy Sharpe kolem 0,6.</div>
+
+<div class="kpis">{{kpis}}</div>
+
+<h2>Z čeho se P3 skládá</h2>
+<div class="three">
+<div class="card"><h3>TF_E: trend na ETF</h3><p>Drží to, co roste. Vydělává na dlouhých pohybech akcií, dluhopisů, komodit a dolaru.</p>
+<ul><li>16 ETF, například SPY, TLT, GLD, USO, UUP</li><li>Nákup, když cena překoná maximum za 50, 100, 150, 200 nebo 250 dní. Každé okno je jeden hlas a pozice roste s počtem hlasů.</li>
+<li>Prodej, když cena klesne pod posouvaný střed pásma</li><li>Klidnější ETF dostává větší váhu</li><li>Náklady 3 bps na stranu</li></ul></div>
+<div class="card"><h3>MR_E: nákup poklesů na ETF</h3><p>Kupuje krátký výprodej v rostoucím trhu a prodává odraz.</p>
+<ul><li>13 ETF: SPY, QQQ, IWM, DIA a 9 sektorů</li><li>Nákup na závěru dne, když je RSI(2) pod 10 a cena nad 200denním průměrem</li>
+<li>Prodej, když se cena vrátí nad 5denní průměr, nejpozději po 10 dnech</li><li>Nejvýš 4 pozice, každá za čtvrtinu kapitálu proudu</li>
+<li>V backtestu asi {{tr_n}} obchodů ročně, {{tr_win}} ziskových, průměrně {{tr_mean}} čistého na obchod a {{tr_held}} dne držení</li></ul></div>
+<div class="card"><h3>TF_C: trend na kryptu</h3><p>Stejný princip jako TF_E na největších coinech. Bez shortů a bez páky.</p>
+<ul><li>20 nejobchodovanějších spotových párů na Binance starších než rok, výběr každý měsíc</li><li>9 oken od 5 do 360 dní</li>
+<li>Rozkolísaný coin dostává malou váhu, proto je většina peněz v hotovosti</li><li>Náklady 12 až 35 bps na stranu podle likvidity</li></ul></div>
+</div>
+<p>Každý proud dostane třetinu kapitálu a poměr se srovná jednou měsíčně. Volné peníze nesou výnos T-billu. Páka se nepoužívá a žádný proud se nevypíná.</p>
+
+<h2>Vývoj výnosu nad T-bill</h2>
+<div class="card"><div id="l1" class="legend"></div><div class="chart" id="c1"></div>
+<p class="note">Srovnání je portfolio 60 % SPY a 40 % IEF zmenšené na stejnou volatilitu, jako má P3. Svislá čára odděluje vývoj a holdout.</p></div>
+<p>Při stejném kolísání měla P3 v historii vyšší výnos než 60/40 ({{ex}} proti {{ex60}} ročně). Rozdíl Sharpe je ale {{d60}} v 90% intervalu, takže <b>náhodu nelze vyloučit</b>.</p>
+
+<h2>Propady</h2>
+<div class="card"><div id="l2" class="legend"></div><div class="chart" id="c2"></div></div>
+<p>Hlavní přínos P3 je klidný průběh. Největší propad {{dd}} přišel {{dd_when}} a smazal se {{dd_end}}. Stejně kolísavé 60/40 ztratilo až {{dd60}}.
+Okno ale začíná až po covidovém pádu. Od ledna 2019 včetně něj by propad byl {{l_dd}} a Sharpe {{l_sh}}.</p>
+
+<h2>Měsíce a roky (v % nad T-bill)</h2>
+<div class="card">{{heat}}</div>
+<p>Ztrátový byl jen rok 2022, hlavně kvůli kryptu (TF_C −6,3 %). ETF proudy byly mírně v minusu a nepomohly. Roky 2020 a 2026 nejsou celé.</p>
+
+<h2>Souhrnná tabulka</h2>
+<div class="card">{{t_main}}<p class="note">Sharpe = výnos nad T-bill dělený jeho kolísáním. Hodnota kolem 0,5 je běžná pro akciový trh, nad 1 je dobrá.</p></div>
+
+<h2>Vývoj a holdout</h2>
+<div class="card">{{t_split}}</div>
+<p>P3 držela v obou polovinách: vývoj {{ci_dev}}, holdout {{ci_hold}}. <b>Není to ale čistý důkaz.</b> Na vývojových datech patřila z 13 kandidátů k nejslabším
+a vybrali jsme ji podle toho, že na holdoutu vyšla nejlépe. Původně zvolená kombinace se čtvrtým proudem LEAD bránou k paper testu neprošla.</p>
+
+<h2>Proudy zvlášť</h2>
+<div class="card"><div id="l3" class="legend"></div><div class="chart" id="c3"></div>{{t_streams}}</div>
+<ul>
+<li><b>Výnos nesou hlavně MR_E a TF_C.</b> TF_E v letech 2022 až 2024 nevydělal skoro nic a jeho vynechání by Sharpe skoro nezměnilo.</li>
+<li><b>MR_E měl v tomto okně štěstí.</b> Na celé své historii od roku 1999 má jen zhruba poloviční Sharpe.</li>
+<li><b>TF_C od roku 2025 prodělává.</b> Ve výzkumu 19 navíc neporazil prosté držení BTC.</li>
+</ul>
+
+<h2>Jak moc se proudy doplňují</h2>
+<div class="card">{{t_corr}}<p class="note">Dny stresu = SPY pod −2 % nebo BTC pod −5 %. Korelace 1 znamená, že se hýbou stejně, 0 že nezávisle.</p></div>
+<p>Krypto se s ETF proudy doplňuje dobře, oba ETF proudy mezi sebou méně, protože oba drží akcie. Celá P3 má korelaci {{corr_spy}} s SPY a {{corr_btc}} s BTC,
+není tedy neutrální vůči trhu. Proti samotnému MR_E kombinace zvedla Sharpe o {{dmr}}, což také není průkazné.</p>
+
+<h2>Odolnost</h2>
+<div class="card">{{t_cost}}</div>
+<div class="card"><h3>Sharpe za posledních 12 měsíců</h3><div class="chart" id="c4"></div></div>
+<ul>
+<li><b>Náklady nejsou slabina.</b> I při dvojnásobných zůstává Sharpe kolem 1.</li>
+<li><b>Rok bez zisku je normální.</b> Klouzavý roční Sharpe se pohyboval od {{roll_min}} do {{roll_max}} a v {{roll_neg}} případů byl záporný.</li>
+<li><b>Rovné váhy měly štěstí.</b> Porazily {{rnd_share}} náhodných vah, medián náhodných vah je {{rnd_med}}.</li>
+<li><b>S polovičním výnosem</b>, který je u zveřejněných strategií realistický, vychází Sharpe {{haircut}}.</li>
+</ul>
+
+<h2>Co má paper test ukázat</h2>
+<ol>
+<li><b>Že výnos existuje i na nových datech.</b> Hodnotí se jen dny od 2026-12-29, po 12, 24 a 36 měsících.</li>
+<li><b>Že přežije vyšší náklady.</b> Sharpe musí být kladný i při nákladech ×1,5.</li>
+<li><b>Že proudy zůstanou různé a propad malý.</b> To jen sledujeme. Upozornění přijde při propadu nad 6,7 %.</li>
+</ol>
+<div class="card"><div class="wide"><table><thead><tr><th>Skutečný Sharpe</th><th>Šance na potvrzení do 12 měs.</th><th>24 měs.</th><th>36 měs.</th></tr></thead><tbody>
+<tr><td>1,23 (jako holdout)</td><td>18 %</td><td>35 %</td><td>50 %</td></tr>
+<tr><td>0,62 (reálné očekávání)</td><td>7 %</td><td>11 %</td><td>15 %</td></tr>
+<tr><td>0 (nic nefunguje)</td><td>1,7 %</td><td>1,7 %</td><td>1,7 %</td></tr></tbody></table></div>
+<p class="note">Šance při jednotlivém rozhodnutí, spočtené před startem testu.</p></div>
+<p>Test tedy spíš odhalí selhání, než že by P3 během tří let potvrdil. Peníze se nenasadí, dokud nebude potvrzená.</p>
+
+<h2>Omezení backtestu</h2>
+<ul>
+<li>Pravidla proudů jsou z literatury, ale na stejné historii jsme je už testovali a vybírali.</li>
+<li>Šest let je málo. Zahrnuje dva silné krypto trhy a převážně rostoucí akcie.</li>
+<li>MR_E počítá signál i nákup ze stejné závěrečné ceny. V praxi se příkaz posílá těsně před závěrem, takže skutečný výsledek bude spíš horší.</li>
+<li>Daně a poplatky za správu tří účtů započtené nejsou.</li>
+</ul>
+<p class="note">Zdroje v repozitáři: <code>docs/research27/PAPER.md</code>, <code>docs/research27/REPORT_A.md</code>, <code>docs/research19/REPORT.md</code>, čísla <code>docs/research27/results/p3_backtest.json</code>. Vygenerováno {{generated}} UTC.</p>
+</div>
+<script>
+const DATA = {{data}};
+const root = document.querySelector('.viz-root'), css = n => getComputedStyle(root).getPropertyValue(n).trim();
+const N = DATA.d.length, SPLIT = DATA.d.findIndex(d => d >= '2023-07-01');
+const num = (v, k) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(k).replace('.', ',');
+function chart(el, leg, S, unit, label){
+  const box = document.getElementById(el), W = box.clientWidth || 900, H = 280, narrow = W < 620;
+  if (leg) document.getElementById(leg).innerHTML = S.map(s => `<span><span class="key" style="background:${css(s.c)}"></span>${s.n}</span>`).join('');
+  const m = {l: 48, r: narrow || S.length < 2 ? 12 : 170, t: 16, b: 26};
+  const vals = S.flatMap(s => s.v.filter(v => v !== null)).concat([0]);
+  const raw = (Math.max(...vals) - Math.min(...vals)) / 5, p10 = 10 ** Math.floor(Math.log10(raw));
+  const st = [1, 2, 5, 10].map(k => k * p10).find(k => k >= raw);
+  const lo = Math.floor(Math.min(...vals) / st) * st, hi = Math.ceil(Math.max(...vals) / st) * st;
+  const X = i => m.l + i / (N - 1) * (W - m.l - m.r), Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), sec = css('--text-secondary');
+  let g = '';
+  for (let v = lo; v <= hi + st / 2; v += st){ const z = Math.abs(v) < st / 1e3;
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css(z ? '--axis' : '--grid')}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${sec}">${num(z ? 0 : v, st < 1 ? 1 : 0)}${unit}</text>`; }
+  DATA.d.forEach((d, i) => { if (i && d.slice(0, 4) !== DATA.d[i - 1].slice(0, 4)) g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${sec}">${d.slice(0, 4)}</text>`; });
+  g += `<line x1="${X(SPLIT)}" x2="${X(SPLIT)}" y1="${m.t}" y2="${H - m.b}" stroke="${css('--axis')}" stroke-dasharray="4 4"/>` +
+       `<text x="${X(SPLIT) - 6}" y="11" text-anchor="end" font-size="11" fill="${sec}">vývoj</text><text x="${X(SPLIT) + 6}" y="11" font-size="11" fill="${sec}">holdout</text>`;
+  const ends = [];
+  S.forEach(s => { g += `<polyline fill="none" stroke="${css(s.c)}" stroke-width="2" stroke-linejoin="round" points="${s.v.map((v, i) => v === null ? '' : X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`;
+    ends.push({n: s.n, y: Y(s.v[N - 1]), v: s.v[N - 1]}); });
+  if (m.r > 20){ ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+    ends.forEach(e => g += `<text x="${W - m.r + 6}" y="${e.y + 4}" font-size="11" fill="${css('--text-primary')}">${e.n} ${num(e.v, 1)}${unit}</text>`); }
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${label}">${g}<line class="x" y1="${m.t}" y2="${H - m.b}" stroke="${css('--axis')}" visibility="hidden"/><rect width="${W}" height="${H}" fill="transparent"/></svg><div class="tip"></div>`;
+  const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), cx = box.querySelector('.x');
+  svg.addEventListener('pointermove', ev => { const px = ev.clientX - svg.getBoundingClientRect().left;
+    const i = Math.max(0, Math.min(N - 1, Math.round((px - m.l) / (W - m.l - m.r) * (N - 1))));
+    cx.setAttribute('x1', X(i)); cx.setAttribute('x2', X(i)); cx.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<div>${DATA.d[i]}</div>` + S.map(s => `<div><span class="key" style="background:${css(s.c)}"></span>${s.n}: <b>${s.v[i] === null ? '–' : num(s.v[i], 2) + unit}</b></div>`).join('');
+    tip.style.display = 'block'; tip.style.left = Math.max(0, px + 14 + tip.offsetWidth > W ? px - 14 - tip.offsetWidth : px + 14) + 'px'; tip.style.top = '20px'; });
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; cx.setAttribute('visibility', 'hidden'); });
+}
+const B = '60/40 (stejná vol.)', two = k => [{n: 'P3', c: '--series-1', v: DATA[k].P3}, {n: B, c: '--series-2', v: DATA[k][B]}];
+function draw(){
+  chart('c1', 'l1', two('cum'), ' %', 'Kumulativní výnos P3 a 60/40 nad T-bill');
+  chart('c2', 'l2', two('dd'), ' %', 'Propad od maxima, P3 a 60/40');
+  chart('c3', 'l3', ['TF_E', 'MR_E', 'TF_C'].map((n, i) => ({n, c: '--series-' + (i + 1), v: DATA.cum[n]})), ' %', 'Kumulativní výnos tří proudů nad T-bill');
+  chart('c4', null, [{n: 'Sharpe P3 za 12 měsíců', c: '--series-1', v: DATA.roll}], '', 'Klouzavý roční Sharpe P3');
+}
+draw(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', draw);
+</script>
+</body>
+</html>
