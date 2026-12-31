@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-31",
+ "regime": {
+  "label": "Neutrální, odraz v medvědím trendu",
+  "summary": "BTC se díky short squeeze vrátil na 50 000 $ navzdory jestřábím zápisům Fedu (téměř všichni čekají další zvýšení sazeb), ale zůstává pod SMA50/100 a ETF mají za rok 2026 rekordní odlivy. Likvidita je kvůli svátkům nízká a hlavní makro data (payrolls 8. 1.) přijdou až těsně po 7denním okně."
+ },
+ "events_7d": [
+  {"date": "2026-12-31", "title": "Binance ruší účty ve Francii, Španělsku, Itálii a Polsku (chybí licence MiCA)", "type": "regulace"},
+  {"date": "2026-12-31", "title": "Možná aktivace opravného amendmentu na XRP Ledger", "type": "upgrade"},
+  {"date": "2026-12-31", "title": "USA: týdenní žádosti o podporu v nezaměstnanosti", "type": "makro"},
+  {"date": "2027-01-04", "title": "USA: index PMI ve zpracovatelském průmyslu (prosinec)", "type": "makro"},
+  {"date": "2027-01-08", "title": "USA: zpráva o trhu práce za prosinec (těsně po okně, trh se může připravovat předem)", "type": "makro"}
+ ],
+ "coins": {
+  "BTC": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.52, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Odraz na 50 000 $ byl hlavně short squeeze v tenkém trhu, cena je stále pod SMA50/100, Fed zvyšuje sazby a ETF mají odlivy.",
+   "sources": [
+    "https://fxleaders.com/news/2026/12/30/bitcoin-price-prediction-fed-minutes-etf-outflows",
+    "https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000"
+   ]
+  },
+  "ETH": {
+   "trend": 0, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.5, "p_up_7d": 0.52, "expected_move_7d_pct": 0.5,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Za 30 dní je ETH proti BTC silnější (+12 p. b.), ale 1 600 $ je opakovaně odmítaný odpor a Glamsterdam (26. 1.) je mimo okno.",
+   "sources": [
+    "https://crypto.news/ethereum-price-weekly-rebound-1600-resistance/",
+    "https://www.kucoin.com/news/trends/BTC/6b35aa786fa8e600076575e8"
+   ]
+  },
+  "BNB": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.47, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": true, "event_type": "regulace", "risk_flag": false,
+   "note": "BNB za 7 dní zaostává za BTC o 4 p. b. a long pozice jsou přeplněné (L/S 2,38); uzavření EU účtů Binance 31. 12. je známé a už v ceně.",
+   "sources": [
+    "https://www.binance.com/ar/square/post/401701841344830"
+   ]
+  },
+  "XRP": {
+   "trend": -2, "mr": 1, "news": 0, "conviction": 2,
+   "p_outperform_btc_7d": 0.45, "p_up_7d": 0.49, "expected_move_7d_pct": -0.5,
+   "event": true, "event_type": "upgrade", "risk_flag": false,
+   "note": "XRP je nejslabší velký coin (rel7 −8,6, RSI 40, pod všemi SMA); mírně přeprodaný, ale bez katalyzátoru, opravný amendment je jen technický.",
+   "sources": [
+    "https://www.nasdaq.com/articles/crypto-market-update-xrp-and-solana-etfs-gain-bitcoin-ether-continue-bleed"
+   ]
+  },
+  "SOL": {
+   "trend": -1, "mr": 0, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.46, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "SOL za 7 dní zaostává za BTC a long pozice jsou extrémně přeplněné (L/S 3,15); post-kvantový plán na únor 2027 už je známý.",
+   "sources": [
+    "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market"
+   ]
+  },
+  "ZEC": {
+   "trend": 2, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.52, "p_up_7d": 0.53, "expected_move_7d_pct": 1.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Silný a na BTC málo závislý trend (přílivy do ETF, post-kvantový narativ, převaha shortů L/S 0,62), ale po +22 % za 3 dny u 30denního maxima je pohyb z velké části v ceně a hrozí vybrání zisků u 1 000 $.",
+   "sources": [
+    "https://www.cryptopolitan.com/zcash-nears-1000-etf-inflows-quantum-upgrade/",
+    "https://www.hkmoneyclub.com/en/2026/12/31/zcash-surges-over-14-intraday-breaking-1000-mark-after-more-than-a-month/",
+    "https://forklog.com/en/zcash-activates-quantum-resistant-protection-for-transparent-addresses-on-mainnet/"
+   ]
+  },
+  "NEAR": {
+   "trend": 0, "mr": -1, "news": 0, "conviction": 3,
+   "p_outperform_btc_7d": 0.48, "p_up_7d": 0.5, "expected_move_7d_pct": 0.0,
+   "event": false, "event_type": "none", "risk_flag": false,
+   "note": "Skok o 12 % za den bez jasného katalyzátoru (jen silný objem NEAR Intents) při ceně stále pod SMA50/100, takže hrozí částečný návrat.",
+   "sources": [
+    "https://www.tokenpost.com/news/investing/84445",
+    "https://cryptoticker.io/en/near-price-jump-intents-record-month/"
+   ]
+  }
+ },
+ "top10": [
+  {"coin": "ZEC", "reason": "Nejsilnější trend a nízká korelace s BTC, převaha shortů může pohyb dál palivovat."},
+  {"coin": "ETH", "reason": "Relativní síla proti BTC za 30 dní, bez přeplněných longů."},
+  {"coin": "BTC", "reason": "Referenční bod, neutrální výhled."},
+  {"coin": "NEAR", "reason": "Momentum za 7 dní, ale skok bez katalyzátoru může vyprchat."},
+  {"coin": "BNB", "reason": "Zaostává za BTC a longy jsou přeplněné."},
+  {"coin": "SOL", "reason": "Slabá relativní síla, extrémně přeplněné longy."},
+  {"coin": "XRP", "reason": "Nejslabší trend v univerzu, žádný katalyzátor."}
+ ],
+ "claude_volne": {
+  "comment": "Nízká expozice (~25 %) kvůli jestřábímu Fedu, odlivům z ETF a medvědímu trendu; držím jen dvě relativně nejsilnější pozice bez navyšování.",
+  "positions": [
+   {
+    "coin": "ETH",
+    "weight_pct": 15,
+    "reason": "Za 30 dní nejsilnější z velkých coinů proti BTC, funding je neutrální a pozice je v zisku.",
+    "invalidation": "Denní uzavření pod 1 480 $ nebo pokles ETH/BTC zpět pod úroveň z poloviny prosince."
+   },
+   {
+    "coin": "ZEC",
+    "weight_pct": 10,
+    "reason": "Silný trend nezávislý na BTC, přílivy do ETF a převaha shortů; po růstu nenavyšuji.",
+    "invalidation": "Neúspěšný test 1 000 $ a denní uzavření pod 850 $ (ztráta průrazu)."
+   }
+  ]
+ }
+}
