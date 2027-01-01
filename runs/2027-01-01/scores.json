@@ -1,0 +1,201 @@
+{
+ "claude_volne": {
+  "comment": "Defenzivní expozice ~23 % v riziku, zbytek hotovost kvůli risk-off režimu a slabým tokům do ETF.",
+  "positions": [
+   {
+    "coin": "ETH",
+    "invalidation": "Pokles ETH pod SMA20 nebo obrat rel7 vůči BTC do záporu.",
+    "reason": "Držím: relativní síla vůči BTC, nad SMA20 i SMA50.",
+    "weight_pct": 15.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Návrat pod ~900 USD (ztráta průrazu) nebo bezpečnostní problém sítě.",
+    "reason": "Držím menší pozici v silném trendu, po +28 % ze vstupu mírně redukuji kvůli přetažení.",
+    "weight_pct": 8.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "BNB kopíruje BTC s nižší betou; uzavření účtů Binance v části EU kvůli MiCA bylo dopředu známé.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://businessupturn.com/usa/money/cryptocurrency/crypto-markets-close-2026-on-a-cautious-note-as-bitcoin-and-xrp-retreat/"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "BTC konsoliduje kolem 49 tis. pod SMA50/100 po roční ztrátě a odlivech z ETF; lednový odraz je možný, ale bez nového impulzu.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptodaily.co.uk/2026/12/bitcoin-ends-2026-near-49-000-down-almost-half-in-cryptos-worst-year-ever",
+    "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "ETH drží relativní sílu vůči BTC (rel30 +13 %, nad SMA20 i SMA50), bez nové zásadní zprávy.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.52,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://businessupturn.com/usa/money/cryptocurrency/crypto-markets-close-2026-on-a-cautious-note-as-bitcoin-and-xrp-retreat/"
+   ],
+   "trend": 1
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Skok NEAR o +13 % za 3 dny hnal hlavně short squeeze; pod SMA50 a po prosincovém DoS incidentu bez jasného trendu.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/near-price-jump-intents-record-month/",
+    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/"
+   ],
+   "trend": 0
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": 0,
+   "news": 0,
+   "note": "SOL se pohybuje s BTC pod SMA50; testnetové aktivace Agave v5 a plán post-kvantových podpisů na únor jsou známé.",
+   "p_outperform_btc_7d": 0.48,
+   "p_up_7d": 0.49,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://solanacompass.com/news/solana-news-this-week-december-2026-agave-v50-dates-kraken-xpo-issuers-eclipse-shutdown"
+   ],
+   "trend": -1
+  },
+  "XRP": {
+   "conviction": 2,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 1,
+   "news": 0,
+   "note": "XRP je nejslabší z velkých mincí (pod všemi SMA, rel7 −9 %) u ročního minima; RSI 37 dává jen slabou šanci na odraz.",
+   "p_outperform_btc_7d": 0.44,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/xrp-ledger-new-years-eve-update-xrp-price/",
+    "https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below?amp=1"
+   ],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": -2,
+   "news": 0,
+   "note": "ZEC má nejsilnější trend (+25 % za týden, 35 % nad SMA20, přílivy do ETF), ale je extrémně natažený a zprávy jsou v ceně.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://financefeeds.com/zcash-near-1000-as-privacy-coins-lead-the-year-end-crypto-bounce/",
+    "https://invezz.com/news/2026/12/30/zec-eyes-1000-as-33-weekly-rally-pushes-into-key-resistance/"
+   ],
+   "trend": 2
+  }
+ },
+ "date": "2027-01-01",
+ "events_7d": [
+  {
+   "date": "2027-01-01",
+   "title": "Lineární unlocky SUI, TRUMP a další (mimo univerzum)",
+   "type": "unlock"
+  },
+  {
+   "date": "2027-01-02",
+   "title": "Unlock ENA (~12 mil. USD, mimo univerzum)",
+   "type": "unlock"
+  },
+  {
+   "date": "2027-01-04",
+   "title": "Solana Agave v5.0 – aktivace funkcí na testnetu",
+   "type": "upgrade"
+  },
+  {
+   "date": "2027-01-08",
+   "title": "US zpráva o trhu práce (NFP) za prosinec",
+   "type": "makro"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, konsolidace po medvědím roce",
+  "summary": "BTC končí rok 2026 kolem 49 tis. USD (−43 % za rok) se slabými toky do ETF a tenkou sváteční likviditou; krátkodobě se drží nad SMA20, ale pod SMA50/100. Funding je neutrální, silná je jen specifická témata (ZEC, částečně ETH)."
+ },
+ "top10": [
+  {
+   "coin": "ETH",
+   "reason": "Trvalá relativní síla vůči BTC a cena nad SMA20/50."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Nejsilnější momentum a nízká korelace s BTC, ale vysoké riziko pullbacku."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Neutrální benchmark."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Nízká beta, chová se jako BTC."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Krátkodobý squeeze, střednědobý trend slabý."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Bez relativní síly, pod SMA50."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Nejslabší relativní trend v univerzu."
+  }
+ ]
+}
