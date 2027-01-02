@@ -50,6 +50,7 @@ _NON_TERMINAL = [s for s in S if s not in TERMINAL]
 _ROWS: list[tuple[S | None, S, set[str]]] = [
     (None, S.IDEA, {"scout", HUMAN}),
     (S.IDEA, S.SPECIFIED, {"scout", HUMAN}),           # spec check by `system` on their message
+    (S.IDEA, S.PARKED, {"system"}),                     # a new Scout card in a closed family (budget.yaml)
     (S.SPECIFIED, S.DATA_READY, {"system"}),            # catalog resolves every requirement
     (S.SPECIFIED, S.BLOCKED_DATA, {"system"}),
     (S.BLOCKED_DATA, S.DATA_READY, {"system"}),         # after an ingest

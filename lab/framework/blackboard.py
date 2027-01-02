@@ -8,6 +8,7 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass
+from math import sqrt
 
 import yaml
 
@@ -27,6 +28,15 @@ class LabError(RuntimeError):
 
 def sha256(obj) -> str:
     return hashlib.sha256(dumps(obj).encode()).hexdigest()
+
+
+BARS_PER_DAY = {"1d": 1, "15m": 96, "5m": 288}
+
+
+def card_bar(card: dict) -> str:
+    """The bar a card's returns (and its recorded trial Sharpes) are measured on."""
+    tfs = set((card.get("signal") or {}).get("timeframes") or [])
+    return next((b for b in ("5m", "15m") if b in tfs), "1d")
 
 
 def card_families(card: dict) -> list[str]:
@@ -274,10 +284,19 @@ class Lab:
         q, members = self._in_family(family)
         return int(self.con.execute(f"SELECT COUNT(*) FROM trials WHERE family IN ({q})", members).fetchone()[0])
 
-    def family_trial_sharpes(self, family: str | list[str]) -> list[float]:
+    def family_trial_sharpes(self, family: str | list[str], bar: str = "1d") -> list[float]:
+        """Per-`bar` Sharpes of the family's trials, for the variance in G3. A trial is stored per bar of its own card,
+        so only comparable ones count: daily trials for a daily card, 5m / 15m trials (rescaled to `bar`) for an
+        intraday one. The NUMBER of trials (`family_trials`) still counts every trial of the family."""
         q, members = self._in_family(family)
-        return [r[0] for r in self.con.execute(
-            f"SELECT sharpe FROM trials WHERE family IN ({q}) AND sharpe IS NOT NULL", members)]
+        rows = self.con.execute("SELECT t.sharpe, h.card_json FROM trials t LEFT JOIN hypotheses h ON h.id = "
+                                f"t.hypothesis_id WHERE t.family IN ({q}) AND t.sharpe IS NOT NULL", members)
+        out = []
+        for sharpe, card in rows:
+            own = card_bar(json.loads(card)) if card else "1d"
+            if (own == "1d") == (bar == "1d"):
+                out.append(sharpe * sqrt(BARS_PER_DAY[own] / BARS_PER_DAY[bar]))
+        return out
 
     def family_holdout_attempts(self, family: str | list[str]) -> int:
         q, members = self._in_family(family)

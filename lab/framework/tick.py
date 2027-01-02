@@ -126,6 +126,10 @@ def _spec_and_data(lab: Lab, hid: str, m) -> str:
         lab.send("QUESTION", "system", ask_to, hid,
                  {"question": f"{hid} stays in IDEA: " + "; ".join(att), "in_reply_to": m["id"]})
         return "stays IDEA (attached data fields)"
+    closed = _closed_family(lab, hid, card, author)
+    if closed:
+        lab.transition(hid, S.PARKED, "system", closed, reason_code="family_closed")
+        return f"PARKED ({closed})"
     dup = _duplicate_of(lab, hid, card)
     if dup:
         lab.send("QUESTION", "system", ask_to, hid,
@@ -139,6 +143,15 @@ def _spec_and_data(lab: Lab, hid: str, m) -> str:
         return "stays IDEA (families)"
     lab.transition(hid, S.SPECIFIED, author, "spec complete", invocation_id=m["invocation_id"], message_id=m["id"])
     return _check_data(lab, hid)
+
+
+def _closed_family(lab: Lab, hid: str, card: dict, author: str) -> str | None:
+    """Backstop of the family limit (`lab check` and `lab send` refuse such a card first). Only a new card of the
+    Scout counts: the owner's cards, owner-queue entries and reopened cards (version > 1) are deliberate."""
+    from lab.framework import briefs
+    if author == HUMAN or lab.hypothesis(hid)["version"] > 1 or briefs.cites_queue(card):
+        return None
+    return briefs.closed_problem(card, briefs.closed_families(lab))
 
 
 def _family_problems(lab: Lab, card: dict) -> list[str]:

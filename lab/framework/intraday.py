@@ -488,7 +488,7 @@ class IntradayEvaluator:
         ex = sim.returns[win]
         rw = self.weights(cfg, view.times, win)
         family = card_families(card)              # merged and related families included
-        family_sharpes = np.array(lab.family_trial_sharpes(family), dtype=float)
+        family_sharpes = np.array(lab.family_trial_sharpes(family, card_tf(card)), dtype=float)
         n_family = lab.family_trials(family)
         prior = th["literature_prior_trials"] if card.get("references") else 0
         n = max(n_family + prior, th["min_trials"])

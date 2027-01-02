@@ -14,6 +14,7 @@ be sent as a message with the `lab` command; text in your final answer is only l
 | `context.json` | this run: your role, the hypothesis id (or null) and the task |
 | `inbox.json` | messages addressed to you (questions, refusals, objections, gate results) |
 | `registry.json` | every hypothesis in the lab: id, title, family, status, reason of death |
+| `closed_families.json` | families that take no new cards, with every merged name; `lab check` and `lab send` refuse them |
 | `catalog.yaml` | datasets: coverage, holdout boundary, known biases, whether the gate runner can load them (`loader`) |
 | `factsheets.md` | descriptive statistics of the loadable datasets (dev period only): instruments, volatility, liquidity, correlations |
 | `prior_studies.md` | 15 earlier studies by the owner on the same data and how they failed. **Read it first.** |
@@ -193,6 +194,9 @@ compute budget. What you design is the **hypothesis around the model**:
    multiple-testing penalty, and a new name to escape it is exactly what the Skeptic and Librarian look for.
    A card that combines or varies the signals of other families lists them in `related_families`: their trials
    then count in this card's G3 and G4 penalty too (an owner-queue entry with `families:` makes this binding).
+   A family in `closed_families.json` is mined out: do not propose its mechanism again, under its name or a new one.
+   If your idea turns out to be that mechanism, drop it and take a different one. A genuinely different mechanism
+   that only uses one of its signals may name it in `related_families`.
 9. **Real references only.** Cite papers you are sure exist (author, year, title). With `references` the
    literature prior adds 20 trials in G3 and a publication-decay check in G2, so a famous anomaly has to be
    clearly stronger than a novel one. Never invent a citation; omit the year if unsure. You may use WebSearch

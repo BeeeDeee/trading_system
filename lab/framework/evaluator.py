@@ -515,13 +515,16 @@ class QlabEvaluator:
     # ------------------------------------------------------------------ G3 multiple testing
 
     def _g3(self, lab, ctx: Context, th) -> Outcome:
-        """Deflated test: P(true Sharpe > benchmark Sharpe + expected best Sharpe of N unskilled trials)."""
+        """Deflated test: P(true Sharpe > benchmark Sharpe + expected best of N unskilled trials). Against cash the
+        benchmark is a constant and this is the deflated Sharpe ratio; against a risky benchmark the paired Sharpe
+        difference is tested (2027-01-02), because a book that holds most of its benchmark shares its noise."""
         params, end = self.primary(ctx.card), ctx.dev_end
         run, bench = self.run(ctx, params, end), self.benchmark(ctx, end)
         win = self.window(ctx, run)
         ex = self.excess(ctx, run.returns, win)
         w = self.weights(ctx, win)                # recency weights (None = equal)
-        sb = metrics.per_period_sharpe(self.excess(ctx, bench, win), w)
+        bx = self.excess(ctx, bench, win)
+        sb = metrics.per_period_sharpe(bx, w)
         family = card_families(ctx.card)          # merged and related families included
         family_sharpes = np.array(lab.family_trial_sharpes(family), dtype=float)
         n_family = lab.family_trials(family)
@@ -529,12 +532,21 @@ class QlabEvaluator:
         n = max(n_family + prior, th["min_trials"])
         n_eff = metrics.effective_n(w, len(ex))
         var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / n_eff)
-        hurdle = sb + expected_max_sharpe(n, var)
-        dsr = metrics.weighted_psr(ex, hurdle, w)
+        paired = None
+        if ctx.bench_weights:
+            paired = metrics.deflated_sharpe_diff(ex, bx, n, var, w)
+            hurdle, dsr = sb + paired["hurdle"], paired["dsr"]
+        else:
+            hurdle = sb + expected_max_sharpe(n, var)
+            dsr = metrics.weighted_psr(ex, hurdle, w)
         checks = {"dsr": _check(dsr, ">=", th["min_dsr"])}
         m = {"families": family, "n_family_trials": n_family, "literature_prior": prior, "n_trials": n, "sr_variance": var,
              "sharpe_per_period": metrics.per_period_sharpe(ex, w), "bench_sharpe_per_period": sb,
-             "hurdle_per_period": hurdle, "dsr": dsr, "n_eff": round(n_eff, 1)}
+             "hurdle_per_period": hurdle, "dsr": dsr, "n_eff": round(n_eff, 1),
+             "test": "paired_sharpe_difference" if paired else "deflated_sharpe"}
+        if paired:
+            m |= {"sharpe_diff_per_period": paired["sharpe_diff"], "sharpe_diff_se": paired["se"],
+                  "correlation_with_benchmark": float(np.corrcoef(ex, bx)[0, 1])}
         configs = [params] + self.neighbors(ctx.card)
         if len(configs) >= 2:
             mat = np.column_stack([self.excess(ctx, self.run(ctx, c, end).returns, win) for c in configs])

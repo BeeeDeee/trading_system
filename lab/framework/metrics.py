@@ -6,7 +6,7 @@ from math import sqrt
 from statistics import NormalDist
 
 from qlab.validation.metrics import max_drawdown
-from qlab.validation.stats import probabilistic_sharpe
+from qlab.validation.stats import expected_max_sharpe, probabilistic_sharpe
 
 _N = NormalDist()
 
@@ -103,10 +103,9 @@ def bootstrap_mean_lower(x: np.ndarray, level: float, n_boot: int, mean_block: f
     return float(np.quantile(means, 1.0 - level))
 
 
-def bootstrap_sharpe_diff_lower(r: np.ndarray, b: np.ndarray, level: float, n_boot: int, mean_block: float,
-                                seed: int = 0, ppy: float = 1.0, w: np.ndarray | None = None) -> float:
-    """One-sided lower bound of Sharpe(r) - Sharpe(b), paired rows resampled together, annualized with
-    `ppy` periods per year (1 = per period). Only the sign is a gate; the unit matters for reading it.
+def bootstrap_sharpe_diffs(r: np.ndarray, b: np.ndarray, n_boot: int, mean_block: float, seed: int = 0,
+                           w: np.ndarray | None = None) -> np.ndarray:
+    """Stationary-bootstrap draws of the per-period Sharpe(r) - Sharpe(b), paired rows resampled together.
     With recency weights `w` each resampled row carries its own weight (weighted Sharpe in every draw)."""
     x = np.column_stack([r, b]).astype(float)
     n = len(x)
@@ -126,7 +125,29 @@ def bootstrap_sharpe_diff_lower(r: np.ndarray, b: np.ndarray, level: float, n_bo
             mu, sd = _wmean_wstd(s, w[idx])
         sr = np.where(sd > 0, mu / np.where(sd > 0, sd, 1), 0.0)
         diffs[k] = sr[0] - sr[1]
-    return float(np.quantile(diffs, 1.0 - level) * np.sqrt(ppy))
+    return diffs
+
+
+def bootstrap_sharpe_diff_lower(r: np.ndarray, b: np.ndarray, level: float, n_boot: int, mean_block: float,
+                                seed: int = 0, ppy: float = 1.0, w: np.ndarray | None = None) -> float:
+    """One-sided lower bound of Sharpe(r) - Sharpe(b), annualized with `ppy` periods per year (1 = per period).
+    Only the sign is a gate; the unit matters for reading it."""
+    return float(np.quantile(bootstrap_sharpe_diffs(r, b, n_boot, mean_block, seed, w), 1.0 - level) * np.sqrt(ppy))
+
+
+def deflated_sharpe_diff(r: np.ndarray, b: np.ndarray, n_trials: int, trial_var: float, w: np.ndarray | None = None,
+                         n_boot: int = 2000, mean_block: float = 20, seed: int = 0) -> dict:
+    """Deflated test of a book against a risky benchmark: P(true Sharpe(r) - Sharpe(b) > the best difference expected
+    from `n_trials` unskilled trials). A book that holds most of its benchmark shares its noise, so the difference
+    is known far better than either Sharpe; `se` is its paired bootstrap standard error. `trial_var` is the variance
+    of the trials' stand-alone per-period Sharpes (at least 1 / n_eff); it is carried over to differences in units
+    of sampling error, i.e. times se^2 * n_eff."""
+    diff = per_period_sharpe(r, w) - per_period_sharpe(b, w)
+    se = float(bootstrap_sharpe_diffs(r, b, n_boot, mean_block, seed, w).std(ddof=1))
+    if not se > 1e-9:                          # the book is its benchmark: nothing to test
+        return {"sharpe_diff": diff, "se": se, "hurdle": 0.0, "dsr": 0.0}
+    hurdle = expected_max_sharpe(n_trials, trial_var * se * se * effective_n(w, len(r)))
+    return {"sharpe_diff": diff, "se": se, "hurdle": hurdle, "dsr": _N.cdf((diff - hurdle) / se)}
 
 
 def block_log_return_share(r: np.ndarray, n_blocks: int) -> tuple[np.ndarray, float]:

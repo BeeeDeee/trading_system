@@ -20,7 +20,7 @@ from pathlib import Path
 
 import yaml
 
-from lab.framework import agents, attached, catalog, states, validate
+from lab.framework import agents, attached, briefs, catalog, states, validate
 from lab.framework.blackboard import Lab, LabError, sha256
 from lab.framework.db import Tx, dumps, now
 
@@ -94,6 +94,9 @@ def _render(lab: Lab, ws: Path, inv_id: str, agent: str, hid: str | None, inbox:
         {"id": h["id"], "version": h["version"], "title": h["title"], "family": h["family"],
          "status": h["status"], "terminal": {"stage": h["reject_stage"], "reason_code": h["reject_code"]}
          if h["reject_stage"] else None} for h in lab.hypotheses()])
+    if agent == "scout":
+        write(CLOSED, {"closed": briefs.closed_families(lab),
+                       "owner_queue": [s["id"] for s in briefs.queue()]})
     shutil.copy(lab.paths.catalog, ws / "catalog.yaml")
     if hid:
         shutil.copy(lab.paths.card(hid), ws / "card.yaml")
@@ -109,12 +112,29 @@ def _render(lab: Lab, ws: Path, inv_id: str, agent: str, hid: str | None, inbox:
 
 # ---------------------------------------------------------------------------- staged mode (agent side)
 
+CLOSED = "closed_families.json"
+
+
+def _closed(ws: Path, card: dict) -> list[str]:
+    """Why this workspace may not file a new card of this family (the tick parks it if it slips through)."""
+    f = ws / CLOSED
+    if not f.exists() or json.loads((ws / "context.json").read_text())["hypothesis_id"]:    # an existing card keeps its family
+        return []
+    data = json.loads(f.read_text())
+    if set(briefs.SEED_RE.findall(card.get("notes") or "")) & set(data["owner_queue"]):
+        return []
+    problem = briefs.closed_problem(card, data["closed"])
+    return [problem] if problem else []
+
+
 def stage(ws: Path, msg_type: str, to: str, hid: str | None, payload: dict) -> int:
     """Append one message to the workspace outbox after a local check (the real check is in finish())."""
     ctx = json.loads((ws / "context.json").read_text())
     errors = validate.payload_errors(msg_type, payload)
     if msg_type in ("NEW_HYPOTHESIS", "REVISION") and isinstance(payload.get("card"), dict):
         errors += [f"card: {e}" for e in validate.card_errors(payload["card"])]
+        if msg_type == "NEW_HYPOTHESIS":
+            errors += _closed(ws, payload["card"])
     rule = states.MESSAGE_RULES.get(msg_type, {})
     if ctx["agent"] not in rule.get("from", ()):
         errors.append(f"{ctx['agent']} cannot send {msg_type}")
@@ -141,6 +161,7 @@ def check_card(ws: Path, rel: str) -> tuple[list[str], list[str]]:
     errors += [f"missing or empty for SPECIFIED: {f}" for f in validate.specified_missing(card)]
     errors += validate.grid_problems(card)
     errors += validate.ml_problems(card)
+    errors += _closed(ws, card)
     warnings = [w for w in validate.grid_problems(card, both_sides=True) if w not in errors]
     if card.get("data_requirements"):
         errors += attached.requirement_problems(card, catalog.load(ws / "catalog.yaml"))

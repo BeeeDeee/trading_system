@@ -132,6 +132,47 @@ def seed_families(card: dict, path: Path | None = None) -> list[str]:
     return [f for i in ids for f in seeds.get(i, {}).get("families", [])]
 
 
+def queue(path: Path | None = None) -> list[dict]:
+    path = path or OWNER_QUEUE
+    return (yaml.safe_load(path.read_text()) or []) if path.exists() else []
+
+
+def cites_queue(card: dict) -> bool:
+    """True when the card carries out an entry that really is in the owner's queue."""
+    return bool(set(SEED_RE.findall(card.get("notes") or "")) & {s["id"] for s in queue()})
+
+
+# Closed families (owner, 2027-01-02): three families held about 40 % of the first 375 hypotheses. A canonical family
+# with `max_tested_per_family` (budget.yaml) hypotheses tested at G1 takes no new Scout cards.
+def closed_families(lab: Lab) -> list[dict]:
+    budget = lab.paths.lab / "budget.yaml"
+    cap = (yaml.safe_load(budget.read_text()) or {}).get("max_tested_per_family") if budget.exists() else None
+    if not cap:
+        return []
+    tested: dict[str, int] = {}
+    for r in lab.con.execute("SELECT h.family, COUNT(DISTINCT h.id) FROM hypotheses h JOIN gate_results g "
+                             "ON g.hypothesis_id = h.id WHERE g.gate = 'G1' GROUP BY h.family"):
+        root = lab.canonical_family(r[0])
+        tested[root] = tested.get(root, 0) + r[1]
+    return [{"family": f, "tested": n, "names": lab.family_members(f)}
+            for f, n in sorted(tested.items(), key=lambda x: (-x[1], x[0])) if n >= int(cap)]
+
+
+def closed_problem(card: dict, closed: list[dict]) -> str | None:
+    for c in closed:
+        if card.get("family") in c["names"]:
+            return (f"family {card['family']!r} is closed: {c['tested']} hypotheses of {c['family']!r} were tested already. "
+                    "Propose a different mechanism; the same one under a new name will be merged back")
+    return None
+
+
+def closed_text(closed: list[dict]) -> str:
+    if not closed:
+        return ""
+    return (" Closed families, no new cards (the mechanism is mined out, a new name for it does not help): "
+            + ", ".join(c["family"] for c in closed) + "; their merged names are in closed_families.json.")
+
+
 def seed_text(seed: dict) -> str:
     return (f"propose. OWNER QUEUE item {seed['id']} ({seed['title']}): the owner asked for this idea to be tested. "
             f"Turn it into one full card. Write `owner_seed: {seed['id']}` as the first line of notes (this marks the "
@@ -148,4 +189,4 @@ def seed_text(seed: dict) -> str:
 def next_task(lab: Lab, path: Path | None = None) -> str:
     """The Scout's propose task: the owner's queue first, then the diversity brief."""
     seed = owner_seed(lab, path)
-    return seed_text(seed) if seed else text(choose(lab))
+    return seed_text(seed) if seed else text(choose(lab)) + closed_text(closed_families(lab))
