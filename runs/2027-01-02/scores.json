@@ -1,0 +1,201 @@
+{
+ "claude_volne": {
+  "comment": "Defenzivní expozice kolem 23 % v riziko-off prostředí, ponechávám relativně nejsilnější ETH a zmenšenou pozici v ZEC, zbytek v hotovosti.",
+  "positions": [
+   {
+    "coin": "ETH",
+    "invalidation": "Denní uzávěr pod 30d minimem nebo ztráta relativní síly (rel7 vs BTC pod −3 p.b.).",
+    "reason": "Drží relativní sílu vůči BTC a nad SMA20, pozice je v zisku.",
+    "weight_pct": 15.0
+   },
+   {
+    "coin": "ZEC",
+    "invalidation": "Pád pod SMA20 nebo negativní výsledek/chaos kolem hlasování o Sapling poolu 5. 1.",
+    "reason": "Trend a přítoky do ETF pokračují s nízkou korelací k BTC; menší váha kvůli natažení a hlasování o Sapling.",
+    "weight_pct": 8.0
+   }
+  ]
+ },
+ "coins": {
+  "BNB": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Kopíruje BTC (beta 0,82), roadmapa 2027 a upgrade Hooke bez data nejsou nová cenotvorná informace.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://www.cryptotimes.io/2026/12/30/bnb-chain-eyes-100000-tps-and-quantum-resistant-wallets-in-2027-roadmap/"
+   ],
+   "trend": -1
+  },
+  "BTC": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.0,
+   "mr": 0,
+   "news": 0,
+   "note": "Pod SMA50 i SMA100, geopolitický šok a jestřábí Fed už z velké části v ceně po −4 % dni, záporný funding tlumí další propad.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.45,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/why-bitcoin-price-down-today-january-1/",
+    "https://www.tokenpost.com/news/investing/85204"
+   ],
+   "trend": -1
+  },
+  "ETH": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -0.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Nad SMA20 a silně lepší než BTC za 30 dní (+13,7 p.b.), Glamsterdam až 26. 1. je známý a mimo 7denní okno.",
+   "p_outperform_btc_7d": 0.53,
+   "p_up_7d": 0.46,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://beincrypto.com/january-2027-dates-bitcoin-ethereum/"
+   ],
+   "trend": 1
+  },
+  "NEAR": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": 0.0,
+   "mr": -1,
+   "news": 0,
+   "note": "Krátkodobý momentum (+19,8 p.b. vs BTC za týden, nad SMA20) bez jasného nového katalyzátoru, po +13,6 % za 3 dny hrozí odevzdání zisků pod SMA50.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.47,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto-economy.com/near-rises-over-10-toward-2-50-resistance/"
+   ],
+   "trend": 1
+  },
+  "SOL": {
+   "conviction": 3,
+   "event": false,
+   "event_type": "none",
+   "expected_move_7d_pct": -1.5,
+   "mr": 0,
+   "news": 0,
+   "note": "Pohyb v souladu s BTC, přeplněné longy retailu (L/S 3,36) zvyšují riziko dalšího čištění páky.",
+   "p_outperform_btc_7d": 0.49,
+   "p_up_7d": 0.44,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/crypto-weekly-review-zcash-defies-sell-off/"
+   ],
+   "trend": -1
+  },
+  "XRP": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "jine",
+   "expected_move_7d_pct": -2.0,
+   "mr": 1,
+   "news": 0,
+   "note": "Nejslabší trend (−5,8 p.b. vs BTC za týden, pod všemi SMA) a odliv z ETF, RSI 35,6 dává jen mírný prostor pro odraz; rutinní unlock 1 mld. je známý.",
+   "p_outperform_btc_7d": 0.46,
+   "p_up_7d": 0.43,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://crypto.news/ripple-unlocks-1-billion-xrp-january-2027-escrow/",
+    "https://cryptoticker.io/en/crypto-weekly-review-zcash-defies-sell-off/"
+   ],
+   "trend": -2
+  },
+  "ZEC": {
+   "conviction": 3,
+   "event": true,
+   "event_type": "upgrade",
+   "expected_move_7d_pct": 0.0,
+   "mr": -1,
+   "news": 0,
+   "note": "Silný trend nezávislý na BTC (Hinoki, přítoky do ETF), ale +30 % nad SMA20 je to natažené a hlasování o pozastavení Sapling poolu (uzávěrka 5. 1.) je binární riziko.",
+   "p_outperform_btc_7d": 0.5,
+   "p_up_7d": 0.5,
+   "risk_flag": false,
+   "risk_reason": "",
+   "sources": [
+    "https://cryptoticker.io/en/crypto-weekly-review-zcash-defies-sell-off/",
+    "https://bsc.news/news/zcash-zec-infinite-mint-warning-walked-back",
+    "https://startupfortune.com/zcash-tops-1000-a-day-after-a-co-founder-warned-its-old-pools-could-break/"
+   ],
+   "trend": 2
+  }
+ },
+ "date": "2027-01-02",
+ "events_7d": [
+  {
+   "date": "2027-01-04",
+   "title": "Návrat běžného obchodování US ETF po svátcích; termín Ripple pro odpověď senátnímu vyšetřování",
+   "type": "jine"
+  },
+  {
+   "date": "2027-01-05",
+   "title": "Uzávěrka komunitního hlasování Zcash o pozastavení výběrů ze Sapling poolu (navrženo od 12. 1.)",
+   "type": "jine"
+  },
+  {
+   "date": "2027-01-08",
+   "title": "US zpráva o trhu práce (NFP) za prosinec",
+   "type": "makro"
+  },
+  {
+   "date": "2027-01-02",
+   "title": "Průběžné geopolitické riziko USA–Írán a cena ropy",
+   "type": "makro"
+  }
+ ],
+ "regime": {
+  "label": "Risk-off, zvýšená volatilita",
+  "summary": "BTC spadl na Nový rok o ~4 % pod 48 tis. USD kvůli eskalaci USA–Írán, dražší ropě a výnosům 10Y nad 5 % s Fedem nakloněným zvyšování sazeb; Fear & Greed 12, ETF v roce 2026 v čistém odlivu. Relativně silné jsou jen ZEC a NEAR s nízkou korelací k BTC."
+ },
+ "top10": [
+  {
+   "coin": "ETH",
+   "reason": "Nejlepší relativní trend mezi velkými mincemi, nad SMA20, záporný funding."
+  },
+  {
+   "coin": "ZEC",
+   "reason": "Nejsilnější trend a nízká korelace k BTC, ale natažené a s binárním rizikem hlasování."
+  },
+  {
+   "coin": "NEAR",
+   "reason": "Krátkodobý relativní momentum, nízká beta, chybí katalyzátor."
+  },
+  {
+   "coin": "BTC",
+   "reason": "Benchmark, slabý trend, šok z Íránu převážně v ceně."
+  },
+  {
+   "coin": "BNB",
+   "reason": "Kopíruje BTC bez vlastního katalyzátoru."
+  },
+  {
+   "coin": "SOL",
+   "reason": "Pod SMA50, přeplněné retailové longy."
+  },
+  {
+   "coin": "XRP",
+   "reason": "Nejslabší trend, odliv z ETF a politický šum kolem Ripple."
+  }
+ ]
+}
