@@ -63,6 +63,15 @@ def test_g3_stops_the_overfit_seed_even_when_its_search_is_hidden(slab):
     out = run_gate(slab, hid, "G3", ev)
     assert not out.passed and out.reason_code == "g3_dsr"
     assert out.metrics["n_trials"] == 10                                    # only the floor, nothing recorded
+    # the same card marked wild: the trials of another wild family count too
+    other = slab.create_hypothesis({**C._card("positive"), "notes": "idea_mode: wild"}, "human")
+    slab.con.executemany("INSERT INTO trials (family, hypothesis_id, version, run_id, config_sha256, sharpe, n_obs, ts) "
+                         "VALUES ('canary-positive', ?, 1, 0, ?, NULL, 0, 'now')", [(other, f"t{k}") for k in range(50)])
+    slab.con.execute("UPDATE hypotheses SET status = 'GATE_2', reject_stage = NULL, card_json = ? WHERE id = ?",
+                     (json.dumps({**slab.card(hid), "notes": "idea_mode: wild"}), hid))
+    wild = run_gate(slab, hid, "G3", ev).metrics
+    assert wild["n_other_wild_trials"] == 50 and wild["n_trials"] == wild["n_family_trials"] + 50
+    assert wild["hurdle_per_period"] > out.metrics["hurdle_per_period"]
 
 
 def test_holdout_is_scored_only_after_the_boundary(slab):

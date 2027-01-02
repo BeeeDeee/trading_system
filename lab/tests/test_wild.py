@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from lab.framework import briefs, invocations, report
+from lab.framework import agents, briefs, invocations, report
 from lab.framework.blackboard import LabError
 from lab.framework.invocations import check_card, stage
 
@@ -12,8 +12,8 @@ from .conftest import submit
 
 
 def variant(card, i, **kw):
-    return dict(card, title=f"Idea number {i}", family=f"family-{i}",
-                signal={**card["signal"], "description": f"{i} " * 60}, **kw)
+    return {**card, "title": f"Idea number {i}", "family": f"family-{i}",
+            "signal": {**card["signal"], "description": f"{i} " * 60}, **kw}
 
 
 @pytest.fixture
@@ -76,3 +76,44 @@ def test_wild_and_classic_cards_are_compared_from_the_first_wild_one(wlab, card)
     r = report.wild_vs_classic(wlab)
     assert r["wild"] == {"cards": 1, "tested": 1, "mechanism_tested": 1, "mechanism_passed": 1, "g1_passed": 0}
     assert r["classic"] == {"cards": 1, "tested": 1, "mechanism_tested": 1, "mechanism_passed": 0, "g1_passed": 0}
+
+
+def add_trial(lab, hid, sharpe):
+    fam = lab.hypothesis(hid)["family"]
+    lab.con.execute("INSERT INTO trials (family, hypothesis_id, version, run_id, config_sha256, sharpe, n_obs, ts) "
+                    "VALUES (?, ?, 1, 1, 'x', ?, 100, 'now')", (fam, hid, sharpe))
+
+
+def test_all_wild_cards_share_their_trials_and_classic_cards_do_not(wlab, card):
+    a = submit(wlab, variant(card, 1, notes=briefs.WILD_MARK))
+    b = submit(wlab, variant(card, 2, notes=briefs.WILD_MARK))
+    c = submit(wlab, variant(card, 3))
+    for hid, sharpes in ((a, (0.01, None)), (b, (0.03,)), (c, (0.05, 0.06, 0.07))):
+        for s in sharpes:                                          # None = died in the mechanism test: still a trial
+            add_trial(wlab, hid, s)
+    assert wlab.carries_wild_pool(wlab.card(a)) and not wlab.carries_wild_pool(wlab.card(c))
+    assert wlab.family_trials("family-1") == 2 and wlab.family_trials("family-1", wild=True) == 3
+    assert sorted(wlab.family_trial_sharpes("family-1", wild=True)) == [0.01, 0.03]
+    assert agents.family(wlab, a)["trials_with_all_wild_cards"] == 3
+    assert "trials_with_all_wild_cards" not in agents.family(wlab, c)
+    # an unmarked variant in a wild family, or one that builds on it, carries the pool; a wild card in a classic
+    # family counts that family too and does not turn it into a wild one
+    assert wlab.carries_wild_pool(variant(card, 4, family="family-1"))
+    assert wlab.carries_wild_pool(variant(card, 5, related_families=["family-2"]))
+    d = submit(wlab, variant(card, 6, family="family-3", notes=briefs.WILD_MARK))
+    assert wlab.hypothesis(d)["family"] == "family-3" and not wlab.carries_wild_pool(wlab.card(c))
+    assert wlab.family_trials("family-3", wild=True) == 6
+
+
+def test_the_mark_cannot_be_lost(wlab, card, tmp_path):
+    wild = variant(card, 1, notes=briefs.WILD_MARK + "\nwhy")
+    hid = wlab.create_hypothesis(wild, "scout")
+    with pytest.raises(LabError, match="keeps"):
+        wlab.revise(hid, dict(wild, notes="why"), "scout", "tidy the notes")
+    assert wlab.revise(hid, dict(wild, notes=briefs.WILD_MARK + "\nbetter"), "scout", "clearer notes") == 2
+    ws = invocations.start(wlab, "scout", hid, task="answer").workspace
+    with pytest.raises(LabError, match="this is a wild card"):
+        stage(ws, "REVISION", "system", hid, {"card": dict(wild, notes="why"), "reason": "tidy the notes again"})
+    ws = invocations.start(wlab, "scout", None, task=briefs.wild_text(next(iter(briefs.GROUPS)))).workspace
+    with pytest.raises(LabError, match="this is a wild card"):
+        stage(ws, "NEW_HYPOTHESIS", "system", None, {"card": variant(card, 7)})

@@ -21,7 +21,7 @@ staged, stop.
 | `strategy/` | the Builder's code (`strategy.py`) and tests |
 | `history.json` | every message and transition of this hypothesis: the Builder's IMPL_DONE summary (its approximations), gate results, earlier objections and their rounds |
 | `gate_results.json` | G0–G3 metrics in full (dev period only): Sharpe vs benchmark, bootstrap bound, neighbors, sub-periods, alternative universe, costs ×2/×3, random-entry percentile, publication decay, DSR, PBO, trial counts |
-| `family.json` | other hypotheses of the same family and the number of recorded trials |
+| `family.json` | other hypotheses of the same family and the number of recorded trials; `trials_with_all_wild_cards` (only for a wild card, `idea_mode: wild` in notes, or a variant of one) is the count its G3 uses |
 | `registry.json` | all hypotheses in the lab and how they died |
 | `knowledge.md` | the lab's knowledge base: durable findings about markets, data, methods and the judge |
 | `prior_studies.md` | the owner's 15 earlier studies and their lessons |

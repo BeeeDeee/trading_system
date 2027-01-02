@@ -488,15 +488,18 @@ class IntradayEvaluator:
         ex = sim.returns[win]
         rw = self.weights(cfg, view.times, win)
         family = card_families(card)              # merged and related families included
-        family_sharpes = np.array(lab.family_trial_sharpes(family, card_tf(card)), dtype=float)
+        wild = lab.carries_wild_pool(card)        # then the trials of all wild cards count too
+        family_sharpes = np.array(lab.family_trial_sharpes(family, card_tf(card), wild=wild), dtype=float)
         n_family = lab.family_trials(family)
+        n_wild = lab.family_trials(family, wild=True) - n_family if wild else 0
         prior = th["literature_prior_trials"] if card.get("references") else 0
-        n = max(n_family + prior, th["min_trials"])
+        n = max(n_family + n_wild + prior, th["min_trials"])
         n_eff = metrics.effective_n(rw, len(ex))
         var = max(float(family_sharpes.var(ddof=1)) if len(family_sharpes) > 1 else 0.0, 1.0 / n_eff)
         hurdle = expected_max_sharpe(n, var)
         dsr = metrics.weighted_psr(ex, hurdle, rw)
-        m = {"families": family, "n_family_trials": n_family, "literature_prior": prior, "n_trials": n, "sr_variance": var,
+        m = {"families": family, "n_family_trials": n_family, "n_other_wild_trials": n_wild, "literature_prior": prior,
+             "n_trials": n, "sr_variance": var,
              "sharpe_per_period": metrics.per_period_sharpe(ex, rw), "hurdle_per_period": hurdle, "dsr": dsr,
              "n_eff": round(n_eff, 1)}
         configs = [params] + self.neighbors(card)

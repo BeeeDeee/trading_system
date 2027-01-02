@@ -119,7 +119,8 @@ def family(lab, hid: str) -> dict:
              "reject_stage": r["reject_stage"], "reject_code": r["reject_code"]}
             for r in lab.hypotheses() if r["family"] in members]
     return {"family": fam, "canonical": lab.canonical_family(fam), "related_families": fams[1:],
-            "merged_names": members, "trials_recorded": lab.family_trials(fams), "hypotheses": hyps}
+            "merged_names": members, "trials_recorded": lab.family_trials(fams), "hypotheses": hyps,
+            **({"trials_with_all_wild_cards": lab.family_trials(fams, wild=True)} if lab.carries_wild_pool(card) else {})}
 
 
 def families(lab) -> list[dict]:

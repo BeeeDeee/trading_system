@@ -127,14 +127,27 @@ def _closed(ws: Path, card: dict) -> list[str]:
     return [problem] if problem else []
 
 
+def _wild(ws: Path, card: dict) -> list[str]:
+    """The wild mark decides which trials G3 counts: it is set when the task asks for a wild card and never dropped."""
+    ctx = json.loads((ws / "context.json").read_text())
+    if briefs.is_wild(card):
+        return [] if ctx["hypothesis_id"] else briefs.wild_problems(card)
+    if ctx["hypothesis_id"]:
+        asked = briefs.is_wild(yaml.safe_load((ws / "card.yaml").read_text()))
+    else:
+        asked = briefs.WILD_MARK in (ctx["task"] or "")
+    return [f"this is a wild card: write `{briefs.WILD_MARK}` as the first line of notes"] if asked else []
+
+
 def stage(ws: Path, msg_type: str, to: str, hid: str | None, payload: dict) -> int:
     """Append one message to the workspace outbox after a local check (the real check is in finish())."""
     ctx = json.loads((ws / "context.json").read_text())
     errors = validate.payload_errors(msg_type, payload)
     if msg_type in ("NEW_HYPOTHESIS", "REVISION") and isinstance(payload.get("card"), dict):
         errors += [f"card: {e}" for e in validate.card_errors(payload["card"])]
+        errors += _wild(ws, payload["card"])
         if msg_type == "NEW_HYPOTHESIS":
-            errors += _closed(ws, payload["card"]) + briefs.wild_problems(payload["card"])
+            errors += _closed(ws, payload["card"])
     rule = states.MESSAGE_RULES.get(msg_type, {})
     if ctx["agent"] not in rule.get("from", ()):
         errors.append(f"{ctx['agent']} cannot send {msg_type}")
@@ -161,7 +174,7 @@ def check_card(ws: Path, rel: str) -> tuple[list[str], list[str]]:
     errors += [f"missing or empty for SPECIFIED: {f}" for f in validate.specified_missing(card)]
     errors += validate.grid_problems(card)
     errors += validate.ml_problems(card)
-    errors += _closed(ws, card) + briefs.wild_problems(card)
+    errors += _closed(ws, card) + _wild(ws, card)
     warnings = [w for w in validate.grid_problems(card, both_sides=True) if w not in errors]
     if card.get("data_requirements"):
         errors += attached.requirement_problems(card, catalog.load(ws / "catalog.yaml"))

@@ -45,6 +45,15 @@ def card_families(card: dict) -> list[str]:
     return [card["family"], *card.get("related_families", [])]
 
 
+# A wild Scout card (briefs.wild_text) carries this mark in its notes. It decides which trials the card's G3 counts
+# (Lab.carries_wild_pool), so a revision cannot drop it.
+WILD_MARK = "idea_mode: wild"
+
+
+def is_wild(card: dict) -> bool:
+    return WILD_MARK in (card.get("notes") or "")
+
+
 @dataclass
 class Lab:
     paths: LabPaths
@@ -100,6 +109,8 @@ class Lab:
             raise LabError("invalid card: " + "; ".join(errors))
         if card["family"] != h["family"]:
             raise LabError("the family of a hypothesis cannot change (it would reset the trial count)")
+        if is_wild(json.loads(h["card_json"])) and not is_wild(card):
+            raise LabError(f"a wild card keeps `{WILD_MARK}` in its notes (without it the other wild trials would not count)")
         card = {**card, "author_agent": h["author_agent"]}
         version = h["version"] + 1
         with Tx(self.con):
@@ -280,17 +291,40 @@ class Lab:
         members = sorted({m for f in ([family] if isinstance(family, str) else family) for m in self.family_members(f)})
         return ",".join("?" * len(members)), members
 
-    def family_trials(self, family: str | list[str]) -> int:
-        q, members = self._in_family(family)
-        return int(self.con.execute(f"SELECT COUNT(*) FROM trials WHERE family IN ({q})", members).fetchone()[0])
+    def _wild_ids(self) -> list[str]:
+        return [h["id"] for h in self.hypotheses() if is_wild(json.loads(h["card_json"]))]
 
-    def family_trial_sharpes(self, family: str | list[str], bar: str = "1d") -> list[float]:
+    def carries_wild_pool(self, card: dict) -> bool:
+        """Wild cards are one search (owner, 2027-01-02): each opens its own family, so the family count alone would
+        hide how many wild ideas were tried. A wild card counts the trials of all wild cards, and so does a card
+        whose own or related family was opened by a wild one (a variant carries the penalty of its parent)."""
+        if is_wild(card):
+            return True
+        for f in card_families(card):
+            q, members = self._in_family(f)
+            first = self.con.execute(f"SELECT card_json FROM hypotheses WHERE family IN ({q}) ORDER BY created_at, id LIMIT 1",
+                                     members).fetchone()
+            if first and is_wild(json.loads(first[0])):
+                return True
+        return False
+
+    def _trials_where(self, family: str | list[str], wild: bool) -> tuple[str, list[str]]:
+        q, members = self._in_family(family)
+        ids = self._wild_ids() if wild else []
+        return f"(t.family IN ({q}) OR t.hypothesis_id IN ({','.join('?' * len(ids))}))", members + ids
+
+    def family_trials(self, family: str | list[str], wild: bool = False) -> int:
+        """Trials of the families; with `wild` also those of every wild card (each trial once)."""
+        where, args = self._trials_where(family, wild)
+        return int(self.con.execute(f"SELECT COUNT(*) FROM trials t WHERE {where}", args).fetchone()[0])
+
+    def family_trial_sharpes(self, family: str | list[str], bar: str = "1d", wild: bool = False) -> list[float]:
         """Per-`bar` Sharpes of the family's trials, for the variance in G3. A trial is stored per bar of its own card,
         so only comparable ones count: daily trials for a daily card, 5m / 15m trials (rescaled to `bar`) for an
         intraday one. The NUMBER of trials (`family_trials`) still counts every trial of the family."""
-        q, members = self._in_family(family)
+        where, args = self._trials_where(family, wild)
         rows = self.con.execute("SELECT t.sharpe, h.card_json FROM trials t LEFT JOIN hypotheses h ON h.id = "
-                                f"t.hypothesis_id WHERE t.family IN ({q}) AND t.sharpe IS NOT NULL", members)
+                                f"t.hypothesis_id WHERE {where} AND t.sharpe IS NOT NULL", args)
         out = []
         for sharpe, card in rows:
             own = card_bar(json.loads(card)) if card else "1d"

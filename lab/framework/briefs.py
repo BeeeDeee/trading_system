@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 from lab.framework import catalog
-from lab.framework.blackboard import Lab
+from lab.framework.blackboard import WILD_MARK, Lab, is_wild
 
 HORIZONS = (("scalp", "minutes to a day (5m / 15m candles)", 0, 1), ("short", "1-5 trading days", 1, 5), ("swing", "1-4 weeks", 5, 25),
             ("medium", "1-6 months", 25, 130), ("long", "6-24 months", 130, 10**6))
@@ -150,13 +150,9 @@ def _budget(lab: Lab, key: str):
 
 
 # Wild cards (owner, 2027-01-02): a share of the proposals leaves the literature. The gates are the same; only the
-# idea, not its rules, is meant to be unusual. A card carries WILD_MARK in its notes so the two kinds can be compared.
-WILD_MARK = "idea_mode: wild"
+# idea, not its rules, is meant to be unusual. A card carries WILD_MARK in its notes: the two kinds are compared by it,
+# and G3 counts the trials of all wild cards together (Lab.carries_wild_pool).
 WILD_COST_MARGIN = 3
-
-
-def is_wild(card: dict) -> bool:
-    return WILD_MARK in (card.get("notes") or "")
 
 
 def wild_turn(lab: Lab) -> bool:
