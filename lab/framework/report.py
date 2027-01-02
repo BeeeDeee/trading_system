@@ -19,6 +19,31 @@ def rejection_reasons(lab: Lab) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+def wild_vs_classic(lab: Lab) -> dict[str, dict]:
+    """Scout cards filed since the first wild one, wild against classic (owner-queue and hand-made cards left out).
+    Latest G1 result per card. Empty until a wild card exists."""
+    from lab.framework import briefs
+    out: dict[str, dict] = {}
+    for h in lab.hypotheses():
+        card = json.loads(h["card_json"])
+        wild = briefs.is_wild(card)
+        if h["author_agent"] != "scout" or briefs.cites_queue(card) or not (out or wild):
+            continue
+        for k in ("wild", "classic"):
+            out.setdefault(k, dict.fromkeys(("cards", "tested", "mechanism_tested", "mechanism_passed", "g1_passed"), 0))
+        c = out["wild" if wild else "classic"]
+        c["cards"] += 1
+        g = lab.con.execute("SELECT passed, metrics_json FROM gate_results WHERE hypothesis_id = ? AND gate = 'G1' "
+                            "ORDER BY id DESC LIMIT 1", (h["id"],)).fetchone()
+        if g:
+            m = json.loads(g["metrics_json"])
+            c["tested"] += 1
+            c["g1_passed"] += int(g["passed"])
+            c["mechanism_tested"] += int("mechanism" in m)
+            c["mechanism_passed"] += int("mechanism" in m and not m.get("strategy_not_run"))
+    return out
+
+
 def trace(lab: Lab, hid: str) -> list[dict]:
     """Everything that happened to one hypothesis, in time order: the 'conversation' of the agents."""
     ev = []

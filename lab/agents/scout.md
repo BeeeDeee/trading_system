@@ -46,6 +46,9 @@ discarded.
 
 - **propose** (`hypothesis_id` is null): send exactly **one** NEW_HYPOTHESIS, your best idea. Quality over
   quantity: the daily budget is a handful of runs and every evaluated configuration counts against its family.
+  Some runs ask for a **WILD card** (the task says so): an unusual mechanism outside the literature, marked
+  `idea_mode: wild` in `notes`, with no references, one event and one horizon. Follow the requirements of the task; `lab check`
+  enforces the mark's rules. Never use the mark in any other run.
 - **answer** (`hypothesis_id` set, `card.yaml` present): read the inbox. If the system says the card is
   incomplete or a likely duplicate, or the Skeptic returned it to you, send one REVISION that addresses each
   point (or, if the point is right and cannot be fixed, a QUESTION to the owner suggesting the Chair parks it).

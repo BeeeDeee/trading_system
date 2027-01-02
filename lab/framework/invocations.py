@@ -134,7 +134,7 @@ def stage(ws: Path, msg_type: str, to: str, hid: str | None, payload: dict) -> i
     if msg_type in ("NEW_HYPOTHESIS", "REVISION") and isinstance(payload.get("card"), dict):
         errors += [f"card: {e}" for e in validate.card_errors(payload["card"])]
         if msg_type == "NEW_HYPOTHESIS":
-            errors += _closed(ws, payload["card"])
+            errors += _closed(ws, payload["card"]) + briefs.wild_problems(payload["card"])
     rule = states.MESSAGE_RULES.get(msg_type, {})
     if ctx["agent"] not in rule.get("from", ()):
         errors.append(f"{ctx['agent']} cannot send {msg_type}")
@@ -161,7 +161,7 @@ def check_card(ws: Path, rel: str) -> tuple[list[str], list[str]]:
     errors += [f"missing or empty for SPECIFIED: {f}" for f in validate.specified_missing(card)]
     errors += validate.grid_problems(card)
     errors += validate.ml_problems(card)
-    errors += _closed(ws, card)
+    errors += _closed(ws, card) + briefs.wild_problems(card)
     warnings = [w for w in validate.grid_problems(card, both_sides=True) if w not in errors]
     if card.get("data_requirements"):
         errors += attached.requirement_problems(card, catalog.load(ws / "catalog.yaml"))

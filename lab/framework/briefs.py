@@ -57,12 +57,14 @@ ML_TEXT = (
     "overfitting. Read the ML section of the instructions before writing the card.")
 
 
-def choose(lab: Lab) -> dict:
+def choose(lab: Lab, scalp: bool = True) -> dict:
     import json
     cards = [json.loads(h["card_json"]) for h in lab.hypotheses()]
     counts = {(h, g): 0 for h, *_ in HORIZONS for g in GROUPS if h != "scalp" or g == "crypto"}   # scalping: crypto only
     for c in cards:
         counts[(horizon(c), group(c))] += 1
+    if not scalp:                                  # wild cards need a mechanism_test, which the intraday judge has not
+        counts.pop(("scalp", "crypto"))
     # the scalping cell counts double (owner, 2026-10-13): it is proposed about twice as often as any other cell
     (h, g), _ = min(counts.items(), key=lambda kv: kv[1] / (SCALP_WEIGHT if kv[0][0] == "scalp" else 1.0))   # dict order breaks ties
     mtf = sum(map(multi_timeframe, cards)) < len(cards) / 2
@@ -142,11 +144,68 @@ def cites_queue(card: dict) -> bool:
     return bool(set(SEED_RE.findall(card.get("notes") or "")) & {s["id"] for s in queue()})
 
 
+def _budget(lab: Lab, key: str):
+    f = lab.paths.lab / "budget.yaml"
+    return (yaml.safe_load(f.read_text()) or {}).get(key) if f.exists() else None
+
+
+# Wild cards (owner, 2027-01-02): a share of the proposals leaves the literature. The gates are the same; only the
+# idea, not its rules, is meant to be unusual. A card carries WILD_MARK in its notes so the two kinds can be compared.
+WILD_MARK = "idea_mode: wild"
+WILD_COST_MARGIN = 3
+
+
+def is_wild(card: dict) -> bool:
+    return WILD_MARK in (card.get("notes") or "")
+
+
+def wild_turn(lab: Lab) -> bool:
+    """Spreads `wild_share` evenly over the numbered hypotheses (0.4 = two of every five). Stateless: a run that sends
+    no card leaves the count, so the same kind is asked for again."""
+    pct = round(100 * float(_budget(lab, "wild_share") or 0))
+    n = len(lab.hypotheses())
+    return (n + 1) * pct // 100 > n * pct // 100
+
+
+def wild_problems(card: dict) -> list[str]:
+    """What a card marked wild must satisfy before it is sent (`lab check`, `lab send`)."""
+    if not is_wild(card):
+        return []
+    out = []
+    if card.get("references"):
+        out.append("wild card: it cites literature on its effect, so it is not a wild idea. Keep the citation and take a "
+                   "different idea for this run; never delete a reference to pass this check")
+    if not card.get("mechanism_test"):
+        out.append("wild card: mechanism_test is required (one event, one primary horizon)")
+    if not str((card.get("mechanism") or {}).get("counterparty") or "").strip():
+        out.append("wild card: mechanism.counterparty is required (who pays, and why they keep doing it)")
+    return out
+
+
+def wild_text(group_: str) -> str:
+    return (
+        "propose. Brief for this run: a WILD card. Leave the literature: no published anomaly, no textbook factor, no "
+        "variant or mirror of a card in registry.json or a study in prior_studies.md. Be unusual in the MECHANISM, "
+        "not in the rules: a random combination of indicators or filters is noise mining and worth nothing. Look "
+        "where few people look: flows somebody is forced to make (mandates, margin, tax, settlement, "
+        "index and fund mechanics, token unlocks, collateral), plumbing and calendar quirks of a market (holidays in one "
+        "venue and not in another, fixing and roll times, rule changes that recur), behaviour of a specific group of "
+        "participants, or a link between two markets or datasets nobody would put side by side. First list five "
+        "candidate ideas for yourself, drop the ones you have read about, and send the one whose payer is clearest. "
+        f"Preferred asset group: {GROUPS[group_]}; take another if the idea lives there. Any holding period from 1 to 60 "
+        f"days. Requirements: write `{WILD_MARK}` as the first line of notes; name who loses money, why they "
+        "must or keep doing it, and why it is not arbitraged away; exactly one event and one primary "
+        "horizon in mechanism_test; an expected gross effect per event of at least "
+        f"{WILD_COST_MARGIN} times the round-trip cost, with the arithmetic in notes; at most two parameters. No "
+        "references: if you know or find a paper on the effect, the idea is not wild, take another one (never hide "
+        "a reference). You may use a search to check that it is not published. The gates are exactly the same as for any "
+        "card. Say in notes what result would show that the mechanism is wrong.")
+
+
 # Closed families (owner, 2027-01-02): three families held about 40 % of the first 375 hypotheses. A canonical family
 # with `max_tested_per_family` (budget.yaml) hypotheses tested at G1 takes no new Scout cards.
 def closed_families(lab: Lab) -> list[dict]:
-    budget = lab.paths.lab / "budget.yaml"
-    cap = (yaml.safe_load(budget.read_text()) or {}).get("max_tested_per_family") if budget.exists() else None
+    cap = _budget(lab, "max_tested_per_family")
     if not cap:
         return []
     tested: dict[str, int] = {}
@@ -189,4 +248,7 @@ def seed_text(seed: dict) -> str:
 def next_task(lab: Lab, path: Path | None = None) -> str:
     """The Scout's propose task: the owner's queue first, then the diversity brief."""
     seed = owner_seed(lab, path)
-    return seed_text(seed) if seed else text(choose(lab)) + closed_text(closed_families(lab))
+    if seed:
+        return seed_text(seed)
+    task = wild_text(choose(lab, scalp=False)["group"]) if wild_turn(lab) else text(choose(lab))
+    return task + closed_text(closed_families(lab))

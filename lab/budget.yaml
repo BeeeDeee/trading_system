@@ -15,4 +15,7 @@ propose_when_waiting_below: 4   # Scout proposes only while fewer hypotheses tha
 # A family with this many hypotheses tested at G1 is closed to new Scout cards (owner, 2027-01-02: limit the mined-out
 # families). Owner-queue entries, the owner's own cards and reopened cards are exempt; remove the key to lift the limit.
 max_tested_per_family: 25
+# Share of the Scout's own proposals that must be unusual ideas outside the literature (owner, 2027-01-02). Review it after
+# about 60 cards (`lab status` compares wild and classic cards); 0 or no key turns the mode off.
+wild_share: 0.4
 rate_limit_pause_hours: 5       # after a rate-limit error no agent runs for this long

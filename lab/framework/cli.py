@@ -226,6 +226,9 @@ def _direct(args) -> int:
                 print(f"{k:<16}{v}")
             for r in report.rejection_reasons(lab):
                 print(f"{r['status']} at {r['reject_stage']}: {r['reject_code']} x{r['n']}")
+            for kind, c in report.wild_vs_classic(lab).items():
+                print(f"{kind:<8} since the first wild card: {c['cards']} cards, {c['tested']} tested at G1, mechanism passed "
+                      f"{c['mechanism_passed']} of {c['mechanism_tested']}, G1 passed {c['g1_passed']}")
         case "list":
             for h in lab.hypotheses(args.status):
                 print(f"{h['id']}  v{h['version']}  {h['status']:<15} {h['family']:<28} {h['title']}")
